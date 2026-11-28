@@ -64,7 +64,9 @@ describe('the game functions on the local stack', () => {
 	it("gives today's puzzle with no reveals to a new player", async () => {
 		const puzzle = await game.getPuzzle();
 		expect(puzzle?.date).toBe(today);
-		expect(puzzle?.questions.map((q) => q.reveal)).toEqual([null, null, null]);
+		// A day has 3 or 5 questions. No question has a reveal.
+		expect([3, 5]).toContain(puzzle?.questions.length);
+		expect(puzzle?.questions.every((q) => q.reveal === null)).toBe(true);
 	});
 
 	it('gives the reveal after a submission, and only one submission for each question', async () => {

@@ -13,10 +13,11 @@
 
 	let {
 		question,
+		total,
 		reveal,
 		nextLabel,
 		onnext
-	}: { question: PuzzleQuestion; reveal: Reveal; nextLabel: string; onnext: () => void } = $props();
+	}: { question: PuzzleQuestion; total: number; reveal: Reveal; nextLabel: string; onnext: () => void } = $props();
 
 	let heading = $state<HTMLHeadingElement>();
 	// A new screen moves focus here, so a screen reader reads the new reveal.
@@ -52,7 +53,7 @@
 		<header>
 			<a class="home display" href={resolve('/')}>Wunderlost</a>
 			<span class="chip">{category(question.category).label}</span>
-			<span class="muted">Question {question.question} of 3</span>
+			<span class="muted">Question {question.question} of {total}</span>
 		</header>
 		<Prompt text={question.prompt} terms={question.terms} bind:heading />
 	{/snippet}

@@ -1,9 +1,12 @@
 import { CATEGORIES } from './validate.js';
+import { FIVE_QUESTIONS_FROM, PLAN_AHEAD_DAYS, REUSE_AFTER_DAYS, levelsFor } from './rules.js';
 
 /** @typedef {{ date: string, number: number, questions: string[] }} Day */
 /** @typedef {import('./validate.js').Question} Question */
 
 const DAY_MS = 86_400_000;
+/** The fixed seed of the random picks: the same content always gives the same schedule. */
+const SEED = 20261128;
 
 /**
  * @param {string} date YYYY-MM-DD
@@ -14,77 +17,131 @@ export function addDays(date, days) {
 }
 
 /**
- * Adds days to the schedule until the approved questions cannot fill another day.
- * Each new day has questions of difficulty 1, 2 and 3, in that order, from 3 different categories.
- * It prefers the categories that were used least recently.
- * @param {{ schedule: Day[], questions: Question[], today: string }} input
+ * The number of days from one date to a later date.
+ * @param {string} from YYYY-MM-DD
+ * @param {string} to YYYY-MM-DD
+ */
+export function daysBetween(from, to) {
+	return Math.round((Date.parse(to) - Date.parse(from)) / DAY_MS);
+}
+
+/**
+ * Adds days to the schedule until the approved questions cannot fill another day, or until PLAN_AHEAD_DAYS after today.
+ * Each new day has one question for each difficulty of levelsFor(date), in that order, from different categories.
+ * It prefers the categories that were used least recently. In each category it picks at random from the pool:
+ * the unused questions and the questions whose last day is REUSE_AFTER_DAYS or more days before.
+ * Today, the past days and the days with the right number of questions stay the same. From the first future day
+ * with the wrong number of questions (for example 3 questions on or after S), the schedule is planned again.
+ * @param {{ schedule: Day[], questions: Question[], today: string, fiveFrom?: string }} input
  * @returns {{ schedule: Day[], added: Day[], unused: number, futureDays: number }}
  */
-export function planSchedule({ schedule, questions, today }) {
-	const used = new Set(schedule.flatMap((day) => day.questions));
-	const pool = questions
-		.filter((q) => q.status === 'approved' && !used.has(q.id))
-		.sort((a, b) => a.id.localeCompare(b.id));
+export function planSchedule({ schedule, questions, today, fiveFrom = FIVE_QUESTIONS_FROM }) {
+	const cut = schedule.findIndex(
+		(day) => day.date > today && day.questions.length !== levelsFor(day.date, fiveFrom).length
+	);
+	const kept = cut < 0 ? schedule : schedule.slice(0, cut);
 
-	// The number of the last day that used each category. 0 means never.
-	const categoryOf = new Map(questions.map((q) => [q.id, q.category]));
-	/** @type {Map<string, number>} */
-	const lastUsed = new Map();
-	for (const day of schedule) {
-		for (const id of day.questions) lastUsed.set(categoryOf.get(id) ?? '', day.number);
+	/** @type {Map<string, Question[]>} The approved questions of each category and difficulty, in id order. */
+	const groups = new Map();
+	for (const q of [...questions].sort((a, b) => a.id.localeCompare(b.id))) {
+		if (q.status !== 'approved') continue;
+		const key = `${q.category}:${q.difficulty}`;
+		groups.set(key, [...(groups.get(key) ?? []), q]);
 	}
 
-	const next = schedule.length ? addDays(schedule[schedule.length - 1].date, 1) : today;
+	// The last date of each question, and the number of the last day of each category (0 means never).
+	const categoryOf = new Map(questions.map((q) => [q.id, q.category]));
+	/** @type {Map<string, string>} */
+	const lastDate = new Map();
+	/** @type {Map<string, number>} */
+	const lastUsed = new Map();
+	const use = (/** @type {Day} */ day) => {
+		for (const id of day.questions) {
+			lastDate.set(id, day.date);
+			lastUsed.set(categoryOf.get(id) ?? '', day.number);
+		}
+	};
+	kept.forEach(use);
+
+	const next = cut >= 0 ? schedule[cut].date : kept.length ? addDays(kept[kept.length - 1].date, 1) : today;
 	let date = next > today ? next : today;
 	const first = schedule[0]?.date ?? date;
+	const random = seeded(SEED);
 	/** @type {Day[]} */
 	const added = [];
 
-	for (;;) {
-		const best = bestDay(pool, lastUsed);
-		if (!best) break;
-		const number = Math.round((Date.parse(date) - Date.parse(first)) / DAY_MS) + 1;
-		added.push({ date, number, questions: best.map((q) => q.id) });
-		for (const q of best) {
-			pool.splice(pool.indexOf(q), 1);
-			lastUsed.set(q.category, number);
-		}
+	while (date <= addDays(today, PLAN_AHEAD_DAYS)) {
+		const pool = new Map(
+			[...groups].map(([key, list]) => [
+				key,
+				list.filter((q) => {
+					const last = lastDate.get(q.id);
+					return !last || daysBetween(last, date) >= REUSE_AFTER_DAYS;
+				})
+			])
+		);
+		const levels = levelsFor(date, fiveFrom);
+		const fits = (/** @type {string} */ c, /** @type {number} */ level) => pool.get(`${c}:${level}`) ?? [];
+		const chosen = bestCategories(levels, (c, level) => fits(c, level).length > 0, lastUsed);
+		if (!chosen) break;
+		const ids = chosen.map((c, i) => {
+			const list = fits(c, levels[i]);
+			return list[Math.floor(random() * list.length)].id;
+		});
+		const day = { date, number: daysBetween(first, date) + 1, questions: ids };
+		added.push(day);
+		use(day);
 		date = addDays(date, 1);
 	}
 
-	const result = [...schedule, ...added];
+	const result = [...kept, ...added];
 	return {
 		schedule: result,
 		added,
-		unused: pool.length,
+		unused: [...groups.values()].flat().filter((q) => !lastDate.has(q.id)).length,
 		futureDays: result.filter((day) => day.date > today).length
 	};
 }
 
 /**
- * The 3 questions for the next day, or null when no valid day is left.
- * @param {Question[]} pool
+ * The categories for the questions of the next day, or null when no valid day is left.
+ * Each question has a different category. The categories that were used least recently win.
+ * @param {number[]} levels The difficulty of each question.
+ * @param {(category: string, level: number) => boolean} fits True when the category has a question of this difficulty.
  * @param {Map<string, number>} lastUsed
+ * @returns {string[] | null}
  */
-function bestDay(pool, lastUsed) {
-	const find = (/** @type {string} */ category, /** @type {number} */ difficulty) =>
-		pool.find((q) => q.category === category && q.difficulty === difficulty);
-	/** @type {Question[] | null} */
+function bestCategories(levels, fits, lastUsed) {
+	/** @type {string[] | null} */
 	let best = null;
 	let bestScore = Infinity;
-	for (const c1 of CATEGORIES) {
-		for (const c2 of CATEGORIES) {
-			for (const c3 of CATEGORIES) {
-				if (c1 === c2 || c1 === c3 || c2 === c3) continue;
-				const day = [find(c1, 1), find(c2, 2), find(c3, 3)];
-				if (day.some((q) => !q)) continue;
-				const score = [c1, c2, c3].reduce((sum, c) => sum + (lastUsed.get(c) ?? 0), 0);
-				if (score < bestScore) {
-					best = /** @type {Question[]} */ (day);
-					bestScore = score;
-				}
+	const walk = (/** @type {string[]} */ chosen, /** @type {number} */ score) => {
+		// A score only goes up, so a part that is not better than the best can stop here.
+		if (score >= bestScore) return;
+		if (chosen.length === levels.length) {
+			best = chosen;
+			bestScore = score;
+			return;
+		}
+		for (const c of CATEGORIES) {
+			if (!chosen.includes(c) && fits(c, levels[chosen.length])) {
+				walk([...chosen, c], score + (lastUsed.get(c) ?? 0));
 			}
 		}
-	}
+	};
+	walk([], 0);
 	return best;
+}
+
+/**
+ * Random numbers from 0 to 1 (mulberry32). The same seed always gives the same numbers.
+ * @param {number} seed
+ */
+function seeded(seed) {
+	return () => {
+		seed = (seed + 0x6d2b79f5) | 0;
+		let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+		t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+		return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+	};
 }

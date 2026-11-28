@@ -182,49 +182,58 @@ describe('validateQuestions terms', () => {
 });
 
 describe('validateSchedule', () => {
-	const questions = ['q1', 'q2', 'q3', 'q4', 'q5', 'q6'].map((id) =>
+	/** A switch date S far in the future: every day has 3 questions. */
+	const LATER = '2100-01-01';
+	const questions = ['q1', 'q2', 'q3', 'q4', 'q5', 'q6', 'q7', 'q8'].map((id) =>
 		question({ id, prompt: id, status: 'approved' })
 	);
 	/** @param {Partial<import('./schedule.js').Day>} [changes] */
-	const day = (changes = {}) => ({ date: '2026-12-01', number: 1, questions: ['q1', 'q2', 'q3'], ...changes });
-	const day2 = day({ date: '2026-12-02', number: 2, questions: ['q4', 'q5', 'q6'] });
+	const day = (changes = {}) => ({ date: '2026-11-01', number: 1, questions: ['q1', 'q2', 'q3'], ...changes });
+	const day2 = day({ date: '2026-11-02', number: 2, questions: ['q4', 'q5', 'q6'] });
 
 	it('accepts a valid schedule', () => {
 		expect(validateSchedule([day(), day2], questions)).toEqual([]);
 	});
 
-	it('rejects a day that does not have exactly 3 questions', () => {
+	it('rejects a day before S that does not have 3 questions, and a day from S on that does not have 5', () => {
 		expect(validateSchedule([day({ questions: ['q1', 'q2'] })], questions)).toEqual([
-			'2026-12-01: needs 3 questions, has 2'
+			'2026-11-01: needs 3 questions, has 2'
 		]);
+		const five = { ...day2, questions: ['q4', 'q5', 'q6', 'q7', 'q8'] };
+		expect(validateSchedule([day(), five], questions, '2026-11-02')).toEqual([]);
+		expect(validateSchedule([day(), day2], questions, '2026-11-02')).toEqual(['2026-11-02: needs 5 questions, has 3']);
+		expect(validateSchedule([day(), five], questions, '2026-11-03')).toEqual(['2026-11-02: needs 3 questions, has 5']);
 	});
 
 	it('rejects a question that does not exist or is not approved', () => {
 		const withDraft = [...questions, question({ id: 'q7', prompt: 'q7', status: 'draft' })];
 		expect(validateSchedule([day({ questions: ['q1', 'q2', 'q9'] })], questions)).toEqual([
-			'2026-12-01: question q9 does not exist'
+			'2026-11-01: question q9 does not exist'
 		]);
 		expect(validateSchedule([day({ questions: ['q1', 'q2', 'q7'] })], withDraft)).toEqual([
-			'2026-12-01: question q7 is not approved'
+			'2026-11-01: question q7 is not approved'
 		]);
 	});
 
-	it('rejects a question that is used twice', () => {
-		expect(validateSchedule([day(), { ...day2, questions: ['q4', 'q5', 'q1'] }], questions)).toEqual([
-			'2026-12-02: question q1 is used twice'
-		]);
+	it('rejects a question that comes back less than 92 days after its last day', () => {
+		const back = (/** @type {string} */ date) => ({ date, number: 2, questions: ['q4', 'q5', 'q1'] });
+		const message = 'question q1 comes back too soon: its last day was 2026-11-01, and a question must wait 92 days';
+		expect(validateSchedule([day(), back('2026-11-02')], questions)).toEqual([`2026-11-02: ${message}`]);
+		expect(validateSchedule([day(), back('2027-01-31')], questions, LATER)).toEqual([`2027-01-31: ${message}`]);
+		expect(validateSchedule([day(), back('2027-02-01')], questions, LATER)).toEqual([]);
+		expect(validateSchedule([day({ questions: ['q1', 'q2', 'q1'] })], questions)).toEqual([`2026-11-01: ${message}`]);
 	});
 
 	it('rejects a date or a number that is not valid or is used twice', () => {
 		expect(validateSchedule([day({ date: '1 Dec' })], questions)).toEqual(['1 Dec: date must be YYYY-MM-DD']);
 		expect(validateSchedule([day({ number: 0 })], questions)).toEqual([
-			'2026-12-01: number must be a whole number above 0'
+			'2026-11-01: number must be a whole number above 0'
 		]);
-		expect(validateSchedule([day(), { ...day2, date: '2026-12-01' }], questions)).toEqual([
-			'2026-12-01: date is used twice'
+		expect(validateSchedule([day(), { ...day2, date: '2026-11-01' }], questions)).toEqual([
+			'2026-11-01: date is used twice'
 		]);
 		expect(validateSchedule([day(), { ...day2, number: 1 }], questions)).toEqual([
-			'2026-12-02: number 1 is used twice'
+			'2026-11-02: number 1 is used twice'
 		]);
 	});
 });
@@ -234,13 +243,13 @@ describe('validateContent', () => {
 		const content = {
 			countries: [{ code: 'FRA', name: 'France', aliases: [] }],
 			questions: [question({ answers: ['FRA'] })],
-			schedule: [{ date: '2026-12-01', number: 1, questions: ['food-test', 'x', 'y'] }]
+			schedule: [{ date: '2026-11-01', number: 1, questions: ['food-test', 'x', 'y'] }]
 		};
 		expect(validateContent(content)).toEqual([
 			'food-test: needs 4 to 20 answers, has 1',
-			'2026-12-01: question food-test is not approved',
-			'2026-12-01: question x does not exist',
-			'2026-12-01: question y does not exist'
+			'2026-11-01: question food-test is not approved',
+			'2026-11-01: question x does not exist',
+			'2026-11-01: question y does not exist'
 		]);
 	});
 });

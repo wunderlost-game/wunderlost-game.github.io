@@ -1,7 +1,7 @@
 -- Spec section 8.5: get_my_stats. Finished puzzles, current streak and best streak over gaps.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(5);
+select plan(7);
 
 -- Fixture: start from empty game tables, then add 3 questions and today's puzzle (#5).
 delete from private.plays;
@@ -68,6 +68,24 @@ set local request.jwt.claims to '{"sub": "11111111-1111-1111-1111-111111111111",
 select is(
 	public.get_my_stats(), '{"finished": 6, "currentStreak": 3, "bestStreak": 3}'::jsonb,
 	'finishing today adds today to the current streak'
+);
+
+-- A day of 5 questions is finished only after 5 plays.
+reset role;
+update private.puzzles set question_ids = array['q1', 'q2', 'q3', 'q1', 'q2'] where date = (now() at time zone 'utc')::date;
+set local role authenticated;
+select is(
+	public.get_my_stats(), '{"finished": 5, "currentStreak": 2, "bestStreak": 3}'::jsonb,
+	'3 plays on a day of 5 questions do not finish the day'
+);
+reset role;
+insert into private.plays (user_id, date, question, picks, results, score)
+select '11111111-1111-1111-1111-111111111111', (now() at time zone 'utc')::date, q, array['FRA'], array[true], 10
+from generate_series(4, 5) as q;
+set local role authenticated;
+select is(
+	public.get_my_stats(), '{"finished": 6, "currentStreak": 3, "bestStreak": 3}'::jsonb,
+	'5 plays on a day of 5 questions finish the day'
 );
 
 select * from finish();

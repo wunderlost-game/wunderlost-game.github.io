@@ -11,16 +11,17 @@
 The owner made these decisions in chat on 28 November 2026.
 
 1. **New families.** K "More home of items" (Food and drink), I "More sports" (Sports) and D "Plant ranges" (Animals and plants). Their rules are in "Family rules for this plan". Samples go into the templates doc after batch 1. The owner can still reject a family.
-2. **New categories.** Flags, Music and film, and Tech and industry. The game then has 9 categories. Each day still uses 3 different categories.
+2. **New categories.** Flags, Music and film, and Tech and industry. The game then has 9 categories. Each day still uses 3 different categories (5 from the switch date S, see decision 5).
 3. **Run mode.** Batches with no stops. A question that passes all checks goes live. Only a question with an open problem goes to the owner.
 4. **Moves.** The flag questions in Culture and language move to Flags. The Eurovision questions move to Music and film. Do this in the category change (task 1), not before.
+5. **New game rules (later on 28 November 2026).** All points are divided by 10: +10 for each correct pick, −5 for each wrong pick, ×2 gives 60, ×3 gives 120. From the switch date S, each day has 5 questions from 5 different categories, with difficulty 1, 1, 2, 2 and 3. The days before S keep their 3 questions. A question goes back into the pool 92 days after its last day. The schedule then picks at random from the pool, with a fixed seed. New and old questions have the same chance. The values are in `scripts/content/rules.js`.
 
 ## Numbers
 
-- 365 days × 3 questions = 1,095 questions.
+- 365 days × 5 questions = 1,825 questions: 730 at difficulty 1, 730 at difficulty 2 and 365 at difficulty 3. A question can come back after 92 days, so the year needs fewer different questions. (Before decision 5: 365 days × 3 questions = 1,095 questions.)
 - 8 approved questions wait for a day: 7 in Landmarks and history (2 at difficulty 1, 3 at difficulty 2, 2 at difficulty 3) and 1 in Nature and landscape (difficulty 2).
 - Target: 41 new questions for each category and difficulty. Landmarks and history needs 39, 38 and 39. Nature and landscape needs 40 at difficulty 2. The total is 1,099 new questions.
-- Batches 1 to 10 each give 4 questions for each category and difficulty: 9 × 3 × 4 = 108 questions, approximately 36 days. Batch 11 gives the rest and replaces rejected questions.
+- Batches 1 to 10 each give 4 questions for each category and difficulty: 9 × 3 × 4 = 108 questions. That is approximately 36 days at 3 questions a day, but only 18 days at 5 questions a day: each day uses 2 questions of difficulty 1. Batch 11 gives the rest and replaces rejected questions.
 - Batch 1 must be live before 29 December 2026.
 
 ## Family rules for this plan

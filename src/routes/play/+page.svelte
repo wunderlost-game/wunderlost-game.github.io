@@ -25,7 +25,7 @@
 	const submit = () => run(() => lockIn(api, $state.snapshot(play)));
 	const retry = () => (play.retry === 'lockIn' ? submit() : start());
 
-	// After question 3, the results are on the home page.
+	// After the last question, the results are on the home page.
 	$effect(() => {
 		if (play.phase.kind === 'done') void goto(resolve('/'), { replaceState: true });
 	});
@@ -48,6 +48,7 @@
 	{#key `${play.puzzle.date}:${play.phase.index}`}
 		<QuestionView
 			question={play.puzzle.questions[play.phase.index]}
+			total={play.puzzle.questions.length}
 			picks={play.picks}
 			{busy}
 			message={play.message}
@@ -63,6 +64,7 @@
 		{#key `${play.puzzle.date}:${play.phase.index}`}
 			<RevealView
 				{question}
+				total={play.puzzle.questions.length}
 				reveal={question.reveal}
 				nextLabel={play.puzzle.questions.some((q) => !q.reveal) ? 'Next question' : 'See results'}
 				onnext={() => (play = next($state.snapshot(play)))}

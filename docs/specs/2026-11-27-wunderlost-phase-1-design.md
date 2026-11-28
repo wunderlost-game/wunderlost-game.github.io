@@ -3,6 +3,7 @@
 - Date: 2026-11-27
 - Status: Approved
 - Scope: Phase 1 of 3 (the daily game). Phases 2 and 3 get their own specs.
+- Changed on 2026-11-28: all points are divided by 10 (+10 and −5), and each day from the switch date S has 5 questions. The other text of this spec still has the old values. See decision 5 in `docs/plans/2026-11-28-plan-7-year-of-questions.md`.
 
 ## 1. Summary
 

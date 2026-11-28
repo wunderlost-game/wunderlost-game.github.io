@@ -1,7 +1,7 @@
 import type { DayApi } from '../api/game';
 import { GameError, type GameApi, type GameErrorKind, type Puzzle, type Reveal } from '../api/types';
 
-/** Where the player is in the day. `index` is 0, 1 or 2. */
+/** Where the player is in the day. `index` is the question number minus 1. */
 export type Phase =
 	| { kind: 'loading' }
 	| { kind: 'failed' }
@@ -41,7 +41,7 @@ function logUnexpected(error: unknown): void {
 	if (!(error instanceof GameError) || error.kind !== 'offline') console.error(error);
 }
 
-/** The first question with no reveal. When all 3 have a reveal, the day is done. */
+/** The first question with no reveal. When all questions have a reveal, the day is done. */
 export function firstOpen(puzzle: Puzzle): Phase {
 	const index = puzzle.questions.findIndex((q) => !q.reveal);
 	return index < 0 ? { kind: 'done' } : { kind: 'question', index };

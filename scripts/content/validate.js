@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { FIVE_QUESTIONS_FROM, REUSE_AFTER_DAYS, levelsFor } from './rules.js';
 /**
  * @typedef {{ id: string, category: string, difficulty: number, prompt: string, answers: string[],
  *   note: string, source: string, asOf: string, status: string, terms?: { term: string, definition: string }[] }} Question
@@ -123,15 +124,17 @@ const escape = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
  * Checks content/schedule.json against the questions.
  * @param {import('./schedule.js').Day[]} schedule
  * @param {Question[]} questions
+ * @param {string} [fiveFrom] S, the first day with 5 questions.
  * @returns {string[]} One message for each problem. Empty when the schedule passes.
  */
-export function validateSchedule(schedule, questions) {
+export function validateSchedule(schedule, questions, fiveFrom = FIVE_QUESTIONS_FROM) {
 	/** @type {string[]} */
 	const errors = [];
 	const byId = new Map(questions.map((q) => [q.id, q]));
 	const dates = new Set();
 	const numbers = new Set();
-	const used = new Set();
+	/** @type {Map<string, string>} The last date of each question. */
+	const lastDate = new Map();
 	for (const day of schedule) {
 		const fail = (/** @type {string} */ message) => errors.push(`${day.date}: ${message}`);
 		if (!/^\d{4}-\d{2}-\d{2}$/.test(day.date)) fail('date must be YYYY-MM-DD');
@@ -141,13 +144,17 @@ export function validateSchedule(schedule, questions) {
 		else if (numbers.has(day.number)) fail(`number ${day.number} is used twice`);
 		numbers.add(day.number);
 		const ids = Array.isArray(day.questions) ? day.questions : [];
-		if (ids.length !== 3) fail(`needs 3 questions, has ${ids.length}`);
+		const count = levelsFor(day.date, fiveFrom).length;
+		if (ids.length !== count) fail(`needs ${count} questions, has ${ids.length}`);
 		for (const id of ids) {
 			const q = byId.get(id);
 			if (!q) fail(`question ${id} does not exist`);
 			else if (q.status !== 'approved') fail(`question ${id} is not approved`);
-			if (used.has(id)) fail(`question ${id} is used twice`);
-			used.add(id);
+			const last = lastDate.get(id);
+			if (last && (Date.parse(day.date) - Date.parse(last)) / 86_400_000 < REUSE_AFTER_DAYS) {
+				fail(`question ${id} comes back too soon: its last day was ${last}, and a question must wait ${REUSE_AFTER_DAYS} days`);
+			}
+			lastDate.set(id, day.date);
 		}
 	}
 	return errors;

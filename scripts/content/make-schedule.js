@@ -18,7 +18,7 @@ writeFileSync('content/schedule.json', `${JSON.stringify(plan.schedule, null, '\
 const range = plan.added.length
 	? ` (${plan.added[0].date} to ${plan.added[plan.added.length - 1].date})`
 	: '';
-console.log(`Added ${plan.added.length} days${range}. ${plan.unused} approved questions are not used.`);
+console.log(`Planned ${plan.added.length} new days${range}. ${plan.unused} approved questions are not used yet.`);
 if (plan.futureDays < 7) {
 	console.warn(`Warning: only ${plan.futureDays} future days have a puzzle. Approve more questions.`);
 }

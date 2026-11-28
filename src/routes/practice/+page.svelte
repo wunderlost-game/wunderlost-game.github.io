@@ -91,6 +91,7 @@
 	{#key play.phase.index}
 		<QuestionView
 			question={play.puzzle.questions[play.phase.index]}
+			total={play.puzzle.questions.length}
 			picks={play.picks}
 			{busy}
 			message={play.message}
@@ -106,6 +107,7 @@
 		{#key play.phase.index}
 			<RevealView
 				{question}
+				total={play.puzzle.questions.length}
 				reveal={question.reveal}
 				nextLabel={play.puzzle.questions.some((q) => !q.reveal) ? 'Next question' : 'See results'}
 				onnext={() => (play = next($state.snapshot(play)))}

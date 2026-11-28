@@ -36,20 +36,20 @@ describe('signed', () => {
 
 describe('scoreHint', () => {
 	it('explains the next bonus for the number of picks', () => {
-		expect(scoreHint(0)).toBe('Each correct pick gives +100. Each wrong pick gives −50.');
-		expect(scoreHint(2)).toBe('Each correct pick gives +100. Each wrong pick gives −50.');
-		expect(scoreHint(3)).toBe('All 3 correct: ×2 (600 points). You can risk a 4th pick for ×3.');
-		expect(scoreHint(4)).toBe('All 4 correct: ×3 (1,200 points). One wrong pick removes all +100 points.');
+		expect(scoreHint(0)).toBe('Each correct pick gives +10. Each wrong pick gives −5.');
+		expect(scoreHint(2)).toBe('Each correct pick gives +10. Each wrong pick gives −5.');
+		expect(scoreHint(3)).toBe('All 3 correct: ×2 (60 points). You can risk a 4th pick for ×3.');
+		expect(scoreHint(4)).toBe('All 4 correct: ×3 (120 points). One wrong pick removes all +10 points.');
 	});
 });
 
 describe('pickPoints', () => {
-	it('gives +100 for a correct pick and −50 for a wrong pick', () => {
-		expect(pickPoints(reveal(1, [true, false, true]))).toEqual([100, -50, 100]);
+	it('gives +10 for a correct pick and −5 for a wrong pick', () => {
+		expect(pickPoints(reveal(1, [true, false, true]))).toEqual([10, -5, 10]);
 	});
 
 	it('gives 0 for a correct pick in a lost gamble', () => {
-		expect(pickPoints(reveal(0, [true, true, true, false]))).toEqual([0, 0, 0, -50]);
+		expect(pickPoints(reveal(0, [true, true, true, false]))).toEqual([0, 0, 0, -5]);
 	});
 });
 
@@ -59,7 +59,7 @@ describe('bonusLine', () => {
 			null,
 			'All 3 correct: ×2',
 			'All 4 correct: ×3',
-			'You lost the gamble. The +100 points do not count.'
+			'You lost the gamble. The +10 points do not count.'
 		]);
 	});
 });

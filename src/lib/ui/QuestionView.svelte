@@ -13,6 +13,7 @@
 
 	let {
 		question,
+		total,
 		picks,
 		busy,
 		message,
@@ -22,6 +23,7 @@
 		onretry
 	}: {
 		question: PuzzleQuestion;
+		total: number;
 		picks: string[];
 		busy: boolean;
 		message: string | null;
@@ -53,7 +55,7 @@
 		<header>
 			<a class="home display" href={resolve('/')}>Wunderlost</a>
 			<span class="chip">{category(question.category).label}</span>
-			<span class="muted">Question {question.question} of 3</span>
+			<span class="muted">Question {question.question} of {total}</span>
 		</header>
 		<Prompt text={question.prompt} terms={question.terms} bind:heading />
 	{/snippet}

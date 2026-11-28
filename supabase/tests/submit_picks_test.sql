@@ -1,9 +1,9 @@
 -- Spec section 8.5: submit_picks. Each error, the results, the score and one submission per question.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(24);
+select plan(27);
 
--- Fixture: start from empty game tables, then add 3 questions and today's puzzle (#5).
+-- Fixture: start from empty game tables, then add 5 questions and today's puzzle (#5) with 3 of them.
 delete from private.plays;
 delete from private.puzzles;
 delete from private.questions;
@@ -13,7 +13,9 @@ on conflict do nothing;
 insert into private.questions (id, category, difficulty, prompt, answers, note, source, as_of, status) values
 	('q1', 'food', 1, 'Pick q1', array['FRA', 'DEU', 'ITA', 'ESP'], 'Note 1', 'https://example.org/1', '2026-11-27', 'approved'),
 	('q2', 'animals', 2, 'Pick q2', array['FRA', 'DEU', 'ITA', 'ESP'], '', 'https://example.org/2', null, 'approved'),
-	('q3', 'sports', 3, 'Pick q3', array['FRA', 'DEU', 'ITA', 'ESP'], '', 'https://example.org/3', null, 'approved');
+	('q3', 'sports', 3, 'Pick q3', array['FRA', 'DEU', 'ITA', 'ESP'], '', 'https://example.org/3', null, 'approved'),
+	('q4', 'nature', 1, 'Pick q4', array['FRA', 'DEU', 'ITA', 'ESP'], '', 'https://example.org/4', null, 'approved'),
+	('q5', 'culture', 2, 'Pick q5', array['FRA', 'DEU', 'ITA', 'ESP'], '', 'https://example.org/5', null, 'approved');
 insert into private.puzzles (date, number, question_ids)
 values ((now() at time zone 'utc')::date, 5, array['q1', 'q2', 'q3']);
 insert into auth.users (id) values
@@ -91,7 +93,7 @@ select is(
 		'question', 1,
 		'picks', '[{"code": "FRA", "correct": true}, {"code": "DEU", "correct": true}, {"code": "GBR", "correct": false}]'::jsonb,
 		'multiplier', 1,
-		'score', 150,
+		'score', 15,
 		'answers', '["FRA", "DEU", "ITA", "ESP"]'::jsonb,
 		'note', 'Note 1',
 		'source', 'https://example.org/1',
@@ -105,13 +107,30 @@ select throws_ok(
 );
 select is(
 	public.submit_picks((now() at time zone 'utc')::date, 2::smallint, array['FRA', 'DEU', 'ITA', 'ESP']) - 'answers' - 'note' - 'source' - 'asOf' - 'picks',
-	'{"question": 2, "multiplier": 3, "score": 1200}'::jsonb,
+	'{"question": 2, "multiplier": 3, "score": 120}'::jsonb,
 	'4 right picks give x3'
 );
 select is(
 	public.submit_picks((now() at time zone 'utc')::date, 3::smallint, array['FRA', 'DEU', 'ITA', 'GBR']) - 'answers' - 'note' - 'source' - 'asOf' - 'picks',
-	'{"question": 3, "multiplier": 0, "score": -50}'::jsonb,
+	'{"question": 3, "multiplier": 0, "score": -5}'::jsonb,
 	'4 picks with 1 wrong lose the gamble'
+);
+
+-- From the switch date S, a day has 5 questions. A day has 3 or 5 questions.
+reset role;
+select throws_ok(
+	$$insert into private.puzzles (date, number, question_ids) values ('2000-01-01', 77, array['q1', 'q2', 'q3', 'q4'])$$,
+	'23514', null, 'a puzzle day with 4 questions is not allowed'
+);
+update private.puzzles set question_ids = array['q1', 'q2', 'q3', 'q4', 'q5'] where date = (now() at time zone 'utc')::date;
+set local role authenticated;
+select is(
+	public.submit_picks((now() at time zone 'utc')::date, 5::smallint, array['FRA']) ->> 'score', '10',
+	'a day of 5 questions accepts question 5'
+);
+select throws_ok(
+	$$select public.submit_picks((now() at time zone 'utc')::date, 6::smallint, array['FRA'])$$,
+	'P0001', 'bad_question', 'question 6 raises bad_question on a day of 5 questions'
 );
 
 set local request.jwt.claims to '{"sub": "22222222-2222-2222-2222-222222222222", "role": "authenticated"}';
@@ -150,9 +169,9 @@ select is(
 select is(
 	(select array_agg(score order by question) from private.plays
 	where user_id = '11111111-1111-1111-1111-111111111111'),
-	array[150, 1200, -50], 'the plays keep the scores'
+	array[15, 120, -5, 10], 'the plays keep the scores'
 );
-select is((select count(*)::integer from private.plays), 4, 'there are 4 plays in total');
+select is((select count(*)::integer from private.plays), 5, 'there are 5 plays in total');
 
 select * from finish();
 rollback;
