@@ -131,7 +131,8 @@
   "source": "https://en.wikipedia.org/wiki/Landlocked_country",
   "asOf": false,
   "risk": "Draft: Botswana, Burkina Faso, Burundi, Central African Republic, Chad, Eswatini, Ethiopia, Lesotho, Malawi, Mali, Niger, Rwanda, South Sudan, Uganda, Zambia, Zimbabwe. This is a negative test: family 2 says the feature must touch land. Owner may want a ruling.",
-  "batch": 2
+  "batch": 2,
+  "skip": "Owner, 2026-11-28: the map shows the answer (no sea coast)."
  },
  {
   "difficulty": 1,
@@ -145,7 +146,8 @@
   "answersExpected": 15,
   "source": "https://en.wikipedia.org/wiki/Landlocked_country",
   "asOf": false,
-  "risk": "Draft: Andorra, Austria, Belarus, Czechia, Hungary, Kosovo, Liechtenstein, Luxembourg, Moldova, North Macedonia, San Marino, Serbia, Slovakia, Switzerland, Vatican City. Kosovo is on the game map; the note says how it is listed. Same concept as the Africa and Asia topics, on a different continent."
+  "risk": "Draft: Andorra, Austria, Belarus, Czechia, Hungary, Kosovo, Liechtenstein, Luxembourg, Moldova, North Macedonia, San Marino, Serbia, Slovakia, Switzerland, Vatican City. Kosovo is on the game map; the note says how it is listed. Same concept as the Africa and Asia topics, on a different continent.",
+  "skip": "Owner, 2026-11-28: the map shows the answer (no sea coast)."
  },
  {
   "difficulty": 2,
@@ -416,7 +418,8 @@
   "answersExpected": 9,
   "source": "https://en.wikipedia.org/wiki/Landlocked_country",
   "asOf": false,
-  "risk": "Draft: Afghanistan, Armenia, Bhutan, Kyrgyzstan, Laos, Mongolia, Nepal, Tajikistan, Uzbekistan. Azerbaijan, Kazakhstan, Turkmenistan have a Caspian coast, like the existing Caspian question. Negative test: owner may want a ruling."
+  "risk": "Draft: Afghanistan, Armenia, Bhutan, Kyrgyzstan, Laos, Mongolia, Nepal, Tajikistan, Uzbekistan. Azerbaijan, Kazakhstan, Turkmenistan have a Caspian coast, like the existing Caspian question. Negative test: owner may want a ruling.",
+  "skip": "Owner, 2026-11-28: the map shows the answer (no sea coast)."
  },
  {
   "difficulty": 2,

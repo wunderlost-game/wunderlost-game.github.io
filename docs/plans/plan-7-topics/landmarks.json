@@ -87,8 +87,7 @@
 		"answersExpected": 16,
 		"source": "https://en.wikipedia.org/wiki/Marshall_Plan",
 		"asOf": false,
-		"risk": "Wikipedia aid table: 15 rows, Belgium+Luxembourg and Italy+Trieste joined, so 16 countries. Switzerland joined talks but is not in the table. Politics-light history.",
-		"batch": 2
+		"risk": "Wikipedia aid table: 15 rows, Belgium+Luxembourg and Italy+Trieste joined, so 16 countries. Switzerland joined talks but is not in the table. Politics-light history."
 	},
 	{
 		"difficulty": 1,
@@ -132,8 +131,7 @@
 		"answersExpected": 6,
 		"source": "https://en.wikipedia.org/wiki/European_Coal_and_Steel_Community",
 		"asOf": false,
-		"risk": "Inner six, West Germany counts as Germany. Fixed history. Might feel like politics to the owner.",
-		"batch": 2
+		"risk": "Inner six, West Germany counts as Germany. Fixed history. Might feel like politics to the owner."
 	},
 	{
 		"difficulty": 1,
@@ -147,8 +145,7 @@
 		"answersExpected": 12,
 		"source": "https://en.wikipedia.org/wiki/Antarctic_Treaty_System",
 		"asOf": false,
-		"risk": "Russia signed as the Soviet Union (parties table shows Russia, signed 1 Dec 1959). Weak fit for landmarks and history, but fixed and well known.",
-		"batch": 2
+		"risk": "Russia signed as the Soviet Union (parties table shows Russia, signed 1 Dec 1959). Weak fit for landmarks and history, but fixed and well known."
 	},
 	{
 		"difficulty": 2,

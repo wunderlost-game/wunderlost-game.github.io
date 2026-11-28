@@ -459,35 +459,6 @@
 		"status": "approved"
 	},
 	{
-		"id": "nature-landlocked-africa",
-		"category": "nature",
-		"difficulty": 1,
-		"prompt": "Pick countries in Africa that have no sea coast",
-		"answers": [
-			"BWA",
-			"BFA",
-			"BDI",
-			"CAF",
-			"TCD",
-			"SWZ",
-			"ETH",
-			"LSO",
-			"MWI",
-			"MLI",
-			"NER",
-			"RWA",
-			"SSD",
-			"UGA",
-			"ZMB",
-			"ZWE"
-		],
-		"note": "The Wikipedia article on landlocked countries lists these 16 African countries. The Wikipedia article \"Landlocked developing countries\" has the same 16. South Sudan counts. It had no coast when it became independent in 2011. Eswatini counts because it lies between Mozambique and South Africa and has no coast. Ethiopia counts because it lost its coast when Eritrea became independent. Lesotho counts because South Africa surrounds it.",
-		"source": "https://en.wikipedia.org/wiki/Landlocked_country",
-		"asOf": "",
-		"terms": [],
-		"status": "draft"
-	},
-	{
 		"id": "nature-pacific-coast-americas",
 		"category": "nature",
 		"difficulty": 1,

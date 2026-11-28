@@ -41,8 +41,7 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Nordic_Council",
 		"asOf": true,
-		"risk": "From memory. Faroe Islands, Greenland and Aland have seats but count for Denmark and Finland.",
-		"skip": "Membership of an organization belongs to the World organizations candidate, which the owner did not approve."
+		"risk": "From memory. Faroe Islands, Greenland and Aland have seats but count for Denmark and Finland."
 	},
 	{
 		"difficulty": 1,
@@ -56,8 +55,7 @@
 		"answersExpected": 12,
 		"source": "https://en.wikipedia.org/wiki/Eurozone",
 		"asOf": false,
-		"risk": "Eurozone page: 12 founding members introduced euro notes and coins in 2002 (Austria, Belgium, Finland, France, Germany, Greece, Ireland, Italy, Luxembourg, Netherlands, Portugal, Spain). Greece joined in 2001 and the page counts it. The current euro area has 21 members, so a topic for all members is not possible. Euro item shared with 2 other topics.",
-		"batch": 2
+		"risk": "Eurozone page: 12 founding members introduced euro notes and coins in 2002 (Austria, Belgium, Finland, France, Germany, Greece, Ireland, Italy, Luxembourg, Netherlands, Portugal, Spain). Greece joined in 2001 and the page counts it. The current euro area has 21 members, so a topic for all members is not possible. Euro item shared with 2 other topics."
 	},
 	{
 		"difficulty": 1,

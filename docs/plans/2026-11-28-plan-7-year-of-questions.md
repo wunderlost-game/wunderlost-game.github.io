@@ -15,6 +15,11 @@ The owner made these decisions in chat on 28 November 2026.
 3. **Run mode.** Batches with no stops. A question that passes all checks goes live. Only a question with an open problem goes to the owner.
 4. **Moves.** The flag questions in Culture and language move to Flags. The Eurovision questions move to Music and film. Do this in the category change (task 1), not before.
 5. **New game rules (later on 28 November 2026).** All points are divided by 10: +10 for each correct pick, −5 for each wrong pick, ×2 gives 60, ×3 gives 120. From the switch date S, each day has 5 questions from 5 different categories, with difficulty 1, 1, 2, 2 and 3. The days before S keep their 3 questions. A question goes back into the pool 92 days after its last day. The schedule then picks at random from the pool, with a fixed seed. New and old questions have the same chance. The values are in `scripts/content/rules.js`.
+6. **After batch 2 (later on 28 November 2026).**
+   - Do not use a test that the player can see on the map, for example "no sea coast". The 3 landlocked topics are skipped.
+   - "World organizations" is approved as family O (see "Family rules for this plan").
+   - The owner left Taiwan to the batch session. Taiwan counts like Kosovo: it is an answer when the fact is true for it. The note gives only the fact, for example "Asus has its head office in Taipei."
+   - An answer must be true on the day that the game asks the question. Example: the hosts of the Women's World Cup count only the past, as seen from 28 November 2026. The method for questions that come back after a 2027 event is open.
 
 ## Numbers
 
@@ -34,6 +39,7 @@ All rules in the templates doc still apply, with rule 11 (ASD-STE100) for the pr
 - **Flags (family 4, Shared trait).** A visible feature of the national flag in use today: a star, a crescent, a cross, a sun, an animal, a weapon, a colour, text or the Union Jack. The source is a list or the flag articles. The note settles each edge case, for example a sun that looks like a star.
 - **Music and film (families 5 and 6).** Home of items: the home country of a band, a singer, a film or a director. A band's home is the "Origin" in its Wikipedia infobox. Do not use a person whose birth country and nationality differ. Records: winners or hosts of one competition or award, for example Eurovision or the Academy Award for Best International Feature Film.
 - **Tech and industry (families 3, 5 and 6).** Home of items: the country where a company started, when its headquarters is still in that country. Do not use a company that moved its home. On a list and Records: a fixed list, for example the countries that launched a satellite on their own rocket. A list that changes has an `asOf` date.
+- **O. World organizations (Culture and language, and Landmarks and history).** The members of one international organization or treaty, from its official list. A current list goes in Culture and language and has an `asOf` date. A historical list, for example the founders or the first signers, goes in Landmarks and history. A former country counts as its successor when the source says so. No leaders, elections or disputed borders.
 
 ## Ownership of files
 
@@ -98,9 +104,9 @@ Start after the STE session pushes.
 - Counts came from the stock and the new rules. The approved stock was 53, 69 and 57 (difficulty 1, 2, 3). A pool for 93 days at 2, 2 and 1 questions a day needs approximately 186, 186 and 93. That is 21, 21 and 10 for each category. So the topic picks were 54 at difficulty 1, 41 at difficulty 2 and 11 at difficulty 3. The sports, culture and landmarks agents also wrote 12 new difficulty 1 topics.
 - 113 drafts. 10 were dropped before the blind check and 21 after the reviews and the blind check. The reasons are in the batch folder. 81 questions are approved: 33, 33 and 15. Tech and industry has its first 17 questions, and Animals and plants has its first 2 plant questions (tea and the giant water lily).
 - The reviews moved 16 questions to a higher difficulty. A "home of" question is difficulty 1 only if most players know the home of 3 of its items.
-- Dropped kinds: memberships of organizations and treaties, and the form of government. They belong to the candidate "World organizations", which the owner did not approve. Taiwan as an answer was also avoided (the gaming gear question).
+- Dropped kinds: memberships of organizations and treaties, and the form of government. They belonged to the candidate "World organizations", which the owner approved after batch 2 (decision 6). Their 5 topics are free again for batch 3. Taiwan as an answer was also avoided (the gaming gear question).
 - The blind check found 17 drafts with other answers. The inclusive rule added Serbia (civil flag), Kosovo (Serbian is official) and the United Kingdom (euro in Akrotiri and Dhekelia). It also added the Netherlands (German Empire), Croatia (Holy Roman Empire), and Bolivia, El Salvador and Nicaragua (orange).
 - The web fact check found 16 defects in 14 questions. 9 were fixed. IUCN source links stay (family 1 rule), and the United Kingdom stays by the territory rule. Events in 2028 are after the limit of the plan.
 - IUCN and Kew block scripts. Mammal ranges come from the Mammal Diversity Database, and plant ranges from the Kew data through GBIF. Snowy owl, scarlet macaw and toco toucan wait for a bird source.
-- The owner decides on nature-landlocked-africa, a new kind of family 2 test (no sea coast). It stays a draft.
+- The owner rejected nature-landlocked-africa because the map shows the answer (decision 6). The draft is removed.
 - After batch 2, 34 approved difficulty 1 questions have no day, which is approximately 17 days. Difficulty 1 is still the limit, so batch 3 needs more difficulty 1 topics.
