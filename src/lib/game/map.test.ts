@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { pinPoints, shapeLabel, type MapShape } from './map';
+import { pinPoints, screenView, shapeLabel, type MapShape } from './map';
 import world from '../../../static/map/world.json';
 
 describe('shapeLabel', () => {
@@ -69,5 +69,27 @@ describe('pinPoints', () => {
 
 	it('gives a point for each of the 197 countries on the real map', () => {
 		expect(pinPoints(world.shapes as unknown as MapShape[]).size).toBe(197);
+	});
+});
+
+describe('screenView', () => {
+	const map = { x: 0, y: 0, w: 100, h: 50 };
+
+	it('is the map box when the screen has the same shape and no overlays', () => {
+		expect(screenView(map, 200, 100, 0, 0)).toEqual(map);
+	});
+
+	it('fills a wide screen and puts the map in the middle', () => {
+		expect(screenView(map, 400, 100, 0, 0)).toEqual({ x: -50, y: 0, w: 200, h: 50 });
+	});
+
+	it('puts the map in the middle of the free part between the overlays', () => {
+		// 2 px for each map unit. The free part is 200 px high: map units -25 to 75.
+		expect(screenView(map, 200, 400, 100, 100)).toEqual({ x: 0, y: -75, w: 100, h: 200 });
+	});
+
+	it('still gives a view when the overlays fill the screen', () => {
+		const view = screenView(map, 200, 100, 80, 80);
+		expect([view.w, view.h].every((n) => Number.isFinite(n) && n > 0)).toBe(true);
 	});
 });

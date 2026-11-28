@@ -3,7 +3,7 @@
 	import '@fontsource/patrick-hand/400.css';
 	import '../app.css';
 	import favicon from '#lib/assets/favicon.svg';
-	import { resolve } from '$app/paths';
+	import { asset, resolve } from '$app/paths';
 	import { goto } from '$app/navigation';
 	import { onMount, tick } from 'svelte';
 	import { DEBUG_KEY, TESTER_KEY, readDebug, readTester } from '#lib/game/debug';
@@ -48,6 +48,8 @@
 
 <svelte:head>
 	<link rel="icon" href={favicon} />
+	<!-- The icon on the iPad and iPhone home screen. -->
+	<link rel="apple-touch-icon" href={asset('apple-touch-icon.png')} />
 </svelte:head>
 
 <div class="page">
@@ -56,15 +58,16 @@
 	<footer class="muted">
 		<a href={resolve('/how-to-play')}>How to play</a> · <a href={resolve('/privacy')}>Privacy</a>
 	</footer>
-	{#if debug}<DebugBar tester={tester !== null} />{/if}
+	{#if debug}<div class="debug"><DebugBar tester={tester !== null} /></div>{/if}
 </div>
 
 <style>
+	/* The window never scrolls. Only a long page scrolls inside main. */
 	.page {
 		display: grid;
-		grid-template-rows: auto 1fr auto;
+		grid-template-rows: auto minmax(0, 1fr) auto;
 		gap: 1rem;
-		min-height: 100dvh;
+		height: 100dvh;
 		max-width: 46rem;
 		margin: 0 auto;
 		padding: 0.75rem 1rem 1.5rem;
@@ -83,6 +86,14 @@
 		align-content: start;
 		gap: 1rem;
 		min-width: 0;
+		overflow-y: auto;
+		/* Room for the focus outline. */
+		padding: 0.3rem;
+	}
+
+	/* A map screen fills the window, so the frame around it hides. */
+	.page:has(:global(.stage)) > :not(main) {
+		display: none;
 	}
 
 	footer {

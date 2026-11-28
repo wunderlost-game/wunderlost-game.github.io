@@ -69,8 +69,11 @@
 
 <svelte:head><title>Practice · Wunderlost</title></svelte:head>
 
-<h1>Practice day</h1>
-<p class="muted">Practice scores do not count for your streak or stats.</p>
+<!-- On a question or a reveal, the map covers the page. -->
+{#if play.phase.kind !== 'question' && play.phase.kind !== 'reveal'}
+	<h1>Practice day</h1>
+	<p class="muted">Practice scores do not count for your streak or stats.</p>
+{/if}
 
 {#if missing}
 	<p class="message">Practice needs a tester link.</p>

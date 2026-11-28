@@ -33,12 +33,13 @@
 </script>
 
 <div class="search">
-	<label for="{id}-input">Search for a country</label>
+	<label class="sr-only" for="{id}-input">Search for a country</label>
 	<input
 		id="{id}-input"
 		type="text"
 		role="combobox"
 		autocomplete="off"
+		placeholder="Search for a country"
 		spellcheck="false"
 		aria-autocomplete="list"
 		aria-expanded={results.length > 0}
@@ -75,11 +76,12 @@
 <style>
 	.search {
 		position: relative;
-		display: grid;
-		gap: 0.2rem;
+		flex: 1;
+		min-width: 0;
 	}
 
 	input {
+		width: 100%;
 		min-height: 44px;
 		padding: 0.3rem 0.8rem;
 		border: 2px solid var(--ink);
@@ -88,13 +90,22 @@
 		font: inherit;
 	}
 
+	/* The placeholder is the visible label, so it needs the 4.5:1 contrast of a text colour. */
+	input::placeholder {
+		color: var(--ink-muted);
+		opacity: 1;
+	}
+
+	/* The box is at the bottom of the screen, so the list opens upward. */
 	ul {
 		position: absolute;
-		top: 100%;
 		right: 0;
+		bottom: 100%;
 		left: 0;
 		z-index: 2;
-		margin: 0.2rem 0 0;
+		max-height: 50dvh;
+		overflow-y: auto;
+		margin: 0 0 0.2rem;
 		padding: 0.2rem;
 		list-style: none;
 		border: 1.5px solid var(--ink);

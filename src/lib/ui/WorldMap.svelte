@@ -21,7 +21,7 @@
 </script>
 
 <script lang="ts">
-	import { onMount } from 'svelte';
+	import { onMount, type Snippet } from 'svelte';
 	import { select } from 'd3-selection';
 	import {
 		zoom,
@@ -30,18 +30,26 @@
 		type ZoomBehavior,
 		type ZoomTransform
 	} from 'd3-zoom';
-	import { pinPoints, shapeLabel } from '#lib/game/map';
+	import { pinPoints, screenView, shapeLabel } from '#lib/game/map';
 
 	/** Map units around the map. More than the largest dot radius (roadmap Plan 4, note 10). */
 	const MARGIN = 16;
 	/** Dot radius and tap radius in screen pixels, the same at every zoom (roadmap Plan 4, note 7). */
 	const DOT_PX = 5;
 	const TAP_PX = 12;
+	/** The largest zoom. */
+	const MAX_ZOOM = 40;
+	/** Screen pixels between the overlays and the map at the start zoom. */
+	const GAP_PX = 8;
+	/** The height of the zoom buttons above the bottom overlay. */
+	const CONTROLS_PX = 44;
 
 	let {
 		picked = [],
 		answers = null,
-		onpick
+		onpick,
+		top,
+		bottom
 	}: {
 		/** The picked countries. */
 		picked?: string[];
@@ -49,6 +57,10 @@
 		answers?: string[] | null;
 		/** Called with the country of a tapped shape. Leave it out on the reveal. */
 		onpick?: (code: string) => void;
+		/** The overlay over the top of the map. */
+		top: Snippet;
+		/** The overlay over the bottom of the map. */
+		bottom: Snippet;
 	} = $props();
 
 	let world = $state.raw<World | null>(null);
@@ -56,6 +68,8 @@
 	let transform = $state<ZoomTransform>(zoomIdentity);
 	let boxWidth = $state(0);
 	let boxHeight = $state(0);
+	let topHeight = $state(0);
+	let bottomHeight = $state(0);
 	let label = $state('');
 	let svg = $state<SVGSVGElement>();
 	let zoomer: ZoomBehavior<SVGSVGElement, unknown> | undefined;
@@ -69,14 +83,17 @@
 			});
 	});
 
-	const view = $derived(
+	const mapBox = $derived(
 		world && { x: -MARGIN, y: -MARGIN, w: world.width + 2 * MARGIN, h: world.height + 2 * MARGIN }
 	);
-	/** Screen pixels for one map unit at the current zoom. */
-	const scale = $derived(
-		(view && boxWidth && boxHeight ? Math.min(boxWidth / view.w, boxHeight / view.h) : 1) *
-			transform.k
+	/** Screen pixels from the top and the bottom of the screen to the free part between the overlays. */
+	const insets = $derived([topHeight + 2 * GAP_PX, bottomHeight + CONTROLS_PX + 2 * GAP_PX]);
+	/** The SVG fills the screen. The whole map shows between the overlays at the start zoom. */
+	const view = $derived(
+		mapBox && boxWidth && boxHeight ? screenView(mapBox, boxWidth, boxHeight, insets[0], insets[1]) : mapBox
 	);
+	/** Screen pixels for one map unit at the current zoom. */
+	const scale = $derived((view && boxWidth ? boxWidth / view.w : 1) * transform.k);
 	const items = $derived((world?.shapes ?? []).map((shape, i) => ({ shape, i })));
 	const land = $derived(items.filter(({ shape }) => shape.d));
 	const dots = $derived(
@@ -107,7 +124,7 @@
 		if (!svg || !view) return;
 		const element = svg;
 		const behaviour = zoom<SVGSVGElement, unknown>()
-			.scaleExtent([1, 12])
+			.scaleExtent([1, MAX_ZOOM])
 			.translateExtent([
 				[view.x, view.y],
 				[view.x + view.w, view.y + view.h]
@@ -115,6 +132,8 @@
 			.clickDistance(4)
 			.on('zoom', (event: D3ZoomEvent<SVGSVGElement, unknown>) => (transform = event.transform));
 		const selection = select(element).call(behaviour).on('dblclick.zoom', null);
+		// A new view (a turned screen or a new overlay height) can leave the map out of bounds.
+		selection.call(behaviour.translateBy, 0, 0);
 		zoomer = behaviour;
 
 		const click = (event: MouseEvent) => {
@@ -137,7 +156,10 @@
 	});
 
 	function zoomBy(factor: number) {
-		if (svg && zoomer) select(svg).call(zoomer.scaleBy, factor);
+		if (!svg || !zoomer || !view || !boxHeight) return;
+		// Zoom about the middle of the free part, not the middle of the screen.
+		const middle = (insets[0] + boxHeight - insets[1]) / 2;
+		select(svg).call(zoomer.scaleBy, factor, [view.x + view.w / 2, view.y + (middle / boxHeight) * view.h]);
 	}
 
 	function reset() {
@@ -145,9 +167,10 @@
 	}
 </script>
 
-<div class="map" bind:clientWidth={boxWidth} bind:clientHeight={boxHeight}>
+<div class="stage" bind:clientWidth={boxWidth} bind:clientHeight={boxHeight}>
+	<div class="overlay top" bind:offsetHeight={topHeight}>{@render top()}</div>
 	{#if failed}
-		<p class="message">The map did not load. Use the search box to pick countries.</p>
+		<p class="message centre">The map did not load. Use the search box to pick countries.</p>
 	{:else if world && view}
 		<svg
 			bind:this={svg}
@@ -187,29 +210,57 @@
 				{/each}
 			</g>
 		</svg>
-		<div class="controls">
+		<div class="zoom" style:bottom="{bottomHeight + GAP_PX}px">
 			<button class="button" onclick={() => zoomBy(1.6)} aria-label="Zoom in">+</button>
 			<button class="button" onclick={() => zoomBy(1 / 1.6)} aria-label="Zoom out">−</button>
 			<button class="button" onclick={reset}>Reset</button>
 		</div>
 	{:else}
-		<p class="muted">Loading the map…</p>
+		<p class="muted centre">Loading the map…</p>
 	{/if}
+	<p class="label" style:bottom="{bottomHeight + GAP_PX}px" aria-live="polite">{label}</p>
+	<div class="overlay bottom" bind:offsetHeight={bottomHeight}>{@render bottom()}</div>
 </div>
-<p class="label muted" aria-live="polite">{label}</p>
 
 <style>
-	.map {
-		position: relative;
-		width: 100%;
-		aspect-ratio: 1032 / 475;
-		min-height: 240px;
-		max-height: 62vh;
+	/* The map fills the window. The question and the controls are on top of it. */
+	.stage {
+		position: fixed;
+		inset: 0;
+		z-index: 1;
 		overflow: hidden;
+		background: var(--paper);
+	}
+
+	.overlay {
+		position: absolute;
+		left: 50%;
+		z-index: 1;
+		display: grid;
+		gap: 0.5rem;
+		width: min(46rem, 100% - 1rem);
+		padding: 0.5rem 0.8rem;
+		translate: -50% 0;
 		border: 1.5px solid var(--line);
 		border-radius: var(--rough-alt);
 		background: var(--paper);
-		touch-action: none;
+		/* A pinch here must not zoom the page. A finger can still scroll the lists inside. */
+		touch-action: pan-x pan-y;
+	}
+
+	.top {
+		top: 0.5rem;
+	}
+
+	.bottom {
+		bottom: 0.5rem;
+	}
+
+	.centre {
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		translate: -50% -50%;
 	}
 
 	svg {
@@ -304,17 +355,31 @@
 		fill: var(--bad);
 	}
 
-	.controls {
+	.zoom {
 		position: absolute;
 		right: 0.5rem;
-		bottom: 0.5rem;
 		display: flex;
 		gap: 0.4rem;
 	}
 
+	/* The name of the last tapped country, left of the zoom buttons. */
 	.label {
-		min-height: 1.5em;
+		position: absolute;
+		left: 0.5rem;
+		max-width: calc(100% - 13rem);
 		margin: 0;
+		padding: 0.3rem 0.7rem;
+		overflow: hidden;
+		border: 1.5px solid var(--line);
+		border-radius: var(--rough);
+		background: var(--paper);
+		white-space: nowrap;
+		text-overflow: ellipsis;
+		pointer-events: none;
+	}
+
+	.label:empty {
+		visibility: hidden;
 	}
 
 	@keyframes draw {

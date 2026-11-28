@@ -14,14 +14,14 @@
 			{#if code}
 				<button class="slot filled" class:fourth={i === 3} onclick={() => onremove(code)}>
 					<span class="n">{i + 1}</span>
-					{names.get(code)}
+					<span class="name">{names.get(code)}</span>
 					<span aria-hidden="true">×</span>
 					<span class="sr-only">Remove</span>
 				</button>
 			{:else}
 				<span class="slot empty" class:fourth={i === 3}>
 					<span class="n">{i + 1}</span>
-					{i === 3 ? 'Risk a 4th, ×3' : 'Empty'}
+					<span class="name">{i === 3 ? 'Risk a 4th, ×3' : 'Empty'}</span>
 				</span>
 			{/if}
 		</li>
@@ -29,9 +29,10 @@
 </ol>
 
 <style>
+	/* Fixed columns: the 4th slot does not change the height, so the map does not move. */
 	.slots {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: 0.5rem;
 		margin: 0;
 		padding: 0;
@@ -48,6 +49,20 @@
 		border-radius: var(--rough);
 		font: inherit;
 		text-align: left;
+		white-space: nowrap;
+	}
+
+	.name {
+		flex: 1;
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	@media (min-width: 40rem) {
+		.slots {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
 	}
 
 	.filled {

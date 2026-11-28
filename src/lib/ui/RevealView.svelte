@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { onMount, untrack } from 'svelte';
+	import { resolve } from '$app/paths';
 	import { Tween, prefersReducedMotion } from 'svelte/motion';
 	import type { PuzzleQuestion, Reveal } from '#lib/api/types';
 	import { category } from '#lib/game/categories';
@@ -37,80 +38,104 @@
 	});
 </script>
 
-<article class="screen">
-	<header>
-		<span class="chip">{category(question.category).label}</span>
-		<span class="muted">Question {question.question} of 3</span>
-	</header>
-	<h1 tabindex="-1" bind:this={heading}>{question.prompt}</h1>
-	<WorldMap {picked} answers={reveal.answers} />
-
-	<ul class="picks">
-		{#each reveal.picks as pick, i (pick.code)}
-			<li class={pick.correct ? 'ok' : 'bad'}>
-				<span aria-hidden="true">{pick.correct ? '✓' : '✗'}</span>
-				<span class="sr-only">{pick.correct ? 'Correct:' : 'Wrong:'}</span>
-				{nameOf(pick.code)}
-				<span class="points">{signed(points[i])}</span>
-			</li>
-		{/each}
-	</ul>
-	{#if bonus}<p class="bonus">{bonus}</p>{/if}
-	<p class="score hand">
-		<span aria-hidden="true">{formatScore(Math.round(shown.current))}</span>
-		<span class="sr-only">{formatScore(reveal.score)}</span>
-		<span class="muted">points</span></p>
-
-	<section>
-		<h2>All {answers.length} answers</h2>
-		<p>
-			{#each answers as code, i (code)}<span class:found={picked.includes(code)}>{nameOf(code)}</span
-				>{i < answers.length - 1 ? ', ' : ''}{/each}
-		</p>
-		{#if reveal.note}<p>{reveal.note}</p>{/if}
-		<p class="muted">
-			{#if source}<a href={source.href} target="_blank" rel="noopener noreferrer"
-					>Source: {source.hostname}</a
-				>{/if}
-			{#if reveal.asOf}· As of {formatDate(reveal.asOf)}{/if}
-		</p>
-	</section>
-
-	<button class="button primary" onclick={onnext}>{nextLabel}</button>
-</article>
+<WorldMap {picked} answers={reveal.answers}>
+	{#snippet top()}
+		<header>
+			<a class="home hand" href={resolve('/')}>Wunderlost</a>
+			<span class="chip">{category(question.category).label}</span>
+			<span class="muted">Question {question.question} of 3</span>
+		</header>
+		<h1 tabindex="-1" bind:this={heading}>{question.prompt}</h1>
+	{/snippet}
+	{#snippet bottom()}
+		<!-- The answers, the note and the source can be long. They open over the map, so the map does not move. -->
+		<details>
+			<summary>All {answers.length} answers</summary>
+			<div class="more">
+				<p>
+					{#each answers as code, i (code)}<span class:found={picked.includes(code)}
+							>{nameOf(code)}</span
+						>{i < answers.length - 1 ? ', ' : ''}{/each}
+				</p>
+				{#if reveal.note}<p>{reveal.note}</p>{/if}
+				<p class="muted">
+					{#if source}<a href={source.href} target="_blank" rel="noopener noreferrer"
+							>Source: {source.hostname}</a
+						>{/if}
+					{#if reveal.asOf}· As of {formatDate(reveal.asOf)}{/if}
+				</p>
+			</div>
+		</details>
+		<ul class="picks">
+			{#each reveal.picks as pick, i (pick.code)}
+				<li class={pick.correct ? 'ok' : 'bad'}>
+					<span aria-hidden="true">{pick.correct ? '✓' : '✗'}</span>
+					<span class="sr-only">{pick.correct ? 'Correct:' : 'Wrong:'}</span>
+					{nameOf(pick.code)}
+					<span class="points">{signed(points[i])}</span>
+				</li>
+			{/each}
+		</ul>
+		<div class="row">
+			<p class="score hand">
+				<span aria-hidden="true">{formatScore(Math.round(shown.current))}</span>
+				<span class="sr-only">{formatScore(reveal.score)}</span>
+				<span class="muted">points</span>
+			</p>
+			{#if bonus}<p class="bonus">{bonus}</p>{/if}
+			<button class="button primary" onclick={onnext}>{nextLabel}</button>
+		</div>
+	{/snippet}
+</WorldMap>
 
 <style>
-	.screen {
-		display: grid;
-		gap: 0.8rem;
-		min-width: 0;
-	}
-
 	header {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
-		justify-content: space-between;
-		gap: 0.5rem;
+		gap: 0 0.8rem;
+	}
+
+	.home {
+		display: inline-block;
+		padding: 0.6rem 0;
+		color: var(--ink);
+		font-size: 1.6rem;
+		text-decoration: none;
+	}
+
+	h1 {
+		font-size: 1.8rem;
 	}
 
 	.picks {
-		display: grid;
-		gap: 0.2rem;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.1rem 1.2rem;
 		margin: 0;
 		padding: 0;
 		list-style: none;
-		font-size: 1.25rem;
+		font-size: 1.2rem;
 	}
 
 	.picks li {
 		display: flex;
-		gap: 0.5rem;
+		gap: 0.4rem;
 	}
 
 	.points {
-		margin-left: auto;
 		font-variant-numeric: tabular-nums;
+	}
+
+	.row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.3rem 1rem;
+	}
+
+	.row .button {
+		margin-left: auto;
 	}
 
 	.bonus,
@@ -119,7 +144,31 @@
 	}
 
 	.score {
-		font-size: 2.6rem;
+		font-size: 2.2rem;
+	}
+
+	/* About 44 px high: a tap target (spec section 9.3, item 4). */
+	summary {
+		padding: 0.6rem 0;
+		cursor: pointer;
+	}
+
+	.more {
+		position: absolute;
+		right: 0;
+		bottom: 100%;
+		left: 0;
+		max-height: 50dvh;
+		overflow-y: auto;
+		margin-bottom: 0.2rem;
+		padding: 0.5rem 0.8rem;
+		border: 1.5px solid var(--ink);
+		border-radius: var(--rough-alt);
+		background: var(--paper);
+	}
+
+	.more p {
+		margin: 0 0 0.4rem;
 	}
 
 	.found {

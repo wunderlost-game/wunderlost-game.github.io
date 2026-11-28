@@ -85,3 +85,16 @@ export function pinPoints(shapes: readonly MapShape[]): Map<string, [number, num
 	}
 	return points;
 }
+
+export type Box = { x: number; y: number; w: number; h: number };
+
+/**
+ * The SVG viewBox for a map that fills a screen of width × height pixels.
+ * At the start zoom, the whole map box is in the middle of the free part between the top and bottom overlays.
+ */
+export function screenView(map: Box, width: number, height: number, top: number, bottom: number): Box {
+	const free = Math.max(1, height - top - bottom);
+	const s = Math.min(width / map.w, free / map.h); // Screen pixels for one map unit.
+	const [w, h] = [width / s, height / s];
+	return { x: map.x - (w - map.w) / 2, y: map.y - top / s - (free / s - map.h) / 2, w, h };
+}

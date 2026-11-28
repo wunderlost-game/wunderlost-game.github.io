@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { resolve } from '$app/paths';
 	import type { PuzzleQuestion } from '#lib/api/types';
 	import { category } from '#lib/game/categories';
 	import { addPick, canLockIn, removePick, togglePick } from '#lib/game/picks';
@@ -33,46 +34,71 @@
 	onMount(() => heading.focus());
 </script>
 
-<article class="screen">
-	<header>
-		<span class="chip">{category(question.category).label}</span>
-		<span class="muted">Question {question.question} of 3</span>
-	</header>
-	<h1 tabindex="-1" bind:this={heading}>{question.prompt}</h1>
-	<WorldMap picked={picks} onpick={(code) => onchange(togglePick(picks, code))} />
-	<CountrySearch {picks} onpick={(code) => onchange(addPick(picks, code))} />
-	<PickSlots {picks} onremove={(code) => onchange(removePick(picks, code))} />
-	<p class="muted hint">{scoreHint(picks.length)}</p>
-	{#if message}
-		<div class="message" role="alert">
-			<p>{message}</p>
-			{#if canRetry}
-				<button class="button" onclick={onretry} disabled={busy}>Retry</button>
-			{/if}
+<WorldMap picked={picks} onpick={(code) => onchange(togglePick(picks, code))}>
+	{#snippet top()}
+		<header>
+			<a class="home hand" href={resolve('/')}>Wunderlost</a>
+			<span class="chip">{category(question.category).label}</span>
+			<span class="muted">Question {question.question} of 3</span>
+		</header>
+		<h1 tabindex="-1" bind:this={heading}>{question.prompt}</h1>
+	{/snippet}
+	{#snippet bottom()}
+		<div class="row">
+			<CountrySearch {picks} onpick={(code) => onchange(addPick(picks, code))} />
+			<button class="button primary" onclick={onlockin} disabled={busy || !canLockIn(picks)}>
+				{busy ? 'Locking in…' : 'Lock in'}
+			</button>
 		</div>
-	{/if}
-	<button class="button primary" onclick={onlockin} disabled={busy || !canLockIn(picks)}>
-		{busy ? 'Locking in…' : 'Lock in'}
-	</button>
-</article>
+		<PickSlots {picks} onremove={(code) => onchange(removePick(picks, code))} />
+		<p class="muted hint">{scoreHint(picks.length)}</p>
+		{#if message}
+			<div class="message" role="alert">
+				<p>{message}</p>
+				{#if canRetry}
+					<button class="button" onclick={onretry} disabled={busy}>Retry</button>
+				{/if}
+			</div>
+		{/if}
+	{/snippet}
+</WorldMap>
 
 <style>
-	.screen {
-		display: grid;
-		gap: 0.8rem;
-		min-width: 0;
-	}
-
 	header {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
-		justify-content: space-between;
+		gap: 0 0.8rem;
+	}
+
+	.home {
+		display: inline-block;
+		padding: 0.6rem 0;
+		color: var(--ink);
+		font-size: 1.6rem;
+		text-decoration: none;
+	}
+
+	h1 {
+		font-size: 1.8rem;
+	}
+
+	.row {
+		display: flex;
+		align-items: end;
 		gap: 0.5rem;
 	}
 
 	.hint {
 		margin: 0;
+		font-size: 1rem;
+	}
+
+	/* On a narrow screen a hint can take 2 lines. The space stays the same, so the map does not move. */
+	@media (max-width: 40rem) {
+		.hint {
+			min-height: 2lh;
+		}
 	}
 
 	.message p {

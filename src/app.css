@@ -22,6 +22,12 @@
 	box-sizing: border-box;
 }
 
+html,
+body {
+	/* No bounce: the app does not scroll. */
+	overscroll-behavior: none;
+}
+
 body {
 	margin: 0;
 	background: var(--paper);
