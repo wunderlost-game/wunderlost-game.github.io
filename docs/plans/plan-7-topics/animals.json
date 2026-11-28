@@ -141,7 +141,8 @@
 		"source": "https://www.iucnredlist.org/search?query=Vulpes%20lagopus&searchType=species",
 		"asOf": false,
 		"risk": "Introduced foxes on islands do not count. Greenland counts as Denmark.",
-		"batch": 1
+		"batch": 1,
+		"skip": "batch 1 and 3: \"Arctic\" hint, 1.00 with nature-arctic-circle-land"
 	},
 	{
 		"difficulty": 1,
@@ -236,7 +237,8 @@
 		"answersExpected": 9,
 		"source": "https://www.iucnredlist.org/search?query=Bubo%20scandiacus&searchType=species",
 		"asOf": false,
-		"risk": "Hard: winter visitors versus breeding countries. Settle with the IUCN range map. Drop if unclear. Batch 2: no BirdLife country table could be read, so it waits for a source."
+		"risk": "Hard: winter visitors versus breeding countries. Settle with the IUCN range map. Drop if unclear. Batch 2: no BirdLife country table could be read, so it waits for a source.",
+		"skip": "BirdLife breeding range overlaps polar bear 0.71, and the full range adds winter visitors"
 	},
 	{
 		"difficulty": 1,
@@ -267,7 +269,8 @@
 		"answersExpected": 15,
 		"source": "https://www.iucnredlist.org/search?query=Ara%20macao&searchType=species",
 		"asOf": false,
-		"risk": "Free reintroductions (Costa Rica, Mexico) are inside the old range. Check Belize and Honduras. Batch 2: no BirdLife country table could be read, so it waits for a source."
+		"risk": "Free reintroductions (Costa Rica, Mexico) are inside the old range. Check Belize and Honduras. Batch 2: no BirdLife country table could be read, so it waits for a source.",
+		"skip": "BirdLife range overlaps jaguar 0.75"
 	},
 	{
 		"difficulty": 1,
@@ -282,7 +285,8 @@
 		"answersExpected": 8,
 		"source": "https://www.iucnredlist.org/search?query=Ramphastos%20toco&searchType=species",
 		"asOf": false,
-		"risk": "Check Uruguay and French Guiana. Batch 2: no BirdLife country table could be read, so it waits for a source."
+		"risk": "Check Uruguay and French Guiana. Batch 2: no BirdLife country table could be read, so it waits for a source.",
+		"skip": "BirdLife range overlaps maned wolf 0.75"
 	},
 	{
 		"difficulty": 1,
@@ -329,7 +333,8 @@
 		"answersExpected": 4,
 		"source": "https://www.iucnredlist.org/search?query=Antidorcas%20marsupialis&searchType=species",
 		"asOf": false,
-		"risk": "Angola, Botswana, Namibia, South Africa. Introduced herds elsewhere."
+		"risk": "Angola, Botswana, Namibia, South Africa. Introduced herds elsewhere.",
+		"skip": "MDD range overlaps meerkat 0.80"
 	},
 	{
 		"difficulty": 1,
@@ -344,7 +349,8 @@
 		"answersExpected": 8,
 		"source": "https://www.iucnredlist.org/search?query=Gulo%20gulo&searchType=species",
 		"asOf": false,
-		"risk": "Check Estonia, Mongolia and China."
+		"risk": "Check Estonia, Mongolia and China.",
+		"batch": 3
 	},
 	{
 		"difficulty": 1,
@@ -359,7 +365,8 @@
 		"answersExpected": 10,
 		"source": "https://www.iucnredlist.org/search?query=Canis%20latrans&searchType=species",
 		"asOf": false,
-		"risk": "Natural spread south to Panama. Settle with the IUCN range."
+		"risk": "Natural spread south to Panama. Settle with the IUCN range.",
+		"batch": 3
 	},
 	{
 		"difficulty": 1,
@@ -374,7 +381,8 @@
 		"answersExpected": 9,
 		"source": "https://www.iucnredlist.org/search?query=Pteronura%20brasiliensis&searchType=species",
 		"asOf": false,
-		"risk": "Extinct in Argentina and Uruguay. A 2018 reintroduction in Argentina needs a decision."
+		"risk": "Extinct in Argentina and Uruguay. A 2018 reintroduction in Argentina needs a decision.",
+		"skip": "MDD range overlaps capybara 0.92"
 	},
 	{
 		"difficulty": 1,
@@ -389,7 +397,8 @@
 		"answersExpected": 16,
 		"source": "https://www.iucnredlist.org/search?query=Harpia%20harpyja&searchType=species",
 		"asOf": false,
-		"risk": "Extinct in El Salvador. Check Belize and Mexico."
+		"risk": "Extinct in El Salvador. Check Belize and Mexico.",
+		"skip": "BirdLife range overlaps jaguar 0.89"
 	},
 	{
 		"difficulty": 1,
@@ -404,7 +413,9 @@
 		"answersExpected": 7,
 		"source": "https://www.iucnredlist.org/search?query=Inia%20geoffrensis&searchType=species",
 		"asOf": false,
-		"risk": "Check Guyana. Bolivian river dolphin is a separate species."
+		"risk": "Check Guyana. Bolivian river dolphin is a separate species.",
+		"batch": 3,
+		"skip": "batch 3: with Guyana 0.78 with nature-amazon-rainforest"
 	},
 	{
 		"difficulty": 1,
@@ -419,7 +430,8 @@
 		"answersExpected": 14,
 		"source": "https://www.iucnredlist.org/search?query=Lycaon%20pictus&searchType=species",
 		"asOf": false,
-		"risk": "Reintroductions (Mozambique, Malawi, Rwanda) need a news source each."
+		"risk": "Reintroductions (Mozambique, Malawi, Rwanda) need a news source each.",
+		"skip": "MDD lists 27 countries"
 	},
 	{
 		"difficulty": 1,
@@ -434,7 +446,9 @@
 		"answersExpected": 8,
 		"source": "https://www.iucnredlist.org/search?query=Agalychnis%20callidryas&searchType=species",
 		"asOf": false,
-		"risk": "An amphibian, so it is outside the requested mix. Replace if the owner wants only the listed groups."
+		"risk": "An amphibian, so it is outside the requested mix. Replace if the owner wants only the listed groups.",
+		"batch": 3,
+		"skip": "batch 3: overlaps Baird's tapir 0.89"
 	},
 	{
 		"difficulty": 1,
@@ -449,7 +463,9 @@
 		"answersExpected": 10,
 		"source": "https://www.iucnredlist.org/search?query=Amphiprion%20ocellaris&searchType=species",
 		"asOf": false,
-		"risk": "Marine fish. Check the list of countries in the IUCN range."
+		"risk": "Marine fish. Check the list of countries in the IUCN range.",
+		"batch": 3,
+		"skip": "no page gives a country list (batch 3 draft agent)"
 	},
 	{
 		"difficulty": 1,
@@ -464,7 +480,8 @@
 		"answersExpected": 5,
 		"source": "https://www.iucnredlist.org/search?query=Lama%20guanicoe&searchType=species",
 		"asOf": false,
-		"risk": "Argentina, Bolivia, Chile, Paraguay, Peru. Compare with the vicuña question."
+		"risk": "Argentina, Bolivia, Chile, Paraguay, Peru. Compare with the vicuña question.",
+		"skip": "MDD range overlaps vicuña 1.00"
 	},
 	{
 		"difficulty": 1,
@@ -479,7 +496,8 @@
 		"answersExpected": 6,
 		"source": "https://www.iucnredlist.org/search?query=Tremarctos%20ornatus&searchType=species",
 		"asOf": false,
-		"risk": "Check Argentina and Panama."
+		"risk": "Check Argentina and Panama.",
+		"batch": 3
 	},
 	{
 		"difficulty": 1,
@@ -494,7 +512,8 @@
 		"answersExpected": 8,
 		"source": "https://www.iucnredlist.org/search?query=Procyon%20lotor&searchType=species",
 		"asOf": false,
-		"risk": "Introduced in Europe and Japan, so the prompt says native."
+		"risk": "Introduced in Europe and Japan, so the prompt says native.",
+		"skip": "MDD range is the same as coyote"
 	},
 	{
 		"difficulty": 1,
@@ -509,7 +528,57 @@
 		"answersExpected": 13,
 		"source": "https://www.iucnredlist.org/search?query=Bradypus%20variegatus&searchType=species",
 		"asOf": false,
-		"risk": "Check Argentina and Paraguay."
+		"risk": "Check Argentina and Paraguay.",
+		"batch": 3
+	},
+	{
+		"difficulty": 1,
+		"family": "1",
+		"topic": "Where it lives: chimpanzees",
+		"test": "The species is native and extant in the country",
+		"prompt": "Pick countries where wild chimpanzees live",
+		"items": [
+			"Pan troglodytes",
+			"chimpanzees"
+		],
+		"answersExpected": 20,
+		"source": "https://www.iucnredlist.org/search?query=Pan%20troglodytes&searchType=species",
+		"asOf": true,
+		"risk": "MDD lists 20 countries. Check doubtful ones (Benin, Togo, Burkina Faso are extinct).",
+		"batch": 3,
+		"skip": "batch 3: Zambia makes 21 answers"
+	},
+	{
+		"difficulty": 1,
+		"family": "1",
+		"topic": "Where it lives: bald eagles",
+		"test": "BirdLife lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild bald eagles live",
+		"items": [
+			"Haliaeetus leucocephalus",
+			"bald eagles"
+		],
+		"answersExpected": 4,
+		"source": "https://www.iucnredlist.org/search?query=Haliaeetus%20leucocephalus&searchType=species",
+		"asOf": true,
+		"risk": "Saint Pierre and Miquelon counts as France.",
+		"batch": 3
+	},
+	{
+		"difficulty": 1,
+		"family": "1",
+		"topic": "Where it lives: sea otters",
+		"test": "The species is native and extant in the country",
+		"prompt": "Pick countries where wild sea otters live",
+		"items": [
+			"Enhydra lutris",
+			"sea otters"
+		],
+		"answersExpected": 5,
+		"source": "https://www.iucnredlist.org/search?query=Enhydra%20lutris&searchType=species",
+		"asOf": true,
+		"risk": "Check Mexico (Baja California) and Japan (Hokkaido) on a second page.",
+		"batch": 3
 	},
 	{
 		"difficulty": 2,
@@ -685,7 +754,9 @@
 		"answersExpected": 7,
 		"source": "https://www.iucnredlist.org/search?query=Marmota%20marmota&searchType=species",
 		"asOf": false,
-		"risk": "Introduced in the Pyrenees and Carpathians, so the prompt says native. Check Slovenia and Slovakia."
+		"risk": "Introduced in the Pyrenees and Carpathians, so the prompt says native. Check Slovenia and Slovakia.",
+		"batch": 3,
+		"skip": "batch 3: 0.70 with nature-alps-countries, \"Alpine\" names the Alps"
 	},
 	{
 		"difficulty": 2,
@@ -700,7 +771,9 @@
 		"answersExpected": 8,
 		"source": "https://www.iucnredlist.org/search?query=Vultur%20gryphus&searchType=species",
 		"asOf": false,
-		"risk": "Check Uruguay (vagrants)."
+		"risk": "Check Uruguay (vagrants).",
+		"batch": 3,
+		"skip": "batch 3: overlaps spectacled bear 0.75"
 	},
 	{
 		"difficulty": 2,
@@ -730,7 +803,8 @@
 		"answersExpected": 5,
 		"source": "https://www.iucnredlist.org/search?query=Rhea%20americana&searchType=species",
 		"asOf": false,
-		"risk": "Argentina, Bolivia, Brazil, Paraguay, Uruguay."
+		"risk": "Argentina, Bolivia, Brazil, Paraguay, Uruguay.",
+		"skip": "range overlaps maned wolf 0.83"
 	},
 	{
 		"difficulty": 2,
@@ -775,7 +849,8 @@
 		"answersExpected": 11,
 		"source": "https://www.iucnredlist.org/search?query=Ara%20ararauna&searchType=species",
 		"asOf": false,
-		"risk": "Check Trinidad (reintroduced)."
+		"risk": "Check Trinidad (reintroduced).",
+		"skip": "range overlaps green anaconda 0.92"
 	},
 	{
 		"difficulty": 2,
@@ -790,7 +865,8 @@
 		"answersExpected": 15,
 		"source": "https://www.iucnredlist.org/search?query=Crocodylus%20acutus&searchType=species",
 		"asOf": false,
-		"risk": "Territories (Cayman Islands) count for the United Kingdom."
+		"risk": "Territories (Cayman Islands) count for the United Kingdom.",
+		"batch": 3
 	},
 	{
 		"difficulty": 2,
@@ -805,7 +881,8 @@
 		"answersExpected": 12,
 		"source": "https://www.iucnredlist.org/search?query=Malayopython%20reticulatus&searchType=species",
 		"asOf": false,
-		"risk": "Check Bangladesh and India."
+		"risk": "Check Bangladesh and India.",
+		"skip": "range overlaps king cobra and sun bear 0.71"
 	},
 	{
 		"difficulty": 2,
@@ -820,7 +897,8 @@
 		"answersExpected": 6,
 		"source": "https://www.iucnredlist.org/search?query=Naja%20naja&searchType=species",
 		"asOf": false,
-		"risk": "Naja naja is now split. Settle with IUCN."
+		"risk": "Naja naja is now split. Settle with IUCN.",
+		"skip": "range overlaps blue peafowl 0.86"
 	},
 	{
 		"difficulty": 2,
@@ -880,7 +958,9 @@
 		"answersExpected": 6,
 		"source": "https://www.iucnredlist.org/search?query=Pygocentrus%20nattereri&searchType=species",
 		"asOf": false,
-		"risk": "Introduced in some countries."
+		"risk": "Introduced in some countries.",
+		"batch": 3,
+		"skip": "FishBase range overlaps capybara 0.77"
 	},
 	{
 		"difficulty": 2,
@@ -895,7 +975,9 @@
 		"answersExpected": 4,
 		"source": "https://www.iucnredlist.org/search?query=Pangasianodon%20gigas&searchType=species",
 		"asOf": false,
-		"risk": "Thailand, Laos, Cambodia, Vietnam. Check if still present in each."
+		"risk": "Thailand, Laos, Cambodia, Vietnam. Check if still present in each.",
+		"batch": 3,
+		"skip": "batch 3: 1.00 with nature-mekong-countries"
 	},
 	{
 		"difficulty": 2,
@@ -942,7 +1024,8 @@
 		"answersExpected": 4,
 		"source": "https://powo.science.kew.org/results?q=Tectona%20grandis",
 		"asOf": false,
-		"risk": "India, Laos, Myanmar, Thailand. Plantations do not count."
+		"risk": "India, Laos, Myanmar, Thailand. Plantations do not count.",
+		"batch": 3
 	},
 	{
 		"difficulty": 2,
@@ -957,7 +1040,9 @@
 		"answersExpected": 4,
 		"source": "https://powo.science.kew.org/results?q=Cedrus%20libani",
 		"asOf": false,
-		"risk": "Cyprus, Lebanon, Syria, Turkey."
+		"risk": "Cyprus, Lebanon, Syria, Turkey.",
+		"batch": 3,
+		"skip": "WCVP gives only 3 native countries"
 	},
 	{
 		"difficulty": 2,
@@ -972,7 +1057,8 @@
 		"answersExpected": 7,
 		"source": "https://powo.science.kew.org/results?q=Quercus%20suber",
 		"asOf": false,
-		"risk": "Algeria, France, Italy, Morocco, Portugal, Spain, Tunisia."
+		"risk": "Algeria, France, Italy, Morocco, Portugal, Spain, Tunisia.",
+		"batch": 3
 	},
 	{
 		"difficulty": 2,
@@ -1047,7 +1133,8 @@
 		"answersExpected": 9,
 		"source": "https://www.iucnredlist.org/search?query=Tapirus%20bairdii&searchType=species",
 		"asOf": false,
-		"risk": "Check El Salvador."
+		"risk": "Check El Salvador.",
+		"batch": 3
 	},
 	{
 		"difficulty": 2,
@@ -1062,7 +1149,8 @@
 		"answersExpected": 4,
 		"source": "https://www.iucnredlist.org/search?query=Choeropsis%20liberiensis&searchType=species",
 		"asOf": false,
-		"risk": "Nigeria is extinct. Check Guinea-Bissau."
+		"risk": "Nigeria is extinct. Check Guinea-Bissau.",
+		"batch": 3
 	},
 	{
 		"difficulty": 2,
@@ -1077,7 +1165,8 @@
 		"answersExpected": 4,
 		"source": "https://www.iucnredlist.org/search?query=Melursus%20ursinus&searchType=species",
 		"asOf": false,
-		"risk": "Bangladesh is extinct."
+		"risk": "Bangladesh is extinct.",
+		"skip": "MDD range overlaps blue peafowl 0.83"
 	},
 	{
 		"difficulty": 2,
@@ -1107,7 +1196,8 @@
 		"answersExpected": 6,
 		"source": "https://www.iucnredlist.org/search?query=Papio%20hamadryas&searchType=species",
 		"asOf": false,
-		"risk": "Eritrea, Ethiopia, Djibouti, Somalia, Saudi Arabia, Yemen."
+		"risk": "Eritrea, Ethiopia, Djibouti, Somalia, Saudi Arabia, Yemen.",
+		"batch": 3
 	},
 	{
 		"difficulty": 2,
@@ -1242,7 +1332,9 @@
 		"answersExpected": 4,
 		"source": "https://www.iucnredlist.org/search?query=Eumetopias%20jubatus&searchType=species",
 		"asOf": false,
-		"risk": "Canada, Japan, Russia, United States."
+		"risk": "Canada, Japan, Russia, United States.",
+		"batch": 3,
+		"skip": "batch 3: overlaps sea otter 0.8"
 	},
 	{
 		"difficulty": 2,
@@ -1258,6 +1350,22 @@
 		"source": "https://www.iucnredlist.org/search?query=Antigone%20antigone&searchType=species",
 		"asOf": false,
 		"risk": "Check Australia, Vietnam and Cambodia."
+	},
+	{
+		"difficulty": 2,
+		"family": "1",
+		"topic": "Where it lives: American flamingos",
+		"test": "BirdLife lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild American flamingos live",
+		"items": [
+			"Phoenicopterus ruber",
+			"American flamingos"
+		],
+		"answersExpected": 15,
+		"source": "https://www.iucnredlist.org/search?query=Phoenicopterus%20ruber&searchType=species",
+		"asOf": true,
+		"risk": "Dutch and British Caribbean territories count for their countries.",
+		"batch": 3
 	},
 	{
 		"difficulty": 3,
@@ -1384,7 +1492,9 @@
 		"answersExpected": 6,
 		"source": "https://www.iucnredlist.org/search?query=Cebus%20imitator&searchType=species",
 		"asOf": false,
-		"risk": "Species split. Check Colombia and Ecuador."
+		"risk": "Species split. Check Colombia and Ecuador.",
+		"batch": 3,
+		"skip": "batch 3: the name now covers 2 species"
 	},
 	{
 		"difficulty": 3,
@@ -1445,7 +1555,8 @@
 		"answersExpected": 6,
 		"source": "https://www.iucnredlist.org/search?query=Parahyaena%20brunnea&searchType=species",
 		"asOf": false,
-		"risk": "Check Zambia and Mozambique."
+		"risk": "Check Zambia and Mozambique.",
+		"skip": "MDD range overlaps blue wildebeest 0.70"
 	},
 	{
 		"difficulty": 3,
@@ -1565,7 +1676,8 @@
 		"answersExpected": 10,
 		"source": "https://www.iucnredlist.org/search?query=Testudo%20hermanni&searchType=species",
 		"asOf": false,
-		"risk": "Check Serbia and Turkey."
+		"risk": "Check Serbia and Turkey.",
+		"batch": 3
 	},
 	{
 		"difficulty": 3,
@@ -1776,7 +1888,9 @@
 		"answersExpected": 8,
 		"source": "https://powo.science.kew.org/results?q=Vanilla%20planifolia",
 		"asOf": false,
-		"risk": "Cultivated worldwide. Use POWO native range."
+		"risk": "Cultivated worldwide. Use POWO native range.",
+		"batch": 3,
+		"skip": "batch 3: overlaps Baird's tapir 0.73"
 	},
 	{
 		"difficulty": 3,

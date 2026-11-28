@@ -533,5 +533,1153 @@
 				"definition": "A maker of machines that do lab work on their own."
 			}
 		]
+	},
+	{
+		"id": "tech-home-internet-google",
+		"category": "tech",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of Google, BlackBerry, TSMC, Baidu and Naver",
+		"answers": [
+			"USA",
+			"CAN",
+			"TWN",
+			"CHN",
+			"KOR"
+		],
+		"note": "Google started in Menlo Park, California. Its head office is now in Mountain View, California. Both places are in the United States. BlackBerry started in Waterloo, Ontario, and has its head office there. TSMC started in Hsinchu and has its head office in Hsinchu, Taiwan. Baidu has its head office in Beijing. Naver has its head office in Seongnam.",
+		"source": "https://en.wikipedia.org/wiki/Google",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "BlackBerry",
+				"definition": "A company that made phones with a small keyboard. It now sells software."
+			},
+			{
+				"term": "TSMC",
+				"definition": "The largest maker of computer chips for other companies."
+			},
+			{
+				"term": "Baidu",
+				"definition": "A company that runs a large internet search engine."
+			},
+			{
+				"term": "Naver",
+				"definition": "A company that runs a large internet search engine and an app to send messages."
+			}
+		]
+	},
+	{
+		"id": "tech-home-department-stores-macys",
+		"category": "tech",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of Macy's, Harrods, Galeries Lafayette, KaDeWe and Myer",
+		"answers": [
+			"USA",
+			"GBR",
+			"FRA",
+			"DEU",
+			"AUS"
+		],
+		"note": "R. H. Macy opened an earlier store in Haverhill, Massachusetts, in 1851. Then he opened Macy's in New York City, where the head office is now. Both places are in the United States. Harrods started in London and is still in London. England counts as the United Kingdom. A company from Qatar owns Harrods, but this does not change its home. Galeries Lafayette started in Paris and has its head office there. KaDeWe is in Berlin. Myer opened its first store in Bendigo and has its head office in Melbourne. Both places are in Australia.",
+		"source": "https://en.wikipedia.org/wiki/Macy%27s",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Galeries Lafayette",
+				"definition": "A group of large stores that sell clothes, perfume and other goods."
+			},
+			{
+				"term": "KaDeWe",
+				"definition": "A very large store with many floors. It sells clothes, food and other goods."
+			},
+			{
+				"term": "Myer",
+				"definition": "A group of large stores that sell clothes and goods for the home."
+			}
+		]
+	},
+	{
+		"id": "tech-home-clothing-gap",
+		"category": "tech",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of Gap, Benetton, Marks & Spencer and Desigual",
+		"answers": [
+			"USA",
+			"ITA",
+			"GBR",
+			"ESP"
+		],
+		"note": "Gap started in San Francisco and has its head office there. Benetton started in Ponzano Veneto and has its head office there. Marks & Spencer started in Leeds, England. Its head office is now in London, England. England counts as the United Kingdom. Desigual started in Barcelona and has its head office there.",
+		"source": "https://en.wikipedia.org/wiki/Gap_Inc.",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Benetton",
+				"definition": "A maker of colourful clothes with shops in many countries."
+			},
+			{
+				"term": "Desigual",
+				"definition": "A maker of clothes with bright colours and bold patterns."
+			}
+		]
+	},
+	{
+		"id": "tech-home-cars-honda",
+		"category": "tech",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of Honda, BMW, Tesla, Hyundai and Jaguar",
+		"answers": [
+			"JPN",
+			"DEU",
+			"USA",
+			"KOR",
+			"GBR"
+		],
+		"note": "Tesla started in San Carlos, California. Its head office is now in Austin, Texas. Both places are in the United States. Jaguar has its head office in Coventry, England. England counts as the United Kingdom. Hyundai Motor Company has its head office in Seoul. India is a near miss, because Tata Motors owns Jaguar.",
+		"source": "https://en.wikipedia.org/wiki/Honda",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Jaguar",
+				"definition": "A maker of luxury cars and sports cars."
+			},
+			{
+				"term": "Hyundai",
+				"definition": "A large maker of cars and trucks."
+			}
+		]
+	},
+	{
+		"id": "tech-home-fashion-dior",
+		"category": "tech",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of Dior, Armani, Calvin Klein, Mango and Primark",
+		"answers": [
+			"FRA",
+			"ITA",
+			"USA",
+			"ESP",
+			"IRL"
+		],
+		"note": "Dior started in Paris in 1946 and has its head office in Paris. Primark started in Dublin and has its head office in Dublin. Mango has its head office in Palau-solità i Plegamans, near Barcelona. Armani has its head office in Milan. Calvin Klein has its head office in New York City. The United Kingdom is a near miss. Associated British Foods in London owns Primark, but Primark started in Dublin and has its head office there.",
+		"source": "https://en.wikipedia.org/wiki/Dior",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Dior",
+				"definition": "A luxury fashion brand. It makes clothes, bags and perfume."
+			},
+			{
+				"term": "Mango",
+				"definition": "A chain of clothes shops."
+			},
+			{
+				"term": "Primark",
+				"definition": "A chain of clothes shops with low prices."
+			},
+			{
+				"term": "Armani",
+				"definition": "A fashion house with the name of its founder."
+			}
+		]
+	},
+	{
+		"id": "tech-home-motorcycles-ducati",
+		"category": "tech",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of Ducati, Kawasaki, Triumph and KTM",
+		"answers": [
+			"ITA",
+			"JPN",
+			"GBR",
+			"AUT"
+		],
+		"note": "Kawasaki Motors has its head office in Akashi. Triumph has its head office in Hinckley, England. England counts as the United Kingdom. KTM has its head office in Mattighofen. Ducati has its head office in Bologna.",
+		"source": "https://en.wikipedia.org/wiki/Ducati",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Ducati",
+				"definition": "A maker of fast sports motorcycles."
+			},
+			{
+				"term": "KTM",
+				"definition": "A maker of off-road and sports motorcycles."
+			},
+			{
+				"term": "Triumph",
+				"definition": "A maker of motorcycles."
+			}
+		]
+	},
+	{
+		"id": "tech-home-tech-amazon",
+		"category": "tech",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of Amazon, Tencent, Infosys, Ericsson and Rakuten",
+		"answers": [
+			"USA",
+			"CHN",
+			"IND",
+			"SWE",
+			"JPN"
+		],
+		"note": "Amazon started in Bellevue, Washington. Its head offices are in Seattle and in Arlington County, Virginia. All of these places are in the United States. Infosys started in Pune and has its head office in Bengaluru. Both are in India. Tencent has its head office in Shenzhen. Ericsson started in Stockholm and has its head office there. Rakuten has its head office in Tokyo.",
+		"source": "https://en.wikipedia.org/wiki/Amazon_(company)",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Tencent",
+				"definition": "A large technology company. It makes games and the WeChat app."
+			},
+			{
+				"term": "Infosys",
+				"definition": "A company that sells IT services to other companies."
+			},
+			{
+				"term": "Ericsson",
+				"definition": "A maker of mobile network equipment."
+			},
+			{
+				"term": "Rakuten",
+				"definition": "A large online shop and technology company."
+			}
+		]
+	},
+	{
+		"id": "tech-home-tyres-michelin",
+		"category": "tech",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of Michelin, Pirelli, Bridgestone, Goodyear and Hankook",
+		"answers": [
+			"FRA",
+			"ITA",
+			"JPN",
+			"USA",
+			"KOR"
+		],
+		"note": "Pirelli started in Milan and has its head office there. Bridgestone started in Kurume and has its head office in Tokyo. Goodyear started in Akron, Ohio, and has its head office there. Michelin has its head office in Clermont-Ferrand. Hankook has its head office in Seongnam.",
+		"source": "https://en.wikipedia.org/wiki/Michelin",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Pirelli",
+				"definition": "A maker of tyres. It supplies tyres for car races."
+			},
+			{
+				"term": "Bridgestone",
+				"definition": "A large maker of tyres."
+			},
+			{
+				"term": "Hankook",
+				"definition": "A maker of tyres."
+			}
+		]
+	},
+	{
+		"id": "tech-home-cameras-canon",
+		"category": "tech",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of Canon, Leica, Kodak and Hasselblad",
+		"answers": [
+			"JPN",
+			"DEU",
+			"USA",
+			"SWE"
+		],
+		"note": "Canon started in Tokyo and has its head office there. Hasselblad started in Gothenburg and has its head office in Gothenburg. Leica started in Wetzlar and has its head office in Wetzlar. Kodak has its head office in Rochester, New York. China is a near miss, because DJI owns Hasselblad.",
+		"source": "https://en.wikipedia.org/wiki/Canon_Inc.",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Leica",
+				"definition": "A maker of high-price cameras and lenses."
+			},
+			{
+				"term": "Kodak",
+				"definition": "A company that makes film and photo products."
+			},
+			{
+				"term": "Hasselblad",
+				"definition": "A maker of high-price cameras for professionals."
+			}
+		]
+	},
+	{
+		"id": "tech-home-beauty-loreal",
+		"category": "tech",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of L'Oréal, Shiseido, Estée Lauder and Lush",
+		"answers": [
+			"FRA",
+			"JPN",
+			"USA",
+			"GBR"
+		],
+		"note": "L'Oréal has its head office in Clichy. Shiseido has its head office in Tokyo. Estée Lauder started in New York City and has its head office there. Lush has its head office in Poole, England. England counts as the United Kingdom.",
+		"source": "https://en.wikipedia.org/wiki/L'Oréal",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Shiseido",
+				"definition": "A maker of cosmetics and skin care products."
+			},
+			{
+				"term": "Lush",
+				"definition": "A maker of fresh, hand-made cosmetics and soaps."
+			}
+		]
+	},
+	{
+		"id": "tech-home-cars-peugeot",
+		"category": "tech",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of Peugeot, Subaru, Bentley, Opel and Fiat",
+		"answers": [
+			"FRA",
+			"JPN",
+			"GBR",
+			"DEU",
+			"ITA"
+		],
+		"note": "Bentley belongs to the Volkswagen Group, but it has its head office in Crewe, England. England counts as the United Kingdom. Opel has its head office in Rüsselsheim. Fiat has its head office in Turin. Subaru has its head office in Tokyo. A foreign owner does not change the home of a brand.",
+		"source": "https://en.wikipedia.org/wiki/Peugeot",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Subaru",
+				"definition": "A maker of cars with all-wheel drive."
+			},
+			{
+				"term": "Bentley",
+				"definition": "A maker of luxury cars."
+			},
+			{
+				"term": "Opel",
+				"definition": "A maker of cars."
+			}
+		]
+	},
+	{
+		"id": "tech-moon-landers",
+		"category": "tech",
+		"difficulty": 1,
+		"prompt": "Pick countries whose spacecraft landed on the Moon without a crash up to 2025",
+		"answers": [
+			"CHN",
+			"IND",
+			"JPN",
+			"RUS",
+			"USA"
+		],
+		"note": "Russia counts for the Soviet Luna landings. China landed Chang'e probes, India landed Chandrayaan-3 and Japan landed SLIM. A crash does not count, for example Israel in 2019, Russia in 2023 and ispace in 2023 and 2025. A lander of a private company counts for the country of the company. This adds no country, because the US company Firefly landed Blue Ghost Mission 1 on 2 March 2025. Wikipedia lists Chang'e 7, IM-3 and Blue Ghost Mission 2 for 2027 at the earliest.",
+		"source": "https://en.wikipedia.org/wiki/Moon_landing",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "tech-home-supermarkets-walmart",
+		"category": "tech",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of Walmart, Tesco, Carrefour, Aldi and Mercadona",
+		"answers": [
+			"USA",
+			"GBR",
+			"FRA",
+			"DEU",
+			"ESP"
+		],
+		"note": "Aldi is two companies. Aldi Nord has its head office in Essen and Aldi Süd in Mülheim. Both are in Germany. Walmart started in Rogers, Arkansas, and has its head office in Bentonville, Arkansas. Tesco started in Hackney, London, and has its head office in Welwyn Garden City, England. England counts as the United Kingdom. Carrefour has its head office in Massy. Mercadona has its head office in Tavernes Blanques.",
+		"source": "https://en.wikipedia.org/wiki/Walmart",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Aldi",
+				"definition": "A chain of supermarkets with low prices."
+			},
+			{
+				"term": "Carrefour",
+				"definition": "A large chain of supermarkets."
+			},
+			{
+				"term": "Mercadona",
+				"definition": "A large chain of supermarkets."
+			},
+			{
+				"term": "Tesco",
+				"definition": "A large chain of supermarkets."
+			}
+		]
+	},
+	{
+		"id": "tech-home-banks-santander",
+		"category": "tech",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of Santander, UBS, ING, JPMorgan Chase and Barclays",
+		"answers": [
+			"ESP",
+			"CHE",
+			"NLD",
+			"USA",
+			"GBR"
+		],
+		"note": "Santander has its legal head office in Santander and its operations office in Boadilla del Monte. Both are in Spain. UBS has head offices in Zurich and in Basel. Both are in Switzerland. ING has its head office in Amsterdam. JPMorgan Chase has its head office in New York City. Barclays started in the City of London and has its head office in London, England. England counts as the United Kingdom.",
+		"source": "https://en.wikipedia.org/wiki/Banco_Santander",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Santander",
+				"definition": "A large bank with branches in many countries."
+			},
+			{
+				"term": "UBS",
+				"definition": "A large bank that manages money for rich clients."
+			},
+			{
+				"term": "ING",
+				"definition": "A large bank and insurance group."
+			}
+		]
+	},
+	{
+		"id": "tech-home-cars-mercedes",
+		"category": "tech",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of Mercedes-Benz, Chevrolet, Kia, Škoda, Lamborghini and Nissan",
+		"answers": [
+			"DEU",
+			"USA",
+			"KOR",
+			"CZE",
+			"ITA",
+			"JPN"
+		],
+		"note": "Each brand has its head office in its home country. These are Stuttgart, Detroit, Seoul, Mladá Boleslav, Sant'Agata Bolognese and Yokohama. The sources are the Wikipedia articles of the brands. A foreign owner does not change the home of a brand. Škoda and Lamborghini belong to the Volkswagen Group.",
+		"source": "https://en.wikipedia.org/wiki/Mercedes-Benz",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Škoda",
+				"definition": "A car brand. It makes family cars and estate cars."
+			},
+			{
+				"term": "Lamborghini",
+				"definition": "A car brand. It makes very fast sports cars."
+			},
+			{
+				"term": "Kia",
+				"definition": "A car brand. It makes cars for many buyers."
+			}
+		]
+	},
+	{
+		"id": "tech-home-cars-porsche",
+		"category": "tech",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of Porsche, Mazda, Aston Martin, Alfa Romeo, Mahindra and Proton",
+		"answers": [
+			"DEU",
+			"JPN",
+			"GBR",
+			"ITA",
+			"IND",
+			"MYS"
+		],
+		"note": "Alfa Romeo started in Milan and has its head office in Turin. Mahindra started in Ludhiana and has its head office in Mumbai. Geely owns 49.9% of Proton, but Proton has its head office in Shah Alam. Porsche, Mazda and Aston Martin have their head offices in Stuttgart, Hiroshima Prefecture and Gaydon. Gaydon is in England, which counts as the United Kingdom. Austria is a near miss. The first Porsche 356 cars were built in Gmünd, but Porsche started in Stuttgart in 1931. The Netherlands is a near miss, because Stellantis owns Alfa Romeo. The sources are the Wikipedia articles of the brands.",
+		"source": "https://en.wikipedia.org/wiki/Porsche",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Mahindra",
+				"definition": "A company that makes cars, trucks and tractors."
+			},
+			{
+				"term": "Proton",
+				"definition": "A car brand. The company makes small cars."
+			},
+			{
+				"term": "Alfa Romeo",
+				"definition": "A car brand. It is known for sporty cars."
+			}
+		]
+	},
+	{
+		"id": "tech-home-luxury-louis-vuitton",
+		"category": "tech",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of Louis Vuitton, Hugo Boss, Prada, Ralph Lauren and Swarovski",
+		"answers": [
+			"FRA",
+			"DEU",
+			"ITA",
+			"USA",
+			"AUT"
+		],
+		"note": "Louis Vuitton, Prada and Ralph Lauren started in the same city as their head office now. These cities are Paris, Milan and New York City. Hugo Boss has its head office in Metzingen. Swarovski has its head office in Wattens. The sources are the Wikipedia articles of the brands.",
+		"source": "https://en.wikipedia.org/wiki/Louis_Vuitton",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Hugo Boss",
+				"definition": "A fashion company. It makes suits and other clothes."
+			},
+			{
+				"term": "Prada",
+				"definition": "A fashion brand. It is known for bags and shoes."
+			},
+			{
+				"term": "Swarovski",
+				"definition": "A company that makes crystal glass for jewels and decoration."
+			}
+		]
+	},
+	{
+		"id": "tech-home-electronics-sony",
+		"category": "tech",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of Sony, Siemens, Honeywell, Foxconn and Wipro",
+		"answers": [
+			"JPN",
+			"DEU",
+			"USA",
+			"TWN",
+			"IND"
+		],
+		"note": "Siemens started in Berlin and has its head office in Munich. Both places are in Germany. Honeywell started with Mark Honeywell in Wabash, Indiana, in 1906. Its head office is in Charlotte, North Carolina. Both places are in the United States. Sony has its head office in Tokyo. Foxconn started in Taipei and has its head office in New Taipei City. Wipro has its head office in Bengaluru. The sources are the Wikipedia articles of the companys.",
+		"source": "https://en.wikipedia.org/wiki/Sony_Group_Corporation",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Honeywell",
+				"definition": "A company that makes controls for houses and offices, and machines for industry."
+			},
+			{
+				"term": "Foxconn",
+				"definition": "A very large company that builds electronic devices for other brands."
+			},
+			{
+				"term": "Wipro",
+				"definition": "A company that sells computer services to other companies."
+			}
+		]
+	},
+	{
+		"id": "tech-home-computers-ibm",
+		"category": "tech",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of IBM, Acer, Fujitsu, Olivetti and Raspberry Pi",
+		"answers": [
+			"USA",
+			"TWN",
+			"JPN",
+			"ITA",
+			"GBR"
+		],
+		"note": "IBM started in Endicott, New York, and has its head office in Armonk. Acer has its head office in New Taipei. Fujitsu moved its head office in 2024 from Tokyo to Kawasaki. Olivetti has its head office in Ivrea. Raspberry Pi has its head office in Cambridge. The sources are the Wikipedia articles of the companys.",
+		"source": "https://en.wikipedia.org/wiki/IBM",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Acer",
+				"definition": "A company that makes laptops and computer screens."
+			},
+			{
+				"term": "Olivetti",
+				"definition": "A company that made typewriters and computers."
+			},
+			{
+				"term": "Raspberry Pi",
+				"definition": "A small, cheap computer. People use it to learn and to build projects."
+			}
+		]
+	},
+	{
+		"id": "tech-home-shoes-converse",
+		"category": "tech",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Converse, Camper, Havaianas, Ecco and Clarks",
+		"answers": [
+			"USA",
+			"ESP",
+			"BRA",
+			"DNK",
+			"GBR"
+		],
+		"note": "Converse started in Malden and has its head office in Boston. Camper has its head office in Inca. Alpargatas made Havaianas and has its head office in São Paulo. Ecco has its head office in Bredebro. Clarks started in Street and has its head office there. The sources are the Wikipedia articles of the companies.",
+		"source": "https://en.wikipedia.org/wiki/Converse_(shoe_company)",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Camper",
+				"definition": "A shoe brand. It is known for comfortable shoes."
+			},
+			{
+				"term": "Havaianas",
+				"definition": "A brand of rubber flip-flops."
+			},
+			{
+				"term": "Ecco",
+				"definition": "A shoe brand."
+			},
+			{
+				"term": "Clarks",
+				"definition": "A shoe brand. It is known for desert boots and school shoes."
+			}
+		]
+	},
+	{
+		"id": "tech-home-luxury-hermes",
+		"category": "tech",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Hermès, Bulgari, Tiffany & Co. and Mulberry",
+		"answers": [
+			"FRA",
+			"ITA",
+			"USA",
+			"GBR"
+		],
+		"note": "Hermès started in Paris and has its head office there. Bulgari has its head office in Rome. The founder's first Bulgari shop was in Naples, and the Rome shop came in 1884. Both places are in Italy. Tiffany & Co. started in New York City and has its head office there. Mulberry started in Somerset and has its head office there. Somerset is in England, which counts as the United Kingdom. Greece is a near miss, because the founder of Bulgari was Greek. France is a near miss, because LVMH owns Bulgari and Tiffany. The sources are the Wikipedia articles of the companys.",
+		"source": "https://en.wikipedia.org/wiki/Hermès",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Hermès",
+				"definition": "A luxury brand. It is known for silk scarves and leather bags."
+			},
+			{
+				"term": "Bulgari",
+				"definition": "A luxury brand. It makes jewels and watches."
+			},
+			{
+				"term": "Tiffany & Co.",
+				"definition": "A luxury brand. It is known for diamond jewels."
+			},
+			{
+				"term": "Mulberry",
+				"definition": "A fashion brand. It is known for leather bags."
+			}
+		]
+	},
+	{
+		"id": "tech-home-telecom-vodafone",
+		"category": "tech",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Vodafone, Verizon, Telefónica, Telstra, NTT and Airtel",
+		"answers": [
+			"GBR",
+			"USA",
+			"ESP",
+			"AUS",
+			"JPN",
+			"IND"
+		],
+		"note": "Vodafone has its head office in Newbury. Verizon started as Bell Atlantic in Philadelphia and has its head office in New York City. Both places are in the United States. France is a near miss, because the Orange brand started in the United Kingdom. Telefónica has its head office in Madrid. Telstra has its head office in Melbourne. NTT has its head office in Tokyo. Airtel is the brand of Bharti Airtel, which has its head office in New Delhi. The sources are the Wikipedia articles of the companys.",
+		"source": "https://en.wikipedia.org/wiki/Vodafone",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Telefónica",
+				"definition": "A large company that sells phone and internet service."
+			},
+			{
+				"term": "Telstra",
+				"definition": "A company that sells phone and internet service."
+			},
+			{
+				"term": "Airtel",
+				"definition": "A brand of phone and internet service."
+			}
+		]
+	},
+	{
+		"id": "tech-home-cars-citroen",
+		"category": "tech",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of Citroën, Suzuki, Land Rover, Jeep and Lada",
+		"answers": [
+			"FRA",
+			"JPN",
+			"GBR",
+			"USA",
+			"RUS"
+		],
+		"note": "A foreign owner does not change the home of a brand. Suzuki started in Hamamatsu and has its head office there. Lada is a brand of AvtoVAZ. The Soviet government set up AvtoVAZ in 1966 with help from Fiat. AvtoVAZ is based in Tolyatti, Russia. The sources are the Wikipedia articles of the brands.",
+		"source": "https://en.wikipedia.org/wiki/Citro%C3%ABn",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Citroën",
+				"definition": "A car brand. It is known for comfortable cars."
+			},
+			{
+				"term": "Suzuki",
+				"definition": "A company that makes small cars and motorcycles."
+			},
+			{
+				"term": "Jeep",
+				"definition": "A brand of off-road vehicles."
+			},
+			{
+				"term": "Lada",
+				"definition": "A car brand. It makes small cars with low prices."
+			}
+		]
+	},
+	{
+		"id": "tech-first-orbital-launch",
+		"category": "tech",
+		"difficulty": 1,
+		"prompt": "Pick countries that put a satellite in orbit with their own rocket up to 2026",
+		"answers": [
+			"RUS",
+			"USA",
+			"FRA",
+			"JPN",
+			"CHN",
+			"GBR",
+			"IND",
+			"ISR",
+			"UKR",
+			"IRN",
+			"ITA",
+			"PRK",
+			"KOR",
+			"NZL",
+			"DEU"
+		],
+		"note": "A country counts when a rocket that its own industry or company built put a satellite into orbit. The Wikipedia timeline lists these countries. Russia counts for the Soviet Union, which launched Sputnik 1 in 1957. France launched from Algeria and the United Kingdom launched from Australia. Ukraine counts for Sich-1 in 1995. It was a Ukrainian satellite on a Ukrainian-built Tsyklon-3 rocket. South Korea counts for Nuri in 2022. Its Naro-1 in 2013 used a Russian first stage. Italy, New Zealand and Germany are arguable. They count by the inclusive rule. Italy counts for the Vega rocket, which Avio built. New Zealand counts for the Electron rocket of Rocket Lab, which Rocket Lab built and launched in New Zealand. Germany counts for Isar Spectrum, which reached orbit on 5 September 2026. Australia and Spain did not reach orbit by 28 November 2026.",
+		"source": "https://en.wikipedia.org/wiki/Timeline_of_first_orbital_launches_by_country",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "tech-home-computers-asus",
+		"category": "tech",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of Asus, Dell, Toshiba and Xiaomi",
+		"answers": [
+			"TWN",
+			"USA",
+			"JPN",
+			"CHN"
+		],
+		"note": "Asus has its head office in Taipei. Dell started in Austin, Texas, and has its head office in Round Rock, Texas. Toshiba has its head office in Kawasaki. Xiaomi started in Beijing and has its head office there.",
+		"source": "https://en.wikipedia.org/wiki/Asus",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Asus",
+				"definition": "A company that makes computers and phones."
+			},
+			{
+				"term": "Toshiba",
+				"definition": "A company that makes electronics and machines for industry."
+			},
+			{
+				"term": "Xiaomi",
+				"definition": "A company that makes phones, home devices and electric cars."
+			}
+		]
+	},
+	{
+		"id": "tech-home-drugs-pfizer",
+		"category": "tech",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Pfizer, Novartis, Novo Nordisk, Sanofi and Takeda",
+		"answers": [
+			"USA",
+			"CHE",
+			"DNK",
+			"FRA",
+			"JPN"
+		],
+		"note": "Two German immigrants started Pfizer in New York City in 1849. Its home is the United States. Novartis has its head office in Basel. Novo Nordisk has its head office in Bagsværd, Denmark. Sanofi started in 1973 as a subsidiary of Elf Aquitaine and has its head office in Paris. Takeda started in Osaka and has head offices in Tokyo and Osaka. Both places are in Japan.",
+		"source": "https://en.wikipedia.org/wiki/Pfizer",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Novartis",
+				"definition": "A company that makes medicines and vaccines."
+			},
+			{
+				"term": "Novo Nordisk",
+				"definition": "A company that makes medicines for diabetes and weight loss."
+			},
+			{
+				"term": "Sanofi",
+				"definition": "A company that makes medicines and vaccines."
+			},
+			{
+				"term": "Takeda",
+				"definition": "A company that makes medicines. It started in 1781."
+			}
+		]
+	},
+	{
+		"id": "tech-home-tools-makita",
+		"category": "tech",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Makita, Stihl, Black+Decker, Hilti and Husqvarna Group",
+		"answers": [
+			"JPN",
+			"DEU",
+			"USA",
+			"LIE",
+			"SWE"
+		],
+		"note": "Makita started in Nagoya and has its head office in Anjo, Japan. Stihl has its head office in Waiblingen, Germany. Black+Decker started in Baltimore and has its head office in Towson, Maryland. Hilti started in Schaan, Liechtenstein, and has its head office there. Husqvarna Group started in 1689 and has its head office in Stockholm, Sweden. Husqvarna motorcycles are run from Austria, but the motorcycle division left the group in 1987.",
+		"source": "https://en.wikipedia.org/wiki/Makita",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Makita",
+				"definition": "A company that makes power tools."
+			},
+			{
+				"term": "Stihl",
+				"definition": "A company that makes chainsaws and other tools for the garden."
+			},
+			{
+				"term": "Hilti",
+				"definition": "A company that makes tools and fixings for construction work."
+			},
+			{
+				"term": "Husqvarna Group",
+				"definition": "A company that makes chainsaws, lawn mowers and other outdoor tools."
+			}
+		]
+	},
+	{
+		"id": "tech-home-audio-bose",
+		"category": "tech",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Bose, Sennheiser, Bang & Olufsen, Bowers & Wilkins and Pioneer",
+		"answers": [
+			"USA",
+			"DEU",
+			"DNK",
+			"GBR",
+			"JPN"
+		],
+		"note": "Bose started in Massachusetts and has its head office in Framingham. Sennheiser started in 1945 and has its head office in Wedemark, Germany. Bang & Olufsen has its head office in Struer, Denmark. Bowers & Wilkins started in Worthing, England, and has its head office there. Pioneer started in Tokyo and has its head office there. Owners do not count. Sonova owns the Sennheiser consumer division, and Harman owns Bowers & Wilkins.",
+		"source": "https://en.wikipedia.org/wiki/Bose_Corporation",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Bose",
+				"definition": "A company that makes speakers and headphones."
+			},
+			{
+				"term": "Sennheiser",
+				"definition": "A company that makes headphones and microphones."
+			},
+			{
+				"term": "Bang & Olufsen",
+				"definition": "A company that makes expensive speakers and televisions."
+			},
+			{
+				"term": "Bowers & Wilkins",
+				"definition": "A company that makes speakers and headphones."
+			}
+		]
+	},
+	{
+		"id": "tech-home-sport-puma",
+		"category": "tech",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Puma, Under Armour, Mizuno, Lacoste and Kappa",
+		"answers": [
+			"DEU",
+			"USA",
+			"JPN",
+			"FRA",
+			"ITA"
+		],
+		"note": "Rudolf Dassler started Puma in 1948 in Herzogenaurach, Germany, where it has its head office. Under Armour has its head office in Baltimore. Mizuno started in Osaka and has its head office there. Lacoste has its head office in Paris. Kappa has its head office in Turin.",
+		"source": "https://en.wikipedia.org/wiki/Puma_(brand)",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Puma",
+				"definition": "A company that makes sports shoes and clothes."
+			},
+			{
+				"term": "Under Armour",
+				"definition": "A company that makes sports clothes and shoes."
+			},
+			{
+				"term": "Mizuno",
+				"definition": "A company that makes sports equipment, shoes and clothes."
+			},
+			{
+				"term": "Kappa",
+				"definition": "A company that makes sports clothes for football teams and others."
+			}
+		]
+	},
+	{
+		"id": "tech-home-watches-seiko",
+		"category": "tech",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Seiko, Omega, Timex and Daniel Wellington",
+		"answers": [
+			"JPN",
+			"CHE",
+			"USA",
+			"SWE"
+		],
+		"note": "Seiko started in Tokyo in 1881 and has its head office there. Omega started in La Chaux-de-Fonds and has its head office in Biel/Bienne, Switzerland. Timex started in Waterbury, Connecticut, as the Waterbury Clock Company. Its head office is in Connecticut. Daniel Wellington has its head office in Stockholm.",
+		"source": "https://en.wikipedia.org/wiki/Seiko",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Seiko",
+				"definition": "A company that makes watches and clocks."
+			},
+			{
+				"term": "Omega",
+				"definition": "A company that makes expensive watches."
+			},
+			{
+				"term": "Timex",
+				"definition": "A company that makes watches. It started in 1854 as a clock maker."
+			},
+			{
+				"term": "Daniel Wellington",
+				"definition": "A company that makes fashion watches. It started in 2011."
+			}
+		]
+	},
+	{
+		"id": "tech-home-studios-cdprojekt",
+		"category": "tech",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of CD Projekt, Crytek, Paradox Interactive, Capcom and Valve",
+		"answers": [
+			"POL",
+			"DEU",
+			"SWE",
+			"JPN",
+			"USA"
+		],
+		"note": "CD Projekt has its head office in Warsaw. Crytek started in Coburg, Germany, and has its head office in Frankfurt. Paradox Interactive has its head office in Stockholm. Capcom has its head office in Osaka. Valve started in Kirkland, Washington, in 1996. It has its head office in Bellevue, Washington. Both places are in the United States.",
+		"source": "https://en.wikipedia.org/wiki/CD_Projekt_Red",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "CD Projekt",
+				"definition": "A company that makes video games. It also runs a shop for games."
+			},
+			{
+				"term": "Crytek",
+				"definition": "A company that makes video games and game engines."
+			},
+			{
+				"term": "Paradox Interactive",
+				"definition": "A company that makes strategy video games."
+			},
+			{
+				"term": "Capcom",
+				"definition": "A company that makes video games, for example Resident Evil."
+			}
+		]
+	},
+	{
+		"id": "tech-home-payments-paypal",
+		"category": "tech",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of PayPal, Adyen, Alipay, Revolut and Paytm",
+		"answers": [
+			"USA",
+			"NLD",
+			"CHN",
+			"GBR",
+			"IND"
+		],
+		"note": "PayPal has its head office in San Jose, California. Adyen has its head office in Amsterdam. Alipay started in Hangzhou in 2004. It moved its head office to Shanghai in 2015. Both cities are in China. Revolut has its head office in London. Paytm started in Noida in 2010 and has its head office there.",
+		"source": "https://en.wikipedia.org/wiki/PayPal",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Adyen",
+				"definition": "A company that takes card payments for online shops."
+			},
+			{
+				"term": "Alipay",
+				"definition": "An app that people use to pay with a phone."
+			},
+			{
+				"term": "Revolut",
+				"definition": "A company that runs a bank app and money cards."
+			},
+			{
+				"term": "Paytm",
+				"definition": "A company that runs a mobile payment app."
+			}
+		]
+	},
+	{
+		"id": "tech-home-aircraft-boeing",
+		"category": "tech",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Boeing, Embraer, Bombardier, Dassault Aviation and Saab",
+		"answers": [
+			"USA",
+			"BRA",
+			"CAN",
+			"FRA",
+			"SWE"
+		],
+		"note": "Boeing started in Seattle in 1916. Its head office is now in Arlington, Virginia. Embraer has its head office in São José dos Campos. Bombardier started in Valcourt, Quebec, and has its head office in Montreal. Dassault Aviation has its head office in Paris. Saab started in Trollhättan and has its head office in Stockholm.",
+		"source": "https://en.wikipedia.org/wiki/Boeing",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Embraer",
+				"definition": "A company that makes passenger and military aircraft."
+			},
+			{
+				"term": "Bombardier",
+				"definition": "A company that makes business jets."
+			},
+			{
+				"term": "Dassault Aviation",
+				"definition": "A company that makes military and business jets."
+			},
+			{
+				"term": "Saab",
+				"definition": "A company that makes military aircraft and defence equipment."
+			}
+		]
+	},
+	{
+		"id": "tech-airbus-final-assembly",
+		"category": "tech",
+		"difficulty": 3,
+		"prompt": "Pick countries with a final assembly line for Airbus airliners in November 2026",
+		"answers": [
+			"FRA",
+			"DEU",
+			"CHN",
+			"USA",
+			"CAN"
+		],
+		"note": "Airbus lists final assembly lines in Toulouse, Hamburg, Tianjin and Mobile. The A220 also has a line in Mirabel, Quebec. Seville in Spain builds only the A400M and the C295, so Spain does not count.",
+		"source": "https://en.wikipedia.org/wiki/Airbus",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Airbus",
+				"definition": "A company that makes passenger aircraft."
+			},
+			{
+				"term": "final assembly line",
+				"definition": "A line in a factory where workers join all the parts of an aircraft."
+			}
+		]
+	},
+	{
+		"id": "tech-home-elevators-otis",
+		"category": "tech",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of Otis, Kone, Schindler, Stannah and Mitsubishi Electric",
+		"answers": [
+			"USA",
+			"FIN",
+			"CHE",
+			"GBR",
+			"JPN"
+		],
+		"note": "Otis started in Yonkers, New York, in 1853. Its head office is now in Farmington, Connecticut. Kone has its head office in Espoo. Schindler started in Lucerne and has its head office in Ebikon, Switzerland. Stannah started in London in 1867. It moved to Andover, England, in 1974 and has its head office there. Both places are in England, which counts as the United Kingdom. Mitsubishi Electric has its head office in Tokyo.",
+		"source": "https://en.wikipedia.org/wiki/Otis_Worldwide",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Otis",
+				"definition": "A company that makes lifts and escalators."
+			},
+			{
+				"term": "Kone",
+				"definition": "A company that makes lifts and escalators."
+			},
+			{
+				"term": "Schindler",
+				"definition": "A company that makes lifts and escalators."
+			},
+			{
+				"term": "Stannah",
+				"definition": "A company that makes lifts. It is known for seats that carry a person up stairs."
+			}
+		]
+	},
+	{
+		"id": "tech-home-wind-vestas",
+		"category": "tech",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of Vestas, Enercon, Goldwind, Suzlon and GE Vernova",
+		"answers": [
+			"DNK",
+			"DEU",
+			"CHN",
+			"IND",
+			"USA"
+		],
+		"note": "Vestas has its head office in Aarhus. Enercon started in Aurich in 1984 and has its head office there. Goldwind has its head office in Beijing. Suzlon has its head office in Pune. GE Vernova started in 2024 in the breakup of General Electric. Its head office is in Cambridge, Massachusetts.",
+		"source": "https://en.wikipedia.org/wiki/Vestas",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Vestas",
+				"definition": "A company that makes wind turbines."
+			},
+			{
+				"term": "Enercon",
+				"definition": "A company that makes wind turbines."
+			},
+			{
+				"term": "Goldwind",
+				"definition": "A company that makes wind turbines."
+			},
+			{
+				"term": "Suzlon",
+				"definition": "A company that makes wind turbines."
+			}
+		]
 	}
 ]

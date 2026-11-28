@@ -35,7 +35,8 @@
   "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/Honda",
   "asOf": false,
-  "risk": "The note names the articles of BMW, Tesla, Hyundai, Jaguar."
+  "risk": "The note names the articles of BMW, Tesla, Hyundai, Jaguar.",
+  "batch": 3
  },
  {
   "difficulty": 1,
@@ -54,7 +55,8 @@
   "answersExpected": 6,
   "source": "https://en.wikipedia.org/wiki/Mercedes-Benz",
   "asOf": false,
-  "risk": "The note names the articles of Chevrolet, Kia, Škoda, Lamborghini, Nissan."
+  "risk": "The note names the articles of Chevrolet, Kia, Škoda, Lamborghini, Nissan.",
+  "batch": 3
  },
  {
   "difficulty": 1,
@@ -91,7 +93,8 @@
   "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/Porsche",
   "asOf": false,
-  "risk": "Alfa Romeo and Dodge belong to Stellantis. Their own brand offices are in Italy and the United States. The note names the articles of Mazda, Aston Martin, Alfa Romeo, Dodge."
+  "risk": "Alfa Romeo and Dodge belong to Stellantis. Their own brand offices are in Italy and the United States. The note names the articles of Mazda, Aston Martin, Alfa Romeo, Dodge.",
+  "batch": 3
  },
  {
   "difficulty": 1,
@@ -204,7 +207,8 @@
   "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/Chanel",
   "asOf": false,
-  "risk": "The note names the articles of Armani, Calvin Klein, Mango, Primark."
+  "risk": "The note names the articles of Armani, Calvin Klein, Mango, Primark.",
+  "batch": 3
  },
  {
   "difficulty": 1,
@@ -222,7 +226,8 @@
   "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/Louis_Vuitton",
   "asOf": false,
-  "risk": "The note names the articles of Hugo Boss, Prada, Ralph Lauren, Swarovski."
+  "risk": "The note names the articles of Hugo Boss, Prada, Ralph Lauren, Swarovski.",
+  "batch": 3
  },
  {
   "difficulty": 1,
@@ -299,7 +304,8 @@
   "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/NASA",
   "asOf": false,
-  "risk": "The note names the articles of Roscosmos, ISRO, JAXA, CNSA."
+  "risk": "The note names the articles of Roscosmos, ISRO, JAXA, CNSA.",
+  "skip": "the agency names give the countries away (Indian, Japan, China)"
  },
  {
   "difficulty": 1,
@@ -317,7 +323,8 @@
   "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/Harley-Davidson",
   "asOf": false,
-  "risk": "The note names the articles of Ducati, Kawasaki, Triumph, KTM."
+  "risk": "The note names the articles of Ducati, Kawasaki, Triumph, KTM.",
+  "batch": 3
  },
  {
   "difficulty": 1,
@@ -335,7 +342,8 @@
   "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/Amazon_(company)",
   "asOf": false,
-  "risk": "The note names the articles of Tencent, Infosys, Ericsson, Rakuten."
+  "risk": "The note names the articles of Tencent, Infosys, Ericsson, Rakuten.",
+  "batch": 3
  },
  {
   "difficulty": 1,
@@ -353,7 +361,8 @@
   "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/Sony_Group_Corporation",
   "asOf": false,
-  "risk": "The note names the articles of Siemens, General Electric, ABB, Schneider Electric."
+  "risk": "The note names the articles of Siemens, General Electric, ABB, Schneider Electric.",
+  "batch": 3
  },
  {
   "difficulty": 1,
@@ -372,7 +381,8 @@
   "answersExpected": 6,
   "source": "https://en.wikipedia.org/wiki/Michelin",
   "asOf": false,
-  "risk": "The note names the articles of Pirelli, Bridgestone, Goodyear, Continental, Hankook."
+  "risk": "The note names the articles of Pirelli, Bridgestone, Goodyear, Continental, Hankook.",
+  "batch": 3
  },
  {
   "difficulty": 1,
@@ -389,7 +399,9 @@
   "answersExpected": 4,
   "source": "https://en.wikipedia.org/wiki/Rolex",
   "asOf": false,
-  "risk": "The note names the articles of Casio, Fossil, Daniel Wellington."
+  "risk": "The note names the articles of Casio, Fossil, Daniel Wellington.",
+  "batch": 3,
+  "skip": "batch 3: the Swatch version has the same countries as the Seiko question"
  },
  {
   "difficulty": 1,
@@ -406,7 +418,8 @@
   "answersExpected": 4,
   "source": "https://en.wikipedia.org/wiki/Canon_Inc.",
   "asOf": false,
-  "risk": "The note names the articles of Leica, Kodak, Hasselblad."
+  "risk": "The note names the articles of Leica, Kodak, Hasselblad.",
+  "batch": 3
  },
  {
   "difficulty": 1,
@@ -424,7 +437,8 @@
   "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/IBM",
   "asOf": false,
-  "risk": "Lenovo has offices in Beijing, Hong Kong and the United States. Wikipedia names China. The note names the articles of Lenovo, Fujitsu, Olivetti, Raspberry Pi."
+  "risk": "Lenovo has offices in Beijing, Hong Kong and the United States. Wikipedia names China. The note names the articles of Lenovo, Fujitsu, Olivetti, Raspberry Pi.",
+  "batch": 3
  },
  {
   "difficulty": 1,
@@ -460,7 +474,8 @@
   "answersExpected": 6,
   "source": "https://en.wikipedia.org/wiki/KLM",
   "asOf": false,
-  "risk": "The note names the articles of Turkish Airlines, Ryanair, Iberia, Finnair, Air New Zealand."
+  "risk": "The note names the articles of Turkish Airlines, Ryanair, Iberia, Finnair, Air New Zealand.",
+  "skip": "names give countries away, and KLM and Ryanair are in tech-home-airlines-etihad"
  },
  {
   "difficulty": 1,
@@ -479,7 +494,8 @@
   "answersExpected": 6,
   "source": "https://en.wikipedia.org/wiki/Vodafone",
   "asOf": false,
-  "risk": "The note names the articles of Orange, Telefónica, Deutsche Telekom, Telstra, NTT."
+  "risk": "The note names the articles of Orange, Telefónica, Deutsche Telekom, Telstra, NTT.",
+  "batch": 3
  },
  {
   "difficulty": 1,
@@ -497,7 +513,8 @@
   "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/L'Oréal",
   "asOf": false,
-  "risk": "The note names the articles of Shiseido, Estée Lauder, Beiersdorf, Natura."
+  "risk": "The note names the articles of Shiseido, Estée Lauder, Beiersdorf, Natura.",
+  "batch": 3
  },
  {
   "difficulty": 1,
@@ -515,7 +532,8 @@
   "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/Converse_(shoe_company)",
   "asOf": false,
-  "risk": "The note names the articles of Dr. Martens, Camper, Havaianas, Ecco."
+  "risk": "The note names the articles of Dr. Martens, Camper, Havaianas, Ecco.",
+  "batch": 3
  },
  {
   "difficulty": 1,
@@ -551,7 +569,8 @@
   "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/Peugeot",
   "asOf": false,
-  "risk": "Peugeot, Opel and Fiat belong to Stellantis. The brands keep their own offices in France, Germany and Italy. The note names the articles of Subaru, Bentley, Opel, Fiat."
+  "risk": "Peugeot, Opel and Fiat belong to Stellantis. The brands keep their own offices in France, Germany and Italy. The note names the articles of Subaru, Bentley, Opel, Fiat.",
+  "batch": 3
  },
  {
   "difficulty": 1,
@@ -585,7 +604,8 @@
   "answersExpected": 4,
   "source": "https://en.wikipedia.org/wiki/Hermès",
   "asOf": false,
-  "risk": "The note names the articles of Bulgari, Tiffany & Co., Mulberry."
+  "risk": "The note names the articles of Bulgari, Tiffany & Co., Mulberry.",
+  "batch": 3
  },
  {
   "difficulty": 1,
@@ -597,7 +617,136 @@
   "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/Moon_landing",
   "asOf": true,
-  "risk": "Answers: China, India, Japan, Russia, United States. Russia counts for the Soviet Luna landings. A crash does not count (Israel 2019, Russia 2023). Japan SLIM landed on its side and counts. Check the date again before use."
+  "risk": "Answers: China, India, Japan, Russia, United States. Russia counts for the Soviet Luna landings. A crash does not count (Israel 2019, Russia 2023). Japan SLIM landed on its side and counts. Check the date again before use.",
+  "batch": 3
+ },
+ {
+  "difficulty": 1,
+  "family": "5",
+  "topic": "Home of supermarket chains: Walmart, Tesco and others",
+  "test": "The country where the company started and has its headquarters",
+  "prompt": "Pick the home countries of Walmart, Tesco, Carrefour, Aldi and Mercadona",
+  "items": [
+   "Walmart",
+   "Tesco",
+   "Carrefour",
+   "Aldi",
+   "Mercadona"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Walmart",
+  "asOf": true,
+  "risk": "Aldi is two companies (Aldi Nord and Aldi Süd), both in Germany.",
+  "batch": 3
+ },
+ {
+  "difficulty": 1,
+  "family": "5",
+  "topic": "Home of car brands: Citroën, Suzuki and others",
+  "test": "The country where the company started and has its headquarters",
+  "prompt": "Pick the home countries of Citroën, Suzuki, Land Rover, Jeep and Lancia",
+  "items": [
+   "Citroën",
+   "Suzuki",
+   "Land Rover",
+   "Jeep",
+   "Lancia"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Citro%C3%ABn",
+  "asOf": true,
+  "risk": "Owners abroad (Stellantis, Tata) do not change the home.",
+  "batch": 3
+ },
+ {
+  "difficulty": 1,
+  "family": "5",
+  "topic": "Home of banks: Santander, UBS and others",
+  "test": "The country where the company started and has its headquarters",
+  "prompt": "Pick the home countries of Santander, UBS, ING, JPMorgan Chase and Barclays",
+  "items": [
+   "Santander",
+   "UBS",
+   "ING",
+   "JPMorgan Chase",
+   "Barclays"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Banco_Santander",
+  "asOf": true,
+  "risk": "Check that each bank started where its head office is now.",
+  "batch": 3
+ },
+ {
+  "difficulty": 1,
+  "family": "3",
+  "topic": "Countries that put a satellite into orbit with their own rocket",
+  "test": "The country made its first orbital launch with a rocket of its own",
+  "prompt": "Pick countries that put a satellite into orbit with their own rocket up to 2026",
+  "items": [
+   "first orbital launches"
+  ],
+  "answersExpected": 11,
+  "source": "https://en.wikipedia.org/wiki/Timeline_of_first_orbital_launches_by_country",
+  "asOf": true,
+  "risk": "Russia counts for the Soviet Union. Ukraine, New Zealand (Rocket Lab) and South Korea (Naro with a Russian stage) are edge cases.",
+  "batch": 3
+ },
+ {
+  "difficulty": 1,
+  "family": "5",
+  "topic": "Home of internet companies: Google, Spotify and others",
+  "test": "The country where the company started and has its headquarters",
+  "prompt": "Pick the home countries of Google, Spotify, TSMC, Baidu and Naver",
+  "items": [
+   "Google",
+   "Spotify",
+   "TSMC",
+   "Baidu",
+   "Naver"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Google",
+  "asOf": true,
+  "risk": "TSMC is a chip maker, so the topic is technology companies. Taiwan counts like Kosovo: the note gives only the fact.",
+  "batch": 3
+ },
+ {
+  "difficulty": 1,
+  "family": "5",
+  "topic": "Home of department stores: Macy's, Harrods and others",
+  "test": "The country where the company started and has its headquarters",
+  "prompt": "Pick the home countries of Macy's, Harrods, Galeries Lafayette, KaDeWe and Myer",
+  "items": [
+   "Macy's",
+   "Harrods",
+   "Galeries Lafayette",
+   "KaDeWe",
+   "Myer"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Macy%27s",
+  "asOf": true,
+  "risk": "A foreign owner (Harrods is owned from Qatar) does not change the home.",
+  "batch": 3
+ },
+ {
+  "difficulty": 1,
+  "family": "5",
+  "topic": "Home of clothing chains: Gap, Benetton and others",
+  "test": "The country where the company started and has its headquarters",
+  "prompt": "Pick the home countries of Gap, Benetton, Marks & Spencer and Desigual",
+  "items": [
+   "Gap",
+   "Benetton",
+   "Marks & Spencer",
+   "Desigual"
+  ],
+  "answersExpected": 4,
+  "source": "https://en.wikipedia.org/wiki/Gap_Inc.",
+  "asOf": true,
+  "risk": "Check that each started where its head office is now.",
+  "batch": 3
  },
  {
   "difficulty": 2,
@@ -726,7 +875,8 @@
   "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/Makita",
   "asOf": false,
-  "risk": "The note names the articles of Stihl, Black+Decker, Hilti, Husqvarna."
+  "risk": "The note names the articles of Stihl, Black+Decker, Hilti, Husqvarna.",
+  "batch": 3
  },
  {
   "difficulty": 2,
@@ -781,7 +931,8 @@
   "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/Bose_Corporation",
   "asOf": false,
-  "risk": "The note names the articles of Sennheiser, Bang & Olufsen, Bowers & Wilkins, Pioneer."
+  "risk": "The note names the articles of Sennheiser, Bang & Olufsen, Bowers & Wilkins, Pioneer.",
+  "batch": 3
  },
  {
   "difficulty": 2,
@@ -817,7 +968,8 @@
   "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/Puma_(brand)",
   "asOf": false,
-  "risk": "The note names the articles of Under Armour, Mizuno, Lacoste, Kappa."
+  "risk": "The note names the articles of Under Armour, Mizuno, Lacoste, Kappa.",
+  "batch": 3
  },
  {
   "difficulty": 2,
@@ -852,7 +1004,8 @@
   "answersExpected": 4,
   "source": "https://en.wikipedia.org/wiki/Seiko",
   "asOf": false,
-  "risk": "The note names the articles of Omega, Timex, Junghans."
+  "risk": "The note names the articles of Omega, Timex, Junghans.",
+  "batch": 3
  },
  {
   "difficulty": 2,
@@ -870,7 +1023,8 @@
   "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/CD_Projekt",
   "asOf": false,
-  "risk": "The note names the articles of Crytek, Paradox Interactive, Capcom, Rockstar Games."
+  "risk": "The note names the articles of Crytek, Paradox Interactive, Capcom, Rockstar Games.",
+  "batch": 3
  },
  {
   "difficulty": 2,
@@ -923,7 +1077,8 @@
   "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/PayPal",
   "asOf": false,
-  "risk": "The note names the articles of Adyen, Klarna, Revolut, Paytm."
+  "risk": "The note names the articles of Adyen, Klarna, Revolut, Paytm.",
+  "batch": 3
  },
  {
   "difficulty": 2,
@@ -1085,7 +1240,8 @@
   "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/Boeing",
   "asOf": false,
-  "risk": "The note names the articles of Embraer, Bombardier, Dassault Aviation, Saab."
+  "risk": "The note names the articles of Embraer, Bombardier, Dassault Aviation, Saab.",
+  "batch": 3
  },
  {
   "difficulty": 2,
@@ -1320,7 +1476,9 @@
   "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/Satellite_navigation",
   "asOf": true,
-  "risk": "Answers: China, India, Japan, Russia, United States. Galileo belongs to the European Union, not to one country, so it adds none. Japan QZSS is a regional system. Check the date again before use."
+  "risk": "Answers: China, India, Japan, Russia, United States. Galileo belongs to the European Union, not to one country, so it adds none. Japan QZSS is a regional system. Check the date again before use.",
+  "batch": 3,
+  "skip": "batch 3: the same 5 answers as the Moon landers question"
  },
  {
   "difficulty": 2,
@@ -1335,6 +1493,43 @@
   "source": "https://en.wikipedia.org/wiki/International_Space_Station",
   "asOf": true,
   "risk": "15 answers: Belgium, Canada, Denmark, France, Germany, Italy, Japan, Netherlands, Norway, Russia, Spain, Sweden, Switzerland, United Kingdom, United States. ESA members that do not take part do not count. Brazil has a NASA contract only and does not count."
+ },
+ {
+  "difficulty": 2,
+  "family": "5",
+  "topic": "Home of computer and electronics brands: Asus, Dell and others",
+  "test": "The country where the company started and has its headquarters",
+  "prompt": "Pick the home countries of Asus, Dell, Toshiba and Xiaomi",
+  "items": [
+   "Asus",
+   "Dell",
+   "Toshiba",
+   "Xiaomi"
+  ],
+  "answersExpected": 4,
+  "source": "https://en.wikipedia.org/wiki/Asus",
+  "asOf": true,
+  "risk": "Taiwan counts like Kosovo. The note gives only the fact.",
+  "batch": 3
+ },
+ {
+  "difficulty": 2,
+  "family": "5",
+  "topic": "Home of drug makers: Pfizer, Novartis and others",
+  "test": "The country where the company started and has its headquarters",
+  "prompt": "Pick the home countries of Pfizer, Novartis, Novo Nordisk, Sanofi and Takeda",
+  "items": [
+   "Pfizer",
+   "Novartis",
+   "Novo Nordisk",
+   "Sanofi",
+   "Takeda"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Pfizer",
+  "asOf": true,
+  "risk": "Pfizer was started in New York by two German immigrants: the home is the United States.",
+  "batch": 3
  },
  {
   "difficulty": 3,
@@ -1538,7 +1733,8 @@
   "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/Otis_Worldwide",
   "asOf": false,
-  "risk": "The note names the articles of Kone, Schindler, TK Elevator, Mitsubishi Electric."
+  "risk": "The note names the articles of Kone, Schindler, TK Elevator, Mitsubishi Electric.",
+  "batch": 3
  },
  {
   "difficulty": 3,
@@ -1884,7 +2080,8 @@
   "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/Vestas",
   "asOf": false,
-  "risk": "The note names the articles of Enercon, Goldwind, Suzlon, Iberdrola."
+  "risk": "The note names the articles of Enercon, Goldwind, Suzlon, Iberdrola.",
+  "batch": 3
  },
  {
   "difficulty": 3,
@@ -2218,6 +2415,7 @@
   "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/Airbus",
   "asOf": true,
-  "risk": "Answers: Canada (Mirabel), China (Tianjin), France (Toulouse), Germany (Hamburg), United States (Mobile). Spain (Seville) assembles the A400M and C295 only, so it does not count. The United Kingdom makes wings only. Check the date again before use: Airbus may add a line."
+  "risk": "Answers: Canada (Mirabel), China (Tianjin), France (Toulouse), Germany (Hamburg), United States (Mobile). Spain (Seville) assembles the A400M and C295 only, so it does not count. The United Kingdom makes wings only. Check the date again before use: Airbus may add a line.",
+  "batch": 3
  }
 ]

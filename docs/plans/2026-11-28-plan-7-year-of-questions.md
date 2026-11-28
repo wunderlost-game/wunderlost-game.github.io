@@ -110,3 +110,15 @@ Start after the STE session pushes.
 - IUCN and Kew block scripts. Mammal ranges come from the Mammal Diversity Database, and plant ranges from the Kew data through GBIF. Snowy owl, scarlet macaw and toco toucan wait for a bird source.
 - The owner rejected nature-landlocked-africa because the map shows the answer (decision 6). The draft is removed.
 - After batch 2, 34 approved difficulty 1 questions have no day, which is approximately 17 days. Difficulty 1 is still the limit, so batch 3 needs more difficulty 1 topics.
+
+### Notes: animals, sports and tech
+
+Batch 3 for these 3 categories (2026-11-28):
+- 83 drafts. 12 were dropped after the reviews, the blind check and the fact check. 70 questions are approved: 32 at difficulty 1, 30 at difficulty 2 and 8 at difficulty 3. Animals has 4, 8 and 2, Sports 7, 10 and 3, and Tech 21, 12 and 3.
+- 1 draft waits for the owner: sports-ballon-d-or-winner-countries. It is the first award in Sports, not a competition, so it is a new variant of family 6.
+- Birds have a source now. Headless Chromium reads the BirdLife Data Zone table, and BirdLife is the Red List authority for birds. The bald eagle and the American flamingo are the first two bird questions from it.
+- The blind check found the same answers for all drafts except one. The inclusive rule added Brazil and France to the American flamingo.
+- 4 drafts repeat questions of other categories, so they were dropped. These are the Arctic fox, the Mekong giant catfish, the Alpine marmot and the Amazon river dolphin. They repeat the Arctic Circle, the Mekong, the Alps and the Amazon rainforest. Batch 1 dropped the Arctic fox and the Alpine ibex for the same reason.
+- Tech rule: a move inside one country, or two head offices in one country, does not change the home. Items that failed: Rolex, ABB, Lenovo, Dr. Martens, Chanel, Spotify, Klarna, Orange, General Electric, Iberdrola, TK Elevator, Hyundai Elevator, Rockstar and Dacia.
+- Sports rule: a former country counts for no country if the organizer gives it to none. So Kodeš (Czechoslovakia) at Wimbledon and the Soviet, Yugoslav, East German and Czechoslovak Olympic football golds add no answer. Each note says so.
+- Difficulty 1 topics are short in all 3 categories. New topic agents found 5 for animals, 6 for sports and 5 for tech. Batch 4 takes these, and more difficulty 2 and 3 topics.

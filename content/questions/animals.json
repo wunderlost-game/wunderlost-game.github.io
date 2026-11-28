@@ -783,5 +783,384 @@
 				"definition": "Water plants with huge round leaves that float. A leaf can be more than 2 metres wide."
 			}
 		]
+	},
+	{
+		"id": "animals-bald-eagle-range",
+		"category": "animals",
+		"difficulty": 1,
+		"prompt": "Pick countries where wild bald eagles live",
+		"answers": [
+			"CAN",
+			"USA",
+			"MEX",
+			"FRA"
+		],
+		"note": "The country list comes from BirdLife International, the Red List authority for birds. Saint Pierre and Miquelon counts as France. Lone birds that stray to other countries do not count, for example to Russia or Ireland.",
+		"source": "https://www.iucnredlist.org/search?query=Haliaeetus%20leucocephalus&searchType=species",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "bald eagles",
+				"definition": "Large eagles with a white head and a white tail. They eat mostly fish."
+			}
+		]
+	},
+	{
+		"id": "animals-american-flamingo-range",
+		"category": "animals",
+		"difficulty": 2,
+		"prompt": "Pick countries where wild American flamingos live",
+		"answers": [
+			"BHS",
+			"COL",
+			"CUB",
+			"DOM",
+			"ECU",
+			"GUY",
+			"HTI",
+			"JAM",
+			"MEX",
+			"SUR",
+			"TTO",
+			"USA",
+			"VEN",
+			"NLD",
+			"GBR",
+			"BRA",
+			"FRA"
+		],
+		"note": "The country list comes from BirdLife International, the Red List authority for birds. Aruba, Bonaire and Curaçao count as the Netherlands. The Turks and Caicos Islands and the British Virgin Islands count as the United Kingdom. Ecuador counts for the Galápagos Islands. The United States counts for Florida, where BirdLife lists the bird as a native resident. Brazil and France are arguable. BirdLife lists the bird as a vagrant there. A 2018 Brazilian review (Somenzari and others) records groups of up to 600 birds at Cape Orange. In 2018, the French Guiana records committee listed the bird in category A, as a wild species. They count by the inclusive rule. The bird is extinct in Antigua and Barbuda, so it does not count.",
+		"source": "https://www.iucnredlist.org/search?query=Phoenicopterus%20ruber&searchType=species",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "American flamingos",
+				"definition": "Tall pink birds with long legs and a bent bill. They feed in shallow salt water."
+			}
+		]
+	},
+	{
+		"id": "animals-coyote-range",
+		"category": "animals",
+		"difficulty": 1,
+		"prompt": "Pick countries where wild coyotes are native",
+		"answers": [
+			"BLZ",
+			"CAN",
+			"CRI",
+			"SLV",
+			"GTM",
+			"HND",
+			"MEX",
+			"NIC",
+			"PAN",
+			"USA"
+		],
+		"note": "The Mammal Diversity Database lists these 10 countries. The coyote moved south in Central America in recent decades. Wikipedia says it reached Costa Rica and Panama between the late 1970s and early 1980s. Belize is arguable. The database lists it, but Wikipedia does not confirm it. It counts by the inclusive rule.",
+		"source": "https://www.iucnredlist.org/search?query=Canis%20latrans&searchType=species",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "coyotes",
+				"definition": "Wild dogs that look like small wolves. They howl, often at dusk and at night."
+			}
+		]
+	},
+	{
+		"id": "animals-wolverine-range",
+		"category": "animals",
+		"difficulty": 1,
+		"prompt": "Pick countries where wild wolverines live",
+		"answers": [
+			"CAN",
+			"CHN",
+			"EST",
+			"FIN",
+			"MNG",
+			"NOR",
+			"RUS",
+			"SWE",
+			"USA"
+		],
+		"note": "The Mammal Diversity Database and the COSEWIC report list these countries. Estonia is arguable. The Mammal Diversity Database lists it, but no proven record exists there after 2000. It counts by the inclusive rule. Latvia and Ukraine do not count. Wolverines died out there.",
+		"source": "https://www.iucnredlist.org/search?query=Gulo%20gulo&searchType=species",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "wolverines",
+				"definition": "Wolverines are strong, dark brown animals of the weasel family. They live in cold forests."
+			}
+		]
+	},
+	{
+		"id": "animals-spectacled-bear-range",
+		"category": "animals",
+		"difficulty": 2,
+		"prompt": "Pick countries where wild spectacled bears live",
+		"answers": [
+			"ARG",
+			"BOL",
+			"COL",
+			"ECU",
+			"PAN",
+			"PER",
+			"VEN"
+		],
+		"note": "Wikipedia lists Venezuela, Colombia, Ecuador, Peru, western Bolivia and northwestern Argentina. It also says some bears cross into eastern Panama. Argentina and Panama are arguable. Wikipedia names them, but the Mammal Diversity Database does not confirm them. They count by the inclusive rule. It is the only bear species in South America.",
+		"source": "https://www.iucnredlist.org/search?query=Tremarctos%20ornatus&searchType=species",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "spectacled bears",
+				"definition": "These bears have pale rings of fur around the eyes. They climb trees and eat mostly plants."
+			}
+		]
+	},
+	{
+		"id": "animals-brown-throated-sloth-range",
+		"category": "animals",
+		"difficulty": 2,
+		"prompt": "Pick countries where wild brown-throated sloths live",
+		"answers": [
+			"BOL",
+			"BRA",
+			"COL",
+			"CRI",
+			"ECU",
+			"HND",
+			"NIC",
+			"PAN",
+			"PRY",
+			"PER",
+			"VEN"
+		],
+		"note": "The Mammal Diversity Database lists these countries and Argentina. Wikipedia says the sloth is extinct in Argentina, so Argentina does not count. Paraguay is arguable and counts by the inclusive rule. Two-toed sloths are a different group.",
+		"source": "https://www.iucnredlist.org/search?query=Bradypus%20variegatus&searchType=species",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "brown-throated sloths",
+				"definition": "These sloths have three long claws on each front foot. They move slowly and hang in trees."
+			}
+		]
+	},
+	{
+		"id": "animals-bairds-tapir-range",
+		"category": "animals",
+		"difficulty": 2,
+		"prompt": "Pick countries where wild Baird's tapirs live",
+		"answers": [
+			"BLZ",
+			"COL",
+			"CRI",
+			"ECU",
+			"GTM",
+			"HND",
+			"MEX",
+			"NIC",
+			"PAN"
+		],
+		"note": "The Mammal Diversity Database (MDD) lists these nine countries and marks Ecuador as doubtful. Ecuador is arguable. Experts know of no record there for decades. It counts by the inclusive rule. The Animal Diversity Web says the old range reached the Gulf of Guayaquil. El Salvador does not count, because the same page says the species is extinct there.",
+		"source": "https://www.iucnredlist.org/search?query=Tapirus%20bairdii&searchType=species",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Baird's tapirs",
+				"definition": "A large forest animal with a short, flexible nose. It looks like a big pig with a small trunk."
+			}
+		]
+	},
+	{
+		"id": "animals-pygmy-hippo-range",
+		"category": "animals",
+		"difficulty": 3,
+		"prompt": "Pick countries where wild pygmy hippopotamuses live",
+		"answers": [
+			"CIV",
+			"GIN",
+			"LBR",
+			"SLE"
+		],
+		"note": "The Mammal Diversity Database (MDD) lists Ivory Coast, Guinea, Liberia and Sierra Leone. Wikipedia says the species is extinct in Nigeria and possibly in Guinea-Bissau, so these two do not count. The common hippopotamus is a different species.",
+		"source": "https://www.iucnredlist.org/search?query=Choeropsis%20liberiensis&searchType=species",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "pygmy hippopotamuses",
+				"definition": "A small, shy animal that lives in forests and swamps. It is much smaller than the common hippopotamus."
+			}
+		]
+	},
+	{
+		"id": "animals-hamadryas-baboon-range",
+		"category": "animals",
+		"difficulty": 2,
+		"prompt": "Pick countries where wild hamadryas baboons live",
+		"answers": [
+			"DJI",
+			"ERI",
+			"ETH",
+			"KEN",
+			"SAU",
+			"SOM",
+			"SDN",
+			"YEM"
+		],
+		"note": "The Mammal Diversity Database (MDD) lists these eight countries. Wikipedia and the Animal Diversity Web name only Djibouti, Eritrea, Ethiopia, Somalia, Saudi Arabia and Yemen. Sudan and Kenya count because the MDD lists them. The Kenya record comes from a 2025 paper. Egypt does not count, because the species is locally extinct there.",
+		"source": "https://www.iucnredlist.org/search?query=Papio%20hamadryas&searchType=species",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "hamadryas baboons",
+				"definition": "A medium monkey. The male has a large grey mane and groups sleep on cliffs."
+			}
+		]
+	},
+	{
+		"id": "animals-american-crocodile-range",
+		"category": "animals",
+		"difficulty": 2,
+		"prompt": "Pick countries where wild American crocodiles live",
+		"answers": [
+			"BLZ",
+			"COL",
+			"CRI",
+			"CUB",
+			"DOM",
+			"ECU",
+			"FRA",
+			"GBR",
+			"GTM",
+			"HND",
+			"HTI",
+			"JAM",
+			"MEX",
+			"NIC",
+			"PAN",
+			"PER",
+			"SLV",
+			"TTO",
+			"USA",
+			"VEN"
+		],
+		"note": "The Reptile Database lists these countries and islands. The Cayman Islands count as the United Kingdom. Martinique counts as France. Margarita Island counts as Venezuela. Trinidad and Tobago is arguable. The Reptile Database lists Trinidad, but other sources say people brought the animals there. It counts by the inclusive rule. The database says reports from Paraguay are probably wrong, so Paraguay does not count.",
+		"source": "https://www.iucnredlist.org/search?query=Crocodylus%20acutus&searchType=species",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "American crocodiles",
+				"definition": "A large reptile with a long, narrow snout. It lives in rivers, lakes and salt water."
+			}
+		]
+	},
+	{
+		"id": "animals-cork-oak-native",
+		"category": "animals",
+		"difficulty": 2,
+		"prompt": "Pick countries where cork oaks are native",
+		"answers": [
+			"DZA",
+			"FRA",
+			"ITA",
+			"MAR",
+			"PRT",
+			"ESP",
+			"TUN"
+		],
+		"note": "The data comes from Plants of the World Online (Kew) through GBIF. It lists Algeria, France (with Corsica), Italy (with Sardinia and Sicily), Morocco, Portugal, Spain and Tunisia as native. The Balearic Islands and the Canary Islands are introduced rows, but Spain is native on the mainland. Croatia is a near miss, because people introduced the tree there.",
+		"source": "https://powo.science.kew.org/results?q=Quercus%20suber",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "cork oaks",
+				"definition": "A tree with very thick, soft bark. People take the bark to make stoppers for bottles."
+			}
+		]
+	},
+	{
+		"id": "animals-teak-native",
+		"category": "animals",
+		"difficulty": 2,
+		"prompt": "Pick countries where teak trees are native",
+		"answers": [
+			"BGD",
+			"KHM",
+			"IND",
+			"LAO",
+			"MMR",
+			"THA",
+			"VNM"
+		],
+		"note": "The answers follow the Kew data (WCVP) through GBIF. It lists Bangladesh, Cambodia, India (with Assam), Laos, Myanmar, Thailand and Vietnam as native. Sri Lanka, Indonesia and Malaysia are wrong answers. Kew lists teak there as introduced. Plantations in the Philippines and many other countries are introduced too.",
+		"source": "https://powo.science.kew.org/results?q=Tectona%20grandis",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "teak trees",
+				"definition": "A tall tree with hard, golden-brown wood. People use the wood for boats and furniture."
+			}
+		]
+	},
+	{
+		"id": "animals-hermanns-tortoise-range",
+		"category": "animals",
+		"difficulty": 3,
+		"prompt": "Pick countries where wild Hermann's tortoises live",
+		"answers": [
+			"ALB",
+			"BIH",
+			"BGR",
+			"HRV",
+			"FRA",
+			"GRC",
+			"ITA",
+			"XKX",
+			"MKD",
+			"MNE",
+			"ROU",
+			"SRB",
+			"ESP",
+			"TUR"
+		],
+		"note": "The Reptile Database lists these countries, except Kosovo. The tortoise lives in European Turkey (Thrace), not in eastern Turkey. Kosovo comes from Wikipedia and from the IUCN tortoise group account. People also introduced the tortoises to the Balearic Islands, but Spain has a native population on the mainland. Slovenia is a near miss, because no source confirms it. Cyprus is a near miss, because people introduced the tortoises there.",
+		"source": "https://www.iucnredlist.org/search?query=Testudo%20hermanni&searchType=species",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Hermann's tortoises",
+				"definition": "A small land tortoise with a yellow and black shell. It lives in dry, open woods and scrub."
+			}
+		]
+	},
+	{
+		"id": "animals-sea-otter-range",
+		"category": "animals",
+		"difficulty": 1,
+		"prompt": "Pick countries where wild sea otters live",
+		"answers": [
+			"CAN",
+			"JPN",
+			"MEX",
+			"RUS",
+			"USA"
+		],
+		"note": "The source is the Mammal Diversity Database, checked on Wikipedia. Japan counts for approximately 50 otters off Hokkaido. Mexico is arguable. The database lists it. The otters in Baja California are a small group that came from California after approximately 2005. It counts by the inclusive rule.",
+		"source": "https://www.iucnredlist.org/search?query=Enhydra%20lutris&searchType=species",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": []
 	}
 ]

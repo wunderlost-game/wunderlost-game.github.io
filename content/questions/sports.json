@@ -785,5 +785,594 @@
 				"definition": "A team sport on ice. Players hit a small disc with a stick."
 			}
 		]
+	},
+	{
+		"id": "sports-european-cup-winner-club-countries",
+		"category": "sports",
+		"difficulty": 1,
+		"prompt": "Pick countries of clubs that won the European Cup or UEFA Champions League up to 2026",
+		"answers": [
+			"ESP",
+			"ITA",
+			"GBR",
+			"DEU",
+			"NLD",
+			"PRT",
+			"FRA",
+			"ROU",
+			"SRB"
+		],
+		"note": "A club counts for its country today. Red Star Belgrade won in 1991 and counts as Serbia. Steaua București won in 1986 and counts as Romania. Celtic and the English clubs count as the United Kingdom. West German and German clubs count as Germany. Paris Saint-Germain won the 2026 final on penalties against Arsenal.",
+		"source": "https://en.wikipedia.org/wiki/List_of_European_Cup_and_UEFA_Champions_League_finals",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "European Cup",
+				"definition": "The first name of a yearly football contest for the best club teams. It later got the name UEFA Champions League."
+			},
+			{
+				"term": "UEFA Champions League",
+				"definition": "A yearly football contest for the best club teams. It replaced the European Cup."
+			}
+		]
+	},
+	{
+		"id": "sports-euro-host-countries",
+		"category": "sports",
+		"difficulty": 1,
+		"prompt": "Pick countries that hosted matches of the men's UEFA European Championship up to 2024",
+		"answers": [
+			"FRA",
+			"ESP",
+			"ITA",
+			"BEL",
+			"SRB",
+			"HRV",
+			"DEU",
+			"SWE",
+			"GBR",
+			"NLD",
+			"PRT",
+			"AUT",
+			"CHE",
+			"POL",
+			"UKR",
+			"AZE",
+			"DNK",
+			"HUN",
+			"ROU",
+			"RUS"
+		],
+		"note": "Yugoslavia hosted in 1976 with matches in Belgrade and Zagreb. Belgrade counts as Serbia and Zagreb as Croatia. Euro 2020 had matches in 11 countries, from Azerbaijan to Spain. England and Scotland count as the United Kingdom. Dublin lost its Euro 2020 matches, so Ireland does not count. Ireland is a planned host for 2028. Only matches of the final tournament count, not matches of the qualification round.",
+		"source": "https://en.wikipedia.org/wiki/UEFA_European_Championship",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "UEFA European Championship",
+				"definition": "A football tournament for national men's teams. It takes place every 4 years."
+			}
+		]
+	},
+	{
+		"id": "sports-wimbledon-open-era-champion-countries",
+		"category": "sports",
+		"difficulty": 1,
+		"prompt": "Pick countries of men's singles champions at Wimbledon in the Open Era up to 2026",
+		"answers": [
+			"AUS",
+			"USA",
+			"SWE",
+			"DEU",
+			"NLD",
+			"HRV",
+			"CHE",
+			"ESP",
+			"SRB",
+			"GBR",
+			"ITA"
+		],
+		"note": "Boris Becker won for West Germany (FRG) and Michael Stich for Germany. Both count as Germany. Jan Kodeš won in 1973. The Wimbledon draw lists him as TCH (Czechoslovakia), so he counts for no country. Jannik Sinner of Italy won the 2026 final against Alexander Zverev.",
+		"source": "https://en.wikipedia.org/wiki/List_of_Wimbledon_gentlemen%27s_singles_champions",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Wimbledon",
+				"definition": "One of the four biggest tennis tournaments. Players compete on grass courts."
+			},
+			{
+				"term": "Open Era",
+				"definition": "The time in tennis from 1968. In this time, professional players can enter the big tournaments."
+			}
+		]
+	},
+	{
+		"id": "sports-ballon-d-or-winner-countries",
+		"category": "sports",
+		"difficulty": 1,
+		"prompt": "Pick countries of footballers who won the men's Ballon d'Or up to 2026",
+		"answers": [
+			"GBR",
+			"ESP",
+			"FRA",
+			"ITA",
+			"PRT",
+			"HUN",
+			"DEU",
+			"NLD",
+			"DNK",
+			"BGR",
+			"LBR",
+			"BRA",
+			"CZE",
+			"UKR",
+			"ARG",
+			"HRV"
+		],
+		"note": "The list shows Blokhin and Belanov as Soviet Union and Masopust as Czechoslovakia. They count for no country. Russia is a near miss. Yashin won in 1963 for the Soviet Union, which counts for no country. Stanley Matthews, Law, Best and Kane count as the United Kingdom. The list shows Di Stéfano as Spain and Sívori as Italy, but Messi gives Argentina. Kane won in 2026.",
+		"source": "https://en.wikipedia.org/wiki/Ballon_d%27Or",
+		"asOf": "2026-11-28",
+		"status": "draft",
+		"terms": [
+			{
+				"term": "Ballon d'Or",
+				"definition": "A yearly prize for the best football player. A sports magazine gives it."
+			}
+		]
+	},
+	{
+		"id": "sports-cricket-world-cup-host-countries",
+		"category": "sports",
+		"difficulty": 1,
+		"prompt": "Pick countries that hosted matches of the men's Cricket World Cup up to 2023",
+		"answers": [
+			"GBR",
+			"IND",
+			"PAK",
+			"AUS",
+			"NZL",
+			"LKA",
+			"IRL",
+			"NLD",
+			"ZAF",
+			"ZWE",
+			"KEN",
+			"BGD",
+			"ATG",
+			"BRB",
+			"GRD",
+			"GUY",
+			"JAM",
+			"KNA",
+			"LCA",
+			"TTO"
+		],
+		"note": "The 2007 edition had matches in 8 Caribbean countries, and each counts. Saint Vincent and the Grenadines is a near miss, because it had only warm-up matches in 2007. England, Wales and Scotland count as the United Kingdom. The 1999 edition had matches in Ireland and the Netherlands. The 2003 edition had matches in South Africa, Zimbabwe and Kenya. Namibia did not host a match. The 2027 edition is later.",
+		"source": "https://en.wikipedia.org/wiki/Cricket_World_Cup",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Cricket World Cup",
+				"definition": "A cricket tournament for national teams. It takes place every 4 years."
+			}
+		]
+	},
+	{
+		"id": "sports-womens-world-cup-finalist-countries",
+		"category": "sports",
+		"difficulty": 1,
+		"prompt": "Pick countries that played in a FIFA Women's World Cup final up to 2023",
+		"answers": [
+			"USA",
+			"NOR",
+			"DEU",
+			"CHN",
+			"SWE",
+			"BRA",
+			"JPN",
+			"NLD",
+			"ESP",
+			"GBR"
+		],
+		"note": "Nine finals took place, from 1991 to 2023. Spain beat England in the 2023 final. England counts as the United Kingdom. The 2027 edition is later.",
+		"source": "https://en.wikipedia.org/wiki/FIFA_Women%27s_World_Cup",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "sports-uefa-cup-europa-league-winner-countries",
+		"category": "sports",
+		"difficulty": 1,
+		"prompt": "Pick countries of clubs that won the UEFA Cup or UEFA Europa League up to 2026",
+		"answers": [
+			"GBR",
+			"NLD",
+			"DEU",
+			"ITA",
+			"SWE",
+			"BEL",
+			"ESP",
+			"TUR",
+			"PRT",
+			"RUS",
+			"UKR"
+		],
+		"note": "A club counts for its country today. English clubs count as the United Kingdom. West German clubs count as Germany. The list on the page starts with the 1971-72 season, so the Inter-Cities Fairs Cup does not count. Aston Villa won the 2026 final against SC Freiburg.",
+		"source": "https://en.wikipedia.org/wiki/List_of_UEFA_Cup_and_Europa_League_finals",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "UEFA Cup",
+				"definition": "A yearly football contest for club teams. It later got the name UEFA Europa League."
+			},
+			{
+				"term": "UEFA Europa League",
+				"definition": "A yearly football contest for club teams. It replaced the UEFA Cup."
+			}
+		]
+	},
+	{
+		"id": "sports-olympic-mens-football-gold-countries",
+		"category": "sports",
+		"difficulty": 1,
+		"prompt": "Pick countries that won Olympic gold in men's football up to 2024",
+		"answers": [
+			"GBR",
+			"CAN",
+			"URY",
+			"ITA",
+			"BEL",
+			"SWE",
+			"HUN",
+			"POL",
+			"FRA",
+			"ESP",
+			"NGA",
+			"CMR",
+			"ARG",
+			"MEX",
+			"BRA"
+		],
+		"note": "Great Britain won in 1900, 1908 and 1912 and counts as the United Kingdom. The Soviet Union, Yugoslavia, East Germany and Czechoslovakia also won gold. They count for no country. The all-time Olympic medal table does not combine former countries with their successors. Canada counts for 1904. The club Galt FC played for Canada, and the IOC counts the tournament. Denmark won in 1906, but the IOC does not count the 1906 Games, so Denmark does not count.",
+		"source": "https://en.wikipedia.org/wiki/Football_at_the_Summer_Olympics",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "sports-confederations-cup-winners",
+		"category": "sports",
+		"difficulty": 2,
+		"prompt": "Pick countries that won the FIFA Confederations Cup up to 2017",
+		"answers": [
+			"ARG",
+			"DNK",
+			"BRA",
+			"MEX",
+			"FRA",
+			"DEU"
+		],
+		"note": "The page says FIFA recognises the 1992 and 1995 King Fahd Cup as editions. Argentina won in 1992 and Denmark won in 1995. Saudi Arabia was only a finalist. FIFA ended the event after 2017.",
+		"source": "https://en.wikipedia.org/wiki/FIFA_Confederations_Cup",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "FIFA Confederations Cup",
+				"definition": "A football tournament for the winners of the big regional championships. FIFA ran it from 1992 to 2017."
+			}
+		]
+	},
+	{
+		"id": "sports-olympic-womens-football-gold",
+		"category": "sports",
+		"difficulty": 2,
+		"prompt": "Pick countries that won Olympic gold in women's football up to 2024",
+		"answers": [
+			"USA",
+			"NOR",
+			"DEU",
+			"CAN"
+		],
+		"note": "The first women's tournament was in 1996. The United States won in 1996, 2004, 2008, 2012 and 2024. Norway won in 2000, Germany in 2016 and Canada in 2020. The next tournament is in 2028.",
+		"source": "https://en.wikipedia.org/wiki/Football_at_the_Summer_Olympics",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "sports-olympic-mens-hockey-gold",
+		"category": "sports",
+		"difficulty": 2,
+		"prompt": "Pick countries that won Olympic gold in men's field hockey up to 2024",
+		"answers": [
+			"IND",
+			"NLD",
+			"PAK",
+			"GBR",
+			"DEU",
+			"AUS",
+			"ARG",
+			"NZL",
+			"BEL"
+		],
+		"note": "The page counts Great Britain and England (1908) as the United Kingdom. It counts West Germany (1972) as Germany. The United Team of Germany did not win gold. The 1912 and 1924 Games had no men's tournament.",
+		"source": "https://en.wikipedia.org/wiki/Field_hockey_at_the_Summer_Olympics",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "field hockey",
+				"definition": "A team sport on a grass or artificial pitch. Players hit a small ball with a curved stick."
+			}
+		]
+	},
+	{
+		"id": "sports-wimbledon-womens-champion-nations",
+		"category": "sports",
+		"difficulty": 2,
+		"prompt": "Pick countries of women's singles champions at Wimbledon in the Open Era up to 2026",
+		"answers": [
+			"USA",
+			"GBR",
+			"AUS",
+			"DEU",
+			"ESP",
+			"CHE",
+			"CZE",
+			"RUS",
+			"FRA",
+			"ROU",
+			"KAZ",
+			"POL"
+		],
+		"note": "The Open Era starts in 1968. Steffi Graf won as West Germany in 1988 and 1989. Germany counts. Martina Navratilova was a US citizen only from 1981. The United States counts in any case through other champions. Elena Rybakina played for Kazakhstan. The 2026 champion Linda Nosková played for Czechia.",
+		"source": "https://en.wikipedia.org/wiki/List_of_Wimbledon_ladies%27_singles_champions",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Wimbledon",
+				"definition": "A famous tennis tournament on grass courts. It takes place each year in summer."
+			},
+			{
+				"term": "Open Era",
+				"definition": "The time from 1968, when professional players could enter the big tennis tournaments."
+			}
+		]
+	},
+	{
+		"id": "sports-tour-de-france-start-hosts",
+		"category": "sports",
+		"difficulty": 2,
+		"prompt": "Pick countries where the Tour de France started up to 2026",
+		"answers": [
+			"FRA",
+			"NLD",
+			"BEL",
+			"DEU",
+			"CHE",
+			"LUX",
+			"ESP",
+			"IRL",
+			"GBR",
+			"MCO",
+			"DNK",
+			"ITA"
+		],
+		"note": "France hosts most starts. The page lists West Germany for Cologne 1965, Frankfurt 1980 and West Berlin 1987. These count as Germany. The 2026 Tour started in Barcelona on 4 July 2026, so Spain counts. Edinburgh in 2027 is later.",
+		"source": "https://en.wikipedia.org/wiki/List_of_Tour_de_France_Grands_D%C3%A9parts",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Tour de France",
+				"definition": "A bicycle race of approximately three weeks. It has many stages and the best rider wins."
+			}
+		]
+	},
+	{
+		"id": "sports-pan-american-games-hosts",
+		"category": "sports",
+		"difficulty": 2,
+		"prompt": "Pick countries that hosted the Pan American Games up to 2023",
+		"answers": [
+			"ARG",
+			"MEX",
+			"USA",
+			"BRA",
+			"CAN",
+			"COL",
+			"VEN",
+			"CUB",
+			"DOM",
+			"PER",
+			"CHL"
+		],
+		"note": "The page lists the host nation of each edition. San Juan 1979 was in Puerto Rico, which counts as the United States. The next Games, in 2027, are in Lima.",
+		"source": "https://en.wikipedia.org/wiki/Pan_American_Games",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Pan American Games",
+				"definition": "A multi-sport event for athletes from many countries. It takes place every four years."
+			}
+		]
+	},
+	{
+		"id": "sports-copa-libertadores-winner-nations",
+		"category": "sports",
+		"difficulty": 2,
+		"prompt": "Pick countries of clubs that won the Copa Libertadores up to 2025",
+		"answers": [
+			"ARG",
+			"BRA",
+			"URY",
+			"PRY",
+			"COL",
+			"CHL",
+			"ECU"
+		],
+		"note": "The page lists the club that won each year from 1960. The 2026 final was set for 28 November 2026 and the page shows no result, so the question stops at 2025. A Mexican club played in a final in 2015 but did not win.",
+		"source": "https://en.wikipedia.org/wiki/List_of_Copa_Libertadores_finals",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Copa Libertadores",
+				"definition": "A yearly football contest between the top clubs of many countries."
+			}
+		]
+	},
+	{
+		"id": "sports-masters-champion-nations",
+		"category": "sports",
+		"difficulty": 2,
+		"prompt": "Pick countries of golfers who won the Masters Tournament up to 2026",
+		"answers": [
+			"USA",
+			"ZAF",
+			"ESP",
+			"GBR",
+			"DEU",
+			"FJI",
+			"CAN",
+			"ARG",
+			"AUS",
+			"JPN"
+		],
+		"note": "England, Scotland, Wales and Northern Ireland count as the United Kingdom. The page lists Nick Faldo and Danny Willett for England, Sandy Lyle for Scotland, Ian Woosnam for Wales and Rory McIlroy for Northern Ireland. Bernhard Langer won in 1985 for West Germany, which counts as Germany. McIlroy won in 2026. Ireland is a near miss. McIlroy won for Northern Ireland, which counts as the United Kingdom.",
+		"source": "https://en.wikipedia.org/wiki/List_of_Masters_Tournament_champions",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Masters Tournament",
+				"definition": "A famous golf tournament. It takes place each year on the same course."
+			}
+		]
+	},
+	{
+		"id": "sports-youth-olympics-hosts",
+		"category": "sports",
+		"difficulty": 3,
+		"prompt": "Pick countries that hosted the Youth Olympic Games up to 2026",
+		"answers": [
+			"SGP",
+			"CHN",
+			"ARG",
+			"SEN",
+			"AUT",
+			"NOR",
+			"CHE",
+			"KOR"
+		],
+		"note": "The count includes the Summer and Winter Games. The Summer hosts were Singapore, Nanjing, Buenos Aires and Dakar. The Winter hosts were Innsbruck, Lillehammer, Lausanne and Gangwon. The Dakar Games ended on 13 November 2026, per news reports. The 2028 Winter Games in Italy are later. France is a near miss. Lausanne 2020 held some events in Prémanon, France, but only the country of the host city counts.",
+		"source": "https://en.wikipedia.org/wiki/Youth_Olympic_Games",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Youth Olympic Games",
+				"definition": "A multi-sport event for athletes aged 15 to 18. Summer and Winter editions take place."
+			}
+		]
+	},
+	{
+		"id": "sports-asian-winter-games-hosts",
+		"category": "sports",
+		"difficulty": 3,
+		"prompt": "Pick countries that hosted the Asian Winter Games up to 2025",
+		"answers": [
+			"JPN",
+			"CHN",
+			"KOR",
+			"KAZ"
+		],
+		"note": "Sapporo (1986, 1990 and 2017) and Aomori (2003) are in Japan. Harbin (1996 and 2025) and Changchun (2007) are in China. Gangwon (1999) is in South Korea. Astana and Almaty (2011) are in Kazakhstan. Almaty will host in 2029.",
+		"source": "https://en.wikipedia.org/wiki/Asian_Winter_Games",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Asian Winter Games",
+				"definition": "An event with many winter sports for athletes of one continent."
+			}
+		]
+	},
+	{
+		"id": "sports-olympic-badminton-gold",
+		"category": "sports",
+		"difficulty": 3,
+		"prompt": "Pick countries that won Olympic gold in badminton up to 2024",
+		"answers": [
+			"CHN",
+			"IDN",
+			"KOR",
+			"DNK",
+			"TWN",
+			"JPN",
+			"ESP"
+		],
+		"note": "Badminton joined the Olympic program in 1992. Taiwan competed as Chinese Taipei and won 2 gold medals. Thailand and Malaysia won silver or bronze but no gold. The medal table of the page shows 7 countries with gold.",
+		"source": "https://en.wikipedia.org/wiki/Badminton_at_the_Summer_Olympics",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "sports-womens-euro-hosts",
+		"category": "sports",
+		"difficulty": 2,
+		"prompt": "Pick countries that hosted the UEFA Women's Championship up to 2025",
+		"answers": [
+			"DEU",
+			"NOR",
+			"SWE",
+			"GBR",
+			"DNK",
+			"ITA",
+			"FIN",
+			"NLD",
+			"CHE"
+		],
+		"note": "The page lists the host nation of each edition from 1987. Norway and Sweden shared 1997. England hosted 2005 and 2022, and counts as the United Kingdom. Germany hosted 1989 and 2001, and West Germany counts as Germany. Germany will host in 2029. The 1984 and 1995 editions had no single host. The countries of those matches are answers already.",
+		"source": "https://en.wikipedia.org/wiki/UEFA_Women%27s_Championship",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "UEFA Women's Championship",
+				"definition": "The main football tournament for national women's teams of one football confederation. It is also called the Women's Euro."
+			}
+		]
+	},
+	{
+		"id": "sports-futsal-world-cup-winners",
+		"category": "sports",
+		"difficulty": 2,
+		"prompt": "Pick countries that won the FIFA Futsal World Cup up to 2024",
+		"answers": [
+			"BRA",
+			"ESP",
+			"ARG",
+			"PRT"
+		],
+		"note": "Brazil won 6 times, Spain won in 2000 and 2004, Argentina won in 2016 and Portugal won in 2021. The page lists the champion of each edition from 1989. The next edition is in 2028.",
+		"source": "https://en.wikipedia.org/wiki/FIFA_Futsal_World_Cup",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "FIFA Futsal World Cup",
+				"definition": "A world tournament for national teams in futsal. Futsal is a form of indoor football with five players on each side."
+			}
+		]
 	}
 ]
