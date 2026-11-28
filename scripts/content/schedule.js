@@ -30,14 +30,17 @@ export function daysBetween(from, to) {
  * Each new day has one question for each difficulty of levelsFor(date), in that order, from different categories.
  * It prefers the categories that were used least recently. In each category it picks at random from the pool:
  * the unused questions and the questions whose last day is REUSE_AFTER_DAYS or more days before.
- * Today, the past days and the days with the right number of questions stay the same. From the first future day
- * with the wrong number of questions (for example 3 questions on or after S), the schedule is planned again.
+ * Today, the past days and the days that obey the rules stay the same. From the first future day with other
+ * difficulties than levelsFor(date) (for example 3 questions on or after S), the schedule is planned again.
  * @param {{ schedule: Day[], questions: Question[], today: string, fiveFrom?: string }} input
  * @returns {{ schedule: Day[], added: Day[], unused: number, futureDays: number }}
  */
 export function planSchedule({ schedule, questions, today, fiveFrom = FIVE_QUESTIONS_FROM }) {
+	const difficultyOf = new Map(questions.map((q) => [q.id, q.difficulty]));
 	const cut = schedule.findIndex(
-		(day) => day.date > today && day.questions.length !== levelsFor(day.date, fiveFrom).length
+		(day) =>
+			day.date > today &&
+			day.questions.map((id) => difficultyOf.get(id)).join() !== levelsFor(day.date, fiveFrom).join()
 	);
 	const kept = cut < 0 ? schedule : schedule.slice(0, cut);
 
@@ -66,11 +69,18 @@ export function planSchedule({ schedule, questions, today, fiveFrom = FIVE_QUEST
 	const next = cut >= 0 ? schedule[cut].date : kept.length ? addDays(kept[kept.length - 1].date, 1) : today;
 	let date = next > today ? next : today;
 	const first = schedule[0]?.date ?? date;
-	const random = seeded(SEED);
 	/** @type {Day[]} */
 	const added = [];
 
 	while (date <= addDays(today, PLAN_AHEAD_DAYS)) {
+		// A seed for each date: a later run that continues the schedule plans the same days.
+		const random = seeded(SEED + daysBetween('2000-01-01', date));
+		// A random category order, so that a tie does not always go to the same category.
+		const order = [...CATEGORIES];
+		for (let i = order.length - 1; i > 0; i--) {
+			const j = Math.floor(random() * (i + 1));
+			[order[i], order[j]] = [order[j], order[i]];
+		}
 		const pool = new Map(
 			[...groups].map(([key, list]) => [
 				key,
@@ -82,7 +92,7 @@ export function planSchedule({ schedule, questions, today, fiveFrom = FIVE_QUEST
 		);
 		const levels = levelsFor(date, fiveFrom);
 		const fits = (/** @type {string} */ c, /** @type {number} */ level) => pool.get(`${c}:${level}`) ?? [];
-		const chosen = bestCategories(levels, (c, level) => fits(c, level).length > 0, lastUsed);
+		const chosen = bestCategories(order, levels, (c, level) => fits(c, level).length > 0, lastUsed);
 		if (!chosen) break;
 		const ids = chosen.map((c, i) => {
 			const list = fits(c, levels[i]);
@@ -106,12 +116,14 @@ export function planSchedule({ schedule, questions, today, fiveFrom = FIVE_QUEST
 /**
  * The categories for the questions of the next day, or null when no valid day is left.
  * Each question has a different category. The categories that were used least recently win.
+ * When 2 choices are equal, the first in `order` wins.
+ * @param {string[]} order The categories.
  * @param {number[]} levels The difficulty of each question.
  * @param {(category: string, level: number) => boolean} fits True when the category has a question of this difficulty.
  * @param {Map<string, number>} lastUsed
  * @returns {string[] | null}
  */
-function bestCategories(levels, fits, lastUsed) {
+function bestCategories(order, levels, fits, lastUsed) {
 	/** @type {string[] | null} */
 	let best = null;
 	let bestScore = Infinity;
@@ -123,7 +135,7 @@ function bestCategories(levels, fits, lastUsed) {
 			bestScore = score;
 			return;
 		}
-		for (const c of CATEGORIES) {
+		for (const c of order) {
 			if (!chosen.includes(c) && fits(c, levels[chosen.length])) {
 				walk([...chosen, c], score + (lastUsed.get(c) ?? 0));
 			}

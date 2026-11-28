@@ -95,10 +95,13 @@ describe('planSchedule', () => {
 	});
 
 	it('prefers the categories that were used least recently', () => {
-		const schedule = [{ date: today, number: 1, questions: ['food-1', 'animals-2', 'sports-3'] }];
+		const schedule = [
+			{ date: today, number: 1, questions: ['food-1', 'animals-2', 'sports-3'] },
+			{ date: addDays(today, 1), number: 2, questions: ['nature-1', 'culture-2', 'landmarks-3'] }
+		];
 		const { added } = planSchedule({ schedule, questions: all, today, fiveFrom: LATER });
 		expect(added).not.toEqual([]);
-		expect(new Set(categories(added[0]))).toEqual(new Set(['nature', 'culture', 'landmarks']));
+		expect(new Set(categories(added[0]))).toEqual(new Set(['flags', 'music', 'tech']));
 	});
 
 	it('stops when the approved questions cannot fill a day', () => {
@@ -207,11 +210,37 @@ describe('planSchedule with old questions', () => {
 		expect(planSchedule({ ...input, schedule: first.schedule }).schedule).toEqual(first.schedule);
 	});
 
+	// 15 questions for each category and difficulty.
+	const many = all.flatMap((q) =>
+		Array.from({ length: 15 }, (_, i) => ({ ...q, id: `${q.id}-${i}`, prompt: `${q.prompt} ${i}` }))
+	);
+
+	it('plans the same days when a later run continues the schedule', () => {
+		const whole = planSchedule({ schedule: [], questions: many, today, fiveFrom: today }).schedule;
+		expect(whole.length).toBeGreaterThan(20);
+		const later = planSchedule({ schedule: whole.slice(0, 10), questions: many, today: whole[9].date, fiveFrom: today });
+		expect(later.schedule.slice(0, whole.length)).toEqual(whole);
+	});
+
+	it('gives the hardest question to each category on some days', () => {
+		const { added } = planSchedule({ schedule: [], questions: many, today, fiveFrom: today });
+		const categoryOf = new Map(many.map((q) => [q.id, q.category]));
+		// The first 27 days, while every category has questions of each difficulty.
+		const hardest = added.slice(0, 27).map((day) => categoryOf.get(day.questions[4]));
+		expect(new Set(hardest).size).toBe(CATEGORIES.length);
+	});
+
+	it('plans a future day again when its difficulties do not match the rules', () => {
+		const wrong = { date: addDays(today, 1), number: 2, questions: ['nature-2', 'culture-1', 'landmarks-3'] };
+		const schedule = [{ date: today, number: 1, questions: ['food-1', 'animals-2', 'sports-3'] }, wrong];
+		const result = planSchedule({ schedule, questions: all, today, fiveFrom: LATER }).schedule;
+		expect(result[0]).toEqual(schedule[0]);
+		expect(result[1].date).toBe(wrong.date);
+		expect(levels(result[1])).toEqual([1, 2, 3]);
+	});
+
 	it('plans no day after PLAN_AHEAD_DAYS days from today, also when old questions can fill every day', () => {
-		// 15 questions for each category and difficulty: enough to reuse questions without end.
-		const many = all.flatMap((q) =>
-			Array.from({ length: 15 }, (_, i) => ({ ...q, id: `${q.id}-${i}`, prompt: `${q.prompt} ${i}` }))
-		);
+		// 15 questions for each category and difficulty are enough to reuse questions without end.
 		const { added } = planSchedule({ schedule: [], questions: many, today, fiveFrom: LATER });
 		expect(added).toHaveLength(PLAN_AHEAD_DAYS + 1);
 		expect(added[added.length - 1].date).toBe(addDays(today, PLAN_AHEAD_DAYS));
