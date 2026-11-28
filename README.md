@@ -21,6 +21,7 @@ Play at <https://wunderlost-game.github.io/>.
 | `npm run test:api` | Runs the game API tests against the local stack. Needs `npx supabase start`, the local content and `.env`. |
 | `npm run content:upload` | Writes the content to the database in `DATABASE_URL`. See `.env.example`. |
 | `npm run debug:day -- <date>` | Debug mode, local database only: today's puzzle gets the questions of that day. "today" restores the real puzzle. |
+| `npm run tester:code` | Makes a new tester code, stores its hash in the database in `DATABASE_URL`, and prints the tester link. The old code stops working. |
 | `npm run map:build` | Makes `static/map/world.json` from the Natural Earth data. Run it after a change to `scripts/map/`. |
 
 ## Play locally
@@ -36,6 +37,7 @@ Add `?debug` to the address of any page, for example `https://wunderlost-game.gi
 
 - **New player** forgets the player of this browser and loads the page again. You can then play today's puzzle again. The old player and its streak are gone from this browser, so use a private tab on your own phone.
 - **Other days (local only):** start the local stack and write the local content (see "Play locally"). Then run `npm run debug:day -- 2026-12-05` and open the local site. Run `npm run debug:day -- today` to restore today's real puzzle. The command never connects to the live project.
+- **Practice day:** a tester can play a practice day of 3 random approved questions. Open the tester link once, for example `https://wunderlost-game.github.io/?debug&tester=CODE`. The debug bar then shows a "Practice day" link. Practice scores never change the real stats or the streak. The practice page has its own stats. To get a tester link, run `npm run tester:code`. The command writes to the database in `DATABASE_URL`. With the `.env` value, that is the live project. Open a page with `?tester=off` to remove the code from this browser.
 
 ## Publish
 
