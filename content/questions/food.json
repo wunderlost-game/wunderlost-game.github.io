@@ -1296,5 +1296,985 @@
 			}
 		],
 		"status": "approved"
+	},
+	{
+		"id": "food-home-beer-brands-more",
+		"category": "food",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of Asahi, Tsingtao, Peroni, Beck's, Estrella Damm and Molson",
+		"answers": [
+			"JPN",
+			"CHN",
+			"ITA",
+			"DEU",
+			"ESP",
+			"CAN"
+		],
+		"note": "Each answer is the country where the brand started. Asahi started in Japan. German settlers started Tsingtao in Qingdao, China. Peroni started in Italy, Beck's in Germany, Estrella Damm in Spain and Molson in Canada. Foreign groups own some of these brands now. Some brands now also make beer in other countries. This does not change the home.",
+		"source": "https://en.wikipedia.org/wiki/Asahi_Breweries",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Tsingtao",
+				"definition": "A beer brand. It started in the year 1903."
+			},
+			{
+				"term": "Peroni",
+				"definition": "A beer brand. It started in the year 1846."
+			},
+			{
+				"term": "Estrella Damm",
+				"definition": "A beer brand. It started in the year 1876."
+			},
+			{
+				"term": "Molson",
+				"definition": "A beer brand. It started in the year 1786."
+			}
+		]
+	},
+	{
+		"id": "food-home-desserts-classic",
+		"category": "food",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of Tiramisu, Éclair, Brownie, Eton mess and Brigadeiro",
+		"answers": [
+			"ITA",
+			"FRA",
+			"USA",
+			"GBR",
+			"BRA"
+		],
+		"note": "Tiramisu is from Italy. Éclair is from France. The brownie is from the United States. Eton mess is from England, so it counts for the United Kingdom. Brigadeiro is from Brazil. The source is the Wikipedia article on tiramisu.",
+		"source": "https://en.wikipedia.org/wiki/Tiramisu",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Éclair",
+				"definition": "A long pastry with a soft cream filling and a sweet coat."
+			},
+			{
+				"term": "Brownie",
+				"definition": "A small, dense chocolate cake that people cut into squares."
+			},
+			{
+				"term": "Eton mess",
+				"definition": "A dessert of strawberries, broken meringue and cream."
+			},
+			{
+				"term": "Brigadeiro",
+				"definition": "A small sweet ball of chocolate and condensed milk."
+			}
+		]
+	},
+	{
+		"id": "food-home-dishes-set-d",
+		"category": "food",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of Gnocchi, Sunday roast, Enchilada, Dim sum and Soba",
+		"answers": [
+			"ITA",
+			"GBR",
+			"MEX",
+			"CHN",
+			"JPN"
+		],
+		"note": "Gnocchi is from Italy. Sunday roast is a British dish, so it counts for the United Kingdom. Enchilada is from Mexico. Dim sum is a Chinese food, and Hong Kong counts as China. Soba is from Japan. Countries that only serve these dishes do not count. The source is the Wikipedia article on gnocchi. The articles on the other dishes give the same countries.",
+		"source": "https://en.wikipedia.org/wiki/Gnocchi",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Enchilada",
+				"definition": "A rolled corn tortilla with a filling. A spicy sauce covers it."
+			},
+			{
+				"term": "Dim sum",
+				"definition": "A set of small dishes. People eat them in steamer baskets or on small plates."
+			},
+			{
+				"term": "Soba",
+				"definition": "Thin noodles that people make from buckwheat flour."
+			}
+		]
+	},
+	{
+		"id": "food-home-breads",
+		"category": "food",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of Baguette, Ciabatta, Pumpernickel, Bagel and Pandesal",
+		"answers": [
+			"FRA",
+			"ITA",
+			"DEU",
+			"POL",
+			"PHL"
+		],
+		"note": "Baguette is from France. Ciabatta is from Italy. Pumpernickel is a rye bread from Westphalia, Germany. The bagel started in the Jewish communities of Poland. Pandesal is the bread roll of the Philippines. Countries that only bake these breads do not count. The source is the Wikipedia article on the baguette. The articles on the other breads give the same countries.",
+		"source": "https://en.wikipedia.org/wiki/Baguette",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Ciabatta",
+				"definition": "A flat bread with a crisp crust and an open, soft inside."
+			},
+			{
+				"term": "Pumpernickel",
+				"definition": "A dark, dense bread. People make it from coarse rye."
+			},
+			{
+				"term": "Bagel",
+				"definition": "A bread roll in the shape of a ring. People boil it before they bake it."
+			},
+			{
+				"term": "Pandesal",
+				"definition": "A soft, small bread roll that tastes slightly sweet. People often eat it for breakfast."
+			}
+		]
+	},
+	{
+		"id": "food-home-salads",
+		"category": "food",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of Caprese salad, Waldorf salad, Salade niçoise and Olivier salad",
+		"answers": [
+			"ITA",
+			"USA",
+			"FRA",
+			"RUS"
+		],
+		"note": "Caprese salad is from Italy (Capri). Waldorf salad is from the United States (New York). Salade niçoise is from France (Nice). Olivier salad is from Russia. Many countries eat Olivier salad, which people also call Russian salad, but only Russia counts. The source is the Wikipedia article on Caprese salad. The articles on the other salads give the same countries.",
+		"source": "https://en.wikipedia.org/wiki/Caprese_salad",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Caprese salad",
+				"definition": "A salad of sliced tomato, soft white cheese and basil."
+			},
+			{
+				"term": "Waldorf salad",
+				"definition": "A salad of apple, celery and nuts with a creamy dressing."
+			},
+			{
+				"term": "Salade niçoise",
+				"definition": "A salad of tomato, egg, olives and fish."
+			},
+			{
+				"term": "Olivier salad",
+				"definition": "A salad of diced potato, vegetables and a creamy dressing."
+			}
+		]
+	},
+	{
+		"id": "food-home-dishes-set-a",
+		"category": "food",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of Burrito, Cheesesteak, Trifle, Ravioli and Soufflé",
+		"answers": [
+			"MEX",
+			"USA",
+			"GBR",
+			"ITA",
+			"FRA"
+		],
+		"note": "Burrito is from Mexico. Cheesesteak is from the United States (Philadelphia). Trifle is an English dessert, so it counts for the United Kingdom. Ravioli is from Italy. Soufflé is from France. Countries that only serve these dishes do not count. The source is the Wikipedia article on the burrito. The articles on the other dishes give the same countries.",
+		"source": "https://en.wikipedia.org/wiki/Burrito",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Cheesesteak",
+				"definition": "A long roll with thin slices of beef and melted cheese."
+			},
+			{
+				"term": "Trifle",
+				"definition": "A dessert in layers of sponge, fruit, custard and cream."
+			},
+			{
+				"term": "Ravioli",
+				"definition": "Small pasta squares with a filling inside."
+			},
+			{
+				"term": "Soufflé",
+				"definition": "A baked egg dish that rises and is light and soft."
+			}
+		]
+	},
+	{
+		"id": "food-home-spirits-liqueurs",
+		"category": "food",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of Jameson, Kahlúa, Jägermeister, Cointreau and Drambuie",
+		"answers": [
+			"IRL",
+			"MEX",
+			"DEU",
+			"FRA",
+			"GBR"
+		],
+		"note": "Jameson is a whiskey from Ireland (Dublin). Kahlúa is a coffee liqueur from Mexico. Jägermeister is from Germany. Cointreau is from France. Drambuie is from Scotland, so it counts for the United Kingdom. International companies own most of these brands now, but this does not change the home country. The source is the Wikipedia article on Jameson Irish Whiskey.",
+		"source": "https://en.wikipedia.org/wiki/Jameson_Irish_Whiskey",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Kahlúa",
+				"definition": "A sweet liqueur with a coffee taste."
+			},
+			{
+				"term": "Jägermeister",
+				"definition": "A dark liqueur. It has a taste of herbs and spices."
+			},
+			{
+				"term": "Drambuie",
+				"definition": "A golden liqueur. It has a taste of whisky and honey."
+			}
+		]
+	},
+	{
+		"id": "food-home-chocolate-brands",
+		"category": "food",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of Ferrero Rocher, Lindt, Cadbury, Godiva and Reese's",
+		"answers": [
+			"ITA",
+			"CHE",
+			"GBR",
+			"BEL",
+			"USA"
+		],
+		"note": "Ferrero Rocher is from Italy. Lindt is from Switzerland. Cadbury started in Birmingham, England, so it counts for the United Kingdom. Godiva started in Belgium. Reese's is from the United States. International companies own some of these brands now, but this does not change the home country. The source is the Wikipedia article on Ferrero Rocher.",
+		"source": "https://en.wikipedia.org/wiki/Ferrero_Rocher",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Ferrero Rocher",
+				"definition": "A round sweet with a nut and chocolate shell in gold foil."
+			},
+			{
+				"term": "Godiva",
+				"definition": "A brand of fine chocolate."
+			},
+			{
+				"term": "Reese's",
+				"definition": "A brand of sweets. Its best known sweet is a chocolate cup with peanut butter inside."
+			}
+		]
+	},
+	{
+		"id": "food-home-meat-dishes-2",
+		"category": "food",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of Sukiyaki, Coq au vin, Bigos and Bangers and mash",
+		"answers": [
+			"JPN",
+			"FRA",
+			"POL",
+			"GBR"
+		],
+		"note": "Sukiyaki is from Japan. Coq au vin is from France. Bigos is from Poland. Bangers and mash is a British dish, so it counts for the United Kingdom. Teriyaki, rendang, feijoada and chili con carne are not in the question, because their articles name more than one country. The source is the Wikipedia article on sukiyaki.",
+		"source": "https://en.wikipedia.org/wiki/Sukiyaki",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Coq au vin",
+				"definition": "Chicken that is cooked slowly in red wine."
+			},
+			{
+				"term": "Bigos",
+				"definition": "A stew of cabbage and different meats."
+			},
+			{
+				"term": "Bangers and mash",
+				"definition": "Sausages with mashed potato and gravy."
+			},
+			{
+				"term": "Sukiyaki",
+				"definition": "Thin slices of beef that cook at the table in a sweet soy broth."
+			}
+		]
+	},
+	{
+		"id": "food-home-dishes-set-b",
+		"category": "food",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Weisswurst, Tafelspitz, Bitterballen, Waterzooi and Muesli",
+		"answers": [
+			"DEU",
+			"AUT",
+			"NLD",
+			"BEL",
+			"CHE"
+		],
+		"note": "Weisswurst is a Bavarian sausage, so it counts for Germany. Tafelspitz is a dish of Vienna, Austria. Bitterballen are from the Netherlands. Waterzooi is from Flanders, Belgium. Muesli is from Switzerland (Zurich). Moules-frites is not in the question, because Belgium and France both claim it. The source is the Wikipedia article on Weisswurst.",
+		"source": "https://en.wikipedia.org/wiki/Wei%C3%9Fwurst",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Tafelspitz",
+				"definition": "Boiled beef in broth. People serve it with apple and horseradish."
+			},
+			{
+				"term": "Bitterballen",
+				"definition": "Small round fried snacks with a thick meat filling."
+			},
+			{
+				"term": "Waterzooi",
+				"definition": "A creamy stew of fish or chicken with vegetables."
+			},
+			{
+				"term": "Weisswurst",
+				"definition": "A white sausage of veal and pork."
+			}
+		]
+	},
+	{
+		"id": "food-home-dishes-set-c",
+		"category": "food",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Tteokbokki, Wonton, Tonkatsu, Massaman curry and Bakso",
+		"answers": [
+			"KOR",
+			"PRK",
+			"CHN",
+			"JPN",
+			"THA",
+			"IDN"
+		],
+		"note": "Tteokbokki is from Korea, and it is older than the division of Korea. So South Korea and North Korea both count. Wonton is from China. Tonkatsu is from Japan. Massaman curry is from Thailand. Bakso is from Indonesia. The source is the Wikipedia article on tteokbokki.",
+		"source": "https://en.wikipedia.org/wiki/Tteokbokki",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Tteokbokki",
+				"definition": "Cylinders of soft rice cake, cooked in a hot and sweet red sauce."
+			},
+			{
+				"term": "Tonkatsu",
+				"definition": "A pork cutlet with a crisp coat of bread crumbs."
+			},
+			{
+				"term": "Massaman curry",
+				"definition": "A mild curry with potato, peanuts and coconut milk."
+			},
+			{
+				"term": "Bakso",
+				"definition": "A meatball that people often eat in a soup with noodles."
+			}
+		]
+	},
+	{
+		"id": "food-home-teas",
+		"category": "food",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Darjeeling tea, Rooibos, Sencha and Bubble tea",
+		"answers": [
+			"IND",
+			"ZAF",
+			"JPN",
+			"TWN"
+		],
+		"note": "Darjeeling tea is from India. Rooibos is from South Africa. Sencha is from Japan. Bubble tea is from Taiwan. Earl Grey tea is not in the question, because its article gives no clear home. The source is the Wikipedia article on Darjeeling tea.",
+		"source": "https://en.wikipedia.org/wiki/Darjeeling_tea",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Darjeeling tea",
+				"definition": "A light tea. It grows on hill farms."
+			},
+			{
+				"term": "Rooibos",
+				"definition": "A red herbal drink from a bush. It has no caffeine."
+			},
+			{
+				"term": "Sencha",
+				"definition": "A green tea that people make from whole leaves."
+			},
+			{
+				"term": "Bubble tea",
+				"definition": "A cold milk tea with chewy balls of tapioca."
+			}
+		]
+	},
+	{
+		"id": "food-home-soft-drinks",
+		"category": "food",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Coca-Cola, Irn-Bru, Guaraná Antarctica, Ramune and Mirinda",
+		"answers": [
+			"USA",
+			"GBR",
+			"BRA",
+			"JPN",
+			"ESP"
+		],
+		"note": "Coca-Cola is from the United States (Atlanta). Irn-Bru is from Scotland, so it counts for the United Kingdom. Guaraná Antarctica is from Brazil. Ramune is from Japan. Mirinda started in Spain. Fanta is not in the question, because its article names Germany and Italy.",
+		"source": "https://en.wikipedia.org/wiki/Coca-Cola",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Irn-Bru",
+				"definition": "A bright orange soft drink with a sweet taste."
+			},
+			{
+				"term": "Guaraná Antarctica",
+				"definition": "A soft drink with the taste of a small red fruit."
+			},
+			{
+				"term": "Ramune",
+				"definition": "A sweet fizzy drink in a glass bottle with a marble in its neck."
+			},
+			{
+				"term": "Mirinda",
+				"definition": "A fruit soft drink. Orange is its main flavour."
+			}
+		]
+	},
+	{
+		"id": "food-home-soups-more",
+		"category": "food",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Pozole, Bún bò Huế, Clam chowder and Kharcho",
+		"answers": [
+			"MEX",
+			"VNM",
+			"USA",
+			"GEO"
+		],
+		"note": "Pozole is from Mexico. Bún bò Huế is from Vietnam. Clam chowder is from the United States (New England). Kharcho is from Georgia. Gazpacho, ramen and tom yum are not in the question, because their articles name more than one country. The source is the Wikipedia article on pozole.",
+		"source": "https://en.wikipedia.org/wiki/Pozole",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Pozole",
+				"definition": "A soup with large corn grains and meat."
+			},
+			{
+				"term": "Clam chowder",
+				"definition": "A thick soup with clams and potato."
+			},
+			{
+				"term": "Kharcho",
+				"definition": "A soup of beef and rice with walnuts and a sour plum sauce."
+			},
+			{
+				"term": "Bún bò Huế",
+				"definition": "A spicy soup of rice noodles and beef, with lemongrass."
+			}
+		]
+	},
+	{
+		"id": "food-home-middle-east-dishes",
+		"category": "food",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Masgouf, Fesenjān, Khinkali and İskender kebap",
+		"answers": [
+			"IRQ",
+			"IRN",
+			"GEO",
+			"TUR"
+		],
+		"note": "The Wikipedia article on each dish gives its home. Masgouf is from Iraq. Fesenjān is from Iran. Khinkali is from Georgia. İskender kebap started in Bursa, in the Ottoman Empire. Bursa is in Turkey today. Mansaf and mandi are not in the question, because their articles name more than one country.",
+		"source": "https://en.wikipedia.org/wiki/Masgouf",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Masgouf",
+				"definition": "A dish of grilled carp fish with spice."
+			},
+			{
+				"term": "Fesenjān",
+				"definition": "A stew of meat in a sweet and sour sauce of walnut and pomegranate."
+			},
+			{
+				"term": "İskender kebap",
+				"definition": "A dish of sliced meat on bread, with tomato sauce and hot butter."
+			}
+		]
+	},
+	{
+		"id": "food-home-caribbean-dishes",
+		"category": "food",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Ackee and saltfish, Vaca frita, Doubles, Mangú and Griot",
+		"answers": [
+			"JAM",
+			"CUB",
+			"TTO",
+			"DOM",
+			"HTI"
+		],
+		"note": "The Wikipedia article on each dish gives its home. Ackee and saltfish is from Jamaica, Vaca frita from Cuba, Doubles from Trinidad and Tobago, Mangú from the Dominican Republic and Griot from Haiti. Ropa vieja is not in the question because its article names several countries.",
+		"source": "https://en.wikipedia.org/wiki/Ackee_and_saltfish",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Vaca frita",
+				"definition": "A dish of shredded beef that cooks slowly and then fries. People serve it with onion and lime."
+			},
+			{
+				"term": "Doubles",
+				"definition": "A street food of curried chickpeas on two small soft fried breads."
+			},
+			{
+				"term": "Mangú",
+				"definition": "A mash of boiled green plantain. People eat it for breakfast."
+			},
+			{
+				"term": "Griot",
+				"definition": "A dish of pork that cooks in citrus juice and then fries."
+			}
+		]
+	},
+	{
+		"id": "food-home-central-european-dishes",
+		"category": "food",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Svíčková, Bryndzové halušky, Pörkölt and Prekmurska gibanica",
+		"answers": [
+			"CZE",
+			"SVK",
+			"HUN",
+			"SVN"
+		],
+		"note": "The Wikipedia article on each dish gives its home. Svíčková is from Czechia. Bryndzové halušky is from Slovakia. Pörkölt is from Hungary. Prekmurska gibanica is from Slovenia. Svíčková is also common in Slovakia, and Slovakia is an answer.",
+		"source": "https://en.wikipedia.org/wiki/Sv%C3%AD%C4%8Dkov%C3%A1",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Svíčková",
+				"definition": "A dish of beef in a creamy vegetable sauce. People serve it with bread dumplings."
+			},
+			{
+				"term": "Bryndzové halušky",
+				"definition": "Small potato dumplings with soft sheep cheese and bacon."
+			},
+			{
+				"term": "Pörkölt",
+				"definition": "A stew of meat with onion and paprika."
+			},
+			{
+				"term": "Prekmurska gibanica",
+				"definition": "A cake of many thin layers of pastry with sweet fillings and cheese."
+			}
+		]
+	},
+	{
+		"id": "food-home-southeast-asian-dishes",
+		"category": "food",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Fish amok, Sinigang, Gỏi cuốn, Gado-gado and Lahpet",
+		"answers": [
+			"KHM",
+			"PHL",
+			"VNM",
+			"IDN",
+			"MMR"
+		],
+		"note": "The Wikipedia article on each dish gives its home. Fish amok is from Cambodia, Sinigang from the Philippines, Gỏi cuốn from Viet Nam, Gado-gado from Indonesia and Lahpet from Myanmar (the article says Burma). Chicken adobo is not in the question because the article on adobo names Spain and Portugal.",
+		"source": "https://en.wikipedia.org/wiki/Fish_amok",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Fish amok",
+				"definition": "A soft steamed fish curry with the texture of a mousse."
+			},
+			{
+				"term": "Sinigang",
+				"definition": "A sour soup of meat or fish. Tamarind gives it the sour taste."
+			},
+			{
+				"term": "Gỏi cuốn",
+				"definition": "A fresh roll of rice paper with herbs, noodles and shrimp or pork."
+			},
+			{
+				"term": "Lahpet",
+				"definition": "A salad of fermented tea leaves with nuts and beans."
+			}
+		]
+	},
+	{
+		"id": "food-home-more-wines",
+		"category": "food",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Sherry, Retsina, Pinotage and Marsala wine",
+		"answers": [
+			"ESP",
+			"GRC",
+			"ZAF",
+			"ITA"
+		],
+		"note": "The Wikipedia article on each wine gives its home. Sherry is from Spain, Retsina from Greece, Pinotage from South Africa and Marsala wine from Italy. Tokaji is not in the question because its home is in Hungary and Slovakia.",
+		"source": "https://en.wikipedia.org/wiki/Sherry",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Sherry",
+				"definition": "A strong wine from white grapes. The maker adds spirit to it."
+			},
+			{
+				"term": "Retsina",
+				"definition": "A white wine with the taste of tree resin."
+			},
+			{
+				"term": "Pinotage",
+				"definition": "A red wine grape. It is a cross of two older grapes."
+			}
+		]
+	},
+	{
+		"id": "food-home-more-spirits",
+		"category": "food",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Cachaça, Baijiu, Mezcal, Calvados and Grappa",
+		"answers": [
+			"BRA",
+			"CHN",
+			"MEX",
+			"FRA",
+			"ITA"
+		],
+		"note": "The Wikipedia article on each spirit gives its home. Cachaça is from Brazil, Baijiu from China, Mezcal from Mexico, Calvados from France (it comes from Normandy) and Grappa from Italy. Absinthe is not in the question because many people link it to France.",
+		"source": "https://en.wikipedia.org/wiki/Cacha%C3%A7a",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Cachaça",
+				"definition": "A spirit that people make from fresh sugarcane juice."
+			},
+			{
+				"term": "Baijiu",
+				"definition": "A strong clear spirit that people make from grain."
+			},
+			{
+				"term": "Mezcal",
+				"definition": "A spirit that people make from the agave plant."
+			},
+			{
+				"term": "Grappa",
+				"definition": "A brandy that people make from the solid leftovers of wine grapes."
+			}
+		]
+	},
+	{
+		"id": "food-home-malt-milk-drinks",
+		"category": "food",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Milo, Ovaltine, Yakult and Skyr",
+		"answers": [
+			"AUS",
+			"CHE",
+			"JPN",
+			"ISL"
+		],
+		"note": "The Wikipedia article on each item gives its home. Milo started in Australia. A Swiss company makes it now, but the home is still Australia. Ovaltine is from Switzerland, Yakult from Japan and Skyr from Iceland. Horlicks is not in the question, because its article names the United Kingdom and the United States.",
+		"source": "https://en.wikipedia.org/wiki/Milo_(drink)",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Milo",
+				"definition": "A powder of chocolate and malt. People mix it with milk or hot water."
+			},
+			{
+				"term": "Ovaltine",
+				"definition": "A powder that gives flavour to milk. It contains malt extract."
+			},
+			{
+				"term": "Yakult",
+				"definition": "A small sweet drink of milk with live bacteria."
+			},
+			{
+				"term": "Skyr",
+				"definition": "A thick, sour dairy food that is like yogurt."
+			}
+		]
+	},
+	{
+		"id": "food-home-more-sauces",
+		"category": "food",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Mole sauce, Hoisin sauce, Nước chấm and Béarnaise sauce",
+		"answers": [
+			"MEX",
+			"CHN",
+			"VNM",
+			"FRA"
+		],
+		"note": "The Wikipedia article on each sauce gives its home. Mole sauce is from Mexico, Hoisin sauce from China, Nước chấm from Viet Nam and Béarnaise sauce from France. Bolognese sauce is not in the question because its name points to a city.",
+		"source": "https://en.wikipedia.org/wiki/Mole_(sauce)",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Mole sauce",
+				"definition": "A thick sauce of chili and many other things. Some kinds contain chocolate."
+			},
+			{
+				"term": "Hoisin sauce",
+				"definition": "A thick dark sauce that is sweet and salty. People make it from soybeans."
+			},
+			{
+				"term": "Nước chấm",
+				"definition": "A thin dipping sauce of fish sauce, lime juice, sugar and chili."
+			},
+			{
+				"term": "Béarnaise sauce",
+				"definition": "A sauce of butter, egg yolk, vinegar and herbs."
+			}
+		]
+	},
+	{
+		"id": "food-home-dumplings",
+		"category": "food",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Pelmeni, Mandu, Maultasche, Kroppkaka and Jiaozi",
+		"answers": [
+			"RUS",
+			"KOR",
+			"PRK",
+			"DEU",
+			"SWE",
+			"CHN"
+		],
+		"note": "The Wikipedia article on each food gives its home. Pelmeni is from Russia, Maultasche from Germany, Kroppkaka from Sweden and Jiaozi from China. Mandu is older than the division of Korea, so it counts for South Korea and North Korea.",
+		"source": "https://en.wikipedia.org/wiki/Pelmeni",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Mandu",
+				"definition": "A pocket of thin dough with a filling of meat, tofu and vegetables."
+			},
+			{
+				"term": "Maultasche",
+				"definition": "A large square pocket of pasta dough with a filling of meat and spinach."
+			},
+			{
+				"term": "Kroppkaka",
+				"definition": "A boiled ball of potato dough with a filling of meat and onion."
+			},
+			{
+				"term": "Jiaozi",
+				"definition": "A dumpling in the shape of a half moon, with a filling of meat and vegetables."
+			}
+		]
+	},
+	{
+		"id": "food-home-asian-sweets",
+		"category": "food",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Mooncake, Rasgulla, Dorayaki, Bingsu and Halo-halo",
+		"answers": [
+			"CHN",
+			"IND",
+			"JPN",
+			"KOR",
+			"PRK",
+			"PHL"
+		],
+		"note": "The Wikipedia article on each sweet gives its home. Mooncake is from China, Rasgulla from India, Dorayaki from Japan and Halo-halo from the Philippines. Bingsu is older than the division of Korea, so it counts for South Korea and North Korea.",
+		"source": "https://en.wikipedia.org/wiki/Mooncake",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Mooncake",
+				"definition": "A round pastry with a sweet filling. People eat it at an autumn festival."
+			},
+			{
+				"term": "Rasgulla",
+				"definition": "A soft ball of cheese curd in sweet syrup."
+			},
+			{
+				"term": "Dorayaki",
+				"definition": "Two small pancakes with a sweet bean paste between them."
+			},
+			{
+				"term": "Bingsu",
+				"definition": "A dessert of shaved ice with milk and sweet toppings."
+			}
+		]
+	},
+	{
+		"id": "food-home-pancakes",
+		"category": "food",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Blini, Pannenkoek, Kaiserschmarrn, Bánh xèo and Jianbing",
+		"answers": [
+			"RUS",
+			"NLD",
+			"AUT",
+			"VNM",
+			"CHN"
+		],
+		"note": "The Wikipedia article on each pancake gives its home. Blini is from Russia, Pannenkoek from the Netherlands, Kaiserschmarrn from Austria, Bánh xèo from Vietnam and Jianbing from China. Hotteok is not in the question because its article says it came from China.",
+		"source": "https://en.wikipedia.org/wiki/Blini",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Blini",
+				"definition": "Small thick pancakes. Cooks often make them with yeast."
+			},
+			{
+				"term": "Kaiserschmarrn",
+				"definition": "A light sweet pancake that the cook tears into pieces."
+			},
+			{
+				"term": "Bánh xèo",
+				"definition": "A crisp rice flour pancake with a filling of pork, shrimp and bean sprouts."
+			},
+			{
+				"term": "Jianbing",
+				"definition": "A thin pancake with an egg, sauce and a crisp cracker inside."
+			}
+		]
+	},
+	{
+		"id": "food-home-balkan-dishes",
+		"category": "food",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of Tavče gravče, Tavë kosi, Pljeskavica and Potica",
+		"answers": [
+			"MKD",
+			"ALB",
+			"SRB",
+			"SVN"
+		],
+		"note": "The Wikipedia article on each dish gives its home. Tavče gravče is from North Macedonia, Tavë kosi from Albania, Pljeskavica from Serbia and Potica from Slovenia. Banitsa and Flija are not in the question because their articles name several countries.",
+		"source": "https://en.wikipedia.org/wiki/Tav%C4%8De_grav%C4%8De",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Tavče gravče",
+				"definition": "A dish of baked beans in a pan with onion and red pepper."
+			},
+			{
+				"term": "Tavë kosi",
+				"definition": "Baked lamb and rice with a sauce of yogurt and eggs."
+			},
+			{
+				"term": "Pljeskavica",
+				"definition": "A grilled patty of spiced minced meat."
+			},
+			{
+				"term": "Potica",
+				"definition": "A festive pastry that is rolled with a sweet filling."
+			}
+		]
+	},
+	{
+		"id": "food-home-baltic-dishes",
+		"category": "food",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of Cepelinai, Mulgipuder, Rupjmaize and Kalakukko",
+		"answers": [
+			"LTU",
+			"EST",
+			"LVA",
+			"FIN"
+		],
+		"note": "The Wikipedia article on each dish gives its home. Cepelinai is from Lithuania, Mulgipuder from Estonia, Rupjmaize from Latvia and Kalakukko from Finland. Draniki is not in the question because its article gives no single home.",
+		"source": "https://en.wikipedia.org/wiki/Cepelinai",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Cepelinai",
+				"definition": "Large potato dumplings with a filling of meat. Their shape is like an airship."
+			},
+			{
+				"term": "Mulgipuder",
+				"definition": "A mash of potatoes and pearl barley with fried pork on top."
+			},
+			{
+				"term": "Rupjmaize",
+				"definition": "A dark bread of rye."
+			},
+			{
+				"term": "Kalakukko",
+				"definition": "A loaf of rye bread with fish baked inside it."
+			}
+		]
+	},
+	{
+		"id": "food-home-south-american-dishes",
+		"category": "food",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of Silpancho, Curanto, Hornado, Pom and Pabellón criollo",
+		"answers": [
+			"BOL",
+			"CHL",
+			"ECU",
+			"SUR",
+			"VEN"
+		],
+		"note": "The Wikipedia article on each dish gives its home. Silpancho is from Bolivia, Curanto from Chile, Hornado from Ecuador, Pom from Suriname and Pabellón criollo from Venezuela. Salteñas and Pastel de choclo are not in the question because their homes are not clear.",
+		"source": "https://en.wikipedia.org/wiki/Silpancho",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Silpancho",
+				"definition": "A dish of rice, potato, thin breaded meat and a fried egg."
+			},
+			{
+				"term": "Curanto",
+				"definition": "A meal of seafood, meat and potatoes that cooks in a hole with hot stones."
+			},
+			{
+				"term": "Pom",
+				"definition": "A baked dish of chicken and a grated root vegetable."
+			},
+			{
+				"term": "Pabellón criollo",
+				"definition": "A plate of shredded beef, black beans, rice and fried plantain."
+			}
+		]
+	},
+	{
+		"id": "food-sommelier-winners",
+		"category": "food",
+		"difficulty": 3,
+		"prompt": "Pick countries with a winner of the Best Sommelier of the World contest up to 2026",
+		"answers": [
+			"FRA",
+			"ITA",
+			"SWE",
+			"DEU",
+			"CHE",
+			"GBR",
+			"JPN",
+			"LVA",
+			"NOR"
+		],
+		"note": "The list is from the ASI, which holds the contest every three years. Each winner counts for the nationality that he competed under. The 2026 winner is from Norway. The next contest is not before 2029.",
+		"source": "https://en.wikipedia.org/wiki/Association_de_la_Sommellerie_Internationale",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Best Sommelier of the World",
+				"definition": "A contest for wine experts. The experts taste wine, serve it and answer questions."
+			}
+		]
 	}
 ]

@@ -117,36 +117,38 @@
 		"family": "K",
 		"topic": "Home of famous desserts",
 		"test": "The Wikipedia article on the item names this country as its home",
-		"prompt": "Pick the home countries of Tiramisu, Éclair, Black Forest gateau, Chocolate brownie, Mochi and Gulab jamun",
+		"prompt": "Pick the home countries of Tiramisu, Éclair, Black Forest gateau, Chocolate brownie and Apple strudel",
 		"items": [
 			"Tiramisu",
 			"Éclair",
 			"Black Forest gateau",
 			"Chocolate brownie",
-			"Mochi",
-			"Gulab jamun"
+			"Apple strudel"
 		],
-		"answersExpected": 6,
+		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Tiramisu",
 		"asOf": false,
-		"risk": ""
+		"risk": "",
+		"batch": 3
 	},
 	{
 		"difficulty": 1,
 		"family": "K",
 		"topic": "Home of famous breads",
 		"test": "The Wikipedia article on the item names this country as its home",
-		"prompt": "Pick the home countries of Baguette, Ciabatta, Pumpernickel and Soda bread",
+		"prompt": "Pick the home countries of Baguette, Ciabatta, Pumpernickel, Soda bread and Bagel",
 		"items": [
 			"Baguette",
 			"Ciabatta",
 			"Pumpernickel",
-			"Soda bread"
+			"Soda bread",
+			"Bagel"
 		],
-		"answersExpected": 4,
+		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Baguette",
 		"asOf": false,
-		"risk": ""
+		"risk": "",
+		"batch": 3
 	},
 	{
 		"difficulty": 1,
@@ -303,53 +305,56 @@
 		"family": "5",
 		"topic": "Home of salads",
 		"test": "The Wikipedia article on the item names this country as its home",
-		"prompt": "Pick the home countries of Caprese salad, Greek salad, Waldorf salad and Salade niçoise",
+		"prompt": "Pick the home countries of Caprese salad, Waldorf salad, Salade niçoise and Olivier salad",
 		"items": [
 			"Caprese salad",
-			"Greek salad",
 			"Waldorf salad",
-			"Salade niçoise"
+			"Salade niçoise",
+			"Olivier salad"
 		],
 		"answersExpected": 4,
 		"source": "https://en.wikipedia.org/wiki/Caprese_salad",
 		"asOf": false,
-		"risk": ""
+		"risk": "",
+		"batch": 3
 	},
 	{
 		"difficulty": 1,
 		"family": "5",
 		"topic": "Home of famous dishes (set A)",
 		"test": "The Wikipedia article on the item names this country as its home",
-		"prompt": "Pick the home countries of Burrito, Philadelphia cheesesteak, Shepherd's pie, Ravioli and Soufflé",
+		"prompt": "Pick the home countries of Burrito, Cheesesteak, Trifle, Ravioli and Soufflé",
 		"items": [
 			"Burrito",
-			"Philadelphia cheesesteak",
-			"Shepherd's pie",
+			"Cheesesteak",
+			"Trifle",
 			"Ravioli",
 			"Soufflé"
 		],
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Burrito",
 		"asOf": false,
-		"risk": ""
+		"risk": "",
+		"batch": 3
 	},
 	{
 		"difficulty": 1,
 		"family": "5",
 		"topic": "Home of famous dishes (set B)",
 		"test": "The Wikipedia article on the item names this country as its home",
-		"prompt": "Pick the home countries of Weisswurst, Tafelspitz, Bitterballen, Belgian waffle and Muesli",
+		"prompt": "Pick the home countries of Weisswurst, Tafelspitz, Bitterballen, Moules-frites and Muesli",
 		"items": [
 			"Weisswurst",
 			"Tafelspitz",
 			"Bitterballen",
-			"Belgian waffle",
+			"Moules-frites",
 			"Muesli"
 		],
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Weisswurst",
 		"asOf": false,
-		"risk": ""
+		"risk": "",
+		"batch": 3
 	},
 	{
 		"difficulty": 1,
@@ -368,16 +373,17 @@
 		"answersExpected": 6,
 		"source": "https://en.wikipedia.org/wiki/Samgyeopsal",
 		"asOf": false,
-		"risk": ""
+		"risk": "",
+		"batch": 3
 	},
 	{
 		"difficulty": 1,
 		"family": "K",
 		"topic": "Home of liqueurs",
 		"test": "The Wikipedia article on the item names this country as its home",
-		"prompt": "Pick the home countries of Baileys Irish Cream, Limoncello, Kahlúa, Jägermeister, Cointreau and Drambuie",
+		"prompt": "Pick the home countries of Jameson, Limoncello, Kahlúa, Jägermeister, Cointreau and Drambuie",
 		"items": [
-			"Baileys Irish Cream",
+			"Jameson",
 			"Limoncello",
 			"Kahlúa",
 			"Jägermeister",
@@ -387,7 +393,8 @@
 		"answersExpected": 6,
 		"source": "https://en.wikipedia.org/wiki/Baileys_Irish_Cream",
 		"asOf": false,
-		"risk": ""
+		"risk": "",
+		"batch": 3
 	},
 	{
 		"difficulty": 1,
@@ -404,7 +411,8 @@
 		"answersExpected": 4,
 		"source": "https://en.wikipedia.org/wiki/Earl_Grey_tea",
 		"asOf": false,
-		"risk": ""
+		"risk": "",
+		"batch": 3
 	},
 	{
 		"difficulty": 1,
@@ -422,7 +430,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Coca-Cola",
 		"asOf": false,
-		"risk": ""
+		"risk": "",
+		"batch": 3
 	},
 	{
 		"difficulty": 1,
@@ -441,7 +450,8 @@
 		"answersExpected": 6,
 		"source": "https://en.wikipedia.org/wiki/Gnocchi",
 		"asOf": false,
-		"risk": ""
+		"risk": "",
+		"batch": 3
 	},
 	{
 		"difficulty": 1,
@@ -466,19 +476,18 @@
 		"family": "K",
 		"topic": "Home of more desserts",
 		"test": "The Wikipedia article on the item names this country as its home",
-		"prompt": "Pick the home countries of Panna cotta, Sticky toffee pudding, Linzer torte, Mille-feuille, Pumpkin pie and Kulfi",
+		"prompt": "Pick the home countries of Panna cotta, Sticky toffee pudding, Mille-feuille and Pumpkin pie",
 		"items": [
 			"Panna cotta",
 			"Sticky toffee pudding",
-			"Linzer torte",
 			"Mille-feuille",
-			"Pumpkin pie",
-			"Kulfi"
+			"Pumpkin pie"
 		],
-		"answersExpected": 6,
+		"answersExpected": 4,
 		"source": "https://en.wikipedia.org/wiki/Panna_cotta",
 		"asOf": false,
-		"risk": ""
+		"risk": "",
+		"batch": 3
 	},
 	{
 		"difficulty": 1,
@@ -496,7 +505,89 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Ferrero_Rocher",
 		"asOf": false,
-		"risk": ""
+		"risk": "",
+		"batch": 3
+	},
+	{
+		"difficulty": 1,
+		"family": "5",
+		"topic": "Home of famous soups",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Gazpacho, Tom yum, Clam chowder, Ramen and Cock-a-leekie soup",
+		"items": [
+			"Gazpacho",
+			"Tom yum",
+			"Clam chowder",
+			"Ramen",
+			"Cock-a-leekie soup"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Gazpacho",
+		"asOf": false,
+		"risk": "Ramen has Chinese roots. Check that each article names one home country.",
+		"batch": 3,
+		"new": "batch 3"
+	},
+	{
+		"difficulty": 1,
+		"family": "5",
+		"topic": "Home of famous meat dishes 2",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Chili con carne, Teriyaki, Rendang, Wiener schnitzel and Feijoada",
+		"items": [
+			"Chili con carne",
+			"Teriyaki",
+			"Rendang",
+			"Wiener schnitzel",
+			"Feijoada"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Chili_con_carne",
+		"asOf": false,
+		"risk": "Feijoada has Portuguese roots. Rendang: Malaysia also claims it. Swap a disputed item for an undisputed one.",
+		"batch": 3,
+		"new": "batch 3"
+	},
+	{
+		"difficulty": 1,
+		"family": "5",
+		"topic": "Home of famous snacks and starters",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Nachos, Bruschetta, Crêpe, Biltong and Nasi lemak",
+		"items": [
+			"Nachos",
+			"Bruschetta",
+			"Crêpe",
+			"Biltong",
+			"Nasi lemak"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Nachos",
+		"asOf": false,
+		"risk": "Check that each article names one home country.",
+		"batch": 3,
+		"new": "batch 3"
+	},
+	{
+		"difficulty": 1,
+		"family": "K",
+		"topic": "Home of famous beer brands 2",
+		"test": "The brand started in this country",
+		"prompt": "Pick the home countries of Asahi, Tsingtao, Peroni, Beck's, Kronenbourg and Molson",
+		"items": [
+			"Asahi",
+			"Tsingtao",
+			"Peroni",
+			"Beck's",
+			"Kronenbourg",
+			"Molson"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Asahi_Breweries",
+		"asOf": false,
+		"risk": "Brands that a foreign group owns now still count for the country where they started.",
+		"batch": 3,
+		"new": "batch 3"
 	},
 	{
 		"difficulty": 2,
@@ -725,7 +816,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Mansaf",
 		"asOf": false,
-		"risk": ""
+		"risk": "",
+		"batch": 3
 	},
 	{
 		"difficulty": 2,
@@ -743,7 +835,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Ackee_and_saltfish",
 		"asOf": false,
-		"risk": ""
+		"risk": "",
+		"batch": 3
 	},
 	{
 		"difficulty": 2,
@@ -761,7 +854,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Sv%C3%AD%C4%8Dkov%C3%A1",
 		"asOf": false,
-		"risk": ""
+		"risk": "",
+		"batch": 3
 	},
 	{
 		"difficulty": 2,
@@ -797,7 +891,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Fish_amok",
 		"asOf": false,
-		"risk": ""
+		"risk": "",
+		"batch": 3
 	},
 	{
 		"difficulty": 2,
@@ -814,7 +909,8 @@
 		"answersExpected": 4,
 		"source": "https://en.wikipedia.org/wiki/Mapo_doufu",
 		"asOf": false,
-		"risk": ""
+		"risk": "",
+		"skip": "batch 3: Mapo tofu is in food-home-asian-dishes, and Tteokbokki is in food-home-dishes-set-c"
 	},
 	{
 		"difficulty": 2,
@@ -832,7 +928,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Tokaji",
 		"asOf": false,
-		"risk": ""
+		"risk": "",
+		"batch": 3
 	},
 	{
 		"difficulty": 2,
@@ -867,7 +964,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Cacha%C3%A7a",
 		"asOf": false,
-		"risk": ""
+		"risk": "",
+		"batch": 3
 	},
 	{
 		"difficulty": 2,
@@ -885,7 +983,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Milo_(drink)",
 		"asOf": false,
-		"risk": ""
+		"risk": "",
+		"batch": 3
 	},
 	{
 		"difficulty": 2,
@@ -911,18 +1010,19 @@
 		"family": "K",
 		"topic": "Home of more sauces",
 		"test": "The Wikipedia article on the item names this country as its home",
-		"prompt": "Pick the home countries of Mole sauce, Hoisin sauce, Nước chấm, Bolognese sauce and Hollandaise sauce",
+		"prompt": "Pick the home countries of Mole sauce, Hoisin sauce, Nước chấm, Bolognese sauce and Béarnaise sauce",
 		"items": [
 			"Mole sauce",
 			"Hoisin sauce",
 			"Nước chấm",
 			"Bolognese sauce",
-			"Hollandaise sauce"
+			"Béarnaise sauce"
 		],
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Mole_sauce",
 		"asOf": false,
-		"risk": ""
+		"risk": "",
+		"batch": 3
 	},
 	{
 		"difficulty": 2,
@@ -940,7 +1040,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Pelmeni",
 		"asOf": false,
-		"risk": ""
+		"risk": "",
+		"batch": 3
 	},
 	{
 		"difficulty": 2,
@@ -976,7 +1077,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Mooncake",
 		"asOf": false,
-		"risk": ""
+		"risk": "",
+		"batch": 3
 	},
 	{
 		"difficulty": 2,
@@ -1085,7 +1187,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Blini",
 		"asOf": false,
-		"risk": ""
+		"risk": "",
+		"batch": 3
 	},
 	{
 		"difficulty": 2,
@@ -1506,7 +1609,8 @@
 		"answersExpected": 6,
 		"source": "https://en.wikipedia.org/wiki/Tav%C4%8De_grav%C4%8De",
 		"asOf": false,
-		"risk": ""
+		"risk": "",
+		"batch": 3
 	},
 	{
 		"difficulty": 3,
@@ -1523,7 +1627,8 @@
 		"answersExpected": 4,
 		"source": "https://en.wikipedia.org/wiki/Cepelinai",
 		"asOf": false,
-		"risk": ""
+		"risk": "",
+		"batch": 3
 	},
 	{
 		"difficulty": 3,
@@ -1542,7 +1647,8 @@
 		"answersExpected": 6,
 		"source": "https://en.wikipedia.org/wiki/Salte%C3%B1as",
 		"asOf": false,
-		"risk": ""
+		"risk": "",
+		"batch": 3
 	},
 	{
 		"difficulty": 3,
@@ -2094,6 +2200,7 @@
 		"answersExpected": 9,
 		"source": "https://en.wikipedia.org/wiki/Association_de_la_Sommellerie_Internationale",
 		"asOf": true,
-		"risk": "9 countries: France, Italy, Sweden, Germany, Switzerland, United Kingdom, Japan, Latvia, Norway (2026 winner). The contest runs every 3 years, so the next edition is expected in 2029. Confirm that ASI sets no edition in 2027. Count the nationality the winner competed under."
+		"risk": "9 countries: France, Italy, Sweden, Germany, Switzerland, United Kingdom, Japan, Latvia, Norway (2026 winner). The contest runs every 3 years, so the next edition is expected in 2029. Confirm that ASI sets no edition in 2027. Count the nationality the winner competed under.",
+		"batch": 3
 	}
 ]

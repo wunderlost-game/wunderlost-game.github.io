@@ -257,7 +257,8 @@
 		],
 		"source": "https://en.wikipedia.org/wiki/List_of_flags_by_design",
 		"asOf": false,
-		"risk": "Mexico and Ecuador are out because stars are small parts of arms. A coat of arms with stars does not count."
+		"risk": "Mexico and Ecuador are out because stars are small parts of arms. A coat of arms with stars does not count.",
+		"batch": 3
 	},
 	{
 		"difficulty": 1,
@@ -457,7 +458,8 @@
 		],
 		"source": "https://en.wikipedia.org/wiki/List_of_flags_by_design",
 		"asOf": false,
-		"risk": "Malta is out because the cross is on the white stripe and has no box. Union Jack flags are in the existing Union Jack question."
+		"risk": "Malta is out because the cross is on the white stripe and has no box. Union Jack flags are in the existing Union Jack question.",
+		"batch": 3
 	},
 	{
 		"difficulty": 1,
@@ -485,7 +487,9 @@
 		],
 		"source": "https://en.wikipedia.org/wiki/List_of_flags_by_design",
 		"asOf": false,
-		"risk": "Kuwait has a trapezoid and Bosnia has a triangle on the fly side, so they are out."
+		"risk": "Kuwait has a trapezoid and Bosnia has a triangle on the fly side, so they are out.",
+		"batch": 3,
+		"skip": "batch 3: saltire and Y flags also have hoist triangles, so the test is unclear"
 	},
 	{
 		"difficulty": 1,
@@ -527,7 +531,8 @@
 		],
 		"source": "https://en.wikipedia.org/wiki/List_of_flags_by_design",
 		"asOf": false,
-		"risk": "Mauritania has two thin red stripes at the edges. Remove it if the stripes break the plain field."
+		"risk": "Mauritania has two thin red stripes at the edges. Remove it if the stripes break the plain field.",
+		"skip": "batch 3: no flag has a plain green field only (Brazil, Bangladesh, Mauritania have symbols)"
 	},
 	{
 		"difficulty": 1,
@@ -573,7 +578,8 @@
 		],
 		"source": "https://en.wikipedia.org/wiki/List_of_flags_by_color_combination",
 		"asOf": false,
-		"risk": "Region follows the UN geoscheme. Peru counts for the national flag, which has no arms."
+		"risk": "Region follows the UN geoscheme. Peru counts for the national flag, which has no arms.",
+		"batch": 3
 	},
 	{
 		"difficulty": 1,
@@ -596,7 +602,9 @@
 		],
 		"source": "https://en.wikipedia.org/wiki/List_of_flags_by_color_combination",
 		"asOf": false,
-		"risk": "Region follows the UN geoscheme. Peru counts for the national flag, which has no arms."
+		"risk": "Region follows the UN geoscheme. Peru counts for the national flag, which has no arms.",
+		"batch": 3,
+		"skip": "batch 3: near repeat of South America blue (9 of 11 answers)"
 	},
 	{
 		"difficulty": 1,
@@ -620,7 +628,9 @@
 		],
 		"source": "https://en.wikipedia.org/wiki/List_of_flags_by_color_combination",
 		"asOf": false,
-		"risk": "Region follows the UN geoscheme."
+		"risk": "Region follows the UN geoscheme.",
+		"batch": 3,
+		"skip": "batch 3: more than 20 answers when coat of arms colours count"
 	},
 	{
 		"difficulty": 1,
@@ -650,7 +660,8 @@
 		],
 		"source": "https://en.wikipedia.org/wiki/List_of_flags_by_color_combination",
 		"asOf": false,
-		"risk": "Region follows the UN geoscheme."
+		"risk": "Region follows the UN geoscheme.",
+		"batch": 3
 	},
 	{
 		"difficulty": 1,
@@ -672,7 +683,9 @@
 		],
 		"source": "https://en.wikipedia.org/wiki/Pan-Slavic_colors",
 		"asOf": false,
-		"risk": "Czechia is out (triangle). France is out (vertical stripes)."
+		"risk": "Czechia is out (triangle). France is out (vertical stripes).",
+		"batch": 3,
+		"skip": "batch 3: repeat of flags-red-white-blue-stripes and flags-europe-red-white-blue"
 	},
 	{
 		"difficulty": 1,
@@ -698,7 +711,7 @@
 		"family": "4",
 		"topic": "Flags with an eagle",
 		"test": "An eagle is the main symbol on the flag. A coat of arms with an eagle does not count.",
-		"prompt": "Pick countries whose flag has an eagle as its main symbol.",
+		"prompt": "Pick countries whose flag has an eagle.",
 		"items": [
 			"eagle"
 		],
@@ -712,7 +725,8 @@
 		],
 		"source": "https://en.wikipedia.org/wiki/List_of_flags_by_design",
 		"asOf": false,
-		"risk": "Serbia, Moldova and Montenegro have an eagle only inside a coat of arms, so they are out. Egypt and Mexico count because the eagle is the main symbol."
+		"risk": "Serbia, Moldova and Montenegro have an eagle only inside a coat of arms, so they are out. Egypt and Mexico count because the eagle is the main symbol.",
+		"batch": 3
 	},
 	{
 		"difficulty": 1,
@@ -744,7 +758,8 @@
 		],
 		"source": "https://en.wikipedia.org/wiki/List_of_flags_by_design",
 		"asOf": false,
-		"risk": "Wikipedia lists Bangladesh and Japan with a sun. Mongolia and Nepal count for the sun in their symbols. Ecuador and Niger are out."
+		"risk": "Wikipedia lists Bangladesh and Japan with a sun. Mongolia and Nepal count for the sun in their symbols. Ecuador and Niger are out.",
+		"batch": 3
 	},
 	{
 		"difficulty": 1,
@@ -774,7 +789,8 @@
 		],
 		"source": "https://en.wikipedia.org/wiki/List_of_flags_by_color_combination",
 		"asOf": false,
-		"risk": "Qatar counts: maroon and white. Afghanistan counts for the flag of the Taliban government."
+		"risk": "Qatar counts: maroon and white. Afghanistan counts for the flag of the Taliban government.",
+		"batch": 3
 	},
 	{
 		"difficulty": 1,
@@ -801,7 +817,50 @@
 		],
 		"source": "https://en.wikipedia.org/wiki/List_of_flags_by_color_combination",
 		"asOf": false,
-		"risk": "Region follows the UN geoscheme."
+		"risk": "Region follows the UN geoscheme.",
+		"batch": 3
+	},
+	{
+		"difficulty": 1,
+		"family": "4",
+		"topic": "Flags with only two colours in Europe",
+		"test": "The flag has exactly two colours. The country is in Europe.",
+		"prompt": "Pick countries in Europe whose flag has only two colours.",
+		"items": [],
+		"answersExpected": 12,
+		"answers": [
+			"ALB",
+			"AUT",
+			"CHE",
+			"DNK",
+			"FIN",
+			"GRC",
+			"LVA",
+			"MCO",
+			"MKD",
+			"POL",
+			"SWE",
+			"UKR"
+		],
+		"source": "https://en.wikipedia.org/wiki/List_of_flags_by_color_combination",
+		"asOf": false,
+		"risk": "Malta is out (silver cross). Albania counts: red and black.",
+		"batch": 3
+	},
+	{
+		"difficulty": 1,
+		"family": "4",
+		"topic": "Europe flags with yellow",
+		"test": "The national flag in use today has yellow or gold",
+		"prompt": "Pick countries in Europe whose flag has yellow.",
+		"items": [],
+		"answersExpected": 14,
+		"source": "https://en.wikipedia.org/wiki/Gallery_of_sovereign_state_flags",
+		"asOf": false,
+		"risk": "Gold in a coat of arms counts as yellow. Use the UN geoscheme for Europe.",
+		"batch": 3,
+		"new": "batch 3",
+		"skip": "batch 3: 21 answers when coat of arms colours count"
 	},
 	{
 		"difficulty": 2,
@@ -1039,7 +1098,8 @@
 		],
 		"source": "https://en.wikipedia.org/wiki/List_of_flags_by_design",
 		"asOf": false,
-		"risk": "Guatemala and the Dominican Republic are out because the weapon is a small part of arms. Mozambique and Angola have the weapon in an emblem."
+		"risk": "Guatemala and the Dominican Republic are out because the weapon is a small part of arms. Mozambique and Angola have the weapon in an emblem.",
+		"batch": 3
 	},
 	{
 		"difficulty": 2,
@@ -1063,7 +1123,8 @@
 		],
 		"source": "https://en.wikipedia.org/wiki/List_of_flags_by_design",
 		"asOf": false,
-		"risk": "Belize, Haiti and Guatemala have plants only in arms, so they are out."
+		"risk": "Belize, Haiti and Guatemala have plants only in arms, so they are out.",
+		"batch": 3
 	},
 	{
 		"difficulty": 2,
@@ -1082,7 +1143,8 @@
 		],
 		"source": "https://en.wikipedia.org/wiki/List_of_flags_by_design",
 		"asOf": false,
-		"risk": "Brazil and Tunisia have a symbol inside the disc, so they are out."
+		"risk": "Brazil and Tunisia have a symbol inside the disc, so they are out.",
+		"batch": 3
 	},
 	{
 		"difficulty": 2,
@@ -1122,7 +1184,8 @@
 		],
 		"source": "https://en.wikipedia.org/wiki/List_of_flags_by_design",
 		"asOf": false,
-		"risk": "Seychelles has bands that spread from a corner, so it is out. Papua New Guinea has a diagonal split, not a band, so it is out."
+		"risk": "Seychelles has bands that spread from a corner, so it is out. Papua New Guinea has a diagonal split, not a band, so it is out.",
+		"batch": 3
 	},
 	{
 		"difficulty": 2,
@@ -1199,7 +1262,9 @@
 		],
 		"source": "https://en.wikipedia.org/wiki/List_of_flags_by_design",
 		"asOf": false,
-		"risk": "Bolivia, Peru and Venezuela use arms only on a state flag, so they are out."
+		"risk": "Bolivia, Peru and Venezuela use arms only on a state flag, so they are out.",
+		"batch": 3,
+		"skip": "batch 3: answers depend on which flag counts (state or civil)"
 	},
 	{
 		"difficulty": 2,
@@ -1246,7 +1311,8 @@
 		],
 		"source": "https://en.wikipedia.org/wiki/Pan-African_colours",
 		"asOf": false,
-		"risk": "Ghana and Ethiopia are out because they have black or blue. Bolivia is out because its state flag has arms with other colours."
+		"risk": "Ghana and Ethiopia are out because they have black or blue. Bolivia is out because its state flag has arms with other colours.",
+		"batch": 3
 	},
 	{
 		"difficulty": 2,
@@ -1266,7 +1332,8 @@
 		],
 		"source": "https://en.wikipedia.org/wiki/List_of_flags_by_color_combination",
 		"asOf": false,
-		"risk": "Andorra and Moldova have arms, so they are out."
+		"risk": "Andorra and Moldova have arms, so they are out.",
+		"batch": 3
 	},
 	{
 		"difficulty": 2,
@@ -1392,7 +1459,8 @@
 		],
 		"source": "https://en.wikipedia.org/wiki/List_of_flags_by_color_combination",
 		"asOf": false,
-		"risk": "Region follows the UN geoscheme."
+		"risk": "Region follows the UN geoscheme.",
+		"batch": 3
 	},
 	{
 		"difficulty": 2,
@@ -1417,7 +1485,8 @@
 		],
 		"source": "https://en.wikipedia.org/wiki/List_of_flags_by_color_combination",
 		"asOf": false,
-		"risk": "Region follows the UN geoscheme. Afghanistan counts for the flag of the Taliban government."
+		"risk": "Region follows the UN geoscheme. Afghanistan counts for the flag of the Taliban government.",
+		"batch": 3
 	},
 	{
 		"difficulty": 2,
@@ -1509,32 +1578,6 @@
 		"source": "https://en.wikipedia.org/wiki/List_of_flags_by_color_combination",
 		"asOf": false,
 		"risk": "Region follows the UN geoscheme."
-	},
-	{
-		"difficulty": 2,
-		"family": "4",
-		"topic": "Flags with only two colours in Europe",
-		"test": "The flag has exactly two colours. The country is in Europe.",
-		"prompt": "Pick countries in Europe whose flag has only two colours.",
-		"items": [],
-		"answersExpected": 12,
-		"answers": [
-			"ALB",
-			"AUT",
-			"CHE",
-			"DNK",
-			"FIN",
-			"GRC",
-			"LVA",
-			"MCO",
-			"MKD",
-			"POL",
-			"SWE",
-			"UKR"
-		],
-		"source": "https://en.wikipedia.org/wiki/List_of_flags_by_color_combination",
-		"asOf": false,
-		"risk": "Malta is out (silver cross). Albania counts: red and black."
 	},
 	{
 		"difficulty": 2,
@@ -1703,7 +1746,9 @@
 		],
 		"source": "https://en.wikipedia.org/wiki/List_of_flags_by_color_combination",
 		"asOf": false,
-		"risk": "Region follows the UN geoscheme."
+		"risk": "Region follows the UN geoscheme.",
+		"batch": 3,
+		"skip": "batch 3: near repeat of flags-oceania-star"
 	},
 	{
 		"difficulty": 2,
@@ -1750,7 +1795,8 @@
 		],
 		"source": "https://en.wikipedia.org/wiki/List_of_flags_by_color_combination",
 		"asOf": false,
-		"risk": "Region follows the UN geoscheme. The arms of San Marino and Vatican City are ignored."
+		"risk": "Region follows the UN geoscheme. The arms of San Marino and Vatican City are ignored.",
+		"batch": 3
 	},
 	{
 		"difficulty": 3,
@@ -1949,7 +1995,8 @@
 		],
 		"source": "https://en.wikipedia.org/wiki/List_of_flags_by_design",
 		"asOf": false,
-		"risk": "Belarus has an ornament band, so decide in the note if it counts."
+		"risk": "Belarus has an ornament band, so decide in the note if it counts.",
+		"batch": 3
 	},
 	{
 		"difficulty": 3,
@@ -2398,7 +2445,8 @@
 		],
 		"source": "https://en.wikipedia.org/wiki/List_of_flags_by_color_combination",
 		"asOf": false,
-		"risk": "Region follows the UN geoscheme."
+		"risk": "Region follows the UN geoscheme.",
+		"batch": 3
 	},
 	{
 		"difficulty": 3,
@@ -2504,7 +2552,8 @@
 		],
 		"source": "https://en.wikipedia.org/wiki/List_of_flags_by_color_combination",
 		"asOf": false,
-		"risk": "Region follows the UN geoscheme."
+		"risk": "Region follows the UN geoscheme.",
+		"batch": 3
 	},
 	{
 		"difficulty": 3,

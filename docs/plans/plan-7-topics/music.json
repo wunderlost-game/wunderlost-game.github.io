@@ -114,7 +114,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Guns_N'_Roses",
 		"asOf": false,
-		"risk": "Check the \"Origin\" field of each band article. Members from other countries do not change the home. Source link is a search aid: check the article of the first item and then each other item."
+		"risk": "Check the \"Origin\" field of each band article. Members from other countries do not change the home. Source link is a search aid: check the article of the first item and then each other item.",
+		"batch": 3
 	},
 	{
 		"difficulty": 1,
@@ -132,7 +133,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Foo_Fighters",
 		"asOf": false,
-		"risk": "Check the \"Origin\" field of each band article. Members from other countries do not change the home. Source link is a search aid: check the article of the first item and then each other item."
+		"risk": "Check the \"Origin\" field of each band article. Members from other countries do not change the home. Source link is a search aid: check the article of the first item and then each other item.",
+		"batch": 3
 	},
 	{
 		"difficulty": 1,
@@ -150,7 +152,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Black_Sabbath",
 		"asOf": false,
-		"risk": "Check the \"Origin\" field of each band article. Members from other countries do not change the home. Source link is a search aid: check the article of the first item and then each other item."
+		"risk": "Check the \"Origin\" field of each band article. Members from other countries do not change the home. Source link is a search aid: check the article of the first item and then each other item.",
+		"batch": 3
 	},
 	{
 		"difficulty": 1,
@@ -168,7 +171,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Spice_Girls",
 		"asOf": false,
-		"risk": "Check the \"Origin\" field of each band article. Members from other countries do not change the home. Source link is a search aid: check the article of the first item and then each other item."
+		"risk": "Check the \"Origin\" field of each band article. Members from other countries do not change the home. Source link is a search aid: check the article of the first item and then each other item.",
+		"batch": 3
 	},
 	{
 		"difficulty": 1,
@@ -263,25 +267,27 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Frank_Sinatra",
 		"asOf": false,
-		"risk": "Check that birth country and nationality match for each singer. Source link is a search aid: check the article of the first item and then each other item."
+		"risk": "Check that birth country and nationality match for each singer. Source link is a search aid: check the article of the first item and then each other item.",
+		"batch": 3
 	},
 	{
 		"difficulty": 1,
 		"family": "5",
 		"topic": "Home of singers: Whitney Houston, Amy Winehouse, Sia and more",
 		"test": "The Wikipedia article on the singer names this country as the singer's birth country and nationality",
-		"prompt": "Pick the home countries of the singers Whitney Houston, Amy Winehouse, Sia, Vanessa Paradis and Khaled.",
+		"prompt": "Pick the home countries of the singers Whitney Houston, Amy Winehouse, Kylie Minogue, Vanessa Paradis and Laura Pausini.",
 		"items": [
 			"Whitney Houston",
 			"Amy Winehouse",
-			"Sia",
+			"Kylie Minogue",
 			"Vanessa Paradis",
-			"Khaled"
+			"Laura Pausini"
 		],
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Whitney_Houston",
 		"asOf": false,
-		"risk": "Check that birth country and nationality match for each singer. Source link is a search aid: check the article of the first item and then each other item."
+		"risk": "Check that birth country and nationality match for each singer. Source link is a search aid: check the article of the first item and then each other item.",
+		"batch": 3
 	},
 	{
 		"difficulty": 1,
@@ -299,24 +305,27 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Madonna",
 		"asOf": false,
-		"risk": "Check that birth country and nationality match for each singer. Source link is a search aid: check the article of the first item and then each other item."
+		"risk": "Check that birth country and nationality match for each singer. Source link is a search aid: check the article of the first item and then each other item.",
+		"batch": 3
 	},
 	{
 		"difficulty": 1,
 		"family": "5",
 		"topic": "Home of singers: Lady Gaga, Ed Sheeran, Justin Bieber and more",
 		"test": "The Wikipedia article on the singer names this country as the singer's birth country and nationality",
-		"prompt": "Pick the home countries of the singers Lady Gaga, Ed Sheeran, Justin Bieber and Jungkook.",
+		"prompt": "Pick the home countries of the singers Lady Gaga, Jungkook, Michael Bublé, Tom Jones and Eros Ramazzotti.",
 		"items": [
 			"Lady Gaga",
-			"Ed Sheeran",
-			"Justin Bieber",
-			"Jungkook"
+			"Jungkook",
+			"Michael Bublé",
+			"Tom Jones",
+			"Eros Ramazzotti"
 		],
-		"answersExpected": 4,
+		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Lady_Gaga",
 		"asOf": false,
-		"risk": "Check that birth country and nationality match for each singer. Source link is a search aid: check the article of the first item and then each other item."
+		"risk": "Check that birth country and nationality match for each singer. Source link is a search aid: check the article of the first item and then each other item.",
+		"batch": 3
 	},
 	{
 		"difficulty": 1,
@@ -400,54 +409,57 @@
 		"family": "5",
 		"topic": "Home of films: Train to Busan, Crocodile Dundee, The Hunt and more",
 		"test": "The \"Country\" field in the Wikipedia infobox of the film names only this country",
-		"prompt": "Pick the home countries of the films Train to Busan, Crocodile Dundee, The Hunt, Ong-Bak and Metropolis.",
+		"prompt": "Pick the home countries of the films Train to Busan, Crocodile Dundee, Life Is Beautiful, Akira and E.T. the Extra-Terrestrial.",
 		"items": [
 			"Train to Busan",
 			"Crocodile Dundee",
-			"The Hunt",
-			"Ong-Bak",
-			"Metropolis"
+			"Life Is Beautiful",
+			"Akira",
+			"E.T. the Extra-Terrestrial"
 		],
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Train_to_Busan",
 		"asOf": false,
-		"risk": "Check that the infobox lists one country only. Drop a film with a co-production. Source link is a search aid: check the article of the first item and then each other item."
+		"risk": "Check that the infobox lists one country only. Drop a film with a co-production. Source link is a search aid: check the article of the first item and then each other item.",
+		"batch": 3
 	},
 	{
 		"difficulty": 1,
 		"family": "5",
 		"topic": "Home of films: Casablanca, The Seventh Seal, 3 Idiots and more",
 		"test": "The \"Country\" field in the Wikipedia infobox of the film names only this country",
-		"prompt": "Pick the home countries of the films Casablanca, The Seventh Seal, 3 Idiots, A Separation and Capernaum.",
+		"prompt": "Pick the home countries of the films The Seventh Seal, 3 Idiots, Capernaum, The Godfather and The Intouchables.",
 		"items": [
-			"Casablanca",
 			"The Seventh Seal",
 			"3 Idiots",
-			"A Separation",
-			"Capernaum"
+			"Capernaum",
+			"The Godfather",
+			"The Intouchables"
 		],
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Casablanca",
 		"asOf": false,
-		"risk": "Check that the infobox lists one country only. Drop a film with a co-production. Source link is a search aid: check the article of the first item and then each other item."
+		"risk": "Check that the infobox lists one country only. Drop a film with a co-production. Source link is a search aid: check the article of the first item and then each other item.",
+		"batch": 3
 	},
 	{
 		"difficulty": 1,
 		"family": "5",
 		"topic": "Home of films: Godzilla, Amores Perros, Wolf Warrior 2 and more",
 		"test": "The \"Country\" field in the Wikipedia infobox of the film names only this country",
-		"prompt": "Pick the home countries of the films Godzilla, Amores Perros, Wolf Warrior 2, Once and The Lives of Others.",
+		"prompt": "Pick the home countries of the films The Lives of Others, Trainspotting, Ong-Bak, Wolf Warrior 2 and Once.",
 		"items": [
-			"Godzilla",
-			"Amores Perros",
+			"The Lives of Others",
+			"Trainspotting",
+			"Ong-Bak",
 			"Wolf Warrior 2",
-			"Once",
-			"The Lives of Others"
+			"Once"
 		],
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Godzilla",
 		"asOf": false,
-		"risk": "Check that the infobox lists one country only. Drop a film with a co-production. Source link is a search aid: check the article of the first item and then each other item."
+		"risk": "Check that the infobox lists one country only. Drop a film with a co-production. Source link is a search aid: check the article of the first item and then each other item.",
+		"batch": 3
 	},
 	{
 		"difficulty": 1,
@@ -512,38 +524,39 @@
 		"family": "5",
 		"topic": "Home of directors: Wes Anderson, Park Chan-wook, Andrei Tarkovsky and more",
 		"test": "The Wikipedia article on the director names this country as the director's birth country and nationality",
-		"prompt": "Pick the home countries of the directors Wes Anderson, Park Chan-wook, Andrei Tarkovsky, Luc Besson, Walter Salles and Satyajit Ray.",
+		"prompt": "Pick the home countries of the directors Wes Anderson, Andrei Tarkovsky, Luc Besson, Walter Salles and Guy Ritchie.",
 		"items": [
 			"Wes Anderson",
-			"Park Chan-wook",
 			"Andrei Tarkovsky",
 			"Luc Besson",
 			"Walter Salles",
-			"Satyajit Ray"
+			"Guy Ritchie"
 		],
-		"answersExpected": 6,
+		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Wes_Anderson",
 		"asOf": false,
-		"risk": "Check that birth country and nationality match for each director. Source link is a search aid: check the article of the first item and then each other item."
+		"risk": "Check that birth country and nationality match for each director. Source link is a search aid: check the article of the first item and then each other item.",
+		"batch": 3
 	},
 	{
 		"difficulty": 1,
 		"family": "5",
 		"topic": "Home of directors: Stanley Kubrick, Ridley Scott, Wim Wenders and more",
 		"test": "The Wikipedia article on the director names this country as the director's birth country and nationality",
-		"prompt": "Pick the home countries of the directors Stanley Kubrick, Ridley Scott, Wim Wenders, Zhang Yimou, Paul Verhoeven and Roberto Rossellini.",
+		"prompt": "Pick the home countries of the directors Stanley Kubrick, Ridley Scott, Wim Wenders, Paul Verhoeven, Roberto Rossellini and Ingmar Bergman.",
 		"items": [
 			"Stanley Kubrick",
 			"Ridley Scott",
 			"Wim Wenders",
-			"Zhang Yimou",
 			"Paul Verhoeven",
-			"Roberto Rossellini"
+			"Roberto Rossellini",
+			"Ingmar Bergman"
 		],
 		"answersExpected": 6,
 		"source": "https://en.wikipedia.org/wiki/Stanley_Kubrick",
 		"asOf": false,
-		"risk": "Check that birth country and nationality match for each director. Source link is a search aid: check the article of the first item and then each other item."
+		"risk": "Check that birth country and nationality match for each director. Source link is a search aid: check the article of the first item and then each other item.",
+		"batch": 3
 	},
 	{
 		"difficulty": 1,
@@ -781,6 +794,246 @@
 		"skip": "Composers, instruments and dances wait for the owner. The batch 1 samples are drafts."
 	},
 	{
+		"difficulty": 1,
+		"family": "5",
+		"topic": "Home of famous bands: Rolling Stones",
+		"test": "The Origin in the Wikipedia infobox of the band is in this country",
+		"prompt": "Pick the home countries of the bands The Rolling Stones, The Beach Boys, INXS, Tokio Hotel and Il Volo.",
+		"items": [
+			"The Rolling Stones",
+			"The Beach Boys",
+			"INXS",
+			"Tokio Hotel",
+			"Il Volo"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/The_Rolling_Stones",
+		"asOf": false,
+		"risk": "",
+		"batch": 3,
+		"new": "batch 3"
+	},
+	{
+		"difficulty": 1,
+		"family": "5",
+		"topic": "Home of famous bands: Imagine Dragons",
+		"test": "The Origin in the Wikipedia infobox of the band is in this country",
+		"prompt": "Pick the home countries of the bands Imagine Dragons, Arctic Monkeys, Nickelback, Europe and Twice.",
+		"items": [
+			"Imagine Dragons",
+			"Arctic Monkeys",
+			"Nickelback",
+			"Europe",
+			"Twice"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Imagine_Dragons",
+		"asOf": false,
+		"risk": "The band name Europe is not a country, but check that it does not confuse.",
+		"batch": 3,
+		"new": "batch 3"
+	},
+	{
+		"difficulty": 1,
+		"family": "5",
+		"topic": "Home of famous bands: The Police",
+		"test": "The Origin in the Wikipedia infobox of the band is in this country",
+		"prompt": "Pick the home countries of the bands The Police, Green Day, Modern Talking, The Corrs and Men at Work.",
+		"items": [
+			"The Police",
+			"Green Day",
+			"Modern Talking",
+			"The Corrs",
+			"Men at Work"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/The_Police",
+		"asOf": false,
+		"risk": "",
+		"batch": 3,
+		"new": "batch 3"
+	},
+	{
+		"difficulty": 1,
+		"family": "5",
+		"topic": "Home of famous singers: Michael Jackson",
+		"test": "The singer was born in this country and has its nationality",
+		"prompt": "Pick the home countries of the singers Michael Jackson, Elton John, Charles Aznavour, Alejandro Sanz and Bryan Adams.",
+		"items": [
+			"Michael Jackson",
+			"Elton John",
+			"Charles Aznavour",
+			"Alejandro Sanz",
+			"Bryan Adams"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Michael_Jackson",
+		"asOf": false,
+		"risk": "",
+		"batch": 3,
+		"new": "batch 3"
+	},
+	{
+		"difficulty": 1,
+		"family": "5",
+		"topic": "Home of famous singers: Bruno Mars",
+		"test": "The singer was born in this country and has its nationality",
+		"prompt": "Pick the home countries of the singers Bruno Mars, Karol G, Thalía, Wizkid and Lewis Capaldi.",
+		"items": [
+			"Bruno Mars",
+			"Karol G",
+			"Thalía",
+			"Wizkid",
+			"Lewis Capaldi"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Bruno_Mars",
+		"asOf": false,
+		"risk": "",
+		"batch": 3,
+		"new": "batch 3"
+	},
+	{
+		"difficulty": 1,
+		"family": "5",
+		"topic": "Home of famous directors: Christopher Nolan",
+		"test": "The director was born in this country and has its nationality",
+		"prompt": "Pick the home countries of the directors Christopher Nolan, Quentin Tarantino, François Truffaut, Wong Kar-wai and Xavier Dolan.",
+		"items": [
+			"Christopher Nolan",
+			"Quentin Tarantino",
+			"François Truffaut",
+			"Wong Kar-wai",
+			"Xavier Dolan"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Christopher_Nolan",
+		"asOf": false,
+		"risk": "Nolan has two nationalities. Wong Kar-wai was born in Shanghai and works in Hong Kong: both count as China.",
+		"batch": 3,
+		"new": "batch 3"
+	},
+	{
+		"family": "5",
+		"test": "The Origin in the Wikipedia infobox of the band is in this country",
+		"asOf": false,
+		"risk": "",
+		"difficulty": 1,
+		"topic": "Home of famous bands: The Who",
+		"prompt": "Pick the home countries of The Who, Aerosmith, Stray Kids, Arashi and Midnight Oil",
+		"items": [
+			"The Who",
+			"Aerosmith",
+			"Stray Kids",
+			"Arashi",
+			"Midnight Oil"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/The_Who",
+		"batch": 3,
+		"new": "batch 3"
+	},
+	{
+		"family": "5",
+		"test": "The Origin in the Wikipedia infobox of the band is in this country",
+		"asOf": false,
+		"risk": "",
+		"difficulty": 1,
+		"topic": "Home of famous bands: Iron Maiden",
+		"prompt": "Pick the home countries of Iron Maiden, Pearl Jam, Big Bang, Molotov and Tame Impala",
+		"items": [
+			"Iron Maiden",
+			"Pearl Jam",
+			"Big Bang",
+			"Molotov",
+			"Tame Impala"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Iron_Maiden",
+		"batch": 3,
+		"new": "batch 3"
+	},
+	{
+		"family": "5",
+		"test": "The person was born in this country and has its nationality only",
+		"asOf": false,
+		"risk": "Check each nationality. Replace a person with a second nationality.",
+		"difficulty": 1,
+		"topic": "Home of famous singers: Beyoncé",
+		"prompt": "Pick the home countries of Beyoncé, David Bowie, Sean Paul, Paulina Rubio and Nelly Furtado",
+		"items": [
+			"Beyoncé",
+			"David Bowie",
+			"Sean Paul",
+			"Paulina Rubio",
+			"Nelly Furtado"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Beyonc%C3%A9",
+		"batch": 3,
+		"new": "batch 3"
+	},
+	{
+		"family": "5",
+		"test": "The person was born in this country and has its nationality only",
+		"asOf": false,
+		"risk": "Check each nationality. Replace a person with a second nationality.",
+		"difficulty": 1,
+		"topic": "Home of famous singers: Bob Dylan",
+		"prompt": "Pick the home countries of Bob Dylan, George Michael, Roberto Carlos, Asha Bhosle and Zucchero",
+		"items": [
+			"Bob Dylan",
+			"George Michael",
+			"Roberto Carlos",
+			"Asha Bhosle",
+			"Zucchero"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Bob_Dylan",
+		"batch": 3,
+		"new": "batch 3"
+	},
+	{
+		"family": "5",
+		"test": "The person was born in this country and has its nationality only",
+		"asOf": false,
+		"risk": "Check each nationality. Replace a person with a second nationality.",
+		"difficulty": 1,
+		"topic": "Home of famous singers: Billie Eilish",
+		"prompt": "Pick the home countries of Billie Eilish, Harry Styles, The Weeknd, Maluma and Peso Pluma",
+		"items": [
+			"Billie Eilish",
+			"Harry Styles",
+			"The Weeknd",
+			"Maluma",
+			"Peso Pluma"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Billie_Eilish",
+		"batch": 3,
+		"new": "batch 3"
+	},
+	{
+		"family": "5",
+		"test": "The person was born in this country and has its nationality only",
+		"asOf": false,
+		"risk": "Check each nationality. Replace a person with a second nationality.",
+		"difficulty": 1,
+		"topic": "Home of famous directors: Martin Scorsese",
+		"prompt": "Pick the home countries of Martin Scorsese, Ken Loach, Alejandro González Iñárritu, Takeshi Kitano and Jean-Pierre Jeunet",
+		"items": [
+			"Martin Scorsese",
+			"Ken Loach",
+			"Alejandro González Iñárritu",
+			"Takeshi Kitano",
+			"Jean-Pierre Jeunet"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Martin_Scorsese",
+		"batch": 3,
+		"new": "batch 3"
+	},
+	{
 		"difficulty": 2,
 		"family": "5",
 		"topic": "Home of bands: Sigur Rós, Epica, Los Bunkers and more",
@@ -834,7 +1087,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Caf%C3%A9_Tacvba",
 		"asOf": false,
-		"risk": "Check the \"Origin\" field of each band article. Members from other countries do not change the home. Source link is a search aid: check the article of the first item and then each other item."
+		"risk": "Check the \"Origin\" field of each band article. Members from other countries do not change the home. Source link is a search aid: check the article of the first item and then each other item.",
+		"batch": 3
 	},
 	{
 		"difficulty": 2,
@@ -852,25 +1106,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/R%C3%B6yksopp",
 		"asOf": false,
-		"risk": "Check the \"Origin\" field of each band article. Members from other countries do not change the home. Source link is a search aid: check the article of the first item and then each other item."
-	},
-	{
-		"difficulty": 2,
-		"family": "5",
-		"topic": "Home of bands: Bijelo Dugme, Riblja Čorba, Parni Valjak and more",
-		"test": "The \"Origin\" in the Wikipedia infobox of the band names this country",
-		"prompt": "Pick the home countries of the bands Bijelo Dugme, Riblja Čorba, Parni Valjak, Laibach and Zdob și Zdub.",
-		"items": [
-			"Bijelo Dugme",
-			"Riblja Čorba",
-			"Parni Valjak",
-			"Laibach",
-			"Zdob și Zdub"
-		],
-		"answersExpected": 5,
-		"source": "https://en.wikipedia.org/wiki/Bijelo_Dugme",
-		"asOf": false,
-		"risk": "Check the \"Origin\" field of each band article. Members from other countries do not change the home. Source link is a search aid: check the article of the first item and then each other item."
+		"risk": "Check the \"Origin\" field of each band article. Members from other countries do not change the home. Source link is a search aid: check the article of the first item and then each other item.",
+		"batch": 3
 	},
 	{
 		"difficulty": 2,
@@ -906,16 +1143,17 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Technotronic",
 		"asOf": false,
-		"risk": "Check the \"Origin\" field of each band article. Members from other countries do not change the home. Source link is a search aid: check the article of the first item and then each other item."
+		"risk": "Check the \"Origin\" field of each band article. Members from other countries do not change the home. Source link is a search aid: check the article of the first item and then each other item.",
+		"batch": 3
 	},
 	{
 		"difficulty": 2,
 		"family": "5",
 		"topic": "Home of bands: X Japan, The Hu, Mayday and more",
 		"test": "The \"Origin\" in the Wikipedia infobox of the band names this country",
-		"prompt": "Pick the home countries of the bands X Japan, The Hu, Mayday, Eraserheads, Junoon and Dewa 19.",
+		"prompt": "Pick the home countries of the bands Babymetal, The Hu, Mayday, Eraserheads, Junoon and Dewa 19.",
 		"items": [
-			"X Japan",
+			"Babymetal",
 			"The Hu",
 			"Mayday",
 			"Eraserheads",
@@ -925,7 +1163,8 @@
 		"answersExpected": 6,
 		"source": "https://en.wikipedia.org/wiki/X_Japan",
 		"asOf": false,
-		"risk": "Check the \"Origin\" field of each band article. Members from other countries do not change the home. Source link is a search aid: check the article of the first item and then each other item."
+		"risk": "Check the \"Origin\" field of each band article. Members from other countries do not change the home. Source link is a search aid: check the article of the first item and then each other item.",
+		"batch": 3
 	},
 	{
 		"difficulty": 2,
@@ -1017,7 +1256,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Gustavo_Cerati",
 		"asOf": false,
-		"risk": "Check that birth country and nationality match for each singer. Source link is a search aid: check the article of the first item and then each other item."
+		"risk": "Check that birth country and nationality match for each singer. Source link is a search aid: check the article of the first item and then each other item.",
+		"batch": 3
 	},
 	{
 		"difficulty": 2,
@@ -1054,7 +1294,8 @@
 		"answersExpected": 6,
 		"source": "https://en.wikipedia.org/wiki/Arijit_Singh",
 		"asOf": false,
-		"risk": "Check that birth country and nationality match for each singer. Source link is a search aid: check the article of the first item and then each other item."
+		"risk": "Check that birth country and nationality match for each singer. Source link is a search aid: check the article of the first item and then each other item.",
+		"batch": 3
 	},
 	{
 		"difficulty": 2,
@@ -1091,7 +1332,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Nick_Cave",
 		"asOf": false,
-		"risk": "Check that birth country and nationality match for each singer. Source link is a search aid: check the article of the first item and then each other item."
+		"risk": "Check that birth country and nationality match for each singer. Source link is a search aid: check the article of the first item and then each other item.",
+		"batch": 3
 	},
 	{
 		"difficulty": 2,
@@ -1184,7 +1426,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Rashomon",
 		"asOf": false,
-		"risk": "Check that the infobox lists one country only. Drop a film with a co-production. Source link is a search aid: check the article of the first item and then each other item."
+		"risk": "Check that the infobox lists one country only. Drop a film with a co-production. Source link is a search aid: check the article of the first item and then each other item.",
+		"batch": 3
 	},
 	{
 		"difficulty": 2,
@@ -1254,7 +1497,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Good_Bye_Lenin!",
 		"asOf": false,
-		"risk": "Check that the infobox lists one country only. Drop a film with a co-production. Source link is a search aid: check the article of the first item and then each other item."
+		"risk": "Check that the infobox lists one country only. Drop a film with a co-production. Source link is a search aid: check the article of the first item and then each other item.",
+		"batch": 3
 	},
 	{
 		"difficulty": 2,
@@ -1312,7 +1556,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Aki_Kaurism%C3%A4ki",
 		"asOf": false,
-		"risk": "Check that birth country and nationality match for each director. Source link is a search aid: check the article of the first item and then each other item."
+		"risk": "Check that birth country and nationality match for each director. Source link is a search aid: check the article of the first item and then each other item.",
+		"batch": 3
 	},
 	{
 		"difficulty": 2,
@@ -1545,6 +1790,25 @@
 	{
 		"difficulty": 3,
 		"family": "5",
+		"topic": "Home of bands: Bijelo Dugme, Riblja Čorba, Parni Valjak and more",
+		"test": "The \"Origin\" in the Wikipedia infobox of the band names this country",
+		"prompt": "Pick the home countries of the bands Bijelo Dugme, Riblja Čorba, Parni Valjak, Laibach and Zdob și Zdub.",
+		"items": [
+			"Bijelo Dugme",
+			"Riblja Čorba",
+			"Parni Valjak",
+			"Laibach",
+			"Zdob și Zdub"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Bijelo_Dugme",
+		"asOf": false,
+		"risk": "Check the \"Origin\" field of each band article. Members from other countries do not change the home. Source link is a search aid: check the article of the first item and then each other item.",
+		"batch": 3
+	},
+	{
+		"difficulty": 3,
+		"family": "5",
 		"topic": "Home of bands: Lacuna Coil, Sonata Arctica, Mägo de Oz and more",
 		"test": "The \"Origin\" in the Wikipedia infobox of the band names this country",
 		"prompt": "Pick the home countries of the bands Lacuna Coil, Sonata Arctica, Mägo de Oz, Blind Guardian, Dragonforce and Hammerfall.",
@@ -1595,7 +1859,8 @@
 		"answersExpected": 4,
 		"source": "https://en.wikipedia.org/wiki/Six60",
 		"asOf": false,
-		"risk": "Check the \"Origin\" field of each band article. Members from other countries do not change the home. Source link is a search aid: check the article of the first item and then each other item."
+		"risk": "Check the \"Origin\" field of each band article. Members from other countries do not change the home. Source link is a search aid: check the article of the first item and then each other item.",
+		"batch": 3
 	},
 	{
 		"difficulty": 3,
@@ -1740,7 +2005,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Teresa_Teng",
 		"asOf": false,
-		"risk": "Check that birth country and nationality match for each singer. Source link is a search aid: check the article of the first item and then each other item."
+		"risk": "Check that birth country and nationality match for each singer. Source link is a search aid: check the article of the first item and then each other item.",
+		"batch": 3
 	},
 	{
 		"difficulty": 3,
@@ -1868,7 +2134,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Honeyland",
 		"asOf": false,
-		"risk": "Check that the infobox lists one country only. Drop a film with a co-production. Source link is a search aid: check the article of the first item and then each other item."
+		"risk": "Check that the infobox lists one country only. Drop a film with a co-production. Source link is a search aid: check the article of the first item and then each other item.",
+		"batch": 3
 	},
 	{
 		"difficulty": 3,

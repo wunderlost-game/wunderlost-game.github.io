@@ -1096,5 +1096,1002 @@
 				"definition": "Claudia Llosa, a film director. Her film \"The Milk of Sorrow\" won a top prize at a film festival in 2009."
 			}
 		]
+	},
+	{
+		"id": "music-home-bands-who-aerosmith",
+		"category": "music",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of The Who, Aerosmith, Stray Kids, Arashi and Midnight Oil",
+		"answers": [
+			"GBR",
+			"USA",
+			"KOR",
+			"JPN",
+			"AUS"
+		],
+		"note": "Each answer is the Origin of the band in its Wikipedia article. The Who formed in London, Aerosmith in Boston, Stray Kids in Seoul, Arashi in Tokyo and Midnight Oil in Sydney. London is in England. England counts as the United Kingdom.",
+		"source": "https://en.wikipedia.org/wiki/The_Who",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Stray Kids",
+				"definition": "A band with eight members."
+			},
+			{
+				"term": "Arashi",
+				"definition": "A pop band with five members."
+			},
+			{
+				"term": "Midnight Oil",
+				"definition": "A rock band. Its fans call it The Oils."
+			}
+		]
+	},
+	{
+		"id": "music-home-bands-maiden-pearl",
+		"category": "music",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of Iron Maiden, Pearl Jam, Titãs and Tame Impala",
+		"answers": [
+			"GBR",
+			"USA",
+			"BRA",
+			"AUS"
+		],
+		"note": "Each answer is the Origin of the band in its Wikipedia article. Iron Maiden formed in London, Pearl Jam in Seattle, Titãs in São Paulo and Tame Impala in Perth. London is in England. England counts as the United Kingdom.",
+		"source": "https://en.wikipedia.org/wiki/Iron_Maiden",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Tame Impala",
+				"definition": "A music project of one man. It makes psychedelic music."
+			},
+			{
+				"term": "Titãs",
+				"definition": "A rock band. It started in 1981."
+			}
+		]
+	},
+	{
+		"id": "music-home-singers-beyonce-bowie",
+		"category": "music",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of Beyoncé, David Bowie, Sean Paul and Burna Boy",
+		"answers": [
+			"USA",
+			"GBR",
+			"JAM",
+			"NGA"
+		],
+		"note": "Each person was born in the home country and has only its nationality in the Wikipedia article. Beyoncé was born in Houston, Bowie in London, Sean Paul in Kingston and Burna Boy in Port Harcourt. London is in England. England counts as the United Kingdom.",
+		"source": "https://en.wikipedia.org/wiki/Beyonc%C3%A9",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Sean Paul",
+				"definition": "A singer and rapper. His song \"Get Busy\" reached number one on a big chart."
+			},
+			{
+				"term": "Burna Boy",
+				"definition": "A singer and rapper. His album \"Twice as Tall\" won a Grammy Award."
+			}
+		]
+	},
+	{
+		"id": "music-home-singers-dylan-carlos",
+		"category": "music",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of Bob Dylan, George Michael, Roberto Carlos and Asha Bhosle",
+		"answers": [
+			"USA",
+			"GBR",
+			"BRA",
+			"IND"
+		],
+		"note": "Each person was born in the home country and has only its nationality in the Wikipedia article. Dylan was born in Duluth and Michael in London. Roberto Carlos was born in Cachoeiro de Itapemirim, Brazil. Asha Bhosle was born in Sangli State in British India. The place is in India today. London is in England. England counts as the United Kingdom.",
+		"source": "https://en.wikipedia.org/wiki/Bob_Dylan",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Roberto Carlos",
+				"definition": "A singer and songwriter. Some people call him the King."
+			},
+			{
+				"term": "Asha Bhosle",
+				"definition": "A singer of film songs. Her career lasted more than eight decades."
+			}
+		]
+	},
+	{
+		"id": "music-home-singers-eilish-weeknd",
+		"category": "music",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of Billie Eilish, Harry Styles, The Weeknd, Maluma and Tyla",
+		"answers": [
+			"USA",
+			"GBR",
+			"CAN",
+			"COL",
+			"ZAF"
+		],
+		"note": "Each person was born in the home country and has only its nationality in the Wikipedia article. Billie Eilish was born in Los Angeles, Harry Styles in Redditch, The Weeknd in Toronto, Maluma in Medellín and Tyla in Johannesburg. Redditch is in England. England counts as the United Kingdom.",
+		"source": "https://en.wikipedia.org/wiki/Billie_Eilish",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Tyla",
+				"definition": "A young singer and songwriter. She sings pop music."
+			},
+			{
+				"term": "The Weeknd",
+				"definition": "A singer and songwriter. His song \"Blinding Lights\" was a big hit."
+			},
+			{
+				"term": "Maluma",
+				"definition": "A singer and rapper. He has many hit songs with other stars."
+			}
+		]
+	},
+	{
+		"id": "music-home-bands-guns-mecano",
+		"category": "music",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of the bands Guns N' Roses, Mecano, Måneskin, Lordi, Radiohead",
+		"answers": [
+			"USA",
+			"ESP",
+			"ITA",
+			"FIN",
+			"GBR"
+		],
+		"note": "Each answer is the Origin of the band in its Wikipedia article. Guns N' Roses formed in Los Angeles, Mecano in Madrid, Måneskin in Rome and Lordi in Rovaniemi. Radiohead formed in Abingdon, England. England counts as the United Kingdom. Members from other countries do not change the home of a band.",
+		"source": "https://en.wikipedia.org/wiki/Guns_N'_Roses",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Mecano",
+				"definition": "A pop band with three members. It was popular in the 1980s."
+			},
+			{
+				"term": "Lordi",
+				"definition": "A hard rock band. The members wear monster masks and costumes."
+			},
+			{
+				"term": "Måneskin",
+				"definition": "A rock band. Its song \"Beggin'\" was a hit in many countries."
+			}
+		]
+	},
+	{
+		"id": "music-home-bands-sabbath-kiss",
+		"category": "music",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of the bands Black Sabbath, Kiss, Los del Río, Scooter, Rednex",
+		"answers": [
+			"GBR",
+			"USA",
+			"ESP",
+			"DEU",
+			"SWE"
+		],
+		"note": "Each answer is the Origin of the band in its Wikipedia article. Kiss formed in New York City, Los del Río in Dos Hermanas, Scooter in Hamburg and Rednex in Kiruna. Black Sabbath formed in Birmingham, England. England counts as the United Kingdom. Members from other countries do not change the home of a band.",
+		"source": "https://en.wikipedia.org/wiki/Black_Sabbath",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Los del Río",
+				"definition": "A duo of two men. They had a dance hit in 1996."
+			},
+			{
+				"term": "Scooter",
+				"definition": "A band that makes fast dance music. It started in 1993."
+			},
+			{
+				"term": "Rednex",
+				"definition": "A band that mixes dance music with country music. It had a hit in 1994."
+			}
+		]
+	},
+	{
+		"id": "music-home-bands-spice-westlife",
+		"category": "music",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of Spice Girls, Backstreet Boys, Westlife, Girls' Generation",
+		"answers": [
+			"GBR",
+			"USA",
+			"IRL",
+			"KOR"
+		],
+		"note": "Each answer is the Origin of the band in its Wikipedia article. Backstreet Boys formed in Orlando and Girls' Generation in Seoul. Spice Girls formed in London, England. England counts as the United Kingdom. Westlife formed in Sligo and Dublin, which are both in Ireland.",
+		"source": "https://en.wikipedia.org/wiki/Spice_Girls",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Westlife",
+				"definition": "A pop group of young men. It started in 1998."
+			},
+			{
+				"term": "Girls' Generation",
+				"definition": "A pop group. It started in 2007."
+			}
+		]
+	},
+	{
+		"id": "music-home-singers-whitney-amy",
+		"category": "music",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of Whitney Houston, Amy Winehouse, Vanessa Paradis, Laura Pausini",
+		"answers": [
+			"USA",
+			"GBR",
+			"FRA",
+			"ITA"
+		],
+		"note": "Each answer is the birth country and nationality of the singer in the Wikipedia article. Houston was born in Newark, Paradis in Saint-Maur-des-Fossés and Pausini in Faenza. Winehouse was born in London, England. England counts as the United Kingdom.",
+		"source": "https://en.wikipedia.org/wiki/Whitney_Houston",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Vanessa Paradis",
+				"definition": "A female singer and actress."
+			},
+			{
+				"term": "Laura Pausini",
+				"definition": "A female pop singer."
+			}
+		]
+	},
+	{
+		"id": "music-home-singers-madonna-bocelli",
+		"category": "music",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of Madonna, Robbie Williams, Andrea Bocelli, Ayumi Hamasaki",
+		"answers": [
+			"USA",
+			"GBR",
+			"ITA",
+			"JPN"
+		],
+		"note": "Each answer is the birth country and nationality of the singer in the Wikipedia article. Madonna was born in Bay City, Bocelli in Lajatico and Hamasaki in Fukuoka. Williams was born in Stoke-on-Trent, England. England counts as the United Kingdom.",
+		"source": "https://en.wikipedia.org/wiki/Madonna",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Ayumi Hamasaki",
+				"definition": "A female pop singer. She started her career in the 1990s."
+			},
+			{
+				"term": "Andrea Bocelli",
+				"definition": "A blind tenor. He sings pop songs and classical music."
+			}
+		]
+	},
+	{
+		"id": "music-home-singers-gaga-jungkook",
+		"category": "music",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of Lady Gaga, Jung Kook, Shawn Mendes, Tom Jones, Eros Ramazzotti",
+		"answers": [
+			"USA",
+			"KOR",
+			"CAN",
+			"GBR",
+			"ITA"
+		],
+		"note": "Each answer is the birth country and nationality of the singer in the Wikipedia article. Lady Gaga was born in New York City, Jung Kook in Busan, Mendes in Toronto and Ramazzotti in Rome. Jones was born in Treforest, Wales. Wales counts as the United Kingdom.",
+		"source": "https://en.wikipedia.org/wiki/Lady_Gaga",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Jung Kook",
+				"definition": "A male pop singer. He is a member of a group with seven members."
+			},
+			{
+				"term": "Shawn Mendes",
+				"definition": "A male pop singer. He became known for songs on video apps."
+			},
+			{
+				"term": "Eros Ramazzotti",
+				"definition": "A male pop and rock singer. He started his career in the 1980s."
+			}
+		]
+	},
+	{
+		"id": "music-home-bands-stones-beach-boys",
+		"category": "music",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of The Rolling Stones, The Beach Boys, INXS, Rush and Il Volo",
+		"answers": [
+			"GBR",
+			"USA",
+			"AUS",
+			"CAN",
+			"ITA"
+		],
+		"note": "Each answer is the Origin of the band in its Wikipedia article. The Beach Boys formed in Hawthorne, INXS in Sydney and Rush in Toronto. The Rolling Stones formed in London, England. England counts as the United Kingdom. Il Volo lists only Italy as its Origin.",
+		"source": "https://en.wikipedia.org/wiki/The_Rolling_Stones",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "INXS",
+				"definition": "A rock band. It had its biggest hits in the 1980s."
+			},
+			{
+				"term": "Rush",
+				"definition": "A rock band with three members. It started in 1968."
+			},
+			{
+				"term": "Il Volo",
+				"definition": "A trio of three young male singers."
+			}
+		]
+	},
+	{
+		"id": "music-home-bands-imagine-cardigans",
+		"category": "music",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of Imagine Dragons, Arctic Monkeys, Nickelback, The Cardigans",
+		"answers": [
+			"USA",
+			"GBR",
+			"CAN",
+			"SWE"
+		],
+		"note": "Each answer is the Origin of the band in its Wikipedia article. Imagine Dragons formed in Las Vegas, Nickelback in Hanna and The Cardigans in Jönköping. Arctic Monkeys formed in Sheffield, England. England counts as the United Kingdom.",
+		"source": "https://en.wikipedia.org/wiki/Imagine_Dragons",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Nickelback",
+				"definition": "A rock band. It had its first big hit in 2001."
+			},
+			{
+				"term": "The Cardigans",
+				"definition": "A pop band. Its song \"Lovefool\" was a hit in 1996."
+			}
+		]
+	},
+	{
+		"id": "music-home-bands-police-corrs",
+		"category": "music",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of The Police, Green Day, Modern Talking, The Corrs, Men at Work",
+		"answers": [
+			"GBR",
+			"USA",
+			"DEU",
+			"IRL",
+			"AUS"
+		],
+		"note": "Each answer is the Origin of the band in its Wikipedia article. Green Day formed in Rodeo, The Corrs in Dundalk and Men at Work in Melbourne. The Police formed in London, England. England counts as the United Kingdom. Modern Talking formed in West Berlin. West Berlin is now part of Germany.",
+		"source": "https://en.wikipedia.org/wiki/The_Police",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Modern Talking",
+				"definition": "A pop duo of two men. It had many hits in the 1980s."
+			},
+			{
+				"term": "The Corrs",
+				"definition": "A pop and rock band of three sisters and one brother."
+			},
+			{
+				"term": "Men at Work",
+				"definition": "A rock band. It had hits in the early 1980s."
+			}
+		]
+	},
+	{
+		"id": "music-home-films-akira-et",
+		"category": "music",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of Akira, E.T., Life Is Beautiful and Picnic at Hanging Rock",
+		"answers": [
+			"JPN",
+			"USA",
+			"ITA",
+			"AUS"
+		],
+		"note": "Each answer is the only production country in the Wikipedia infobox of the film. Akira is from Japan. E.T. the Extra-Terrestrial is from the United States. Life Is Beautiful is from Italy. Picnic at Hanging Rock is from Australia.",
+		"source": "https://en.wikipedia.org/wiki/Akira_(1988_film)",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Akira",
+				"definition": "An animated science fiction film. It comes from a comic book."
+			},
+			{
+				"term": "Picnic at Hanging Rock",
+				"definition": "A film about a mystery. Some schoolgirls vanish on a school trip."
+			}
+		]
+	},
+	{
+		"id": "music-home-directors-kubrick-scott",
+		"category": "music",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of the directors Kubrick, Ridley Scott, Wenders and Bergman",
+		"answers": [
+			"USA",
+			"GBR",
+			"DEU",
+			"SWE"
+		],
+		"note": "Stanley Kubrick was born in the United States and is American. Ridley Scott was born in England, so the United Kingdom counts. Wim Wenders was born in Germany and is German. Ingmar Bergman was born in Sweden and is Swedish.",
+		"source": "https://en.wikipedia.org/wiki/Stanley_Kubrick",
+		"asOf": "",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "music-home-singers-michael-jackson",
+		"category": "music",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of Michael Jackson, Elton John, Alejandro Sanz and Bryan Adams",
+		"answers": [
+			"USA",
+			"GBR",
+			"ESP",
+			"CAN"
+		],
+		"note": "Michael Jackson was born in the United States and is American. Elton John was born in England, so the United Kingdom counts. Alejandro Sanz was born in Spain and is Spanish. Bryan Adams was born in Canada and is Canadian.",
+		"source": "https://en.wikipedia.org/wiki/Michael_Jackson",
+		"asOf": "",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "music-home-singers-bruno-mars",
+		"category": "music",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of Bruno Mars, Karol G, Wizkid and Lewis Capaldi",
+		"answers": [
+			"USA",
+			"COL",
+			"NGA",
+			"GBR"
+		],
+		"note": "Bruno Mars was born in Hawaii, so the United States counts. Karol G is Colombian. Wizkid is Nigerian. Lewis Capaldi was born in Scotland, so the United Kingdom counts. Thalía is not in the question, because she has Mexican and American citizenship.",
+		"source": "https://en.wikipedia.org/wiki/Bruno_Mars",
+		"asOf": "",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "music-home-directors-burton-loach",
+		"category": "music",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Tim Burton, Ken Loach, Takeshi Kitano and Jean-Pierre Jeunet",
+		"answers": [
+			"USA",
+			"GBR",
+			"JPN",
+			"FRA"
+		],
+		"note": "Each director was born in the home country and has only its nationality in the Wikipedia article. Burton was born in Burbank, Loach in Nuneaton, Kitano in Tokyo and Jeunet in Roanne. Nuneaton is in England. England counts as the United Kingdom.",
+		"source": "https://en.wikipedia.org/wiki/Tim_Burton",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Ken Loach",
+				"definition": "A film director. His films show social problems."
+			},
+			{
+				"term": "Takeshi Kitano",
+				"definition": "A comedian, actor and film director."
+			},
+			{
+				"term": "Jean-Pierre Jeunet",
+				"definition": "A film director and writer."
+			}
+		]
+	},
+	{
+		"id": "music-home-bands-foo-depeche",
+		"category": "music",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Foo Fighters, Depeche Mode, Vengaboys, Savage Garden",
+		"answers": [
+			"USA",
+			"GBR",
+			"NLD",
+			"AUS"
+		],
+		"note": "Each answer is the Origin of the band in its Wikipedia article. Foo Fighters formed in Seattle, Vengaboys in Rotterdam and Savage Garden in Brisbane. Depeche Mode formed in Basildon, England. England counts as the United Kingdom.",
+		"source": "https://en.wikipedia.org/wiki/Foo_Fighters",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Vengaboys",
+				"definition": "A dance pop group. It had many hits in the 1990s."
+			},
+			{
+				"term": "Savage Garden",
+				"definition": "A pop duo of two men. It had hits in the 1990s."
+			}
+		]
+	},
+	{
+		"id": "music-home-singers-sinatra-falco",
+		"category": "music",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Frank Sinatra, Johnny Hallyday, Falco, Sinéad O'Connor",
+		"answers": [
+			"USA",
+			"FRA",
+			"AUT",
+			"IRL"
+		],
+		"note": "Each answer is the birth country and nationality of the singer in the Wikipedia article. Sinatra was born in Hoboken, Hallyday in Paris, Falco in Vienna and O'Connor in Dublin.",
+		"source": "https://en.wikipedia.org/wiki/Frank_Sinatra",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Falco",
+				"definition": "A male singer and rapper of the 1980s."
+			}
+		]
+	},
+	{
+		"id": "music-home-films-lives-of-others",
+		"category": "music",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of the films The Lives of Others, RRR, Wolf Warrior 2 and Once",
+		"answers": [
+			"DEU",
+			"IND",
+			"CHN",
+			"IRL"
+		],
+		"note": "The Lives of Others is from Germany. RRR (2022) is from India. Wolf Warrior 2 is from China. Once (2007) is from Ireland. Each film has one production country in its Wikipedia article.",
+		"source": "https://en.wikipedia.org/wiki/The_Lives_of_Others",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "RRR",
+				"definition": "An action film from 2022 with big fight scenes. Its dance song won an Academy Award."
+			},
+			{
+				"term": "Wolf Warrior 2",
+				"definition": "An action film about a soldier who rescues people from a war."
+			},
+			{
+				"term": "Once",
+				"definition": "A musical film from 2007 about a street musician and a young woman."
+			}
+		]
+	},
+	{
+		"id": "music-home-directors-wes-anderson",
+		"category": "music",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Wes Anderson, Jane Campion, Luc Besson and Walter Salles",
+		"answers": [
+			"USA",
+			"NZL",
+			"FRA",
+			"BRA"
+		],
+		"note": "Wes Anderson was born in the United States. Jane Campion was born in New Zealand. Luc Besson was born in France. Walter Salles was born in Brazil.",
+		"source": "https://en.wikipedia.org/wiki/Wes_Anderson",
+		"asOf": "",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "music-home-directors-tarantino-ozu",
+		"category": "music",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of the directors Tarantino, Truffaut, Xavier Dolan and Ozu",
+		"answers": [
+			"USA",
+			"FRA",
+			"CAN",
+			"JPN"
+		],
+		"note": "Quentin Tarantino was born in the United States and is American. François Truffaut was born in France and is French. Xavier Dolan was born in Canada and is Canadian. Yasujirō Ozu was born in Tokyo and is Japanese.",
+		"source": "https://en.wikipedia.org/wiki/Quentin_Tarantino",
+		"asOf": "",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "music-home-bands-royksopp-gusgus",
+		"category": "music",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of the bands Röyksopp, Mew, Mando Diao, HIM and GusGus",
+		"answers": [
+			"NOR",
+			"DNK",
+			"SWE",
+			"FIN",
+			"ISL"
+		],
+		"note": "Each answer is the Origin in the Wikipedia infobox of the band. Röyksopp is from Tromsø, Norway. Mew is from Copenhagen, Denmark. Mando Diao is from Borlänge, Sweden. HIM is from Helsinki, Finland. GusGus is from Reykjavík, Iceland. Members from other countries do not change the home. The other articles are Mew (band) and HIM (Finnish band).",
+		"source": "https://en.wikipedia.org/wiki/R%C3%B6yksopp",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Röyksopp",
+				"definition": "A music duo that makes electronic music."
+			},
+			{
+				"term": "GusGus",
+				"definition": "A music group that makes electronic music."
+			}
+		]
+	},
+	{
+		"id": "music-home-bands-babymetal-junoon",
+		"category": "music",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of the bands Babymetal, The Hu, Mayday, Eraserheads and Junoon",
+		"answers": [
+			"JPN",
+			"MNG",
+			"TWN",
+			"PHL",
+			"PAK"
+		],
+		"note": "Each answer is the Origin in the Wikipedia infobox of the band. Babymetal is from Tokyo, Japan. The Hu is from Ulaanbaatar, Mongolia. Mayday (Taiwanese band) is from Taipei, Taiwan. Eraserheads is from Quezon City, the Philippines. Junoon is from Lahore, Pakistan.",
+		"source": "https://en.wikipedia.org/wiki/Babymetal",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Babymetal",
+				"definition": "A group that mixes heavy metal with pop songs."
+			},
+			{
+				"term": "The Hu",
+				"definition": "A band that mixes rock and metal with folk sounds."
+			},
+			{
+				"term": "Mayday",
+				"definition": "A rock band with five members."
+			},
+			{
+				"term": "Junoon",
+				"definition": "A rock band that started in the 1990s."
+			}
+		]
+	},
+	{
+		"id": "music-home-singers-cerati-veloso",
+		"category": "music",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Gustavo Cerati, Violeta Parra, Juanes and Caetano Veloso",
+		"answers": [
+			"ARG",
+			"CHL",
+			"COL",
+			"BRA"
+		],
+		"note": "Each singer was born in the answer country, as the Wikipedia article of the singer says. Gustavo Cerati was born in Buenos Aires, Argentina. Violeta Parra was born in a town of Chile. Juanes was born in Medellín, Colombia. Caetano Veloso was born in Santo Amaro, Brazil.",
+		"source": "https://en.wikipedia.org/wiki/Gustavo_Cerati",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Juanes",
+				"definition": "A singer and guitar player who started in a rock band."
+			}
+		]
+	},
+	{
+		"id": "music-home-singers-arijit-dimash",
+		"category": "music",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Arijit Singh, Atif Aslam, IU, Jay Chou and Dimash Kudaibergen",
+		"answers": [
+			"IND",
+			"PAK",
+			"KOR",
+			"TWN",
+			"KAZ"
+		],
+		"note": "Each singer was born in the answer country, as the Wikipedia article of the singer says. Arijit Singh was born in Jiaganj, India. Atif Aslam was born in Wazirabad, Pakistan. IU was born in Seoul, South Korea. Jay Chou was born in Linkou, Taiwan. Dimash Kudaibergen was born in Aktobe, Kazakhstan.",
+		"source": "https://en.wikipedia.org/wiki/Arijit_Singh",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "IU",
+				"definition": "A singer and actor who started her career as a teenager."
+			},
+			{
+				"term": "Dimash Kudaibergen",
+				"definition": "A singer who is known for his very wide voice range."
+			}
+		]
+	},
+	{
+		"id": "music-home-singers-cave-stewart",
+		"category": "music",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Nick Cave, Kiri Te Kanawa, Johnny Cash and Rod Stewart",
+		"answers": [
+			"AUS",
+			"NZL",
+			"USA",
+			"GBR"
+		],
+		"note": "Each singer was born in the answer country, as the Wikipedia article of the singer says. Nick Cave was born in Warracknabeal, Australia. Kiri Te Kanawa was born in Gisborne, New Zealand. Johnny Cash was born in Kingsland, Arkansas, in the United States. Rod Stewart was born in London, England. England counts as the United Kingdom.",
+		"source": "https://en.wikipedia.org/wiki/Nick_Cave",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Kiri Te Kanawa",
+				"definition": "An opera singer with a soprano voice."
+			}
+		]
+	},
+	{
+		"id": "music-home-films-rashomon-oldboy",
+		"category": "music",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of the films Rashomon, Dogtooth, Babette's Feast and Oldboy",
+		"answers": [
+			"JPN",
+			"GRC",
+			"DNK",
+			"KOR"
+		],
+		"note": "Each answer is the only production country in the Wikipedia infobox of the film. Rashomon is from Japan. Dogtooth is from Greece. Babette's Feast is from Denmark. Oldboy is the 2003 film from South Korea, not the later US remake. The other articles are Dogtooth (film), Babette's Feast and Oldboy (2003 film).",
+		"source": "https://en.wikipedia.org/wiki/Rashomon",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Dogtooth",
+				"definition": "A drama film about a family that keeps its grown children at home."
+			},
+			{
+				"term": "Babette's Feast",
+				"definition": "A film about a cook who makes a big dinner."
+			},
+			{
+				"term": "Oldboy",
+				"definition": "A thriller film about a man who is a prisoner for 15 years."
+			}
+		]
+	},
+	{
+		"id": "music-home-films-lenin-gomorrah",
+		"category": "music",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Good Bye Lenin!, Les Visiteurs, Gomorrah and Princess Mononoke",
+		"answers": [
+			"DEU",
+			"FRA",
+			"ITA",
+			"JPN"
+		],
+		"note": "Each answer is the only production country in the Wikipedia infobox of the film. Good Bye Lenin! is from Germany. Its article is Good Bye, Lenin!. Les Visiteurs is from France. Gomorrah is the 2008 film from Italy, not the TV series. Princess Mononoke is from Japan.",
+		"source": "https://en.wikipedia.org/wiki/Good_Bye,_Lenin!",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Les Visiteurs",
+				"definition": "A comedy film about a knight who travels in time."
+			},
+			{
+				"term": "Gomorrah",
+				"definition": "A 2008 crime film about gangs."
+			},
+			{
+				"term": "Princess Mononoke",
+				"definition": "An animated film about a fight between people and the gods of a forest."
+			}
+		]
+	},
+	{
+		"id": "music-home-bands-tacvba-legiao",
+		"category": "music",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of Café Tacvba, Aterciopelados, Los Prisioneros and Legião Urbana",
+		"answers": [
+			"MEX",
+			"COL",
+			"CHL",
+			"BRA"
+		],
+		"note": "Each answer is the Origin in the Wikipedia infobox of the band. Café Tacvba is from Naucalpan, Mexico. Its article is under the name Café Tacuba. Aterciopelados is from Bogotá, Colombia. Los Prisioneros is from San Miguel, Chile. Legião Urbana is from Brasília, Brazil. Members from other countries do not change the home.",
+		"source": "https://en.wikipedia.org/wiki/Caf%C3%A9_Tacuba",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Aterciopelados",
+				"definition": "A rock band that formed in the 1990s."
+			},
+			{
+				"term": "Legião Urbana",
+				"definition": "A rock band that was popular in the 1980s."
+			}
+		]
+	},
+	{
+		"id": "music-home-bands-technotronic-heroes",
+		"category": "music",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of Technotronic, Yello, Opus, Madredeus and Héroes del Silencio",
+		"answers": [
+			"BEL",
+			"CHE",
+			"AUT",
+			"PRT",
+			"ESP"
+		],
+		"note": "Each answer is the Origin in the Wikipedia infobox of the band. Technotronic is from Aalst, Belgium. Yello is from Zürich, Switzerland. Opus is from Graz, Austria. Madredeus is from Lisbon, Portugal. Héroes del Silencio is from Zaragoza, Spain. Members from other countries do not change the home. The article on Opus is Opus (Austrian band).",
+		"source": "https://en.wikipedia.org/wiki/Technotronic",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Technotronic",
+				"definition": "A dance music project."
+			}
+		]
+	},
+	{
+		"id": "music-home-directors-kaurismaki-sheridan",
+		"category": "music",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of Aki Kaurismäki, Vinterberg, Kormákur and Jim Sheridan",
+		"answers": [
+			"FIN",
+			"DNK",
+			"ISL",
+			"IRL"
+		],
+		"note": "Each director was born in the answer country, as the Wikipedia article says. Aki Kaurismäki was born in Orimattila, Finland. Thomas Vinterberg was born in Frederiksberg, Denmark. Baltasar Kormákur was born in Reykjavík, Iceland. Jim Sheridan was born in Dublin, Ireland.",
+		"source": "https://en.wikipedia.org/wiki/Aki_Kaurism%C3%A4ki",
+		"asOf": "",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "music-home-bands-bijelo-dugme-zdob",
+		"category": "music",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of the bands Bijelo Dugme, Parni Valjak, Laibach and Zdob și Zdub",
+		"answers": [
+			"BIH",
+			"HRV",
+			"SVN",
+			"MDA"
+		],
+		"note": "Each answer is the Origin in the Wikipedia infobox of the band. Bijelo Dugme is from Sarajevo. The article gives the Socialist Republic of Bosnia and Herzegovina, which is now Bosnia and Herzegovina. Parni Valjak is from Zagreb, Croatia. Laibach is from Trbovlje, Slovenia. Zdob și Zdub is from Chișinău, Moldova. Members from other countries do not change the home.",
+		"source": "https://en.wikipedia.org/wiki/Bijelo_Dugme",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Bijelo Dugme",
+				"definition": "A rock band that was popular in the 1970s and 1980s."
+			},
+			{
+				"term": "Parni Valjak",
+				"definition": "A rock band that formed in the 1970s."
+			},
+			{
+				"term": "Laibach",
+				"definition": "A music group that makes industrial music."
+			},
+			{
+				"term": "Zdob și Zdub",
+				"definition": "A band that mixes rock with folk music."
+			}
+		]
+	},
+	{
+		"id": "music-home-bands-six60-kaleo",
+		"category": "music",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of the bands Six60, Hilltop Hoods, Arcade Fire and Kaleo",
+		"answers": [
+			"NZL",
+			"AUS",
+			"CAN",
+			"ISL"
+		],
+		"note": "Each answer is the Origin in the Wikipedia infobox of the band. Six60 is from Dunedin, New Zealand. Hilltop Hoods is from Blackwood, South Australia. Arcade Fire is from Montreal, Canada. Kaleo is from Mosfellsbær, Iceland. Members from other countries do not change the home. The article on Kaleo is Kaleo (band).",
+		"source": "https://en.wikipedia.org/wiki/Six60",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Six60",
+				"definition": "A band that plays pop and R&B songs."
+			},
+			{
+				"term": "Hilltop Hoods",
+				"definition": "A hip hop group with three members."
+			},
+			{
+				"term": "Kaleo",
+				"definition": "A band that plays blues rock."
+			}
+		]
+	},
+	{
+		"id": "music-home-singers-teng-sontung",
+		"category": "music",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of Teresa Teng, Siti Nurhaliza, Rich Brian and Son Tung M-TP",
+		"answers": [
+			"TWN",
+			"MYS",
+			"IDN",
+			"VNM"
+		],
+		"note": "Each singer was born in the answer country, as the Wikipedia article of the singer says. Teresa Teng was born in Baozhong, Taiwan. Siti Nurhaliza was born in Kampung Awah, Malaysia. Rich Brian was born in Jakarta, Indonesia. Son Tung M-TP was born in Thái Bình, Vietnam.",
+		"source": "https://en.wikipedia.org/wiki/Teresa_Teng",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Rich Brian",
+				"definition": "A rapper who started on the internet."
+			},
+			{
+				"term": "Son Tung M-TP",
+				"definition": "A pop singer and song writer."
+			}
+		]
+	},
+	{
+		"id": "music-home-films-honeyland-hukkle",
+		"category": "music",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of the films Honeyland, Man of Marble, Autumn Ball and Hukkle",
+		"answers": [
+			"MKD",
+			"POL",
+			"EST",
+			"HUN"
+		],
+		"note": "Each answer is the only production country in the Wikipedia infobox of the film. Honeyland is the 2019 film from North Macedonia. Man of Marble is from Poland. Autumn Ball is from Estonia. Hukkle is from Hungary. Autumn Ball is the 2007 film.",
+		"source": "https://en.wikipedia.org/wiki/Honeyland",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Honeyland",
+				"definition": "A film about a woman who keeps wild bees."
+			},
+			{
+				"term": "Man of Marble",
+				"definition": "A film about a young film maker and a worker who was a hero."
+			},
+			{
+				"term": "Hukkle",
+				"definition": "A film with almost no talk. It shows life in a village."
+			}
+		]
 	}
 ]

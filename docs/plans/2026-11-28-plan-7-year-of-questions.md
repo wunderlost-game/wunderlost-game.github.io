@@ -137,3 +137,18 @@ Batch 3 (2026-11-28):
 - The inclusive rule added 25 arguable answers. Examples are Belgium for D-Day, Egypt for the Sinai Peninsula and the 4 small states in the Schengen Area de facto.
 - The web fact check found 3 defects in 59 questions. All 3 are fixed.
 - The 3 topic lists have no free difficulty 1 topics after batch 3. Batch 4 needs new difficulty 1 topics first, mainly for Nature and landscape.
+
+### Notes: flags, food and music
+
+A separate session writes the rest of plan 7 for Flags, Food and drink, and Music and film. Its batch folder has `decisions.md` with every drop and change.
+
+Batch 3 (2026-11-28):
+
+- 92 drafts: 85 from the topic lists and 7 in a second round for difficulty 1. 11 were dropped. 81 questions are approved: 35, 33 and 13 (difficulty 1, 2, 3). Flags has 8/4/2, Food 9/16/4 and Music 18/13/7.
+- 23 topic items repeated items of live questions, so they were swapped before the drafts. The overlap script dropped 4 flags drafts before the blind check.
+- The reviews moved 15 drafts to a higher difficulty. Kept at difficulty 1 against a review: the Whitney Houston and Bruno Mars singer questions.
+- Flags rules from the blind check: a colour in a coat of arms counts. A country with land in both Europe and Asia counts for both regions. Cyprus counts for Europe too, because it is in the European Union.
+- Flags drafts with a "main symbol" test or a weak test were dropped: weapon, plant, diagonal band, plain disc, Southern Europe blue and South America blue.
+- Home of items: many items were swapped. A name gave a country away (Black Forest gateau, Train to Busan, Inca Kola). A person had two nationalities (Bublé, Kylie Minogue, Nelly Furtado, Aznavour, Scorsese, Thalía, Nolan). A film had two or more production countries (Crocodile Dundee, Ong-Bak, Capernaum).
+- The web fact check found defects in 15 of 81 questions. All are fixed.
+- Free topics after batch 3 (difficulty 1/2/3): flags 1/17/38, food 1/26/30, music 0/13/21. Batch 4 needs new difficulty 1 topics first. The 9 composer, instrument and dance topics for difficulty 1 wait for the owner.
