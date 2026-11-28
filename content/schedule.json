@@ -764,5 +764,181 @@
 			"sports-copa-libertadores-winner-nations",
 			"animals-pygmy-hippo-range"
 		]
+	},
+	{
+		"date": "2027-02-06",
+		"number": 71,
+		"questions": [
+			"flags-asia-blue",
+			"music-home-bands-imagine-cardigans",
+			"landmarks-wellington-battles",
+			"culture-capital-baltic-sea",
+			"food-home-balkan-dishes"
+		]
+	},
+	{
+		"date": "2027-02-07",
+		"number": 72,
+		"questions": [
+			"tech-home-tech-amazon",
+			"food-home-meat-dishes-2",
+			"sports-womens-euro-hosts",
+			"flags-eagle",
+			"landmarks-kingdom-of-aksum"
+		]
+	},
+	{
+		"date": "2027-02-08",
+		"number": 73,
+		"questions": [
+			"culture-asean-members",
+			"tech-home-electronics-sony",
+			"music-home-directors-wes-anderson",
+			"food-home-malt-milk-drinks",
+			"landmarks-roman-frontiers-heritage"
+		]
+	},
+	{
+		"date": "2027-02-09",
+		"number": 74,
+		"questions": [
+			"culture-arabic-official-africa",
+			"tech-home-banks-santander",
+			"sports-olympic-mens-hockey-gold",
+			"music-home-films-lenin-gomorrah",
+			"flags-hoist-band-horizontal-stripes"
+		]
+	},
+	{
+		"date": "2027-02-10",
+		"number": 75,
+		"questions": [
+			"culture-opec-members",
+			"flags-sun",
+			"food-home-soups-more",
+			"tech-home-audio-bose",
+			"landmarks-stecci-graveyards"
+		]
+	},
+	{
+		"date": "2027-02-11",
+		"number": 76,
+		"questions": [
+			"flags-top-left-box",
+			"food-home-salads",
+			"music-home-singers-sinatra-falco",
+			"tech-home-drugs-pfizer",
+			"sports-mediterranean-games-hosts"
+		]
+	},
+	{
+		"date": "2027-02-12",
+		"number": 77,
+		"questions": [
+			"food-home-dishes-set-d",
+			"flags-europe-two-colours",
+			"culture-eac-members",
+			"music-home-bands-foo-depeche",
+			"landmarks-new7wonders-cities"
+		]
+	},
+	{
+		"date": "2027-02-13",
+		"number": 78,
+		"questions": [
+			"music-home-bands-spice-westlife",
+			"culture-english-official-americas",
+			"tech-home-watches-seiko",
+			"food-home-more-wines",
+			"sports-youth-olympics-hosts"
+		]
+	},
+	{
+		"date": "2027-02-14",
+		"number": 79,
+		"questions": [
+			"culture-eu-not-euro",
+			"flags-asia-yellow",
+			"music-home-bands-royksopp-gusgus",
+			"tech-home-luxury-hermes",
+			"landmarks-french-equatorial-africa"
+		]
+	},
+	{
+		"date": "2027-02-15",
+		"number": 80,
+		"questions": [
+			"food-home-spirits-liqueurs",
+			"culture-commonwealth-oceania",
+			"flags-europe-no-red",
+			"music-home-singers-arijit-dimash",
+			"landmarks-universal-theme-parks"
+		]
+	},
+	{
+		"date": "2027-02-16",
+		"number": 81,
+		"questions": [
+			"culture-world-expo-hosts",
+			"flags-europe-green",
+			"music-home-bands-babymetal-junoon",
+			"tech-home-telecom-vodafone",
+			"food-home-baltic-dishes"
+		]
+	},
+	{
+		"date": "2027-02-17",
+		"number": 82,
+		"questions": [
+			"culture-g7-members",
+			"tech-home-internet-google",
+			"music-home-directors-burton-loach",
+			"flags-africa-black",
+			"food-sommelier-winners"
+		]
+	},
+	{
+		"date": "2027-02-18",
+		"number": 83,
+		"questions": [
+			"food-home-beer-brands-more",
+			"flags-asia-two-colours",
+			"culture-sco-members",
+			"tech-home-computers-ibm",
+			"music-home-films-honeyland-hukkle"
+		]
+	},
+	{
+		"date": "2027-02-19",
+		"number": 84,
+		"questions": [
+			"food-home-desserts-classic",
+			"flags-americas-star",
+			"tech-home-payments-paypal",
+			"culture-capital-persian-gulf",
+			"music-home-bands-tacvba-legiao"
+		]
+	},
+	{
+		"date": "2027-02-20",
+		"number": 85,
+		"questions": [
+			"music-home-bands-stones-beach-boys",
+			"food-home-breads",
+			"culture-eu-not-nato",
+			"tech-home-shoes-converse",
+			"flags-caribbean-black"
+		]
+	},
+	{
+		"date": "2027-02-21",
+		"number": 86,
+		"questions": [
+			"food-home-chocolate-brands",
+			"music-home-directors-kubrick-scott",
+			"flags-red-yellow-green-only",
+			"tech-home-tools-makita",
+			"culture-swahili-official"
+		]
 	}
 ]
