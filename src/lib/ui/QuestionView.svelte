@@ -88,9 +88,15 @@
 	.home {
 		display: inline-block;
 		padding: 0.6rem 0;
-		color: var(--text);
+		color: var(--ink);
 		font-size: 1.6rem;
+		letter-spacing: 0.03em;
 		text-decoration: none;
+	}
+
+	header .muted {
+		font-size: 0.9em;
+		font-style: italic;
 	}
 
 	/* Stacked on a narrow screen: a smaller title leaves more room for the map. */

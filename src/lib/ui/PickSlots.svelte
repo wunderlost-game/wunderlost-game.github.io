@@ -52,6 +52,7 @@
 		width: 100%;
 		min-height: 44px;
 		padding: 0.2rem 0.7rem;
+		border-radius: 3px;
 		font: inherit;
 		text-align: left;
 		white-space: nowrap;
@@ -66,21 +67,26 @@
 
 	/* A new pick is wet ink for a moment: the slot slides in red, then dries. */
 	.filled {
-		border: 2px solid var(--text);
-		background: var(--surface);
-		color: var(--text);
+		border: 1.5px solid var(--ink);
+		background: var(--paper);
+		color: var(--ink);
 		cursor: pointer;
 		animation: ink 0.5s ease-out;
 	}
 
+	.filled [aria-hidden='true'] {
+		color: var(--sepia);
+	}
+
 	.empty {
-		border: 2px dashed var(--line);
-		color: var(--quiet);
+		border: 1.5px dashed var(--faded);
+		color: var(--sepia);
+		font-style: italic;
 	}
 
 	.fourth {
-		border-color: var(--accent);
-		color: var(--accent);
+		border-color: var(--wax);
+		color: var(--wax);
 	}
 
 	/* The 4th row comes when slots 1 to 3 are full. The row stays while its pick changes, so the fade plays only once. */
@@ -91,14 +97,14 @@
 	/* The slide ends at 30%. The red stays a moment, then dries. */
 	@keyframes ink {
 		from {
-			border-color: var(--blood);
-			background: var(--oxblood);
+			border-color: var(--wax);
+			background: color-mix(in srgb, var(--wax) 14%, var(--paper));
 			transform: translateX(-6px);
 			animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
 		}
 		30% {
-			border-color: var(--blood);
-			background: var(--oxblood);
+			border-color: var(--wax);
+			background: color-mix(in srgb, var(--wax) 14%, var(--paper));
 			transform: none;
 		}
 	}
@@ -110,7 +116,13 @@
 	}
 
 	.n {
-		font-family: var(--font-display);
+		font-family: var(--font-prompt);
 		font-size: 1.4rem;
+		font-style: normal;
+		line-height: 1;
+	}
+
+	.filled .n {
+		color: var(--wax);
 	}
 </style>

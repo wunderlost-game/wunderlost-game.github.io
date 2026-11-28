@@ -107,9 +107,15 @@
 	.home {
 		display: inline-block;
 		padding: 0.6rem 0;
-		color: var(--text);
+		color: var(--ink);
 		font-size: 1.6rem;
+		letter-spacing: 0.03em;
 		text-decoration: none;
+	}
+
+	header .muted {
+		font-size: 0.9em;
+		font-style: italic;
 	}
 
 	/* Stacked on a narrow screen: a smaller title leaves more room for the map. */
@@ -127,11 +133,20 @@
 		font-size: 1.2rem;
 	}
 
-	/* Each pick shows when its pin changes on the map. */
+	/* Each pick shows when its seal stamps on the map. A ledger line: the mark and the points in colour, the name in ink. */
 	.picks li {
 		display: flex;
 		gap: 0.4rem;
+		color: var(--ink);
 		animation: rise 0.35s cubic-bezier(0.16, 1, 0.3, 1) var(--at) both;
+	}
+
+	.picks .ok > :is(:first-child, .points) {
+		color: var(--blue);
+	}
+
+	.picks .bad > :is(:first-child, .points) {
+		color: var(--wax);
 	}
 
 	.bonus {
@@ -145,9 +160,19 @@
 		}
 	}
 
+	/* A dotted leader between the name and the points, as in an old account book. */
 	.points {
-		margin-left: auto;
-		font-variant-numeric: tabular-nums;
+		display: flex;
+		flex: 1;
+		gap: 0.5rem;
+		font-variant-numeric: tabular-nums lining-nums;
+	}
+
+	.points::before {
+		content: '';
+		flex: 1;
+		margin-bottom: 0.4em;
+		border-bottom: 2px dotted var(--faded);
 	}
 
 	.bonus,
@@ -157,6 +182,11 @@
 
 	.score {
 		font-size: 2.2rem;
+	}
+
+	.score .muted {
+		font-family: var(--font-prompt);
+		font-size: 1.3rem;
 	}
 
 	/* About 44 px high: a tap target (spec section 9.3, item 4). */
@@ -197,7 +227,7 @@
 	}
 
 	.found {
-		color: var(--ok);
+		color: var(--blue);
 		font-weight: bold;
 	}
 </style>
