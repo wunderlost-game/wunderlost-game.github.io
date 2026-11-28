@@ -201,5 +201,84 @@
 		"source": "https://en.wikipedia.org/wiki/Copa_Am%C3%A9rica",
 		"asOf": "2026-11-27",
 		"status": "approved"
+	},
+	{
+		"id": "sports-euro-winners",
+		"category": "sports",
+		"difficulty": 1,
+		"prompt": "Pick countries that have won the men's UEFA European Championship",
+		"answers": [
+			"ESP",
+			"DEU",
+			"ITA",
+			"FRA",
+			"RUS",
+			"NLD",
+			"CZE",
+			"SVK",
+			"DNK",
+			"GRC",
+			"PRT"
+		],
+		"note": "Counts all finals from 1960 to Euro 2024. Spain won in 1964, 2008, 2012 and 2024. Germany won in 1996, and West Germany won in 1972 and 1980. West Germany counts as Germany. Italy won in 1968 and 2020. France won in 1984 and 2000. The Netherlands won in 1988, Denmark in 1992, Greece in 2004 and Portugal in 2016. The Soviet Union won in 1960. UEFA gives this title to Russia, so Russia counts. Czechoslovakia won in 1976. UEFA gives this title to both Czechia and Slovakia, so both count. England has never won. Euro 2028 is not played yet.",
+		"source": "https://en.wikipedia.org/wiki/UEFA_European_Championship",
+		"asOf": "2026-11-28",
+		"status": "draft"
+	},
+	{
+		"id": "sports-grand-slam-hosts",
+		"category": "sports",
+		"difficulty": 1,
+		"prompt": "Pick countries that host one of the four tennis Grand Slam tournaments",
+		"answers": [
+			"AUS",
+			"FRA",
+			"GBR",
+			"USA"
+		],
+		"note": "The four tournaments are the Australian Open (Melbourne), the French Open (Paris), Wimbledon (London) and the US Open (New York). Wimbledon is in England, which counts as the United Kingdom. New Zealand held the early Australasian Championships in 1906 and 1912, but the tournament is not held there now. New Zealand does not count. Spain, Italy and Germany hold big tennis events, but no Grand Slam.",
+		"source": "https://en.wikipedia.org/wiki/Grand_Slam_(tennis)",
+		"asOf": "2026-11-28",
+		"status": "draft"
+	},
+	{
+		"id": "sports-rugby-world-cup-hosts",
+		"category": "sports",
+		"difficulty": 2,
+		"prompt": "Pick countries that have hosted matches of the men's Rugby World Cup",
+		"answers": [
+			"NZL",
+			"AUS",
+			"GBR",
+			"FRA",
+			"IRL",
+			"ZAF",
+			"JPN"
+		],
+		"note": "Counts the tournaments played from 1987 to 2023. Some tournaments had more than one host country. In 1987, New Zealand and Australia were co-hosts. The 1991 tournament was led by England, with matches also in Wales, Scotland, Ireland and France. The 1999 tournament was led by Wales, with matches also in England, Scotland, Ireland and France. The 2007 tournament was led by France, with matches also in Wales and Scotland. England, Wales, Scotland and Northern Ireland (Ravenhill in Belfast, 1991 and 1999) count as the United Kingdom. Ireland counts for its matches in Dublin and Limerick. Other hosts were South Africa (1995), Australia (2003), New Zealand (2011), England (2015), Japan (2019) and France (2023). The 2027 tournament in Australia is not played yet.",
+		"source": "https://en.wikipedia.org/wiki/Rugby_World_Cup",
+		"asOf": "2026-11-28",
+		"status": "draft"
+	},
+	{
+		"id": "sports-asian-cup-winners",
+		"category": "sports",
+		"difficulty": 3,
+		"prompt": "Pick countries that have won the AFC Asian Cup (men's football)",
+		"answers": [
+			"KOR",
+			"ISR",
+			"IRN",
+			"KWT",
+			"SAU",
+			"JPN",
+			"IRQ",
+			"AUS",
+			"QAT"
+		],
+		"note": "Counts all editions from 1956 to 2023. South Korea won in 1956 and 1960. Iran won in 1968, 1972 and 1976. Kuwait won in 1980. Saudi Arabia won in 1984, 1988 and 1996. Japan won in 1992, 2000, 2004 and 2011. Iraq won in 2007. Australia won in 2015. Qatar won in 2019 and 2023. Israel won in 1964, when it was a member of the Asian Football Confederation (AFC). Israel now plays in UEFA, but it still counts, because the test is who won. China and the United Arab Emirates reached the final but never won. The next edition (in Saudi Arabia, from December 2027 to January 2028) is not played yet.",
+		"source": "https://en.wikipedia.org/wiki/AFC_Asian_Cup",
+		"asOf": "2026-11-28",
+		"status": "draft"
 	}
 ]

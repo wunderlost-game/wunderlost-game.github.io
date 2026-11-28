@@ -197,5 +197,87 @@
 		"source": "https://en.wikipedia.org/wiki/List_of_Nobel_laureates_in_Literature",
 		"asOf": "2026-11-27",
 		"status": "approved"
+	},
+	{
+		"id": "culture-krona-krone-currencies",
+		"category": "culture",
+		"difficulty": 1,
+		"prompt": "Pick countries whose national currency is called the krona or krone",
+		"answers": [
+			"DNK",
+			"ISL",
+			"NOR",
+			"SWE"
+		],
+		"note": "The currency name is krona (Sweden), króna (Iceland) or krone (Denmark and Norway). All three spellings count. Denmark includes Greenland and the Faroe Islands. The Faroese króna is the Danish krone with Faroese banknote designs, so it does not add a new country. The Czech koruna does not count. It has a different name, and the test is the word krona or krone.",
+		"source": "https://en.wikipedia.org/wiki/Crown_(currency)",
+		"asOf": "2026-11-28",
+		"status": "draft"
+	},
+	{
+		"id": "culture-dinar-currencies",
+		"category": "culture",
+		"difficulty": 2,
+		"prompt": "Pick countries whose national currency is called the dinar",
+		"answers": [
+			"DZA",
+			"BHR",
+			"IRQ",
+			"JOR",
+			"KWT",
+			"LBY",
+			"SRB",
+			"TUN"
+		],
+		"note": "These eight countries use a national currency called the dinar. The Macedonian denar does not count. Its name is denar, not dinar. Former dinars do not count: Sudan (replaced by the pound in 2007), Bosnia and Herzegovina, Croatia and Yugoslavia. Kosovo and Montenegro use the euro. Gulf countries such as the United Arab Emirates (dirham), Saudi Arabia, Qatar and Oman (riyal or rial) do not count, and Lebanon and Syria use a pound.",
+		"source": "https://en.wikipedia.org/wiki/Dinar",
+		"asOf": "2026-11-28",
+		"status": "draft"
+	},
+	{
+		"id": "culture-crescent-moon-flags",
+		"category": "culture",
+		"difficulty": 2,
+		"prompt": "Pick countries whose national flag has a crescent moon",
+		"answers": [
+			"DZA",
+			"AZE",
+			"COM",
+			"LBY",
+			"MYS",
+			"MDV",
+			"MRT",
+			"NPL",
+			"PAK",
+			"SGP",
+			"TUN",
+			"TUR",
+			"TKM",
+			"UZB"
+		],
+		"note": "A country counts when its national flag shows a crescent moon as its own symbol: alone, with stars, or with rays. A plain background shape around it is not an emblem, so Tunisia (white disc) and the Maldives (green panel) count. Nepal counts: its upper pennant shows a crescent moon with rays. A crescent that is only a small part of a coat of arms or national emblem does not count, as on the flags of Iran, Brunei, Mongolia, Croatia and Moldova. Saudi Arabia and Egypt have no crescent on their flags.",
+		"source": "https://en.wikipedia.org/wiki/List_of_national_flags_of_sovereign_states",
+		"asOf": "2026-11-28",
+		"status": "draft"
+	},
+	{
+		"id": "culture-capital-above-2000m",
+		"category": "culture",
+		"difficulty": 2,
+		"prompt": "Pick countries whose capital city is higher than 2,000 m above sea level",
+		"answers": [
+			"BOL",
+			"BTN",
+			"COL",
+			"ECU",
+			"ERI",
+			"ETH",
+			"MEX",
+			"YEM"
+		],
+		"note": "All heights come from one list, the Wikipedia list of capital cities by elevation. Bolivia counts. La Paz (3,640 m) is the seat of government, and Sucre (2,790 m) is the official capital. Both are above 2,000 m, so the answer is the same for either city. Sanaa is Yemen's official capital. The lowest capitals above 2,000 m are Mexico City (2,240 m), Sanaa (2,250 m), Asmara (2,325 m), Thimphu (2,334 m) and Addis Ababa (2,355 m). Nairobi (1,795 m) and Kabul (1,790 m) are close to the limit, but they are below it. Windhoek (1,721 m) and Maseru (1,673 m) are also below it.",
+		"source": "https://en.wikipedia.org/wiki/List_of_capital_cities_by_elevation",
+		"asOf": "2026-11-28",
+		"status": "draft"
 	}
 ]

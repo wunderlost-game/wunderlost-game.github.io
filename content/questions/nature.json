@@ -217,5 +217,103 @@
 		"source": "https://en.wikipedia.org/wiki/List_of_islands_by_area",
 		"asOf": "",
 		"status": "approved"
+	},
+	{
+		"id": "nature-black-sea-coast",
+		"category": "nature",
+		"difficulty": 1,
+		"prompt": "Pick countries that have a coast on the Black Sea",
+		"answers": [
+			"BGR",
+			"GEO",
+			"ROU",
+			"RUS",
+			"TUR",
+			"UKR"
+		],
+		"note": "The Black Sea has 6 coastal countries. Russia counts for its coast between the Kerch Strait and Sochi. Moldova does not count: it is in the drainage basin, but it has no Black Sea coast. Greece, Armenia and Azerbaijan have no Black Sea coast either.",
+		"source": "https://en.wikipedia.org/wiki/Black_Sea",
+		"asOf": "",
+		"status": "draft"
+	},
+	{
+		"id": "nature-arctic-circle-land",
+		"category": "nature",
+		"difficulty": 1,
+		"prompt": "Pick countries where the Arctic Circle crosses land",
+		"answers": [
+			"USA",
+			"CAN",
+			"DNK",
+			"ISL",
+			"NOR",
+			"SWE",
+			"FIN",
+			"RUS"
+		],
+		"note": "The Arctic Circle crosses land in 8 countries. The United States counts for Alaska. Denmark counts for Greenland. Iceland counts only because, in 2026, the line crosses the north of the small island Grímsey. The line does not cross the Iceland mainland. The line moves north approximately 14.5 m each year, and it will leave Grímsey in approximately 2047.",
+		"source": "https://en.wikipedia.org/wiki/Arctic_Circle",
+		"asOf": "2026-11-28",
+		"status": "draft"
+	},
+	{
+		"id": "nature-tropic-of-capricorn-land",
+		"category": "nature",
+		"difficulty": 2,
+		"prompt": "Pick countries where the Tropic of Capricorn crosses land",
+		"answers": [
+			"NAM",
+			"BWA",
+			"ZAF",
+			"MOZ",
+			"MDG",
+			"AUS",
+			"CHL",
+			"ARG",
+			"PRY",
+			"BRA"
+		],
+		"note": "The Tropic of Capricorn crosses land in 10 countries. No small island is on the line. The line passes just south of Tubuai (French Polynesia, France) and just north of the Minerva Reefs. Temoe atoll (France) is approximately 7 km north of the line. Zimbabwe and Bolivia are close, but the line does not cross them. The line moves north approximately 14.5 m each year.",
+		"source": "https://en.wikipedia.org/wiki/Tropic_of_Capricorn",
+		"asOf": "2026-11-28",
+		"status": "draft"
+	},
+	{
+		"id": "nature-mekong-countries",
+		"category": "nature",
+		"difficulty": 2,
+		"prompt": "Pick countries that the Mekong river flows through or borders",
+		"answers": [
+			"CHN",
+			"MMR",
+			"LAO",
+			"THA",
+			"KHM",
+			"VNM"
+		],
+		"note": "The Mekong flows through or forms a border with 6 countries. China counts because the upper river (the Lancang) flows through Qinghai, Tibet and Yunnan. Myanmar counts because the river forms its border with Laos. Thailand counts because the river forms a long part of its border with Laos.",
+		"source": "https://en.wikipedia.org/wiki/Mekong",
+		"asOf": "2026-11-28",
+		"status": "draft"
+	},
+	{
+		"id": "nature-carpathians-countries",
+		"category": "nature",
+		"difficulty": 3,
+		"prompt": "Pick countries that the Carpathian Mountains run through",
+		"answers": [
+			"CZE",
+			"SVK",
+			"POL",
+			"UKR",
+			"HUN",
+			"ROU",
+			"SRB",
+			"AUT"
+		],
+		"note": "The Carpathian Mountains run through 8 countries, as the Wikipedia article on the range lists them. Austria counts for a small edge east of Vienna (the Hundsheimer Berge). Czechia, Hungary and Serbia also have only small parts. The Carpathian Convention has 7 parties without Austria, but this question uses the range itself. Bulgaria does not count: its Balkan Mountains are a different range.",
+		"source": "https://en.wikipedia.org/wiki/Carpathian_Mountains",
+		"asOf": "",
+		"status": "draft"
 	}
 ]

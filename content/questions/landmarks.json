@@ -170,5 +170,80 @@
 		"source": "https://en.wikipedia.org/wiki/Legoland",
 		"asOf": "2026-11-27",
 		"status": "approved"
+	},
+	{
+		"id": "landmarks-ancient-wonder-sites",
+		"category": "landmarks",
+		"difficulty": 2,
+		"prompt": "Pick countries with the site of one of the Seven Wonders of the Ancient World",
+		"answers": [
+			"EGY",
+			"IRQ",
+			"GRC",
+			"TUR"
+		],
+		"note": "The test uses the country where each site is today. The Great Pyramid of Giza and the Lighthouse of Alexandria are in Egypt. The Colossus of Rhodes and the Statue of Zeus at Olympia are in Greece. The Temple of Artemis at Ephesus and the Mausoleum at Halicarnassus are in Turkey. The Hanging Gardens of Babylon are traditionally placed in Iraq. Some experts think they were at Nineveh, which is also in Iraq, and some think they never existed. Only the Great Pyramid still stands. Do not mix this list with the New 7 Wonders: Italy, Peru, Jordan, India, Mexico, Brazil and China do not count here.",
+		"source": "https://en.wikipedia.org/wiki/Seven_Wonders_of_the_Ancient_World",
+		"asOf": "",
+		"status": "draft"
+	},
+	{
+		"id": "landmarks-universal-theme-parks",
+		"category": "landmarks",
+		"difficulty": 3,
+		"prompt": "Pick countries with an open Universal Studios or Universal theme park",
+		"answers": [
+			"USA",
+			"JPN",
+			"SGP",
+			"CHN"
+		],
+		"note": "The list counts Universal-branded theme parks that are open now. They are in the United States (Hollywood, Orlando and the Universal Kids Resort in Texas), Japan (Osaka), Singapore (Sentosa) and China (Beijing). Singapore's park is run by another company under licence, but it uses the Universal name, so it counts. A park in Bedford in the United Kingdom is under construction, so the United Kingdom does not count. The park in Spain that opened as Universal Mediterranea is now PortAventura and has no Universal name. Universal venues that are not theme parks, such as Universal CityWalk, do not count.",
+		"source": "https://en.wikipedia.org/wiki/Universal_Parks_%26_Resorts",
+		"asOf": "2026-11-28",
+		"status": "draft"
+	},
+	{
+		"id": "landmarks-austria-hungary-lands",
+		"category": "landmarks",
+		"difficulty": 1,
+		"prompt": "Pick countries with land that was part of Austria-Hungary",
+		"answers": [
+			"AUT",
+			"BIH",
+			"CZE",
+			"HRV",
+			"HUN",
+			"ITA",
+			"MNE",
+			"POL",
+			"ROU",
+			"SRB",
+			"SVK",
+			"SVN",
+			"UKR"
+		],
+		"note": "This is about the Dual Monarchy of 1867 to 1918. A country counts if it has land that was inside the empire. Austria, Hungary, Czechia, Slovakia, Slovenia and Croatia were mostly or fully inside it. Bosnia and Herzegovina counts too: the empire occupied it from 1878 and annexed it in 1908. Six countries have only a part: Italy (South Tyrol, Trentino, Trieste, Gorizia and the Tarvisio area), Poland (Galicia and part of Cieszyn Silesia), Ukraine (eastern Galicia, northern Bukovina and Zakarpattia), Romania (Transylvania, the Banat and southern Bukovina), Serbia (Vojvodina) and Montenegro (the Bay of Kotor and Spizza). Occupation during World War I does not count, so Albania does not count. The Sanjak of Novi Pazar stayed under Ottoman rule, and the empire only kept soldiers there, so it adds no country. The small concession in Tianjin was not part of the empire, so China does not count. Germany, Switzerland, Liechtenstein, Bulgaria, North Macedonia and Moldova had no land in it.",
+		"source": "https://en.wikipedia.org/wiki/Austria-Hungary",
+		"asOf": "",
+		"status": "draft"
+	},
+	{
+		"id": "landmarks-roman-frontiers-heritage",
+		"category": "landmarks",
+		"difficulty": 3,
+		"prompt": "Pick countries with a Roman frontier World Heritage Site (Frontiers of the Roman Empire)",
+		"answers": [
+			"AUT",
+			"DEU",
+			"GBR",
+			"NLD",
+			"ROU",
+			"SVK"
+		],
+		"note": "UNESCO lists 4 World Heritage Sites whose names start with Frontiers of the Roman Empire. The first site has Hadrian's Wall and the Antonine Wall in the United Kingdom and the Upper German-Raetian Limes in Germany. The Danube Limes (Western Segment, 2021) is in Austria, Germany and Slovakia. The Lower German Limes (2021) is in Germany and the Netherlands. Frontiers of the Roman Empire - Dacia (2024) is in Romania. Hungary does not count: it withdrew its part before the 2021 listing, and that part is not inscribed. Croatia, Serbia and Bulgaria do not count: their parts are only on UNESCO tentative lists. Italy and France have many Roman ruins, but no part of these frontier sites.",
+		"source": "https://whc.unesco.org/en/list/?search=frontiers+of+the+roman+empire",
+		"asOf": "2026-11-28",
+		"status": "draft"
 	}
 ]

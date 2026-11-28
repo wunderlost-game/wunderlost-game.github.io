@@ -135,5 +135,83 @@
 		"source": "https://en.wikipedia.org/wiki/Andean_flamingo",
 		"asOf": "2026-11-27",
 		"status": "approved"
+	},
+	{
+		"id": "animals-tiger-range",
+		"category": "animals",
+		"difficulty": 1,
+		"prompt": "Pick countries where wild tigers live",
+		"answers": [
+			"BGD",
+			"BTN",
+			"CHN",
+			"IND",
+			"IDN",
+			"KAZ",
+			"MYS",
+			"MMR",
+			"NPL",
+			"RUS",
+			"THA"
+		],
+		"note": "The list follows the IUCN Red List range for tigers (countries where tigers are native and live now), plus Kazakhstan. In Kazakhstan, a reintroduction project released 2 tigers into the wild in the Ile-Balkhash reserve, on 31 July and 31 October 2026 (Astana Times, 2 November 2026). So wild tigers live there now, although the IUCN assessment from 2021 still lists Kazakhstan as extinct. Cambodia, Laos, Viet Nam and North Korea do not count: IUCN lists tigers there as extinct, and no tigers have been released there yet. China has tigers in the north-east and in Tibet (Xizang). Indonesia has them only on Sumatra.",
+		"source": "https://www.iucnredlist.org/species/15955/214862019",
+		"asOf": "2026-11-28",
+		"status": "draft"
+	},
+	{
+		"id": "animals-penguin-breeding",
+		"category": "animals",
+		"difficulty": 1,
+		"prompt": "Pick countries where wild penguins breed",
+		"answers": [
+			"ARG",
+			"AUS",
+			"CHL",
+			"ECU",
+			"FRA",
+			"GBR",
+			"NAM",
+			"NZL",
+			"NOR",
+			"PER",
+			"ZAF"
+		],
+		"note": "A country counts if wild penguins have breeding colonies on its land or on its territories. Territories count for their country. The Falklands, South Georgia and Tristan da Cunha count as the United Kingdom. Kerguelen and Crozet count as France. Heard, Macquarie and Phillip Island count as Australia. Marion Island counts as South Africa. Bouvet Island counts as Norway, and macaroni and chinstrap penguins breed there. Ecuador counts for the Galapagos penguin. Antarctica is not a country. Birds that only visit or stray do not count. This excludes Angola, Mozambique, Uruguay and Brazil.",
+		"source": "https://en.wikipedia.org/wiki/Penguin",
+		"asOf": "2026-11-28",
+		"status": "draft"
+	},
+	{
+		"id": "animals-vicuna-range",
+		"category": "animals",
+		"difficulty": 3,
+		"prompt": "Pick countries where vicuñas are native",
+		"answers": [
+			"ARG",
+			"BOL",
+			"CHL",
+			"PER"
+		],
+		"note": "The list follows the IUCN native range of the vicuña: the high Andes of four countries. Ecuador does not count. Its free-living vicuñas come from animals that people brought from Peru, Chile and Bolivia to Chimborazo from 1988, and IUCN lists them as introduced. The guanaco and the llama are other species.",
+		"source": "https://www.iucnredlist.org/species/22956/145360542",
+		"asOf": "2026-11-28",
+		"status": "draft"
+	},
+	{
+		"id": "animals-meerkat-range",
+		"category": "animals",
+		"difficulty": 3,
+		"prompt": "Pick countries where wild meerkats live",
+		"answers": [
+			"AGO",
+			"BWA",
+			"NAM",
+			"ZAF"
+		],
+		"note": "The list follows the IUCN native range of the meerkat in southern Africa. Angola counts, but its range is small and only in the far south-west. Lesotho does not count: an old study said meerkats may live in its lowlands, but there are no records. Kenya and Tanzania do not count, although films often show meerkats in East Africa. Zambia, Zimbabwe and Mozambique are not in the IUCN range either. The yellow mongoose and the slender mongoose are other species.",
+		"source": "https://www.iucnredlist.org/species/41624/45209377",
+		"asOf": "2026-11-28",
+		"status": "draft"
 	}
 ]
