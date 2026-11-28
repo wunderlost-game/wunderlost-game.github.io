@@ -4,6 +4,12 @@
 		"category": "landmarks",
 		"difficulty": 1,
 		"prompt": "Pick countries with one of the New 7 Wonders of the World",
+		"terms": [
+			{
+				"term": "New 7 Wonders of the World",
+				"definition": "A list of seven famous sites. People voted for them in a global poll."
+			}
+		],
 		"answers": [
 			"CHN",
 			"JOR",
@@ -85,6 +91,12 @@
 		"category": "landmarks",
 		"difficulty": 3,
 		"prompt": "Pick countries with a town in the Great Spa Towns of Europe World Heritage Site",
+		"terms": [
+			{
+				"term": "World Heritage Site",
+				"definition": "A place that UNESCO protects because it has great value for all people."
+			}
+		],
 		"answers": [
 			"AUT",
 			"BEL",
@@ -104,6 +116,16 @@
 		"category": "landmarks",
 		"difficulty": 3,
 		"prompt": "Pick countries with a building in the Le Corbusier World Heritage Site",
+		"terms": [
+			{
+				"term": "Le Corbusier",
+				"definition": "An architect of the 20th century. He designed many modern concrete buildings."
+			},
+			{
+				"term": "World Heritage Site",
+				"definition": "A place that UNESCO protects because it has great value for all people."
+			}
+		],
 		"answers": [
 			"FRA",
 			"CHE",
@@ -123,6 +145,12 @@
 		"category": "landmarks",
 		"difficulty": 3,
 		"prompt": "Pick countries with a bridge among the 10 longest suspension bridge spans",
+		"terms": [
+			{
+				"term": "suspension bridge",
+				"definition": "A bridge with a road that strong cables hold from tall towers."
+			}
+		],
 		"answers": [
 			"TUR",
 			"JPN",
@@ -155,6 +183,12 @@
 		"category": "landmarks",
 		"difficulty": 3,
 		"prompt": "Pick countries with an outdoor Legoland theme park (not a water park)",
+		"terms": [
+			{
+				"term": "Legoland",
+				"definition": "A theme park with rides and models that people make from toy plastic bricks."
+			}
+		],
 		"answers": [
 			"DNK",
 			"GBR",
@@ -176,6 +210,12 @@
 		"category": "landmarks",
 		"difficulty": 2,
 		"prompt": "Pick countries with the site of one of the Seven Wonders of the Ancient World",
+		"terms": [
+			{
+				"term": "Seven Wonders of the Ancient World",
+				"definition": "A list of seven great buildings and statues of ancient times."
+			}
+		],
 		"answers": [
 			"EGY",
 			"IRQ",
@@ -192,6 +232,12 @@
 		"category": "landmarks",
 		"difficulty": 3,
 		"prompt": "Pick countries with an open Universal Studios or Universal theme park",
+		"terms": [
+			{
+				"term": "Universal Studios",
+				"definition": "A film company. It also runs theme parks with rides that use its films."
+			}
+		],
 		"answers": [
 			"USA",
 			"JPN",
@@ -233,6 +279,12 @@
 		"category": "landmarks",
 		"difficulty": 3,
 		"prompt": "Pick countries with a Roman frontier World Heritage Site (Frontiers of the Roman Empire)",
+		"terms": [
+			{
+				"term": "World Heritage Site",
+				"definition": "A place that UNESCO protects because it has great value for all people."
+			}
+		],
 		"answers": [
 			"AUT",
 			"DEU",
@@ -251,6 +303,16 @@
 		"category": "landmarks",
 		"difficulty": 2,
 		"prompt": "Pick countries with a part of a Silk Roads World Heritage Site",
+		"terms": [
+			{
+				"term": "Silk Roads",
+				"definition": "A network of old trade routes. Traders carried silk and other goods along them."
+			},
+			{
+				"term": "World Heritage Site",
+				"definition": "A place that UNESCO protects because it has great value for all people."
+			}
+		],
 		"answers": [
 			"CHN",
 			"KAZ",
@@ -269,6 +331,12 @@
 		"category": "landmarks",
 		"difficulty": 2,
 		"prompt": "Pick countries with land that was part of the Kalmar Union",
+		"terms": [
+			{
+				"term": "Kalmar Union",
+				"definition": "A union of kingdoms in the Middle Ages. One monarch ruled all of them."
+			}
+		],
 		"answers": [
 			"DNK",
 			"NOR",
@@ -289,6 +357,16 @@
 		"category": "landmarks",
 		"difficulty": 3,
 		"prompt": "Pick countries with a part of the Struve Geodetic Arc World Heritage Site",
+		"terms": [
+			{
+				"term": "Struve Geodetic Arc",
+				"definition": "A long chain of survey points. Scientists used it in the 1800s to measure the size and shape of the Earth."
+			},
+			{
+				"term": "World Heritage Site",
+				"definition": "A place that UNESCO protects because it has great value for all people."
+			}
+		],
 		"answers": [
 			"NOR",
 			"SWE",
@@ -311,6 +389,16 @@
 		"category": "landmarks",
 		"difficulty": 3,
 		"prompt": "Pick countries with a part of the Stećci Medieval Tombstone Graveyards World Heritage Site",
+		"terms": [
+			{
+				"term": "Stećci",
+				"definition": "Large stone tombstones from the Middle Ages."
+			},
+			{
+				"term": "World Heritage Site",
+				"definition": "A place that UNESCO protects because it has great value for all people."
+			}
+		],
 		"answers": [
 			"BIH",
 			"HRV",
@@ -344,6 +432,12 @@
 		"category": "landmarks",
 		"difficulty": 2,
 		"prompt": "Pick countries where Hannibal of Carthage fought a battle on land",
+		"terms": [
+			{
+				"term": "Hannibal",
+				"definition": "A general of ancient times. He led a large army with war elephants."
+			}
+		],
 		"answers": [
 			"ESP",
 			"FRA",
@@ -451,6 +545,12 @@
 		"category": "landmarks",
 		"difficulty": 3,
 		"prompt": "Pick countries where Giuseppe Garibaldi fought a battle on land",
+		"terms": [
+			{
+				"term": "Giuseppe Garibaldi",
+				"definition": "A general of the 1800s. He led volunteer soldiers in many wars."
+			}
+		],
 		"answers": [
 			"BRA",
 			"FRA",

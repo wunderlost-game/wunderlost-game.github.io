@@ -1,0 +1,33 @@
+[
+	{
+		"id": "culture-eurovision-multiple-winners",
+		"category": "music",
+		"difficulty": 3,
+		"prompt": "Pick countries that won the Eurovision Song Contest at least 3 times",
+		"terms": [
+			{
+				"term": "Eurovision",
+				"definition": "A song contest between countries. It takes place each year."
+			}
+		],
+		"answers": [
+			"IRL",
+			"SWE",
+			"FRA",
+			"LUX",
+			"NLD",
+			"GBR",
+			"ISR",
+			"AUT",
+			"DNK",
+			"ITA",
+			"NOR",
+			"CHE",
+			"UKR"
+		],
+		"note": "The list counts wins up to the 2026 contest, which Bulgaria won. The cut-off is 3 wins. Germany and Spain have 2 wins each, so they do not count. Austria, Denmark, Italy, Norway, Switzerland and Ukraine have exactly 3 wins. The 1969 contest had 4 winners, and each one gets a win. The 1989 win of Yugoslavia goes to no country in the game.",
+		"source": "https://en.wikipedia.org/wiki/List_of_Eurovision_Song_Contest_winners",
+		"asOf": "2026-11-27",
+		"status": "approved"
+	}
+]

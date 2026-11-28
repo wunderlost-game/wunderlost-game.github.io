@@ -35,6 +35,12 @@
 		"category": "sports",
 		"difficulty": 1,
 		"prompt": "Pick countries that won the FIFA Men's World Cup",
+		"terms": [
+			{
+				"term": "FIFA",
+				"definition": "The group that runs world football."
+			}
+		],
 		"answers": [
 			"URY",
 			"ITA",
@@ -80,6 +86,12 @@
 		"category": "sports",
 		"difficulty": 2,
 		"prompt": "Pick countries that won the Rugby World Cup (men's)",
+		"terms": [
+			{
+				"term": "Rugby",
+				"definition": "A team sport with an oval ball. Players carry the ball and pass it backwards."
+			}
+		],
 		"answers": [
 			"NZL",
 			"AUS",
@@ -96,6 +108,12 @@
 		"category": "sports",
 		"difficulty": 2,
 		"prompt": "Pick countries that won the FIFA Women's World Cup",
+		"terms": [
+			{
+				"term": "FIFA",
+				"definition": "The group that runs world football."
+			}
+		],
 		"answers": [
 			"USA",
 			"NOR",
@@ -113,6 +131,12 @@
 		"category": "sports",
 		"difficulty": 3,
 		"prompt": "Pick countries that hosted the FIFA Women's World Cup",
+		"terms": [
+			{
+				"term": "FIFA",
+				"definition": "The group that runs world football."
+			}
+		],
 		"answers": [
 			"CHN",
 			"SWE",
@@ -133,6 +157,12 @@
 		"category": "sports",
 		"difficulty": 3,
 		"prompt": "Pick countries of drivers who won the Formula 1 drivers' title",
+		"terms": [
+			{
+				"term": "Formula 1",
+				"definition": "The top level of car racing. Teams race cars with one seat on a track."
+			}
+		],
 		"answers": [
 			"GBR",
 			"DEU",
@@ -160,6 +190,12 @@
 		"category": "sports",
 		"difficulty": 3,
 		"prompt": "Pick countries of riders who won the Tour de France overall title",
+		"terms": [
+			{
+				"term": "Tour de France",
+				"definition": "A famous bicycle race. It lasts approximately three weeks."
+			}
+		],
 		"answers": [
 			"FRA",
 			"BEL",
@@ -246,6 +282,12 @@
 		"category": "sports",
 		"difficulty": 2,
 		"prompt": "Pick countries that hosted matches of the men's Rugby World Cup",
+		"terms": [
+			{
+				"term": "Rugby",
+				"definition": "A team sport with an oval ball. Players carry the ball and pass it backwards."
+			}
+		],
 		"answers": [
 			"NZL",
 			"AUS",
@@ -286,6 +328,12 @@
 		"category": "sports",
 		"difficulty": 1,
 		"prompt": "Pick countries that hosted matches of the FIFA Men's World Cup",
+		"terms": [
+			{
+				"term": "FIFA",
+				"definition": "The group that runs world football."
+			}
+		],
 		"answers": [
 			"URY",
 			"ITA",

@@ -64,6 +64,12 @@
 		"category": "nature",
 		"difficulty": 1,
 		"prompt": "Pick countries where the equator crosses land",
+		"terms": [
+			{
+				"term": "equator",
+				"definition": "The imaginary line around the middle of the Earth. It is at 0 degrees latitude."
+			}
+		],
 		"answers": [
 			"ECU",
 			"COL",
@@ -163,6 +169,12 @@
 		"category": "nature",
 		"difficulty": 3,
 		"prompt": "Pick countries that are in the Nile river basin",
+		"terms": [
+			{
+				"term": "river basin",
+				"definition": "All the land where the water goes into one river."
+			}
+		],
 		"answers": [
 			"EGY",
 			"SDN",
@@ -242,6 +254,12 @@
 		"category": "nature",
 		"difficulty": 1,
 		"prompt": "Pick countries where the Arctic Circle crosses land",
+		"terms": [
+			{
+				"term": "Arctic Circle",
+				"definition": "An imaginary line around the Earth, far in the north. On one day each summer the sun does not set on this line."
+			}
+		],
 		"answers": [
 			"USA",
 			"CAN",
@@ -262,6 +280,12 @@
 		"category": "nature",
 		"difficulty": 2,
 		"prompt": "Pick countries where the Tropic of Capricorn crosses land",
+		"terms": [
+			{
+				"term": "Tropic of Capricorn",
+				"definition": "An imaginary line around the Earth. On one day each year the sun is straight above this line at noon."
+			}
+		],
 		"answers": [
 			"NAM",
 			"BWA",

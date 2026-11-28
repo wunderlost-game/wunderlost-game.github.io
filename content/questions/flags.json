@@ -1,0 +1,63 @@
+[
+	{
+		"id": "culture-nordic-cross-flags",
+		"category": "flags",
+		"difficulty": 1,
+		"prompt": "Pick countries whose flag has a Nordic cross (an off-centre cross)",
+		"answers": [
+			"DNK",
+			"SWE",
+			"NOR",
+			"FIN",
+			"ISL"
+		],
+		"note": "A Nordic cross flag has a cross that is off the centre, with the vertical bar near the hoist. Only 5 countries use this design as the national flag. The Faroe Islands and Aland have their own flags with this design. These flags are not national flags. Greenland has no Nordic cross. Switzerland has a centred cross, so it does not count.",
+		"source": "https://en.wikipedia.org/wiki/Nordic_cross_flag",
+		"asOf": "2026-11-27",
+		"status": "approved"
+	},
+	{
+		"id": "culture-union-jack-flags",
+		"category": "flags",
+		"difficulty": 1,
+		"prompt": "Pick countries whose national flag includes the Union Jack",
+		"answers": [
+			"AUS",
+			"NZL",
+			"FJI",
+			"TUV",
+			"GBR"
+		],
+		"note": "The national flag must include the Union Jack. The flag of the United Kingdom is the Union Jack, so it counts. Australia, New Zealand, Fiji and Tuvalu have it in the top corner. Flags of territories, such as Bermuda, do not add a country. The Cook Islands and Niue are not in the 197 countries. Tuvalu removed the Union Jack from its flag in 1996 and put it back in 1997.",
+		"source": "https://en.wikipedia.org/wiki/List_of_countries_and_territories_with_the_Union_Jack_displayed_on_their_flag",
+		"asOf": "2026-11-27",
+		"status": "approved"
+	},
+	{
+		"id": "culture-crescent-moon-flags",
+		"category": "flags",
+		"difficulty": 2,
+		"prompt": "Pick countries whose national flag has a crescent moon",
+		"answers": [
+			"DZA",
+			"AZE",
+			"COM",
+			"LBY",
+			"MYS",
+			"MDV",
+			"MRT",
+			"NPL",
+			"PAK",
+			"SGP",
+			"TUN",
+			"TUR",
+			"TKM",
+			"UZB",
+			"BRN"
+		],
+		"note": "A country counts when its national flag shows a crescent moon as its own symbol: alone, with stars, or with rays. A plain background shape around it is not an emblem, so Tunisia (white disc) and the Maldives (green panel) count. Nepal counts: its upper pennant shows a crescent moon with rays. A crescent that is only a small part of a coat of arms or national emblem does not count. Examples are the flags of Iran, Mongolia, Croatia and Moldova. Brunei counts, because a large crescent moon is the main part of the emblem on its flag. It is arguable, so the list includes it. Saudi Arabia and Egypt have no crescent on their flags.",
+		"source": "https://en.wikipedia.org/wiki/List_of_national_flags_of_sovereign_states",
+		"asOf": "2026-11-28",
+		"status": "approved"
+	}
+]

@@ -109,6 +109,12 @@
 		"category": "animals",
 		"difficulty": 3,
 		"prompt": "Pick countries where wild mandrills live",
+		"terms": [
+			{
+				"term": "mandrills",
+				"definition": "A large monkey. The male has a bright face with red and blue marks."
+			}
+		],
 		"answers": [
 			"CMR",
 			"GNQ",
@@ -187,6 +193,12 @@
 		"category": "animals",
 		"difficulty": 3,
 		"prompt": "Pick countries where vicuñas are native",
+		"terms": [
+			{
+				"term": "vicuñas",
+				"definition": "A wild animal with a long thin neck and very soft wool. It is a small relative of the camel."
+			}
+		],
 		"answers": [
 			"ARG",
 			"BOL",
@@ -203,6 +215,12 @@
 		"category": "animals",
 		"difficulty": 3,
 		"prompt": "Pick countries where wild meerkats live",
+		"terms": [
+			{
+				"term": "meerkats",
+				"definition": "A small animal with a thin body. It stands on its back legs to look for danger."
+			}
+		],
 		"answers": [
 			"AGO",
 			"BWA",
@@ -279,6 +297,12 @@
 		"category": "animals",
 		"difficulty": 3,
 		"prompt": "Pick countries where wild Malayan tapirs live",
+		"terms": [
+			{
+				"term": "tapirs",
+				"definition": "A large animal with a round body and short legs. It has a short nose that can bend."
+			}
+		],
 		"answers": [
 			"IDN",
 			"MYS",

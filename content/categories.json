@@ -4,5 +4,8 @@
 	{ "id": "sports", "label": "Sports", "short": "Sports" },
 	{ "id": "nature", "label": "Nature and landscape", "short": "Nature" },
 	{ "id": "culture", "label": "Culture and language", "short": "Culture" },
-	{ "id": "landmarks", "label": "Landmarks and history", "short": "Landmarks" }
+	{ "id": "landmarks", "label": "Landmarks and history", "short": "Landmarks" },
+	{ "id": "flags", "label": "Flags", "short": "Flags" },
+	{ "id": "music", "label": "Music and film", "short": "Music" },
+	{ "id": "tech", "label": "Tech and industry", "short": "Tech" }
 ]

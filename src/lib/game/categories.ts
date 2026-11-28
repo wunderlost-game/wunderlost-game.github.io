@@ -2,7 +2,7 @@ import data from '../../../content/categories.json';
 
 export type Category = { id: string; label: string; short: string };
 
-/** The 6 categories, from content/categories.json. The content scripts read the same file. */
+/** The categories, from content/categories.json. The content scripts read the same file. */
 export const categories: readonly Category[] = data;
 
 const byId = new Map(categories.map((c) => [c.id, c]));

@@ -21,7 +21,7 @@ function question(category, difficulty, status = 'approved') {
 	};
 }
 
-/** One approved question for each category and difficulty: 18 questions, enough for 6 days. */
+/** One approved question for each category and difficulty: enough for one day per category. */
 const all = CATEGORIES.flatMap((category) => [1, 2, 3].map((d) => question(category, d)));
 const byId = new Map(all.map((q) => [q.id, q]));
 /** @param {{ questions: string[] }} day */
@@ -38,7 +38,7 @@ describe('addDays', () => {
 describe('planSchedule', () => {
 	it('fills one day for each 3 questions while it can', () => {
 		const { added, unused } = planSchedule({ schedule: [], questions: all, today });
-		expect(added).toHaveLength(6);
+		expect(added).toHaveLength(CATEGORIES.length);
 		expect(unused).toBe(0);
 	});
 
@@ -105,6 +105,6 @@ describe('planSchedule', () => {
 
 	it('counts the days after today that have a puzzle', () => {
 		const { futureDays } = planSchedule({ schedule: [], questions: all, today });
-		expect(futureDays).toBe(5);
+		expect(futureDays).toBe(CATEGORIES.length - 1);
 	});
 });

@@ -4,6 +4,12 @@
 		"category": "food",
 		"difficulty": 2,
 		"prompt": "Pick countries named in the UNESCO heritage entry for the Mediterranean diet",
+		"terms": [
+			{
+				"term": "UNESCO",
+				"definition": "A United Nations group for education, science and culture. It keeps a list of important traditions and places."
+			}
+		],
 		"answers": [
 			"CYP",
 			"HRV",
@@ -23,6 +29,16 @@
 		"category": "food",
 		"difficulty": 2,
 		"prompt": "Pick countries named in the UNESCO heritage entry for couscous",
+		"terms": [
+			{
+				"term": "UNESCO",
+				"definition": "A United Nations group for education, science and culture. It keeps a list of important traditions and places."
+			},
+			{
+				"term": "couscous",
+				"definition": "A food of very small steamed grains. People make it from wheat."
+			}
+		],
 		"answers": [
 			"DZA",
 			"MRT",
@@ -39,6 +55,12 @@
 		"category": "food",
 		"difficulty": 3,
 		"prompt": "Pick countries named in the UNESCO heritage entry \"Flatbread making and sharing culture\"",
+		"terms": [
+			{
+				"term": "UNESCO",
+				"definition": "A United Nations group for education, science and culture. It keeps a list of important traditions and places."
+			}
+		],
 		"answers": [
 			"AZE",
 			"IRN",
@@ -56,6 +78,12 @@
 		"category": "food",
 		"difficulty": 3,
 		"prompt": "Pick countries that won gold at the Bocuse d'Or world final",
+		"terms": [
+			{
+				"term": "Bocuse d'Or",
+				"definition": "A world contest for chefs. Teams of chefs cook for a jury."
+			}
+		],
 		"answers": [
 			"FRA",
 			"NOR",
@@ -74,6 +102,24 @@
 		"category": "food",
 		"difficulty": 1,
 		"prompt": "Pick the home countries of paella, tacos, goulash, pho, poutine and pizza",
+		"terms": [
+			{
+				"term": "paella",
+				"definition": "A rice dish that people cook in a wide, flat pan with meat, fish or vegetables."
+			},
+			{
+				"term": "goulash",
+				"definition": "A thick stew of meat and vegetables with a red spice."
+			},
+			{
+				"term": "pho",
+				"definition": "A soup of rice noodles, herbs and thin slices of meat in a clear broth."
+			},
+			{
+				"term": "poutine",
+				"definition": "A dish of fried potato pieces with small pieces of cheese and a thick brown sauce."
+			}
+		],
 		"answers": [
 			"ESP",
 			"MEX",
@@ -92,6 +138,24 @@
 		"category": "food",
 		"difficulty": 1,
 		"prompt": "Pick the home countries of Brie, Gouda, Cheddar, Emmental, Manchego and Parmesan",
+		"terms": [
+			{
+				"term": "Brie",
+				"definition": "A soft cheese with a soft white skin."
+			},
+			{
+				"term": "Gouda",
+				"definition": "A firm yellow cheese with a mild, sweet taste."
+			},
+			{
+				"term": "Emmental",
+				"definition": "A hard cheese with large holes."
+			},
+			{
+				"term": "Manchego",
+				"definition": "A hard cheese that people make from sheep milk."
+			}
+		],
 		"answers": [
 			"FRA",
 			"NLD",
@@ -110,6 +174,24 @@
 		"category": "food",
 		"difficulty": 1,
 		"prompt": "Pick the home countries of bratwurst, Peking duck, stroopwafel and pastel de nata",
+		"terms": [
+			{
+				"term": "bratwurst",
+				"definition": "A sausage of minced meat. People cook it on a grill or in a pan."
+			},
+			{
+				"term": "Peking duck",
+				"definition": "A roast duck with very thin, crisp skin. People eat it in thin pancakes."
+			},
+			{
+				"term": "stroopwafel",
+				"definition": "A thin round biscuit with two layers and sweet syrup between them."
+			},
+			{
+				"term": "pastel de nata",
+				"definition": "A small tart with a soft egg custard and a crisp pastry shell."
+			}
+		],
 		"answers": [
 			"DEU",
 			"CHN",
@@ -126,6 +208,12 @@
 		"category": "food",
 		"difficulty": 2,
 		"prompt": "Pick countries named in the UNESCO heritage entry for Arabic coffee",
+		"terms": [
+			{
+				"term": "UNESCO",
+				"definition": "A United Nations group for education, science and culture. It keeps a list of important traditions and places."
+			}
+		],
 		"answers": [
 			"JOR",
 			"OMN",
@@ -143,6 +231,12 @@
 		"category": "food",
 		"difficulty": 2,
 		"prompt": "Pick countries that had the No. 1 restaurant in the 50 Best Restaurants list",
+		"terms": [
+			{
+				"term": "50 Best Restaurants",
+				"definition": "A yearly list that ranks the best restaurants in the world."
+			}
+		],
 		"answers": [
 			"ESP",
 			"USA",
@@ -162,6 +256,24 @@
 		"category": "food",
 		"difficulty": 3,
 		"prompt": "Pick the home countries of khachapuri, bunny chow, poke, mohinga and rösti",
+		"terms": [
+			{
+				"term": "khachapuri",
+				"definition": "A bread with cheese inside. Some types have an egg on top."
+			},
+			{
+				"term": "bunny chow",
+				"definition": "A hollow loaf of bread that people fill with a hot, spicy stew."
+			},
+			{
+				"term": "mohinga",
+				"definition": "A fish soup with thin rice noodles."
+			},
+			{
+				"term": "rösti",
+				"definition": "A flat cake of grated potato that people fry in a pan."
+			}
+		],
 		"answers": [
 			"GEO",
 			"ZAF",
@@ -179,6 +291,20 @@
 		"category": "food",
 		"difficulty": 1,
 		"prompt": "Pick the home countries of sushi, pad thai, fish and chips, jerk chicken and fondue",
+		"terms": [
+			{
+				"term": "pad thai",
+				"definition": "Fried rice noodles with egg, peanuts and a sweet and sour sauce."
+			},
+			{
+				"term": "jerk chicken",
+				"definition": "Chicken with a hot spice mix. People cook it slowly over a fire."
+			},
+			{
+				"term": "fondue",
+				"definition": "A pot of melted cheese. People dip bread into it."
+			}
+		],
 		"answers": [
 			"JPN",
 			"THA",
@@ -196,6 +322,24 @@
 		"category": "food",
 		"difficulty": 2,
 		"prompt": "Pick the home countries of feta, Stilton, Gorgonzola, beef Stroganoff and banh mi",
+		"terms": [
+			{
+				"term": "Stilton",
+				"definition": "A strong cheese with blue veins."
+			},
+			{
+				"term": "Gorgonzola",
+				"definition": "A soft cheese with blue veins and a strong taste."
+			},
+			{
+				"term": "beef Stroganoff",
+				"definition": "A dish of thin pieces of beef in a cream sauce."
+			},
+			{
+				"term": "banh mi",
+				"definition": "A small bread roll with meat, pickled vegetables and herbs inside."
+			}
+		],
 		"answers": [
 			"GRC",
 			"GBR",
@@ -213,6 +357,16 @@
 		"category": "food",
 		"difficulty": 3,
 		"prompt": "Pick countries named in the UNESCO heritage entry for Iftar",
+		"terms": [
+			{
+				"term": "UNESCO",
+				"definition": "A United Nations group for education, science and culture. It keeps a list of important traditions and places."
+			},
+			{
+				"term": "Iftar",
+				"definition": "The meal that people eat after sunset to end a fast. People share it with family and friends."
+			}
+		],
 		"answers": [
 			"AZE",
 			"IRN",
