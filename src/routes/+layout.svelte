@@ -4,7 +4,7 @@
 	import '../app.css';
 	import favicon from '#lib/assets/favicon.svg';
 	import { resolve } from '$app/paths';
-	import { replaceState } from '$app/navigation';
+	import { goto } from '$app/navigation';
 	import { onMount, tick } from 'svelte';
 	import { DEBUG_KEY, TESTER_KEY, readDebug, readTester } from '#lib/game/debug';
 	import DebugBar from '#lib/ui/DebugBar.svelte';
@@ -37,11 +37,11 @@
 		const url = new URL(location.href);
 		if (!url.searchParams.has('tester')) return;
 		url.searchParams.delete('tester');
+		await tick(); // The router must be ready.
 		try {
-			replaceState(url, {});
-		} catch {
-			await tick(); // The router is not ready yet.
-			replaceState(url, {});
+			await goto(url, { shallow: true, replace: true });
+		} catch (error) {
+			console.error(error);
 		}
 	}
 </script>

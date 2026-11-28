@@ -23,17 +23,19 @@
 		busy = true;
 		try {
 			play = await step();
-			if (play.phase.kind === 'done' && day) {
-				try {
-					stats = await day.getMyPracticeStats();
-				} catch (error) {
-					console.error(error); // The results show with no stats line.
-				}
-			}
 		} finally {
 			busy = false;
 		}
 	}
+
+	// The day ends after "See results", which does not go through run(). So the stats load here.
+	$effect(() => {
+		if (play.phase.kind !== 'done' || !day) return;
+		day.getMyPracticeStats().then(
+			(value) => (stats = value),
+			(error: unknown) => console.error(error) // The results show with no stats line.
+		);
+	});
 
 	const start = () => run(() => load(day!));
 	const submit = () => run(() => lockIn(day!, $state.snapshot(play)));
