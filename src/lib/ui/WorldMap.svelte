@@ -113,6 +113,8 @@
 	const scale = $derived((view && boxWidth ? boxWidth / view.w : 1) * transform.k);
 	const items = $derived((world?.shapes ?? []).map((shape, i) => ({ shape, i })));
 	const land = $derived(items.filter(({ shape }) => shape.d));
+	/** All land as one path. WebKit clips with a slow mask image when a clip path has more than one child. */
+	const allLand = $derived(land.map(({ shape }) => shape.d).join(''));
 	const dots = $derived(
 		items.flatMap(({ shape, i }) =>
 			shape.dot ? [{ code: shape.code, i, x: shape.dot[0], y: shape.dot[1] }] : []
@@ -234,7 +236,7 @@
 		>
 			<defs>
 				<g id="{uid}-coasts">{#each land as { shape, i } (i)}<path d={shape.d} />{/each}</g>
-				<clipPath id="{uid}-land">{#each land as { shape, i } (i)}<path d={shape.d} />{/each}</clipPath>
+				<clipPath id="{uid}-land"><path d={allLand} /></clipPath>
 			</defs>
 			<g transform={transform.toString()}>
 				<!-- Tap areas go under the land: a tap on a neighbour's land picks the neighbour. -->
