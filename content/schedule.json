@@ -291,5 +291,192 @@
 			"landmarks-silk-roads-corridors",
 			"flags-blue-white-yellow"
 		]
+	},
+	{
+		"date": "2026-12-25",
+		"number": 28,
+		"questions": [
+			"music-home-films-das-boot-citizen-kane",
+			"animals-capybara-range",
+			"food-home-cocktails",
+			"tech-home-car-rental-hertz",
+			"sports-afcon-winners"
+		]
+	},
+	{
+		"date": "2026-12-26",
+		"number": 29,
+		"questions": [
+			"tech-home-games-nintendo",
+			"culture-left-hand-traffic-europe",
+			"landmarks-holy-roman-empire",
+			"flags-oceania-star",
+			"nature-lake-tanganyika"
+		]
+	},
+	{
+		"date": "2026-12-27",
+		"number": 30,
+		"questions": [
+			"nature-arctic-circle-land",
+			"animals-sun-bear-range",
+			"food-arabic-coffee-unesco",
+			"sports-asian-games-hosts",
+			"music-home-directors-larrain-cuaron"
+		]
+	},
+	{
+		"date": "2026-12-28",
+		"number": 31,
+		"questions": [
+			"sports-world-cup-finalists",
+			"tech-home-cars-toyota-ford",
+			"landmarks-ancient-wonder-sites",
+			"culture-turkic-official-languages",
+			"flags-star-six-or-more-points"
+		]
+	},
+	{
+		"date": "2026-12-29",
+		"number": 32,
+		"questions": [
+			"tech-home-sport-nike",
+			"nature-north-sea-coast",
+			"food-home-seafood-dishes",
+			"music-home-bands-bon-jovi-oasis",
+			"animals-meerkat-range"
+		]
+	},
+	{
+		"date": "2026-12-30",
+		"number": 33,
+		"questions": [
+			"flags-asia-star",
+			"tech-home-phones-apple",
+			"culture-cyrillic-official-script",
+			"landmarks-kalmar-union-lands",
+			"sports-asian-cup-winners"
+		]
+	},
+	{
+		"date": "2026-12-31",
+		"number": 34,
+		"questions": [
+			"food-home-tempura-kimchi",
+			"sports-euro-finalists",
+			"music-home-directors-jackson-leone",
+			"nature-caspian-sea-coast",
+			"animals-andean-flamingo-range"
+		]
+	},
+	{
+		"date": "2027-01-01",
+		"number": 35,
+		"questions": [
+			"animals-blue-wildebeest-range",
+			"flags-europe-red-white-blue",
+			"landmarks-hannibal-battles",
+			"tech-home-bicycles-trek",
+			"culture-euro-outside-eu"
+		]
+	},
+	{
+		"date": "2027-01-02",
+		"number": 36,
+		"questions": [
+			"nature-red-sea-coast",
+			"tech-home-appliances-philips",
+			"food-home-cheesy-dishes",
+			"music-home-singers-rosalia-anitta",
+			"sports-olympic-womens-hockey-gold"
+		]
+	},
+	{
+		"date": "2027-01-03",
+		"number": 37,
+		"questions": [
+			"food-home-street-snacks",
+			"flags-red-white-blue-stripes",
+			"landmarks-german-empire",
+			"culture-indo-aryan-official-languages",
+			"animals-saiga-antelope-range"
+		]
+	},
+	{
+		"date": "2027-01-04",
+		"number": 38,
+		"questions": [
+			"nature-pacific-coast-americas",
+			"music-home-singers-sia-stromae",
+			"landmarks-korean-war-combat-troops",
+			"tech-home-motorcycles-bajaj",
+			"sports-tour-de-france-winner-nationalities"
+		]
+	},
+	{
+		"date": "2027-01-05",
+		"number": 39,
+		"questions": [
+			"food-home-rice-dishes",
+			"sports-olympic-ice-hockey-gold",
+			"culture-rupee-currencies",
+			"flags-seven-horizontal-stripes",
+			"animals-markhor-range"
+		]
+	},
+	{
+		"date": "2027-01-06",
+		"number": 40,
+		"questions": [
+			"music-home-directors-spielberg-miyazaki",
+			"tech-home-fashion-zara",
+			"landmarks-modern-wonders-asce",
+			"animals-king-cobra-range",
+			"nature-50th-parallel-north-land"
+		]
+	},
+	{
+		"date": "2027-01-07",
+		"number": 41,
+		"questions": [
+			"nature-caribbean-island-countries",
+			"flags-orange-or-saffron",
+			"culture-left-hand-traffic-africa",
+			"sports-olympic-volleyball-gold",
+			"food-home-african-dishes"
+		]
+	},
+	{
+		"date": "2027-01-08",
+		"number": 42,
+		"questions": [
+			"tech-home-toys-lego",
+			"music-home-bands-nirvana-pink-floyd",
+			"sports-ryder-cup-hosts",
+			"landmarks-new7wonders-nature",
+			"animals-giant-water-lily-native"
+		]
+	},
+	{
+		"date": "2027-01-09",
+		"number": 43,
+		"questions": [
+			"tech-home-airlines-etihad",
+			"food-home-sauces",
+			"nature-congo-rainforest-countries",
+			"flags-blue-and-yellow-only",
+			"culture-east-caribbean-dollar"
+		]
+	},
+	{
+		"date": "2027-01-10",
+		"number": 44,
+		"questions": [
+			"tech-home-cars-luxury",
+			"music-home-bands-daft-punk-coldplay",
+			"animals-snow-leopard-range",
+			"sports-womens-cricket-world-cup-winners",
+			"landmarks-garibaldi-battles"
+		]
 	}
 ]
