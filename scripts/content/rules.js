@@ -4,7 +4,7 @@
  */
 
 /** S: the first day with 5 questions. Days before S keep their 3 questions. The release step sets this date. */
-export const FIVE_QUESTIONS_FROM = '2027-01-20';
+export const FIVE_QUESTIONS_FROM = '2026-11-30';
 
 /** The difficulty of each question of a day, in question order. Each question has a different category. */
 export const LEVELS_BEFORE_S = [1, 2, 3];

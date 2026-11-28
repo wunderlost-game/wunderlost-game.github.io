@@ -21,125 +21,153 @@
 		"date": "2026-11-30",
 		"number": 3,
 		"questions": [
-			"sports-copa-america-winners",
-			"food-mediterranean-diet-unesco",
-			"animals-andean-flamingo-range"
+			"food-cheese-homes",
+			"sports-summer-olympics-hosts",
+			"flags-one-yellow-star",
+			"music-home-singers-sigrid-twain",
+			"animals-red-panda-range"
 		]
 	},
 	{
 		"date": "2026-12-01",
 		"number": 4,
 		"questions": [
-			"nature-andes-countries",
+			"nature-black-sea-coast",
+			"food-home-spirits-famous",
+			"sports-commonwealth-games-hosts",
 			"culture-portuguese-official",
-			"landmarks-le-corbusier-sites"
+			"landmarks-moravian-church-settlements"
 		]
 	},
 	{
 		"date": "2026-12-02",
 		"number": 5,
 		"questions": [
-			"sports-summer-olympics-hosts",
-			"animals-asian-elephant-range",
-			"food-bocuse-dor-winners"
+			"animals-jaguar-range",
+			"sports-copa-america-winners",
+			"landmarks-east-african-campaign",
+			"music-home-directors-kurosawa-fellini",
+			"flags-vertical-blue-yellow-red"
 		]
 	},
 	{
 		"date": "2026-12-03",
 		"number": 6,
 		"questions": [
-			"nature-baltic-sea-coast",
-			"culture-pound-currencies",
-			"landmarks-legoland-parks"
+			"sports-world-cup-hosts",
+			"flags-three-plain-stripes",
+			"nature-mekong-countries",
+			"food-dish-cheese-homes-less-known",
+			"culture-franc-not-cfa"
 		]
 	},
 	{
 		"date": "2026-12-04",
 		"number": 7,
 		"questions": [
-			"sports-world-cup-winners",
-			"animals-gorilla-range",
-			"food-flatbread-unesco"
+			"culture-spanish-main-official",
+			"food-dish-homes-classic",
+			"landmarks-un-main-offices",
+			"animals-fennec-fox-range",
+			"music-home-bands-sigur-ros-volbeat"
 		]
 	},
 	{
 		"date": "2026-12-05",
 		"number": 8,
 		"questions": [
-			"nature-equator-land",
-			"landmarks-maya-civilization",
-			"culture-cfa-franc"
+			"animals-tiger-range",
+			"flags-red-background",
+			"food-home-asian-dishes",
+			"sports-cup-winners-cup-winners",
+			"nature-nile-basin"
 		]
 	},
 	{
 		"date": "2026-12-06",
 		"number": 9,
 		"questions": [
-			"culture-german-official",
-			"animals-snow-leopard-range",
-			"sports-tour-de-france-winner-nationalities"
+			"sports-euro-winners",
+			"culture-nordic-cross-flags",
+			"culture-dinar-currencies",
+			"music-home-directors-farhadi-sorrentino",
+			"landmarks-legoland-parks"
 		]
 	},
 	{
 		"date": "2026-12-07",
 		"number": 10,
 		"questions": [
-			"culture-nordic-cross-flags",
-			"nature-amazon-rainforest",
-			"landmarks-longest-suspension-bridges"
+			"music-home-films-parasite-titanic",
+			"sports-world-cup-winners",
+			"food-home-christmas-treats",
+			"nature-persian-gulf-coast",
+			"animals-malayan-tapir-range"
 		]
 	},
 	{
 		"date": "2026-12-08",
 		"number": 11,
 		"questions": [
-			"nature-sahara-countries",
-			"sports-rugby-world-cup-winners",
-			"animals-mandrill-range"
+			"flags-two-plain-stripes",
+			"sports-grand-slam-hosts",
+			"animals-asian-elephant-range",
+			"landmarks-maya-civilization",
+			"culture-cfa-franc"
 		]
 	},
 	{
 		"date": "2026-12-09",
 		"number": 12,
 		"questions": [
-			"culture-union-jack-flags",
-			"landmarks-ten-tallest-buildings",
-			"nature-lake-tanganyika"
+			"landmarks-austria-hungary-lands",
+			"animals-plains-zebra-range",
+			"music-home-bands-metallica-queen",
+			"food-home-breakfast-dishes",
+			"nature-lake-chad-shore"
 		]
 	},
 	{
 		"date": "2026-12-10",
 		"number": 13,
 		"questions": [
-			"landmarks-disney-theme-parks",
-			"sports-winter-olympics-hosts",
-			"animals-red-panda-range"
+			"culture-krona-krone-currencies",
+			"flags-three-plain-vertical-stripes",
+			"sports-rugby-world-cup-winners",
+			"landmarks-ten-tallest-buildings",
+			"music-home-films-touki-bouki-yacoubian"
 		]
 	},
 	{
 		"date": "2026-12-11",
 		"number": 14,
 		"questions": [
-			"landmarks-new-seven-wonders",
-			"nature-caspian-sea-coast",
-			"culture-eurovision-multiple-winners"
+			"animals-atlantic-puffin-breeding",
+			"landmarks-ww2-western-front",
+			"culture-italian-official",
+			"food-home-pastries",
+			"nature-ten-largest-islands"
 		]
 	},
 	{
 		"date": "2026-12-12",
 		"number": 15,
 		"questions": [
-			"landmarks-soviet-republics",
-			"sports-womens-world-cup-winners",
-			"nature-nile-basin"
+			"flags-red-and-white-only",
+			"food-home-meat-dishes",
+			"animals-rhesus-macaque-native",
+			"sports-club-world-cup-winners",
+			"music-home-singers-ali-farka-masekela"
 		]
 	},
 	{
 		"date": "2026-12-13",
 		"number": 16,
 		"questions": [
-			"food-cheese-homes",
-			"nature-danube-countries",
+			"landmarks-disney-theme-parks",
+			"nature-andes-countries",
+			"animals-gorilla-range",
+			"flags-five-stars",
 			"culture-nobel-literature-spanish"
 		]
 	},
@@ -147,333 +175,121 @@
 		"date": "2026-12-14",
 		"number": 17,
 		"questions": [
-			"food-dish-homes-classic",
-			"nature-eight-thousanders",
-			"sports-womens-world-cup-hosts"
+			"music-home-singers-shakira-adele",
+			"landmarks-napoleon-battles",
+			"sports-womens-euro-winners",
+			"animals-maned-wolf-range",
+			"food-flatbread-unesco"
 		]
 	},
 	{
 		"date": "2026-12-15",
 		"number": 18,
 		"questions": [
-			"animals-tiger-range",
-			"culture-capital-above-2000m",
-			"landmarks-roman-frontiers-heritage"
+			"culture-left-hand-traffic-asia",
+			"landmarks-north-african-campaign",
+			"animals-green-anaconda-range",
+			"culture-crescent-moon-flags",
+			"nature-carpathians-countries"
 		]
 	},
 	{
 		"date": "2026-12-16",
 		"number": 19,
 		"questions": [
-			"food-dish-homes-more",
-			"sports-rugby-world-cup-hosts",
-			"nature-carpathians-countries"
+			"flags-blue-and-white-only",
+			"music-home-bands-abba-beatles",
+			"food-home-noodle-dishes",
+			"nature-tropic-of-capricorn-land",
+			"sports-womens-world-cup-hosts"
 		]
 	},
 	{
 		"date": "2026-12-17",
 		"number": 20,
 		"questions": [
-			"culture-krona-krone-currencies",
-			"landmarks-ancient-wonder-sites",
-			"animals-meerkat-range"
+			"landmarks-new-seven-wonders",
+			"food-home-sweets-brands",
+			"culture-russian-official",
+			"flags-upright-cross",
+			"animals-pallas-cat-range"
 		]
 	},
 	{
 		"date": "2026-12-18",
 		"number": 21,
 		"questions": [
-			"sports-euro-winners",
-			"food-arabic-coffee-unesco",
-			"nature-ten-largest-islands"
+			"nature-sahara-countries",
+			"culture-french-official-europe",
+			"food-home-cakes",
+			"sports-rugby-world-cup-hosts",
+			"music-home-bands-lacuna-coil-sonata"
 		]
 	},
 	{
 		"date": "2026-12-19",
 		"number": 22,
 		"questions": [
-			"landmarks-austria-hungary-lands",
-			"culture-crescent-moon-flags",
-			"animals-vicuna-range"
+			"music-home-singers-elvis-piaf",
+			"flags-red-white-blue-americas",
+			"animals-harp-seal-range",
+			"nature-eight-thousanders",
+			"landmarks-le-corbusier-sites"
 		]
 	},
 	{
 		"date": "2026-12-20",
 		"number": 23,
 		"questions": [
-			"sports-grand-slam-hosts",
-			"nature-mekong-countries",
-			"food-dish-homes-lesser-known"
+			"food-dish-homes-more",
+			"culture-german-official",
+			"nature-amazon-rainforest",
+			"flags-ten-or-more-stars",
+			"sports-olympic-golf-gold"
 		]
 	},
 	{
 		"date": "2026-12-21",
 		"number": 24,
 		"questions": [
-			"nature-arctic-circle-land",
-			"culture-dinar-currencies",
-			"landmarks-universal-theme-parks"
+			"nature-equator-land",
+			"landmarks-soviet-republics",
+			"animals-blue-peafowl-native",
+			"food-home-biscuits",
+			"music-home-films-son-of-saul-raid"
 		]
 	},
 	{
 		"date": "2026-12-22",
 		"number": 25,
 		"questions": [
-			"nature-black-sea-coast",
-			"food-best-restaurant-winners",
-			"sports-asian-cup-winners"
+			"food-home-beer-brands",
+			"culture-union-jack-flags",
+			"sports-olympic-baseball-gold",
+			"culture-capital-above-2000m",
+			"landmarks-first-world-heritage-sites"
 		]
 	},
 	{
 		"date": "2026-12-23",
 		"number": 26,
 		"questions": [
-			"animals-jaguar-range",
-			"culture-rupee-currencies",
-			"landmarks-stecci-graveyards"
+			"food-home-wines-famous",
+			"nature-rhine-countries",
+			"sports-winter-olympics-hosts",
+			"animals-saltwater-crocodile-range",
+			"culture-eurovision-multiple-winners"
 		]
 	},
 	{
 		"date": "2026-12-24",
 		"number": 27,
 		"questions": [
+			"nature-baltic-sea-coast",
 			"food-dish-homes-famous",
-			"sports-womens-euro-winners",
-			"nature-lake-chad-shore"
-		]
-	},
-	{
-		"date": "2026-12-25",
-		"number": 28,
-		"questions": [
-			"animals-plains-zebra-range",
-			"landmarks-kalmar-union-lands",
-			"culture-swahili-official"
-		]
-	},
-	{
-		"date": "2026-12-26",
-		"number": 29,
-		"questions": [
-			"sports-world-cup-hosts",
-			"nature-persian-gulf-coast",
-			"food-iftar-unesco"
-		]
-	},
-	{
-		"date": "2026-12-27",
-		"number": 30,
-		"questions": [
-			"nature-rhine-countries",
+			"culture-pound-currencies",
 			"landmarks-silk-roads-corridors",
-			"animals-malayan-tapir-range"
-		]
-	},
-	{
-		"date": "2026-12-28",
-		"number": 31,
-		"questions": [
-			"landmarks-napoleon-battles",
-			"food-dish-cheese-homes-less-known",
-			"sports-afcon-winners"
-		]
-	},
-	{
-		"date": "2026-12-29",
-		"number": 32,
-		"questions": [
-			"culture-french-official-europe",
-			"flags-blue-and-yellow-only",
-			"music-home-bands-lacuna-coil-sonata"
-		]
-	},
-	{
-		"date": "2026-12-30",
-		"number": 33,
-		"questions": [
-			"food-home-beer-brands",
-			"nature-tropic-of-capricorn-land",
-			"animals-markhor-range"
-		]
-	},
-	{
-		"date": "2026-12-31",
-		"number": 34,
-		"questions": [
-			"culture-left-hand-traffic-asia",
-			"sports-club-world-cup-winners",
-			"landmarks-first-world-heritage-sites"
-		]
-	},
-	{
-		"date": "2027-01-01",
-		"number": 35,
-		"questions": [
-			"food-home-meat-dishes",
-			"flags-five-stars",
-			"music-home-bands-sigur-ros-volbeat"
-		]
-	},
-	{
-		"date": "2027-01-02",
-		"number": 36,
-		"questions": [
-			"animals-atlantic-puffin-breeding",
-			"sports-commonwealth-games-hosts",
-			"culture-east-caribbean-dollar"
-		]
-	},
-	{
-		"date": "2027-01-03",
-		"number": 37,
-		"questions": [
-			"food-home-spirits-famous",
-			"landmarks-east-african-campaign",
 			"flags-blue-white-yellow"
-		]
-	},
-	{
-		"date": "2027-01-04",
-		"number": 38,
-		"questions": [
-			"culture-spanish-main-official",
-			"animals-blue-peafowl-native",
-			"music-home-films-lagaan-amores"
-		]
-	},
-	{
-		"date": "2027-01-05",
-		"number": 39,
-		"questions": [
-			"food-home-sweets-brands",
-			"sports-cup-winners-cup-winners",
-			"landmarks-garibaldi-battles"
-		]
-	},
-	{
-		"date": "2027-01-06",
-		"number": 40,
-		"questions": [
-			"flags-blue-and-white-only",
-			"animals-fennec-fox-range",
-			"culture-franc-not-cfa"
-		]
-	},
-	{
-		"date": "2027-01-07",
-		"number": 41,
-		"questions": [
-			"food-home-wines-famous",
-			"sports-olympic-baseball-gold",
-			"music-home-films-son-of-saul-raid"
-		]
-	},
-	{
-		"date": "2027-01-08",
-		"number": 42,
-		"questions": [
-			"landmarks-north-african-campaign",
-			"animals-green-anaconda-range",
-			"flags-star-six-or-more-points"
-		]
-	},
-	{
-		"date": "2027-01-09",
-		"number": 43,
-		"questions": [
-			"music-home-bands-abba-beatles",
-			"culture-italian-official",
-			"food-home-african-dishes-east-south"
-		]
-	},
-	{
-		"date": "2027-01-10",
-		"number": 44,
-		"questions": [
-			"landmarks-ww2-western-front",
-			"animals-harp-seal-range",
-			"sports-olympic-golf-gold"
-		]
-	},
-	{
-		"date": "2027-01-11",
-		"number": 45,
-		"questions": [
-			"flags-red-and-white-only",
-			"food-home-asian-dishes",
-			"music-home-films-touki-bouki-yacoubian"
-		]
-	},
-	{
-		"date": "2027-01-12",
-		"number": 46,
-		"questions": [
-			"flags-red-background",
-			"culture-riyal-rial-currencies",
-			"animals-pallas-cat-range"
-		]
-	},
-	{
-		"date": "2027-01-13",
-		"number": 47,
-		"questions": [
-			"music-home-films-parasite-titanic",
-			"landmarks-hannibal-battles",
-			"sports-olympic-womens-hockey-gold"
-		]
-	},
-	{
-		"date": "2027-01-14",
-		"number": 48,
-		"questions": [
-			"flags-red-white-blue-americas",
-			"food-home-biscuits",
-			"animals-saiga-antelope-range"
-		]
-	},
-	{
-		"date": "2027-01-15",
-		"number": 49,
-		"questions": [
-			"music-home-singers-elvis-piaf",
-			"culture-russian-official",
-			"landmarks-moravian-church-settlements"
-		]
-	},
-	{
-		"date": "2027-01-16",
-		"number": 50,
-		"questions": [
-			"flags-three-plain-stripes",
-			"animals-king-cobra-range",
-			"food-home-coffee-drinks"
-		]
-	},
-	{
-		"date": "2027-01-17",
-		"number": 51,
-		"questions": [
-			"music-home-singers-shakira-adele",
-			"culture-shilling-currencies",
-			"landmarks-new7wonders-cities"
-		]
-	},
-	{
-		"date": "2027-01-18",
-		"number": 52,
-		"questions": [
-			"flags-three-plain-vertical-stripes",
-			"animals-maned-wolf-range",
-			"food-home-north-african-dishes"
-		]
-	},
-	{
-		"date": "2027-01-19",
-		"number": 53,
-		"questions": [
-			"flags-two-plain-stripes",
-			"landmarks-korean-war-combat-troops",
-			"music-home-singers-ali-farka-masekela"
 		]
 	}
 ]
