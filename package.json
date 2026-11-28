@@ -20,6 +20,7 @@
 		"content:check": "node scripts/content/check.js",
 		"content:schedule": "node scripts/content/make-schedule.js",
 		"content:upload": "node --env-file-if-exists=.env scripts/content/upload-content.js",
+		"tester:code": "node --env-file-if-exists=.env scripts/content/tester-code.js",
 		"debug:day": "node scripts/content/debug-day.js",
 		"map:build": "node scripts/map/build-map.js"
 	},
