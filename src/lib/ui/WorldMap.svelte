@@ -45,6 +45,8 @@
 	const MAX_ZOOM = 40;
 	/** Screen pixels between the screen edge, the overlays and the map at the start zoom. The CSS uses 8px too. */
 	const GAP_PX = 8;
+	/** On a portrait screen narrower than this, the question is at the top, the map in the middle and the picks at the bottom. */
+	const STACK_PX = 640;
 	/** The ink line and its gaps, in screen pixels, the same at every zoom (Lampblack Atlas). */
 	const LINE_PX = 1.4;
 	const DASH_PX = [22, 1.8, 34, 1.4, 14, 2.2];
@@ -82,6 +84,8 @@
 	let panelWidth = $state(0);
 	let panelHeight = $state(0);
 	let contentHeight = $state(0);
+	let headHeight = $state(0);
+	let bodyHeight = $state(0);
 	let zoomHeight = $state(44);
 	let label = $state('');
 	let svg = $state<SVGSVGElement>();
@@ -102,17 +106,29 @@
 	const mapBox = $derived(
 		world && { x: -MARGIN, y: -MARGIN, w: world.width + 2 * MARGIN, h: world.height + 2 * MARGIN }
 	);
+	// A short screen (a phone in landscape) keeps the column, which scrolls. Stacked, the cards would leave no room for the map.
+	const stacked = $derived(boxWidth > 0 && boxWidth < STACK_PX && boxHeight > boxWidth);
 	/** Screen pixels between the bottom of the column and the zoom buttons. */
 	const below = $derived(boxHeight - panelHeight - zoomHeight - 4 * GAP_PX);
+	/** Stacked: screen pixels between the question at the top and the picks at the bottom. */
+	const between = $derived(boxHeight - headHeight - bodyHeight - 4 * GAP_PX);
 	/** The column is too high for the screen. It stops above the zoom buttons and scrolls. */
-	const tight = $derived(boxHeight > 0 && contentHeight + zoomHeight + 3 * GAP_PX > boxHeight);
-	/** The SVG fills the screen. At the start zoom, the whole map shows left of the column or below it. */
+	const tight = $derived(!stacked && boxHeight > 0 && contentHeight + zoomHeight + 3 * GAP_PX > boxHeight);
+	/** The SVG fills the screen. At the start zoom, the whole map shows left of the column or below it.
+	    Stacked, it shows between the question and the zoom buttons. */
 	const view = $derived(
 		mapBox && boxWidth && boxHeight
-			? screenView(mapBox, boxWidth, boxHeight, [
-					{ x: GAP_PX, y: GAP_PX, w: boxWidth - panelWidth - 3 * GAP_PX, h: boxHeight - 2 * GAP_PX },
-					{ x: GAP_PX, y: panelHeight + 2 * GAP_PX, w: boxWidth - 2 * GAP_PX, h: below }
-				])
+			? screenView(
+					mapBox,
+					boxWidth,
+					boxHeight,
+					stacked
+						? [{ x: GAP_PX, y: headHeight + 2 * GAP_PX, w: boxWidth - 2 * GAP_PX, h: between - zoomHeight - GAP_PX }]
+						: [
+								{ x: GAP_PX, y: GAP_PX, w: boxWidth - panelWidth - 3 * GAP_PX, h: boxHeight - 2 * GAP_PX },
+								{ x: GAP_PX, y: panelHeight + 2 * GAP_PX, w: boxWidth - 2 * GAP_PX, h: below }
+							]
+				)
 			: mapBox
 	);
 	/** Screen pixels for one map unit at the current zoom. */
@@ -246,7 +262,15 @@
 	}
 </script>
 
-<div class="stage" bind:clientWidth={boxWidth} bind:clientHeight={boxHeight}>
+<div
+	class="stage"
+	class:stacked
+	bind:clientWidth={boxWidth}
+	bind:clientHeight={boxHeight}
+	style:--head="{headHeight}px"
+	style:--body="{bodyHeight}px"
+	style:--between="{Math.max(0, between)}px"
+>
 	<div
 		class="panel"
 		class:tight
@@ -256,8 +280,8 @@
 		style:--below="{Math.max(0, below)}px"
 	>
 		<div class="cards" bind:offsetHeight={contentHeight}>
-			<div class="card plate">{@render head()}</div>
-			<div class="card plate">{@render body()}</div>
+			<div class="card plate" bind:offsetHeight={headHeight}>{@render head()}</div>
+			<div class="card plate" bind:offsetHeight={bodyHeight}>{@render body()}</div>
 		</div>
 	</div>
 	{#if failed}
@@ -397,7 +421,7 @@
 		z-index: 1;
 	}
 
-	/* Bottom left: no column covers it at any screen size. */
+	/* Bottom left: the column does not cover it. Stacked, it is above the picks (see .stacked .status). */
 	.status {
 		position: absolute;
 		bottom: 8px;
@@ -565,6 +589,29 @@
 
 	.label:empty {
 		visibility: hidden;
+	}
+	/* A narrow screen (a phone in portrait): the question at the top, the picks at the bottom, the map between them.
+	   The column lets taps and pinches between the cards go to the map. */
+	.stacked .panel {
+		inset: 8px;
+		width: auto;
+		pointer-events: none;
+	}
+	.stacked .cards {
+		height: 100%;
+		align-content: space-between;
+	}
+	.stacked .card {
+		pointer-events: auto;
+	}
+	.stacked .zoom,
+	.stacked .status {
+		bottom: calc(var(--body) + 16px);
+	}
+	.stacked .label {
+		top: calc(var(--head) + 16px);
+		bottom: auto;
+		max-width: calc(100% - 16px);
 	}
 
 	@keyframes drop {

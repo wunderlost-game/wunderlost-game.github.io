@@ -111,6 +111,12 @@
 		text-decoration: none;
 	}
 
+	/* Stacked on a narrow screen: a smaller title leaves more room for the map. */
+	:global(.stacked) .home {
+		padding: 0.2rem 0;
+		font-size: 1.1rem;
+	}
+
 	.picks {
 		display: grid;
 		gap: 0.1rem;
@@ -175,6 +181,14 @@
 		position: relative;
 		inset: auto;
 		max-height: none;
+	}
+
+	/* Stacked on a narrow screen, the column is at the bottom. The list opens up, over the map. */
+	:global(.stacked) .more {
+		top: auto;
+		bottom: 100%;
+		max-height: max(8rem, calc(var(--between) - 0.5rem));
+		margin: 0 0 0.5rem;
 	}
 
 	.more p {

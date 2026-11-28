@@ -63,6 +63,11 @@
 		font-size: 1.6rem;
 	}
 
+	/* Stacked on a narrow screen: a smaller prompt leaves more room for the map. */
+	:global(.stacked) h1 {
+		font-size: 1.25rem;
+	}
+
 	.term {
 		padding: 0;
 		border: 0;

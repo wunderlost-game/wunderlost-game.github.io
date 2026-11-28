@@ -91,6 +91,12 @@
 		text-decoration: none;
 	}
 
+	/* Stacked on a narrow screen: a smaller title leaves more room for the map. */
+	:global(.stacked) .home {
+		padding: 0.2rem 0;
+		font-size: 1.1rem;
+	}
+
 	/* A hint can take 2 lines. The space stays the same, so the map does not move. */
 	.hint {
 		min-height: 2lh;

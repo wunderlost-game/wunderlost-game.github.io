@@ -39,6 +39,12 @@
 		list-style: none;
 	}
 
+	/* Stacked on a narrow screen: 2 rows of 2 slots leave more room for the map. A long name gets an ellipsis, so the page does not get wider than the screen. */
+	:global(.stacked) .slots {
+		grid-template-rows: repeat(2, minmax(44px, auto));
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
 	.slot {
 		display: flex;
 		align-items: center;

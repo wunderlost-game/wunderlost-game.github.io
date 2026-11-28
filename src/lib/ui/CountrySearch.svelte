@@ -109,6 +109,14 @@
 		background: var(--surface);
 	}
 
+	/* Stacked on a narrow screen, the search box is at the bottom. The list opens up, over the map. */
+	:global(.stacked) ul {
+		top: auto;
+		bottom: 100%;
+		max-height: max(8rem, calc(var(--between) - 0.5rem));
+		margin: 0 0 0.2rem;
+	}
+
 	li {
 		display: flex;
 		justify-content: space-between;
