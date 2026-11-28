@@ -33,7 +33,7 @@
 			"LIE",
 			"MCO"
 		],
-		"note": "These are the 8 countries that are parties to the Alpine Convention (plus the European Union, which is not a country). Monaco and Liechtenstein count. Other countries, for example Slovakia and Croatia, have other mountain ranges but no part of the Alps.",
+		"note": "These are the 8 countries that are parties to the Alpine Convention. The European Union is also a party, but it is not a country. Monaco and Liechtenstein count. Other countries, for example Slovakia and Croatia, have other mountain ranges but no part of the Alps.",
 		"source": "https://www.alpconv.org/en/home/organisation/contracting-parties/",
 		"asOf": "",
 		"status": "approved"
@@ -77,7 +77,7 @@
 			"SOM",
 			"IDN"
 		],
-		"note": "The equator crosses land in 11 countries. Sao Tome and Principe counts because it crosses the islet Ilheu das Rolas. Ecuador counts for its mainland and for the Galapagos. Uganda counts, because the line crosses its land and Lake Victoria. The equator crosses only the territorial sea of the Maldives, Kiribati and the United States (Baker Island), so these do not count.",
+		"note": "The equator crosses land in 11 countries. Sao Tome and Principe counts because the equator crosses the islet Ilheu das Rolas. Ecuador counts for its mainland and for the Galapagos. Uganda counts, because the line crosses its land and Lake Victoria. The equator crosses only the territorial sea of the Maldives, Kiribati and the United States (Baker Island). These countries do not count.",
 		"source": "https://en.wikipedia.org/wiki/Equator",
 		"asOf": "",
 		"status": "approved"
@@ -120,7 +120,7 @@
 			"FRA",
 			"ECU"
 		],
-		"note": "The Amazon rainforest covers 9 countries and territories. French Guiana counts for France (spec section 5). Brazil has approximately 58 percent and Ecuador approximately 1 percent. Paraguay, Chile and Argentina have no part of the Amazon rainforest.",
+		"note": "The Amazon rainforest covers 9 countries and territories. French Guiana counts as France. Brazil has approximately 58 percent and Ecuador approximately 1 percent. Paraguay, Chile and Argentina have no part of the Amazon rainforest.",
 		"source": "https://en.wikipedia.org/wiki/Amazon_rainforest",
 		"asOf": "",
 		"status": "approved"
@@ -153,7 +153,7 @@
 			"PAK",
 			"IND"
 		],
-		"note": "There are 14 mountains higher than 8,000 m. They are in the Himalaya and Karakoram. Nepal and China share Everest, Lhotse, Makalu and Cho Oyu. China and Pakistan share K2, Gasherbrum I, Gasherbrum II and Broad Peak. Nepal and India share Kangchenjunga on their border. Bhutan has no mountain of 8,000 m.",
+		"note": "There are 14 mountains higher than 8,000 m. They are in the Himalaya and the Karakoram. Nepal and China share Everest, Lhotse, Makalu and Cho Oyu. China and Pakistan share K2, Gasherbrum I, Gasherbrum II and Broad Peak. Nepal and India share Kangchenjunga on their border. Bhutan has no mountain of 8,000 m.",
 		"source": "https://en.wikipedia.org/wiki/Eight-thousander",
 		"asOf": "",
 		"status": "approved"
@@ -174,9 +174,10 @@
 			"TZA",
 			"RWA",
 			"BDI",
-			"COD"
+			"COD",
+			"CAF"
 		],
-		"note": "The Nile basin covers 11 countries. Eritrea, Kenya, Tanzania, Rwanda, Burundi and the Democratic Republic of the Congo count because part of their land drains to the Nile. The Nile does not flow through all of them. Countries such as Chad and Libya are not in the basin. A very small area of the Central African Republic may drain to the Nile, but the usual list of 11 basin countries does not include it, so it does not count.",
+		"note": "The Nile basin covers parts of 12 countries. Eritrea, Kenya, Tanzania, Rwanda, Burundi and the Democratic Republic of the Congo count because part of their land drains to the Nile. The Nile does not flow through all of them. Other countries, for example Chad and Libya, are not in the basin. The Central African Republic also counts. A very small area in its north-east drains to the Nile through the Bahr el Arab. Many lists name only 11 basin countries and leave it out, but it counts.",
 		"source": "https://en.wikipedia.org/wiki/Nile",
 		"asOf": "",
 		"status": "approved"
@@ -192,7 +193,7 @@
 			"BDI",
 			"ZMB"
 		],
-		"note": "Lake Tanganyika has 4 shore countries. Tanzania has approximately 46 percent and the Democratic Republic of the Congo approximately 40 percent. Rwanda, Uganda, Kenya and Malawi are close to the lake or have nearby lakes, but have no shore on it.",
+		"note": "Lake Tanganyika has 4 shore countries. Tanzania has approximately 46 percent and the Democratic Republic of the Congo approximately 40 percent. Rwanda, Uganda, Kenya and Malawi are close to the lake or have lakes near it. But they have no shore on it.",
 		"source": "https://en.wikipedia.org/wiki/Lake_Tanganyika",
 		"asOf": "",
 		"status": "approved"
@@ -213,7 +214,7 @@
 			"JPN",
 			"GBR"
 		],
-		"note": "Ranks islands by area: Greenland, New Guinea, Borneo, Madagascar, Baffin, Sumatra, Honshu, Victoria, Great Britain, Ellesmere. Australia does not count, because it is a continent. Greenland counts as Denmark. Great Britain counts as the United Kingdom. New Guinea is shared by Indonesia and Papua New Guinea. Borneo is shared by Brunei, Indonesia and Malaysia. Sulawesi is eleventh and does not count.",
+		"note": "The list ranks islands by area. The 10 largest islands are Greenland, New Guinea, Borneo, Madagascar, Baffin, Sumatra, Honshu, Victoria, Great Britain and Ellesmere. Australia does not count, because it is a continent. Greenland counts as Denmark. Great Britain counts as the United Kingdom. Indonesia and Papua New Guinea share New Guinea. Brunei, Indonesia and Malaysia share Borneo. Sulawesi is the eleventh largest island, so it does not count.",
 		"source": "https://en.wikipedia.org/wiki/List_of_islands_by_area",
 		"asOf": "",
 		"status": "approved"
@@ -231,7 +232,7 @@
 			"TUR",
 			"UKR"
 		],
-		"note": "The Black Sea has 6 coastal countries. Russia counts for its coast between the Kerch Strait and Sochi. Moldova does not count: it is in the drainage basin, but it has no Black Sea coast. Greece, Armenia and Azerbaijan have no Black Sea coast either.",
+		"note": "The Black Sea has 6 coastal countries. Russia counts for its coast between the Kerch Strait and Sochi. Moldova does not count. It is in the drainage basin, but it has no Black Sea coast. Greece, Armenia and Azerbaijan also have no Black Sea coast.",
 		"source": "https://en.wikipedia.org/wiki/Black_Sea",
 		"asOf": "",
 		"status": "approved"
@@ -251,7 +252,7 @@
 			"FIN",
 			"RUS"
 		],
-		"note": "The Arctic Circle crosses land in 8 countries. The United States counts for Alaska. Denmark counts for Greenland. Iceland counts only because, in 2026, the line crosses the north of the small island Grímsey. The line does not cross the Iceland mainland. The line moves north approximately 14.5 m each year, and it will leave Grímsey in approximately 2047.",
+		"note": "The Arctic Circle crosses land in 8 countries. The United States counts for Alaska. Denmark counts for Greenland. Iceland counts only because, in 2026, the line crosses the north of the small island Grímsey. The line does not cross the Iceland mainland. The line moves north approximately 14.5 m each year. It will leave Grímsey in approximately 2047.",
 		"source": "https://en.wikipedia.org/wiki/Arctic_Circle",
 		"asOf": "2026-11-28",
 		"status": "approved"
@@ -311,7 +312,7 @@
 			"SRB",
 			"AUT"
 		],
-		"note": "The Carpathian Mountains run through 8 countries, as the Wikipedia article on the range lists them. Austria counts for a small edge east of Vienna (the Hundsheimer Berge). Czechia, Hungary and Serbia also have only small parts. The Carpathian Convention has 7 parties without Austria, but this question uses the range itself. Bulgaria does not count: its Balkan Mountains are a different range.",
+		"note": "The Carpathian Mountains run through 8 countries. The list comes from the Wikipedia article on the range. Austria counts for a small edge east of Vienna (the Hundsheimer Berge). Czechia, Hungary and Serbia also have only small parts. The Carpathian Convention has 7 parties, and Austria is not one of them. But this question uses the range itself. Bulgaria does not count. Its Balkan Mountains are a different range.",
 		"source": "https://en.wikipedia.org/wiki/Carpathian_Mountains",
 		"asOf": "",
 		"status": "approved"
@@ -333,7 +334,7 @@
 			"SDN",
 			"TUN"
 		],
-		"note": "The Sahara covers large parts of Algeria, Chad, Egypt, Libya, Mali, Mauritania, Niger and Sudan. It covers parts of southern Morocco and southern Tunisia. Western Sahara is not one of the game's 197 countries. Eritrea, Senegal, Burkina Faso and Nigeria do not count. They lie in the Sahel or other dry land, not in the Sahara.",
+		"note": "The Sahara covers large parts of Algeria, Chad, Egypt, Libya, Mali, Mauritania, Niger and Sudan. It covers parts of southern Morocco and southern Tunisia. Western Sahara is not one of the game's 197 countries. Eritrea, Senegal, Burkina Faso and Nigeria do not count. They are in the Sahel or other dry land, not in the Sahara.",
 		"source": "https://en.wikipedia.org/wiki/Sahara",
 		"asOf": "",
 		"status": "approved"
@@ -371,7 +372,7 @@
 			"ARE",
 			"OMN"
 		],
-		"note": "The sea is also called the Arabian Gulf. Both names are in use. Eight countries have a coast on it: Iran, Iraq, Kuwait, Saudi Arabia, Bahrain, Qatar, the United Arab Emirates and Oman. Oman counts for its Musandam exclave, which has a short coast on the gulf. The main part of Oman faces the Gulf of Oman and the Arabian Sea. Jordan and Yemen do not count.",
+		"note": "The sea has two names: the Persian Gulf and the Arabian Gulf. Both names are in use. Eight countries have a coast on it: Iran, Iraq, Kuwait, Saudi Arabia, Bahrain, Qatar, the United Arab Emirates and Oman. Oman counts for its Musandam exclave. Musandam has a short coast on the gulf. The main part of Oman faces the Gulf of Oman and the Arabian Sea. Jordan and Yemen do not count.",
 		"source": "https://en.wikipedia.org/wiki/Persian_Gulf",
 		"asOf": "",
 		"status": "approved"
@@ -387,7 +388,7 @@
 			"NER",
 			"NGA"
 		],
-		"note": "Lake Chad lies where 4 countries meet: Chad, Cameroon, Niger and Nigeria. The lake is much smaller than it was in the 1960s. Niger and Nigeria touch mostly the northern part, and in dry years its water may not reach their shores. They stay in the answers. The Central African Republic, Libya and Sudan do not count. Some of the rivers that feed the lake flow through the Central African Republic, but it has no shore.",
+		"note": "Lake Chad is where 4 countries meet: Chad, Cameroon, Niger and Nigeria. The lake is much smaller than it was in the 1960s. Niger and Nigeria touch mostly the northern part. In dry years, the water possibly does not reach their shores. They stay in the answers. The Central African Republic, Libya and Sudan do not count. Some of the rivers that feed the lake flow through the Central African Republic, but it has no shore.",
 		"source": "https://en.wikipedia.org/wiki/Lake_Chad",
 		"asOf": "2026-11-28",
 		"status": "approved"

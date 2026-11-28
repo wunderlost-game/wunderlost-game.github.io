@@ -11,7 +11,7 @@
 			"NOR",
 			"DNK"
 		],
-		"note": "Wild polar bears live in five range states. The United States population is in Alaska. Norway's is on Svalbard. Denmark's is in Greenland, and Greenland counts as Denmark. Russia and Canada complete the list. Other Arctic countries (Iceland, Sweden, Finland) have no resident population.",
+		"note": "Wild polar bears live in five range states. The United States population is in Alaska. Norway's population is on Svalbard. Denmark's population is in Greenland. Greenland counts as Denmark. Russia and Canada are the other two range states. Other Arctic countries (Iceland, Sweden, Finland) have no resident population.",
 		"source": "https://polarbearagreement.org/polar-bear-biology/population-distribution-and-trends",
 		"asOf": "2026-11-27",
 		"status": "approved"
@@ -36,7 +36,7 @@
 			"THA",
 			"VNM"
 		],
-		"note": "Asian elephants live wild in 13 range states. China has them only in southern Yunnan. Indonesia has them on Sumatra and Kalimantan, and Malaysia on the peninsula and in Sabah. Populations in Bangladesh, Cambodia, Laos and Viet Nam are small, but they still count. African elephants do not count.",
+		"note": "Asian elephants live wild in 13 range states. China has them only in southern Yunnan. Indonesia has them on Sumatra and Kalimantan. Malaysia has them on the peninsula and in Sabah. The populations in Bangladesh, Cambodia, Laos and Viet Nam are small, but they count. African elephants do not count.",
 		"source": "https://en.wikipedia.org/wiki/Asian_elephant",
 		"asOf": "2026-11-27",
 		"status": "approved"
@@ -60,7 +60,7 @@
 			"TJK",
 			"UZB"
 		],
-		"note": "The snow leopard has 12 range countries, as named by the Global Snow Leopard and Ecosystem Protection Programme (GSLEP): Afghanistan, Bhutan, China, India, Kazakhstan, Kyrgyzstan, Mongolia, Nepal, Pakistan, Russia, Tajikistan, Uzbekistan. Myanmar is not in the GSLEP list.",
+		"note": "The Global Snow Leopard and Ecosystem Protection Programme (GSLEP) names 12 range countries for the snow leopard. They are Afghanistan, Bhutan, China, India, Kazakhstan, Kyrgyzstan, Mongolia, Nepal, Pakistan, Russia, Tajikistan and Uzbekistan. Myanmar is not on the GSLEP list.",
 		"source": "https://globalsnowleopard.org/what-is-gslep/gslep-structure/range-countries/",
 		"asOf": "2026-11-27",
 		"status": "approved"
@@ -77,7 +77,7 @@
 			"MMR",
 			"NPL"
 		],
-		"note": "The red panda lives wild in five countries: Bhutan, China (Sichuan, Yunnan and Tibet), India (Sikkim, West Bengal, Arunachal Pradesh and Meghalaya), Myanmar and Nepal. Some older sources list Laos, but there is no confirmed record there. The giant panda is a different animal and lives only in China.",
+		"note": "The red panda lives wild in five countries: Bhutan, China, India, Myanmar and Nepal. In China, it lives in Sichuan, Yunnan and Tibet. In India, it lives in Sikkim, West Bengal, Arunachal Pradesh and Meghalaya. Some older sources list Laos, but there is no confirmed record there. The giant panda is a different animal. It lives only in China.",
 		"source": "https://en.wikipedia.org/wiki/Red_panda",
 		"asOf": "2026-11-27",
 		"status": "approved"
@@ -99,7 +99,7 @@
 			"RWA",
 			"UGA"
 		],
-		"note": "Counts the western gorilla (western lowland and Cross River) and the eastern gorilla (mountain and Grauer's). Western: Angola (Cabinda), Cameroon, Central African Republic, Republic of the Congo, Equatorial Guinea, Gabon, Nigeria. Eastern: DR Congo, Rwanda, Uganda. DR Congo also counts for its small western lowland population. Angola counts for its Cabinda exclave.",
+		"note": "The list counts the western gorilla and the eastern gorilla. The western gorilla includes the western lowland gorilla and the Cross River gorilla. The eastern gorilla includes the mountain gorilla and Grauer's gorilla. The western gorilla lives in Angola, Cameroon, the Central African Republic, the Republic of the Congo, Equatorial Guinea, Gabon and Nigeria. The eastern gorilla lives in DR Congo, Rwanda and Uganda. DR Congo also counts for its small western lowland population. Angola counts for its Cabinda exclave.",
 		"source": "https://en.wikipedia.org/wiki/Gorilla",
 		"asOf": "2026-11-27",
 		"status": "approved"
@@ -115,7 +115,7 @@
 			"GAB",
 			"COG"
 		],
-		"note": "The mandrill lives only in the rainforests of west-central Africa, in four countries: Cameroon, Equatorial Guinea, Gabon and the Republic of the Congo. The Republic of the Congo counts as COG, not DR Congo. The drill (a close relative) lives in Nigeria and Cameroon and does not count here.",
+		"note": "The mandrill lives only in the rainforests of west-central Africa. It lives in four countries: Cameroon, Equatorial Guinea, Gabon and the Republic of the Congo. The Republic of the Congo counts as COG, not DR Congo. The drill is a close relative of the mandrill. It lives in Nigeria and Cameroon. It does not count here.",
 		"source": "https://en.wikipedia.org/wiki/Mandrill",
 		"asOf": "2026-11-27",
 		"status": "approved"
@@ -131,7 +131,7 @@
 			"CHL",
 			"PER"
 		],
-		"note": "The Andean flamingo (Phoenicoparrus andinus) lives on the high-altitude salt lakes of the Andes in four countries: Argentina, Bolivia, Chile and Peru. Rare single birds seen elsewhere (vagrants) do not count. The Chilean flamingo and James's flamingo are other species. James's flamingo uses the same four countries, so the answer is the same for it.",
+		"note": "The Andean flamingo (Phoenicoparrus andinus) lives on the high-altitude salt lakes of the Andes. It lives in four countries: Argentina, Bolivia, Chile and Peru. Rare single birds in other countries (vagrants) do not count. The Chilean flamingo and James's flamingo are other species. James's flamingo lives in the same four countries, so the answer for it is the same.",
 		"source": "https://en.wikipedia.org/wiki/Andean_flamingo",
 		"asOf": "2026-11-27",
 		"status": "approved"
@@ -154,7 +154,7 @@
 			"RUS",
 			"THA"
 		],
-		"note": "The list follows the IUCN Red List range for tigers (countries where tigers are native and live now), plus Kazakhstan. In Kazakhstan, a reintroduction project released 2 tigers into the wild in the Ile-Balkhash reserve, on 31 July and 31 October 2026 (Astana Times, 2 November 2026). So wild tigers live there now, although the IUCN assessment from 2021 still lists Kazakhstan as extinct. Cambodia, Laos, Viet Nam and North Korea do not count: IUCN lists tigers there as extinct, and no tigers have been released there yet. China has tigers in the north-east and in Tibet (Xizang). Indonesia has them only on Sumatra.",
+		"note": "The list follows the IUCN Red List range for tigers (countries where tigers are native and live now). The list also includes Kazakhstan. In Kazakhstan, a reintroduction project released 2 tigers into the wild in the Ile-Balkhash reserve. The project released them on 31 July and 31 October 2026 (Astana Times, 2 November 2026). So wild tigers live there now. But the IUCN assessment from 2021 still lists the tiger as extinct in Kazakhstan. Cambodia, Laos, Viet Nam and North Korea do not count. IUCN lists tigers there as extinct. No reintroduction project released tigers there. China has tigers in the north-east and in Tibet (Xizang). Indonesia has them only on Sumatra.",
 		"source": "https://www.iucnredlist.org/species/15955/214862019",
 		"asOf": "2026-11-28",
 		"status": "approved"
@@ -177,7 +177,7 @@
 			"PER",
 			"ZAF"
 		],
-		"note": "A country counts if wild penguins have breeding colonies on its land or on its territories. Territories count for their country. The Falklands, South Georgia and Tristan da Cunha count as the United Kingdom. Kerguelen and Crozet count as France. Heard, Macquarie and Phillip Island count as Australia. Marion Island counts as South Africa. Bouvet Island counts as Norway, and macaroni and chinstrap penguins breed there. Ecuador counts for the Galapagos penguin. Antarctica is not a country. Birds that only visit or stray do not count. This excludes Angola, Mozambique, Uruguay and Brazil.",
+		"note": "A country counts if wild penguins breed in colonies on its land or on its territories. Territories count for their country. The Falklands, South Georgia and Tristan da Cunha count as the United Kingdom. Kerguelen and Crozet count as France. Heard, Macquarie and Phillip Island count as Australia. Marion Island counts as South Africa. Bouvet Island counts as Norway. Macaroni and chinstrap penguins breed there. Ecuador counts for the Galapagos penguin. Antarctica is not a country. Birds that only visit or stray do not count. Angola, Mozambique, Uruguay and Brazil do not count for this reason.",
 		"source": "https://en.wikipedia.org/wiki/Penguin",
 		"asOf": "2026-11-28",
 		"status": "draft"
@@ -193,7 +193,7 @@
 			"CHL",
 			"PER"
 		],
-		"note": "The list follows the IUCN native range of the vicuña: the high Andes of four countries. Ecuador does not count. Its free-living vicuñas come from animals that people brought from Peru, Chile and Bolivia to Chimborazo from 1988, and IUCN lists them as introduced. The guanaco and the llama are other species.",
+		"note": "The list follows the IUCN native range of the vicuña: the high Andes of four countries. Ecuador does not count. Its vicuñas live free. But they come from animals that people brought to Chimborazo from Peru, Chile and Bolivia, in 1988 and later. IUCN lists them as introduced. The guanaco and the llama are other species.",
 		"source": "https://www.iucnredlist.org/species/22956/145360542",
 		"asOf": "2026-11-28",
 		"status": "approved"
@@ -209,7 +209,7 @@
 			"NAM",
 			"ZAF"
 		],
-		"note": "The list follows the IUCN native range of the meerkat in southern Africa. Angola counts, but its range is small and only in the far south-west. Lesotho does not count: an old study said meerkats may live in its lowlands, but there are no records. Kenya and Tanzania do not count, although films often show meerkats in East Africa. Zambia, Zimbabwe and Mozambique are not in the IUCN range either. The yellow mongoose and the slender mongoose are other species.",
+		"note": "The list follows the IUCN native range of the meerkat in southern Africa. Angola counts. Its range is small and only in the far south-west. Lesotho does not count. An old study said that meerkats possibly live in its lowlands, but there are no records. Kenya and Tanzania do not count, but films often show meerkats in East Africa. Zambia, Zimbabwe and Mozambique are also not in the IUCN range. The yellow mongoose and the slender mongoose are other species.",
 		"source": "https://www.iucnredlist.org/species/41624/45209377",
 		"asOf": "2026-11-28",
 		"status": "approved"
@@ -240,7 +240,7 @@
 			"USA",
 			"VEN"
 		],
-		"note": "The IUCN Red List gives 19 countries where the jaguar is native and living now. A territory counts for its country, so French Guiana counts as France. The United States is on the IUCN list because a few jaguars live in Arizona and New Mexico, near the border with Mexico. El Salvador and Uruguay do not count, because IUCN lists the jaguar as extinct there. Chile does not count. The leopard and the puma are different animals.",
+		"note": "The IUCN Red List gives 19 countries where the jaguar is native and lives now. A territory counts for its country. French Guiana counts as France. The United States is on the IUCN list because a few jaguars live in Arizona and New Mexico, near the border with Mexico. El Salvador and Uruguay do not count, because IUCN lists the jaguar as extinct there. Chile does not count. The leopard and the puma are different animals.",
 		"source": "https://www.iucnredlist.org/species/15953/123791436",
 		"asOf": "2026-11-28",
 		"status": "approved"
@@ -269,7 +269,7 @@
 			"ZWE",
 			"SOM"
 		],
-		"note": "The IUCN Red List gives 16 countries where the plains zebra is native and living now. Somalia is also in the answers, because IUCN says the plains zebra is only possibly extinct there. Burundi and Lesotho do not count, because it is extinct there. A feral herd in California is not native, so it does not count. Grevy's zebra and the mountain zebra are different species. They do not count, even where they live in the same countries.",
+		"note": "The IUCN Red List gives 16 countries where the plains zebra is native and lives now. Somalia is also in the answers, because IUCN says that the plains zebra is only possibly extinct there. Burundi and Lesotho do not count, because the plains zebra is extinct there. A feral herd in California is not native, so it does not count. Grevy's zebra and the mountain zebra are different species. They do not count, even where they live in the same countries.",
 		"source": "https://www.iucnredlist.org/species/41013/45172424",
 		"asOf": "2026-11-28",
 		"status": "approved"
@@ -285,7 +285,7 @@
 			"MMR",
 			"THA"
 		],
-		"note": "The IUCN Red List gives 4 countries where the Malayan tapir is native and living now: Indonesia (Sumatra), Malaysia (the peninsula), Myanmar and Thailand. Records from Cambodia and Viet Nam are not confirmed, so they do not count. Borneo does not count, because the tapir is thought to be extinct there. Other tapirs live in Central and South America. They are different species.",
+		"note": "The IUCN Red List gives 4 countries where the Malayan tapir is native and lives now. They are Indonesia (Sumatra), Malaysia (the peninsula), Myanmar and Thailand. Records from Cambodia and Viet Nam are not confirmed, so they do not count. Borneo does not count, because experts think that the tapir is extinct there. Other tapirs live in Central and South America. They are different species.",
 		"source": "https://www.iucnredlist.org/species/21472/45173636",
 		"asOf": "2026-11-28",
 		"status": "approved"

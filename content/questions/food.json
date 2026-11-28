@@ -3,7 +3,7 @@
 		"id": "food-mediterranean-diet-unesco",
 		"category": "food",
 		"difficulty": 2,
-		"prompt": "Pick countries named in UNESCO's Mediterranean diet heritage listing",
+		"prompt": "Pick countries named in the UNESCO heritage entry for the Mediterranean diet",
 		"answers": [
 			"CYP",
 			"HRV",
@@ -13,7 +13,7 @@
 			"MAR",
 			"PRT"
 		],
-		"note": "The Mediterranean diet is on the UNESCO Representative List of the Intangible Cultural Heritage of Humanity. It was listed in 2010 for Greece, Italy, Morocco and Spain, and extended in 2013 to Cyprus, Croatia and Portugal. The seven countries are the submitting states in the current UNESCO file. Other countries on the Mediterranean sea are not part of the listing.",
+		"note": "The Mediterranean diet is on the UNESCO Representative List of the Intangible Cultural Heritage of Humanity. UNESCO listed it in 2010 for Greece, Italy, Morocco and Spain. In 2013, UNESCO extended it to Cyprus, Croatia and Portugal. These seven countries submitted the current UNESCO file. Other countries on the Mediterranean Sea are not part of the entry.",
 		"source": "https://ich.unesco.org/en/RL/mediterranean-diet-00884",
 		"asOf": "2026-11-27",
 		"status": "approved"
@@ -22,14 +22,14 @@
 		"id": "food-couscous-unesco",
 		"category": "food",
 		"difficulty": 2,
-		"prompt": "Pick countries named in UNESCO's couscous heritage listing",
+		"prompt": "Pick countries named in the UNESCO heritage entry for couscous",
 		"answers": [
 			"DZA",
 			"MRT",
 			"MAR",
 			"TUN"
 		],
-		"note": "Couscous (knowledge, know-how and practices of its production and consumption) was added to the UNESCO Representative List of the Intangible Cultural Heritage of Humanity in 2020. The four submitting states are Algeria, Mauritania, Morocco and Tunisia. Libya, Egypt and others are not part of the listing.",
+		"note": "In 2020, UNESCO added couscous to the Representative List of the Intangible Cultural Heritage of Humanity. The entry covers the knowledge, know-how and practices of its production and consumption. The four states that submitted the file are Algeria, Mauritania, Morocco and Tunisia. Libya, Egypt and other countries are not part of the entry.",
 		"source": "https://ich.unesco.org/en/RL/couscous-mediterranean-01602",
 		"asOf": "2026-11-27",
 		"status": "approved"
@@ -38,7 +38,7 @@
 		"id": "food-flatbread-unesco",
 		"category": "food",
 		"difficulty": 3,
-		"prompt": "Pick countries named in UNESCO's \"Flatbread making and sharing culture\" listing",
+		"prompt": "Pick countries named in the UNESCO heritage entry \"Flatbread making and sharing culture\"",
 		"answers": [
 			"AZE",
 			"IRN",
@@ -46,7 +46,7 @@
 			"KGZ",
 			"TUR"
 		],
-		"note": "The element \"Flatbread making and sharing culture: Lavash, Katyrma, Jupka, Yufka\" was added to the UNESCO Representative List of the Intangible Cultural Heritage of Humanity in 2016. The five submitting states are Azerbaijan, Iran, Kazakhstan, Kyrgyzstan and Turkey. Armenia has its own separate 2014 listing for lavash. It is not part of this element, so Armenia does not count.",
+		"note": "The element \"Flatbread making and sharing culture: Lavash, Katyrma, Jupka, Yufka\" is on the UNESCO Representative List of the Intangible Cultural Heritage of Humanity. UNESCO added it in 2016. The five states that submitted it are Azerbaijan, Iran, Kazakhstan, Kyrgyzstan and Turkey. Armenia has its own separate entry for lavash from 2014. It is not part of this element, so Armenia does not count.",
 		"source": "https://ich.unesco.org/en/Decisions/11.COM/10.b.2",
 		"asOf": "2026-11-27",
 		"status": "approved"
@@ -55,7 +55,7 @@
 		"id": "food-bocuse-dor-winners",
 		"category": "food",
 		"difficulty": 3,
-		"prompt": "Pick countries that have won gold at the Bocuse d'Or world final",
+		"prompt": "Pick countries that won gold at the Bocuse d'Or world final",
 		"answers": [
 			"FRA",
 			"NOR",
@@ -64,7 +64,7 @@
 			"USA",
 			"LUX"
 		],
-		"note": "Counts the gold medal team of each Bocuse d'Or from the first final in 1987 to the 2025 final. Winners: France (nine times, last in 2025), Norway (1993, 1999, 2003, 2009, 2015), Denmark (2011, 2019, 2023), Sweden (1997), the United States (2017) and Luxembourg (1989). Silver and bronze medals do not count, so Belgium, Germany, Iceland and others are not answers. The continental contests (Bocuse d'Or Europe, Asia-Pacific and Americas) do not count. The next world final is in 2027.",
+		"note": "The question counts the gold medal team of each Bocuse d'Or world final, from the first final in 1987 to the 2025 final. France won nine times, last in 2025. Norway won in 1993, 1999, 2003, 2009 and 2015. Denmark won in 2011, 2019 and 2023. Sweden won in 1997, Luxembourg won in 1989, and the United States won in 2017. Silver and bronze medals do not count, so Belgium, Germany, Iceland and others are not answers. The continental contests (Bocuse d'Or Europe, Asia-Pacific and Americas) do not count. The next world final is in 2027.",
 		"source": "https://en.wikipedia.org/wiki/Bocuse_d%27Or",
 		"asOf": "2026-11-27",
 		"status": "approved"
@@ -125,7 +125,7 @@
 		"id": "food-arabic-coffee-unesco",
 		"category": "food",
 		"difficulty": 2,
-		"prompt": "Pick countries named in UNESCO's Arabic coffee heritage listing",
+		"prompt": "Pick countries named in the UNESCO heritage entry for Arabic coffee",
 		"answers": [
 			"JOR",
 			"OMN",
@@ -133,8 +133,8 @@
 			"SAU",
 			"ARE"
 		],
-		"note": "Arabic coffee, a symbol of generosity, is on the UNESCO Representative List of the Intangible Cultural Heritage of Humanity. UNESCO listed it in 2015 for Oman, Qatar, Saudi Arabia and the United Arab Emirates. In 2024 UNESCO extended the listing to Jordan. The five states are the submitting states in the current UNESCO file. Turkey has a separate listing for Turkish coffee. It does not count here. Kuwait, Bahrain and other Arab countries are not part of the listing.",
-		"source": "https://ich.unesco.org/en/RL/arabic-coffee-a-symbol-of-generosity-01074",
+		"note": "\"Arabic coffee, a symbol of generosity\" is on the UNESCO Representative List of the Intangible Cultural Heritage of Humanity. UNESCO listed it in 2015 for Oman, Qatar, Saudi Arabia and the United Arab Emirates. In 2024, UNESCO extended the entry to Jordan. These five states submitted the current UNESCO file. Turkey has a separate entry for Turkish coffee. It does not count here. Kuwait, Bahrain and other Arab countries are not part of the entry.",
+		"source": "https://ich.unesco.org/en/RL/arabic-coffee-a-symbol-of-generosity-02111",
 		"asOf": "2026-11-28",
 		"status": "approved"
 	},
@@ -152,7 +152,7 @@
 			"FRA",
 			"PER"
 		],
-		"note": "The list is now named The 50 Best Restaurants. It counts the country of each No. 1 restaurant from 2002 to 2026. The winners are El Bulli, El Celler de Can Roca, Disfrutar and Asador Etxebarri (Spain); The French Laundry and Eleven Madison Park (United States); The Fat Duck (United Kingdom); Noma and Geranium (Denmark); Osteria Francescana (Italy); Mirazur (France); and Central and Maido (Peru). No list came out in 2020. Restaurants at No. 2 or lower do not count. The 2026 No. 1 is checked in news reports. The next list comes out in 2027.",
+		"note": "The current name of the list is The 50 Best Restaurants. The question counts the country of each No. 1 restaurant from 2002 to 2026. The winners in Spain are El Bulli, El Celler de Can Roca, Disfrutar and Asador Etxebarri. The winners in the United States are The French Laundry and Eleven Madison Park. The Fat Duck won for the United Kingdom. Noma and Geranium won for Denmark. Osteria Francescana won for Italy, and Mirazur won for France. Central and Maido won for Peru. No list came out in 2020. Restaurants at No. 2 or lower do not count. News reports confirm the 2026 No. 1. The next list comes out in 2027.",
 		"source": "https://en.wikipedia.org/wiki/The_World%27s_50_Best_Restaurants",
 		"asOf": "2026-11-28",
 		"status": "approved"
@@ -186,7 +186,7 @@
 			"JAM",
 			"CHE"
 		],
-		"note": "Each dish has one home country. Sushi is from Japan. Pad thai is from Thailand. Fish and chips is from England, which counts as the United Kingdom. Jerk is from Jamaica. Fondue is from Switzerland. Countries that serve these dishes now do not count. The source is the Wikipedia article on sushi. The articles on pad thai, fish and chips, jerk (cooking) and fondue give the same countries.",
+		"note": "Each dish has one home country. Sushi is from Japan. Pad thai is from Thailand. Fish and chips is from England, which counts as the United Kingdom. Jerk is from Jamaica. Fondue is from Switzerland. Countries that serve these dishes now do not count. The source is the Wikipedia article on sushi. The articles on pad thai, fish and chips, \"Jerk (cooking)\" and fondue give the same countries.",
 		"source": "https://en.wikipedia.org/wiki/Sushi",
 		"asOf": "",
 		"status": "approved"
@@ -212,14 +212,14 @@
 		"id": "food-iftar-unesco",
 		"category": "food",
 		"difficulty": 3,
-		"prompt": "Pick countries named in UNESCO's Iftar heritage listing",
+		"prompt": "Pick countries named in the UNESCO heritage entry for Iftar",
 		"answers": [
 			"AZE",
 			"IRN",
 			"TUR",
 			"UZB"
 		],
-		"note": "Iftar, the meal that ends the daily fast in Ramadan, is on the UNESCO Representative List of the Intangible Cultural Heritage of Humanity. UNESCO inscribed it in 2023 as \"Iftar/Eftari/Iftar/Iftor and its socio-cultural traditions\". The four submitting states are Azerbaijan, Iran, Turkiye and Uzbekistan. The UNESCO file shows no later extension. Other countries that keep the Iftar tradition do not count.",
+		"note": "Iftar, the meal that ends the daily fast in Ramadan, is on the UNESCO Representative List of the Intangible Cultural Heritage of Humanity. UNESCO inscribed it in 2023 as \"Iftar/Eftari/Iftar/Iftor and its socio-cultural traditions\". The four states that submitted it are Azerbaijan, Iran, Turkiye and Uzbekistan. The UNESCO file shows no later extension. Other countries that keep the Iftar tradition do not count.",
 		"source": "https://ich.unesco.org/en/RL/01984",
 		"asOf": "2026-11-28",
 		"status": "approved"

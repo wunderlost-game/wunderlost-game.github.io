@@ -106,8 +106,31 @@ describe('validateQuestions', () => {
 			expect(validateQuestions([question({ prompt, status: 'approved' })], codes)).toEqual([message]);
 			expect(validateQuestions([question({ prompt })], codes)).toEqual([]);
 		}
-		const listing = question({ prompt: "Pick countries named in UNESCO's couscous heritage listing", status: 'approved' });
+		const listing = question({ prompt: "Pick countries named in UNESCO's couscous heritage list", status: 'approved' });
 		expect(validateQuestions([listing], codes)).toEqual([]);
+	});
+
+	it('rejects an approved question that breaks the STE limits', () => {
+		const words = (n) => Array.from({ length: n }, (_, i) => `w${i}`).join(' ');
+		const check = (changes) => validateQuestions([question({ status: 'approved', ...changes })], codes);
+
+		expect(check({ prompt: `Pick countries ${words(18)}` })).toEqual([]);
+		expect(check({ prompt: `Pick countries ${words(19)}` })).toEqual([
+			'food-test: the prompt has 21 words, and STE allows at most 20 in an instruction'
+		]);
+		expect(check({ note: `${words(25)}. Short one.` })).toEqual([]);
+		expect(check({ note: `Short one. ${words(26)}.` })).toEqual([
+			'food-test: a note sentence has 26 words, and STE allows at most 25: "w0 w1 w2 w3 w4 w5 …"'
+		]);
+		expect(check({ note: 'The UNESCO listing names them.' })).toEqual([
+			'food-test: "listing" is an -ing form, and STE allows it only in names'
+		]);
+		// Names, and words that only end in "ing", are not -ing forms.
+		expect(check({ note: 'Peking duck and Kunming count. During the reign of a king, the pound sterling was used. The tallest building is in Dubai.' })).toEqual([]);
+		// An official name in quotes keeps its words.
+		expect(check({ note: 'UNESCO lists "Flatbread making and sharing culture" and “Arabic coffee, a symbol of giving”.' })).toEqual([]);
+		// Drafts are not checked yet.
+		expect(validateQuestions([question({ prompt: `Pick countries ${words(19)}`, note: 'A listing.' })], codes)).toEqual([]);
 	});
 });
 

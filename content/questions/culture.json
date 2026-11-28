@@ -47,7 +47,7 @@
 			"TUV",
 			"GBR"
 		],
-		"note": "The national flag must include the Union Jack. The flag of the United Kingdom is the Union Jack, so it counts. Australia, New Zealand, Fiji and Tuvalu have it in the top corner. Flags of territories, such as Bermuda, do not add a country. The Cook Islands and Niue are not in the 197 countries. The Tuvalu flag removed the Union Jack in 1996 and put it back in 1997.",
+		"note": "The national flag must include the Union Jack. The flag of the United Kingdom is the Union Jack, so it counts. Australia, New Zealand, Fiji and Tuvalu have it in the top corner. Flags of territories, such as Bermuda, do not add a country. The Cook Islands and Niue are not in the 197 countries. Tuvalu removed the Union Jack from its flag in 1996 and put it back in 1997.",
 		"source": "https://en.wikipedia.org/wiki/List_of_countries_and_territories_with_the_Union_Jack_displayed_on_their_flag",
 		"asOf": "2026-11-27",
 		"status": "approved"
@@ -68,7 +68,7 @@
 			"TLS",
 			"GNQ"
 		],
-		"note": "These are the 9 member states of the Community of Portuguese Language Countries. Portuguese is an official language in each one. In Guinea-Bissau and Sao Tome and Principe, no law names it, but it is the language of the government and the courts. Equatorial Guinea added Portuguese to its constitution as a third official language. East Timor has Tetum and Portuguese in its constitution. Macau is a region of China, and China does not count.",
+		"note": "These are the 9 member states of the Community of Portuguese Language Countries. Portuguese is an official language in each one. In Guinea-Bissau and São Tomé and Príncipe, no law names it, but it is the language of the government and the courts. Equatorial Guinea added Portuguese to its constitution as a third official language. Timor-Leste has Tetum and Portuguese in its constitution. Macau is a region of China, and China does not count.",
 		"source": "https://en.wikipedia.org/wiki/List_of_countries_and_territories_where_Portuguese_is_an_official_language",
 		"asOf": "2026-11-27",
 		"status": "approved"
@@ -106,7 +106,7 @@
 			"PHL",
 			"URY"
 		],
-		"note": "The national currency in use now must have peso in its name. The Philippine peso is also called the piso. The Cuban convertible peso ended in 2020, but the Cuban peso stays. Bolivia, Ecuador, Guatemala and other countries used a peso in the past but use other currencies now.",
+		"note": "The national currency in use now must have peso in its name. The Philippine peso has a second name, piso. The Cuban convertible peso ended in 2021, but the Cuban peso stays. Bolivia, Ecuador, Guatemala and other countries used a peso in the past but use other currencies now.",
 		"source": "https://en.wikipedia.org/wiki/Peso",
 		"asOf": "2026-11-27",
 		"status": "approved"
@@ -159,7 +159,7 @@
 		"id": "culture-eurovision-multiple-winners",
 		"category": "culture",
 		"difficulty": 3,
-		"prompt": "Pick countries that have won the Eurovision Song Contest at least 3 times",
+		"prompt": "Pick countries that won the Eurovision Song Contest at least 3 times",
 		"answers": [
 			"IRL",
 			"SWE",
@@ -193,7 +193,7 @@
 			"MEX",
 			"PER"
 		],
-		"note": "The Nobel Prize in Literature has 11 laureates who wrote in Spanish, from 1904 to 2010: Spain (5), Chile (Mistral, Neruda), Guatemala (Asturias), Colombia (Garcia Marquez), Mexico (Paz) and Peru (Vargas Llosa). Vargas Llosa is Peruvian and Spanish, and Spain is already in the list. Argentina has no laureate. The 2026 laureate, Anne Carson, writes in English.",
+		"note": "The Nobel Prize in Literature has 11 laureates who wrote in Spanish, from 1904 to 2010. They are from Spain (5), Chile (Mistral, Neruda), Guatemala (Asturias), Colombia (Garcia Marquez), Mexico (Paz) and Peru (Vargas Llosa). Vargas Llosa is Peruvian and Spanish, and Spain is already in the list. Argentina has no laureate. The 2026 laureate, Anne Carson, writes in English.",
 		"source": "https://en.wikipedia.org/wiki/List_of_Nobel_laureates_in_Literature",
 		"asOf": "2026-11-27",
 		"status": "approved"
@@ -229,7 +229,7 @@
 			"SRB",
 			"TUN"
 		],
-		"note": "These eight countries use a national currency called the dinar. The Macedonian denar does not count. Its name is denar, not dinar. Former dinars do not count: Sudan (replaced by the pound in 2007), Bosnia and Herzegovina, Croatia and Yugoslavia. Kosovo and Montenegro use the euro. Gulf countries such as the United Arab Emirates (dirham), Saudi Arabia, Qatar and Oman (riyal or rial) do not count, and Lebanon and Syria use a pound.",
+		"note": "These eight countries use a national currency with the name dinar. The Macedonian denar does not count. Its name is denar, not dinar. Former dinars do not count: Sudan, Bosnia and Herzegovina, Croatia and Yugoslavia. Sudan replaced its dinar with the pound in 2007. Kosovo and Montenegro use the euro. Gulf countries such as the United Arab Emirates (dirham), Saudi Arabia, Qatar and Oman (riyal or rial) do not count. Lebanon and Syria use a pound.",
 		"source": "https://en.wikipedia.org/wiki/Dinar",
 		"asOf": "2026-11-28",
 		"status": "approved"
@@ -253,9 +253,10 @@
 			"TUN",
 			"TUR",
 			"TKM",
-			"UZB"
+			"UZB",
+			"BRN"
 		],
-		"note": "A country counts when its national flag shows a crescent moon as its own symbol: alone, with stars, or with rays. A plain background shape around it is not an emblem, so Tunisia (white disc) and the Maldives (green panel) count. Nepal counts: its upper pennant shows a crescent moon with rays. A crescent that is only a small part of a coat of arms or national emblem does not count, as on the flags of Iran, Brunei, Mongolia, Croatia and Moldova. Saudi Arabia and Egypt have no crescent on their flags.",
+		"note": "A country counts when its national flag shows a crescent moon as its own symbol: alone, with stars, or with rays. A plain background shape around it is not an emblem, so Tunisia (white disc) and the Maldives (green panel) count. Nepal counts: its upper pennant shows a crescent moon with rays. A crescent that is only a small part of a coat of arms or national emblem does not count. Examples are the flags of Iran, Mongolia, Croatia and Moldova. Brunei counts, because a large crescent moon is the main part of the emblem on its flag. It is arguable, so the list includes it. Saudi Arabia and Egypt have no crescent on their flags.",
 		"source": "https://en.wikipedia.org/wiki/List_of_national_flags_of_sovereign_states",
 		"asOf": "2026-11-28",
 		"status": "approved"
@@ -294,7 +295,7 @@
 			"CHE",
 			"THA"
 		],
-		"note": "The English short name of the country, as in the game list, must end in -land. The Netherlands ends in -lands, so it does not count. Eswatini was called Swaziland until 2018, so it does not count now. Greenland is part of Denmark and is not a country in the game list. England and Scotland are parts of the United Kingdom, and the name United Kingdom does not end in -land. The Marshall Islands and the Solomon Islands end in -Islands, so they do not count.",
+		"note": "The English short name of the country, as in the game list, must end in -land. The Netherlands ends in -lands, so it does not count. Eswatini had the name Swaziland until 2018, so it does not count now. Greenland is part of Denmark and is not a country in the game list. England and Scotland are parts of the United Kingdom, and the name United Kingdom does not end in -land. The Marshall Islands and the Solomon Islands end in -Islands, so they do not count.",
 		"source": "https://en.wikipedia.org/wiki/List_of_sovereign_states",
 		"asOf": "",
 		"status": "draft"
@@ -312,7 +313,7 @@
 			"MUS",
 			"SYC"
 		],
-		"note": "The name of the national currency now in use must be the rupee. India, Pakistan, Sri Lanka, Nepal, Mauritius and Seychelles use a rupee. Indonesia uses the rupiah, which is a different word, so it does not count. The Maldives uses the rufiyaa, which does not count. Bhutan uses the ngultrum. The Indian rupee is also accepted in Bhutan, but it is not the national currency of Bhutan.",
+		"note": "The name of the national currency now in use must be the rupee. India, Pakistan, Sri Lanka, Nepal, Mauritius and Seychelles use a rupee. Indonesia uses the rupiah, which is a different word, so it does not count. The Maldives uses the rufiyaa, which does not count. Bhutan uses the ngultrum. Bhutan also accepts the Indian rupee, but it is not the national currency of Bhutan.",
 		"source": "https://en.wikipedia.org/wiki/List_of_circulating_currencies",
 		"asOf": "2026-11-28",
 		"status": "approved"
@@ -328,7 +329,7 @@
 			"UGA",
 			"RWA"
 		],
-		"note": "Swahili must be an official language of the whole country. Tanzania uses it for government and courts. Kenya names it an official language in the 2010 constitution. Uganda made it a second official language, with English (2005, and a cabinet decision in 2022). Rwanda made it a fourth official language by a law in 2017. The DR Congo only has Swahili as a national language, and its official language is French, so it does not count. Burundi has Kirundi, French and English as official languages, so Swahili does not count there. Swahili is also spoken in Mozambique, Somalia and the Comoros, but it is not official there.",
+		"note": "Swahili must be an official language of the whole country. Tanzania uses it for government and courts. Kenya names it an official language in the 2010 constitution. Uganda made it a second official language, with English (2005, and a cabinet decision in 2022). Rwanda made it a fourth official language by a law in 2017. The DR Congo only has Swahili as a national language, and its official language is French, so it does not count. Burundi has Kirundi, French and English as official languages, so Swahili does not count there. People also speak Swahili in Mozambique, Somalia and the Comoros, but it is not official there.",
 		"source": "https://en.wikipedia.org/wiki/Swahili_language",
 		"asOf": "2026-11-28",
 		"status": "approved"

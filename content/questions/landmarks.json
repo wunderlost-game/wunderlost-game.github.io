@@ -13,7 +13,7 @@
 			"ITA",
 			"IND"
 		],
-		"note": "The 7 winners were announced in 2007: the Great Wall (China), Petra (Jordan), Christ the Redeemer (Brazil), Machu Picchu (Peru), Chichen Itza (Mexico), the Colosseum (Italy) and the Taj Mahal (India). The Giza pyramids in Egypt had an honorary status and were not a winner. Egypt does not count.",
+		"note": "The list of 7 winners came out in 2007. They are the Great Wall (China), Petra (Jordan), Christ the Redeemer (Brazil) and Machu Picchu (Peru). The other winners are Chichen Itza (Mexico), the Colosseum (Italy) and the Taj Mahal (India). The Giza pyramids in Egypt had an honorary status and were not a winner. Egypt does not count.",
 		"source": "https://en.wikipedia.org/wiki/New7Wonders_of_the_World",
 		"asOf": "",
 		"status": "approved"
@@ -31,7 +31,7 @@
 			"KOR",
 			"USA"
 		],
-		"note": "The list uses completed buildings at their architectural height, as in the Wikipedia list of tallest buildings for 2026. Ranks 1 to 10 are Burj Khalifa, Merdeka 118, Shanghai Tower, Makkah Royal Clock Tower, Ping An Finance Centre, Lotte World Tower, One World Trade Center, Guangzhou CTF, Tianjin CTF and CITIC Tower (527.7 m). Taipei 101 (508 m) is 11th, so Taiwan does not count. There is no tie at the cut-off. Jeddah Tower is not complete.",
+		"note": "The list uses completed buildings at their architectural height, as in the Wikipedia list of tallest buildings for 2026. Ranks 1 to 5 are Burj Khalifa, Merdeka 118, Shanghai Tower, Makkah Royal Clock Tower and Ping An Finance Centre. Ranks 6 to 10 are Lotte World Tower, One World Trade Center, Guangzhou CTF, Tianjin CTF and CITIC Tower (527.7 m). Taipei 101 (508 m) is 11th, so Taiwan does not count. There is no tie at the cut-off. Jeddah Tower is not complete.",
 		"source": "https://en.wikipedia.org/wiki/List_of_tallest_buildings",
 		"asOf": "2026-11-27",
 		"status": "approved"
@@ -94,7 +94,7 @@
 			"ITA",
 			"GBR"
 		],
-		"note": "UNESCO listed 11 spa towns in 7 countries in 2021: Baden bei Wien (Austria), Spa (Belgium), 3 towns in Czechia, Vichy (France), 3 towns in Germany, Montecatini Terme (Italy) and Bath (United Kingdom).",
+		"note": "UNESCO listed 11 spa towns in 7 countries in 2021. Five of the towns are Baden bei Wien (Austria), Spa (Belgium), Vichy (France), Montecatini Terme (Italy) and Bath (United Kingdom). The other 6 are 3 towns in Czechia and 3 towns in Germany.",
 		"source": "https://en.wikipedia.org/wiki/Great_Spa_Towns_of_Europe",
 		"asOf": "",
 		"status": "approved"
@@ -129,7 +129,7 @@
 			"CHN",
 			"DNK"
 		],
-		"note": "The list uses completed suspension bridges ranked by main span, as of November 2026. The 10 longest are in Turkey (1915 Canakkale Bridge), Japan (Akashi Kaikyo Bridge), China (several bridges) and Denmark (Great Belt Bridge). Yi Sun-sin Bridge in South Korea (1,545 m) is just outside the top 10, so South Korea does not count. Bridges under construction do not count.",
+		"note": "The source is the Wikipedia list of longest suspension bridge spans. It ranks completed suspension bridges by main span, as of November 2026. The 10 longest are in Turkey (1915 Çanakkale Bridge and Osman Gazi Bridge), Japan (Akashi Kaikyo Bridge), China (6 bridges) and Denmark (Great Belt Bridge). Osman Gazi Bridge (1,550 m) is 10th. Yi Sun-sin Bridge in South Korea (1,545 m) is 11th, so South Korea does not count. There is no tie at the cut-off. Bridges under construction do not count.",
 		"source": "https://en.wikipedia.org/wiki/List_of_longest_suspension_bridge_spans",
 		"asOf": "2026-11-27",
 		"status": "approved"
@@ -145,7 +145,7 @@
 			"JPN",
 			"CHN"
 		],
-		"note": "The list counts open Disney-branded theme park resorts. They are in the United States (California and Florida), Japan (Tokyo), France (Paris), and China (Hong Kong and Shanghai). Hong Kong counts as China. Tokyo Disney Resort is owned by another company, but it uses the Disney name under licence, so Japan counts. Disneyland Abu Dhabi is planned, but it is not open, so the UAE does not count.",
+		"note": "The list counts open Disney-branded theme park resorts. They are in the United States (California and Florida), Japan (Tokyo), France (Paris), and China (Hong Kong and Shanghai). Hong Kong counts as China. Another company owns Tokyo Disney Resort. It uses the Disney name under licence, so Japan counts. Disneyland Abu Dhabi is only a plan and is not open, so the UAE does not count.",
 		"source": "https://en.wikipedia.org/wiki/Disney_Experiences",
 		"asOf": "2026-11-27",
 		"status": "approved"
@@ -166,7 +166,7 @@
 			"KOR",
 			"CHN"
 		],
-		"note": "The list counts open Legoland theme park resorts: Billund (Denmark), Windsor (United Kingdom), Deutschland (Germany), California, Florida and New York (United States), Malaysia, Dubai (United Arab Emirates), Japan, Korea and Shanghai (China, opened 2025). Legoland Discovery Centres are indoor attractions, so they do not count (for example in Belgium, the Netherlands, Canada and Australia). The Legoland Water Park at Gardaland in Italy is a water park and not a theme park, so Italy does not count. Parks in Shenzhen, Beijing and Sichuan are not open yet.",
+		"note": "The list counts open Legoland theme park resorts. The parks are Billund (Denmark), Windsor (United Kingdom), Deutschland (Germany), and California, Florida and New York (United States). Other parks are in Malaysia, Dubai (United Arab Emirates), Japan, Korea and Shanghai (China). The Shanghai park opened in 2025. Legoland Discovery Centres are indoor attractions, so they do not count (for example in Belgium, the Netherlands, Canada and Australia). The Legoland Water Park at Gardaland in Italy is a water park and not a theme park, so Italy does not count. Parks in Shenzhen, Beijing and Sichuan are not open yet.",
 		"source": "https://en.wikipedia.org/wiki/Legoland",
 		"asOf": "2026-11-27",
 		"status": "approved"
@@ -182,7 +182,7 @@
 			"GRC",
 			"TUR"
 		],
-		"note": "The test uses the country where each site is today. The Great Pyramid of Giza and the Lighthouse of Alexandria are in Egypt. The Colossus of Rhodes and the Statue of Zeus at Olympia are in Greece. The Temple of Artemis at Ephesus and the Mausoleum at Halicarnassus are in Turkey. The Hanging Gardens of Babylon are traditionally placed in Iraq. Some experts think they were at Nineveh, which is also in Iraq, and some think they never existed. Only the Great Pyramid still stands. Do not mix this list with the New 7 Wonders: Italy, Peru, Jordan, India, Mexico, Brazil and China do not count here.",
+		"note": "The test uses the country where each site is today. The Great Pyramid of Giza and the Lighthouse of Alexandria are in Egypt. The Colossus of Rhodes and the Statue of Zeus at Olympia are in Greece. The Temple of Artemis at Ephesus and the Mausoleum at Halicarnassus are in Turkey. Tradition puts the Hanging Gardens of Babylon in Iraq. Some experts think that they were at Nineveh, which is also in Iraq. Other experts think that they never existed. Only the Great Pyramid still stands. Do not mix this list with the New 7 Wonders. Italy, Peru, Jordan, India, Mexico, Brazil and China do not count here.",
 		"source": "https://en.wikipedia.org/wiki/Seven_Wonders_of_the_Ancient_World",
 		"asOf": "",
 		"status": "approved"
@@ -198,7 +198,7 @@
 			"SGP",
 			"CHN"
 		],
-		"note": "The list counts Universal-branded theme parks that are open now. They are in the United States (Hollywood, Orlando and the Universal Kids Resort in Texas), Japan (Osaka), Singapore (Sentosa) and China (Beijing). Singapore's park is run by another company under licence, but it uses the Universal name, so it counts. A park in Bedford in the United Kingdom is under construction, so the United Kingdom does not count. The park in Spain that opened as Universal Mediterranea is now PortAventura and has no Universal name. Universal venues that are not theme parks, such as Universal CityWalk, do not count.",
+		"note": "The list counts Universal-branded theme parks that are open now. They are in the United States (Hollywood, Orlando and the Universal Kids Resort in Texas), Japan (Osaka), Singapore (Sentosa) and China (Beijing). Another company runs the park in Singapore under licence. It uses the Universal name, so it counts. A park in Bedford in the United Kingdom is under construction, so the United Kingdom does not count. The park in Spain that opened as Universal Mediterranea is now PortAventura and has no Universal name. Universal venues that are not theme parks, such as Universal CityWalk, do not count.",
 		"source": "https://en.wikipedia.org/wiki/Universal_Parks_%26_Resorts",
 		"asOf": "2026-11-28",
 		"status": "approved"
@@ -223,7 +223,7 @@
 			"SVN",
 			"UKR"
 		],
-		"note": "This is about the Dual Monarchy of 1867 to 1918. A country counts if it has land that was inside the empire. Austria, Hungary, Czechia, Slovakia, Slovenia and Croatia were mostly or fully inside it. Bosnia and Herzegovina counts too: the empire occupied it from 1878 and annexed it in 1908. Six countries have only a part: Italy (South Tyrol, Trentino, Trieste, Gorizia and the Tarvisio area), Poland (Galicia and part of Cieszyn Silesia), Ukraine (eastern Galicia, northern Bukovina and Zakarpattia), Romania (Transylvania, the Banat and southern Bukovina), Serbia (Vojvodina) and Montenegro (the Bay of Kotor and Spizza). Occupation during World War I does not count, so Albania does not count. The Sanjak of Novi Pazar stayed under Ottoman rule, and the empire only kept soldiers there, so it adds no country. The small concession in Tianjin was not part of the empire, so China does not count. Germany, Switzerland, Liechtenstein, Bulgaria, North Macedonia and Moldova had no land in it.",
+		"note": "This is about the Dual Monarchy of 1867 to 1918. A country counts if it has land that was inside the empire. Austria, Hungary, Czechia, Slovakia, Slovenia and Croatia were mostly or fully inside it. Bosnia and Herzegovina counts too. The empire occupied it from 1878 and annexed it in 1908. In six countries, only a part of the land was inside the empire. The parts in Italy are South Tyrol, Trentino, Trieste, Gorizia and the Tarvisio area. The parts in Poland are Galicia and part of Cieszyn Silesia. The parts in Ukraine are eastern Galicia, northern Bukovina and Zakarpattia. The parts in Romania are Transylvania, the Banat and southern Bukovina. The part in Serbia is Vojvodina. The parts in Montenegro are the Bay of Kotor and Spizza. Occupation during World War I does not count, so Albania does not count. The Sanjak of Novi Pazar stayed under Ottoman rule. The empire only kept soldiers there, so it adds no country. The small concession in Tianjin was not part of the empire, so China does not count. Germany, Switzerland, Liechtenstein, Bulgaria, North Macedonia and Moldova had no land in it.",
 		"source": "https://en.wikipedia.org/wiki/Austria-Hungary",
 		"asOf": "",
 		"status": "approved"
@@ -241,7 +241,7 @@
 			"ROU",
 			"SVK"
 		],
-		"note": "UNESCO lists 4 World Heritage Sites whose names start with Frontiers of the Roman Empire. The first site has Hadrian's Wall and the Antonine Wall in the United Kingdom and the Upper German-Raetian Limes in Germany. The Danube Limes (Western Segment, 2021) is in Austria, Germany and Slovakia. The Lower German Limes (2021) is in Germany and the Netherlands. Frontiers of the Roman Empire - Dacia (2024) is in Romania. Hungary does not count: it withdrew its part before the 2021 listing, and that part is not inscribed. Croatia, Serbia and Bulgaria do not count: their parts are only on UNESCO tentative lists. Italy and France have many Roman ruins, but no part of these frontier sites.",
+		"note": "UNESCO lists 4 World Heritage Sites whose names start with \"Frontiers of the Roman Empire\". The first site has Hadrian's Wall and the Antonine Wall in the United Kingdom and the Upper German-Raetian Limes in Germany. The Danube Limes (Western Segment, 2021) is in Austria, Germany and Slovakia. The Lower German Limes (2021) is in Germany and the Netherlands. Frontiers of the Roman Empire - Dacia (2024) is in Romania. Hungary does not count. Hungary withdrew its part before UNESCO inscribed the site in 2021, so that part is not inscribed. Croatia, Serbia and Bulgaria do not count, because their parts are only on UNESCO tentative lists. Italy and France have many Roman ruins, but no part of these frontier sites.",
 		"source": "https://whc.unesco.org/en/list/?search=frontiers+of+the+roman+empire",
 		"asOf": "2026-11-28",
 		"status": "approved"
@@ -250,7 +250,7 @@
 		"id": "landmarks-silk-roads-corridors",
 		"category": "landmarks",
 		"difficulty": 2,
-		"prompt": "Pick countries with a part of the Silk Roads World Heritage Site",
+		"prompt": "Pick countries with a part of a Silk Roads World Heritage Site",
 		"answers": [
 			"CHN",
 			"KAZ",
@@ -259,7 +259,7 @@
 			"TKM",
 			"UZB"
 		],
-		"note": "UNESCO has inscribed 2 Silk Roads corridors. Chang'an-Tianshan (2014) is in China, Kazakhstan and Kyrgyzstan. Zarafshan-Karakum (2023) is in Tajikistan, Turkmenistan and Uzbekistan. The Fergana-Syrdarya corridor (Kazakhstan, Kyrgyzstan, Tajikistan, Uzbekistan) is not inscribed: the Committee deferred it in 2026. It would add no new country. Iran, India, Turkey and Mongolia do not count. Their Silk Road places are on tentative lists or are other sites.",
+		"note": "UNESCO inscribed 2 Silk Roads corridors. Chang'an-Tianshan (2014) is in China, Kazakhstan and Kyrgyzstan. Zarafshan-Karakum (2023) is in Tajikistan, Turkmenistan and Uzbekistan. The Fergana-Syrdarya corridor (Kazakhstan, Kyrgyzstan, Tajikistan, Uzbekistan) is not inscribed. The Committee deferred it in 2026. If UNESCO inscribes it, it will add no new country. Iran, India, Turkey and Mongolia do not count. Their Silk Road places are on tentative lists or are other sites.",
 		"source": "https://whc.unesco.org/en/list/?search=silk+roads",
 		"asOf": "2026-11-28",
 		"status": "approved"
@@ -279,7 +279,7 @@
 			"DEU",
 			"RUS"
 		],
-		"note": "The Kalmar Union (1397 to 1523) joined the kingdoms of Denmark, Norway and Sweden under one king. Finland was then part of Sweden. Iceland, Greenland and the Faroe Islands were Norwegian lands, and they count for Iceland and Denmark. Orkney and Shetland were Norwegian until 1468, so the United Kingdom counts. Vyborg was Swedish until 1710, so Russia counts. Germany counts too: from 1460 the union king also ruled Schleswig, a Danish fief, and Holstein. The south of Schleswig and all of Holstein are now in Germany. Estonia does not count, because Denmark sold its Estonian land in 1346, before the union.",
+		"note": "The Kalmar Union (1397 to 1523) joined the kingdoms of Denmark, Norway and Sweden under one king. Finland was then part of Sweden. Iceland, Greenland and the Faroe Islands were Norwegian lands, and they count for Iceland and Denmark. Orkney was Norwegian until 1468 and Shetland until 1469, so the United Kingdom counts. Vyborg was Swedish until 1710, so Russia counts. Germany also counts. From 1460, the union king also ruled Schleswig, a Danish fief, and Holstein. The south of Schleswig and all of Holstein are now in Germany. Estonia does not count, because Denmark sold its Estonian land in 1346, before the union.",
 		"source": "https://en.wikipedia.org/wiki/Kalmar_Union",
 		"asOf": "",
 		"status": "approved"
@@ -334,7 +334,7 @@
 			"MAR",
 			"TUN"
 		],
-		"note": "The campaign had three parts. The first was the Western Desert campaign in Egypt and Libya. The second was the Allied landings in Morocco and Algeria (Operation Torch). The third was the Tunisian campaign. Chad does not count. Troops from Chad fought in Libya, and the only attack in Chad was an air raid on Fort Lamy. The battles in Sudan, Eritrea and Ethiopia belong to the East African campaign. The Battle of Dakar in Senegal belongs to the West African campaign. Malta does not count, because its siege was by air and sea.",
+		"note": "The campaign had three parts. The first was the Western Desert campaign in Egypt and Libya. The second was Operation Torch, the Allied invasion of Morocco and Algeria. The third was the Tunisian campaign. Chad does not count. Troops from Chad fought in Libya. The only attack in Chad was an air raid on Fort Lamy. The battles in Sudan, Eritrea and Ethiopia belong to the East African campaign. The Battle of Dakar in Senegal belongs to the West African campaign. Malta does not count, because its siege was by air and sea.",
 		"source": "https://en.wikipedia.org/wiki/North_African_campaign",
 		"asOf": "",
 		"status": "approved"
@@ -351,7 +351,7 @@
 			"TUN",
 			"TUR"
 		],
-		"note": "Hannibal fought in Spain before his march to Italy, and he fought his way across the Rhône in France. His most famous battles were in Italy: the Trebia, Lake Trasimene and Cannae. He also fought at Zama in Tunisia. Later he served King Prusias I of Bithynia. The Roman writer Cornelius Nepos says that he led land battles against Pergamon there, in today's Turkey. His fight at Side was at sea, so it does not count. Nobody knows the exact sites of Zama and of the Rhône crossing, but the likely sites are in Tunisia and France.",
+		"note": "Hannibal fought in Spain before his march to Italy. In France, he fought a battle when his army crossed the Rhône. His most famous battles were in Italy: the Trebia, Lake Trasimene and Cannae. He also fought at Zama in Tunisia. Later he served King Prusias I of Bithynia. The Roman writer Cornelius Nepos says that he led land battles against Pergamon there, in today's Turkey. His fight at Side was at sea, so it does not count. Nobody knows the exact site of Zama or the exact place where he crossed the Rhône. The likely sites are in Tunisia and France.",
 		"source": "https://en.wikipedia.org/wiki/Hannibal",
 		"asOf": "",
 		"status": "approved"
@@ -379,7 +379,7 @@
 			"USA",
 			"ZAF"
 		],
-		"note": "16 countries sent combat units to the United Nations Command. Luxembourg's soldiers served in the Belgian battalion. South Africa sent an air force squadron. Denmark, India, Italy, Norway and Sweden sent only medical units, so they do not count. Germany sent a hospital after the fighting stopped. South Korea does not count, because the other countries came to help it.",
+		"note": "16 countries sent combat units to the United Nations Command. Luxembourg's soldiers served in the Belgian battalion. South Africa sent an air force squadron. Denmark, India, Italy, Norway and Sweden sent only medical units, so they do not count. Germany sent a hospital after the battles stopped. South Korea does not count, because the other countries came to help it.",
 		"source": "https://en.wikipedia.org/wiki/United_Nations_Command",
 		"asOf": "",
 		"status": "approved"
@@ -402,7 +402,7 @@
 			"RUS",
 			"BLR"
 		],
-		"note": "Napoleon commanded in person in all these countries. France: his 1814 battles, such as Montmirail. Italy: Marengo and Rivoli. Austria: Wagram. Germany: Jena and Leipzig. Czech Republic: Austerlitz. Poland: the 1813 fight at Löwenberg, now Lwówek Śląski. Spain: Somosierra. Belgium: Ligny and Waterloo. Russia: Borodino, and Eylau and Friedland, which are now in the Kaliningrad region. Belarus: the Berezina. Near misses: at Toulon he led only the artillery. France counts for other battles. In Poland, Pułtusk was fought by one of his marshals, but Poland counts for Löwenberg. Malta counts, but it is arguable. He commanded the 1798 invasion from his flagship. His generals led the landings, and he came ashore only after the surrender. He fought no battle in Lithuania, Slovakia or Hungary. Raab in Hungary was led by his stepson Eugène. His battles in Egypt and Israel do not count, because those countries are not in Europe.",
+		"note": "Napoleon commanded in person in all these countries. France counts for his 1814 battles, such as Montmirail. Italy counts for Marengo and Rivoli. Austria counts for Wagram. Germany counts for Jena and Leipzig. The Czech Republic counts for Austerlitz. Poland counts for the 1813 fight at Löwenberg, now Lwówek Śląski. Spain counts for Somosierra. Belgium counts for Ligny and Waterloo. Russia counts for Borodino, and for Eylau and Friedland, which are now in the Kaliningrad region. Belarus counts for the Berezina. The near misses follow. At Toulon, he led only the artillery, but France counts for other battles. In Poland, one of his marshals fought at Pułtusk, but Poland counts for Löwenberg. Malta counts, but it is arguable. He commanded the 1798 invasion from his flagship. His generals led the troops ashore. He came ashore only after the surrender. He fought no battle in Lithuania, Slovakia or Hungary. His stepson Eugène led the battle of Raab in Hungary. His battles in Egypt and Israel do not count, because those countries are not in Europe.",
 		"source": "https://en.wikipedia.org/wiki/Military_career_of_Napoleon_Bonaparte",
 		"asOf": "",
 		"status": "approved"
@@ -423,7 +423,7 @@
 			"NLD",
 			"NOR"
 		],
-		"note": "The main Wikipedia article on the Western Front lists 8 countries: Denmark, Norway, Luxembourg, Belgium, the Netherlands, the United Kingdom, France and Germany. The United Kingdom does not count, because the Battle of Britain was fought in the air. The Germans took the Channel Islands without a fight. Denmark counts for the short fighting on 9 April 1940. Germany counts for the French Saar Offensive in 1939 and for the Allied invasion in 1945. Austria counts for the US fighting at Castle Itter in May 1945. Czechia counts for the US fighting at Cheb in April 1945. The article on the Western Allied invasion of Germany includes both countries. Italy does not count. The article calls the Italian front a separate theatre, and the Alpine battle sites of 1940 and 1945 are in France.",
+		"note": "The main Wikipedia article on the Western Front lists 8 countries: Denmark, Norway, Luxembourg, Belgium, the Netherlands, the United Kingdom, France and Germany. The United Kingdom does not count, because the Battle of Britain took place in the air. The Germans took the Channel Islands without a fight. Denmark counts for the short fight on 9 April 1940. Germany counts for the French Saar Offensive in 1939 and for the Allied invasion in 1945. Austria counts for the fight of US troops at Castle Itter in May 1945. Czechia counts for the fight of US troops at Cheb in April 1945. The article on the Western Allied invasion of Germany includes both countries. Italy does not count. The article calls the Italian front a separate theatre. The Alpine battle sites of 1940 and 1945 are in France.",
 		"source": "https://en.wikipedia.org/wiki/Western_Front_(World_War_II)",
 		"asOf": "",
 		"status": "approved"
@@ -441,7 +441,7 @@
 			"SOM",
 			"SDN"
 		],
-		"note": "The campaign was fought between Italian forces and the British Empire, with some Free French troops. Eritrea: Keren. Ethiopia: Amba Alagi and Gondar. Sudan: Kassala and Gallabat. Kenya: the Italians took Moyale and went as far as Buna in 1940. Somalia counts for the fighting in Italian Somaliland alone, such as Afmadu and the Jubba River. The battle of Tug Argan was in British Somaliland, whose status is disputed, so no answer depends on it. Djibouti, then French Somaliland, counts for small clashes with the Italians at Ali-Sabieh and on the Hanlé plain in 1940. The Wikipedia article French Somaliland in World War II describes them. Egypt does not count. The Western Desert campaign there belongs to the North African campaign.",
+		"note": "The campaign was between Italian forces and the British Empire, with some Free French troops. Eritrea counts for Keren. Ethiopia counts for Amba Alagi and Gondar. Sudan counts for Kassala and Gallabat. Kenya counts because the Italians took Moyale and went as far as Buna in 1940. Somalia counts only for the battles in Italian Somaliland, such as Afmadu and the Jubba River. The battle of Tug Argan was in British Somaliland. The status of that land is disputed, so no answer depends on it. Djibouti, then French Somaliland, counts for small clashes with the Italians at Ali-Sabieh and on the Hanlé plain in 1940. The Wikipedia article French Somaliland in World War II describes them. Egypt does not count. The Western Desert campaign there belongs to the North African campaign.",
 		"source": "https://en.wikipedia.org/wiki/East_African_campaign_(World_War_II)",
 		"asOf": "",
 		"status": "approved"
@@ -457,7 +457,7 @@
 			"ITA",
 			"URY"
 		],
-		"note": "In Brazil he fought for the Ragamuffin (Farroupilha) rebels, for example at Santa Vitória and Curitibanos. In Uruguay he fought at Cerro and San Antonio del Salto, and he led the defence of Montevideo. In Italy he fought many battles, from Calatafimi to Bezzecca in Trentino. In France he commanded the Army of the Vosges and fought at Dijon in January 1871. Argentina does not count. The fight at Costa Brava was on a river, and his landings at Gualeguaychú and on Martín García island were raids, not battles. He fought no battle in Switzerland, Austria or San Marino. He only fled to San Marino in 1849.",
+		"note": "In Brazil he fought for the Ragamuffin (Farroupilha) rebels, for example at Santa Vitória and Curitibanos. In Uruguay he fought at Cerro and San Antonio del Salto. He also led the defence of Montevideo. In Italy he fought many battles, from Calatafimi to Bezzecca in Trentino. In France he commanded the Army of the Vosges. He fought at Dijon in January 1871. Argentina does not count. The fight at Costa Brava was on a river. His landings at Gualeguaychú and on Martín García island were raids, not battles. He fought no battle in Switzerland, Austria or San Marino. He only fled to San Marino in 1849.",
 		"source": "https://en.wikipedia.org/wiki/Giuseppe_Garibaldi",
 		"asOf": "",
 		"status": "approved"

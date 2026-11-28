@@ -36,6 +36,7 @@ export function validateQuestions(questions, countryCodes) {
 		// A tap on the map and the search box show the names, so a question about their letters is too easy.
 		if (q.status === 'approved' && /\bnames?\b.*\b(?:ends?|starts?|begins?|contains?)\b|\bletters?\b|\bspel(?:led|t|ling)\b/.test(prompt))
 			fail('the map and the search box show country names, so the question gives its answers');
+		if (q.status === 'approved') for (const problem of steProblems(q)) fail(problem);
 		if (!/^https?:\/\/\S+$/.test(q.source ?? '')) fail('source must be an http or https link');
 		if (!Array.isArray(q.answers)) {
 			fail('answers must be a list');
@@ -51,6 +52,34 @@ export function validateQuestions(questions, countryCodes) {
 		}
 	}
 	return errors;
+}
+
+/** Lower-case words that end in "ing" but are not -ing forms. Names start with a capital, so they pass. */
+const NOT_ING_FORMS = new Set(['during', 'thing', 'things', 'king', 'kings', 'ring', 'rings', 'spring', 'springs', 'string', 'wing', 'wings', 'sterling', 'building', 'buildings']);
+
+/**
+ * The parts of the ASD-STE100 rule that a script can check: sentence length and -ing forms.
+ * @param {Question} q
+ * @returns {string[]}
+ */
+function steProblems(q) {
+	const problems = [];
+	const count = (/** @type {string} */ text) => text.split(/\s+/).filter(Boolean).length;
+	const promptWords = count(String(q.prompt ?? ''));
+	if (promptWords > 20) problems.push(`the prompt has ${promptWords} words, and STE allows at most 20 in an instruction`);
+	for (const sentence of String(q.note ?? '').split(/(?<=[.!?])\s+/)) {
+		const n = count(sentence);
+		if (n > 25) {
+			const start = sentence.split(/\s+/).slice(0, 6).join(' ');
+			problems.push(`a note sentence has ${n} words, and STE allows at most 25: "${start} …"`);
+		}
+	}
+	// An official name goes in quotes and keeps its own words.
+	const text = `${q.prompt ?? ''} ${q.note ?? ''}`.replace(/"[^"]*"|“[^”]*”/g, ' ');
+	for (const word of new Set(text.match(/(?<![\p{L}-])[a-z][a-z-]*ing\b/gu) ?? [])) {
+		if (!NOT_ING_FORMS.has(word)) problems.push(`"${word}" is an -ing form, and STE allows it only in names`);
+	}
+	return problems;
 }
 
 /**

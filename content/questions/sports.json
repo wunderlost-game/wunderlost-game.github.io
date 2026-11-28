@@ -3,7 +3,7 @@
 		"id": "sports-summer-olympics-hosts",
 		"category": "sports",
 		"difficulty": 1,
-		"prompt": "Pick countries that have hosted the Summer Olympics",
+		"prompt": "Pick countries that hosted the Summer Olympics",
 		"answers": [
 			"GRC",
 			"FRA",
@@ -25,7 +25,7 @@
 			"CHN",
 			"BRA"
 		],
-		"note": "Counts the country of the host city of each Games held up to Paris 2024. Events held in another city (for example the 1956 horse events in Stockholm and the 1980 sailing in Tallinn) do not add a country. Cancelled Games (1916, 1940, 1944), the 1906 Intercalated Games and future Games (2028 and later) do not count. Munich 1972 and Berlin 1936 count as Germany. Moscow 1980 was in the Soviet Union and counts as Russia. London counts as the United Kingdom.",
+		"note": "The list counts the country of the host city of each Games, up to Paris 2024. Events in another city (for example the 1956 horse events in Stockholm and the 1980 yacht races in Tallinn) do not add a country. Cancelled Games (1916, 1940, 1944), the 1906 Intercalated Games and future Games (2028 and later) do not count. Munich 1972 and Berlin 1936 count as Germany. Moscow 1980 was in the Soviet Union and counts as Russia. London counts as the United Kingdom.",
 		"source": "https://en.wikipedia.org/wiki/List_of_Olympic_Games_host_cities",
 		"asOf": "2026-11-27",
 		"status": "approved"
@@ -34,7 +34,7 @@
 		"id": "sports-world-cup-winners",
 		"category": "sports",
 		"difficulty": 1,
-		"prompt": "Pick countries that have won the FIFA Men's World Cup",
+		"prompt": "Pick countries that won the FIFA Men's World Cup",
 		"answers": [
 			"URY",
 			"ITA",
@@ -45,7 +45,7 @@
 			"GBR",
 			"ESP"
 		],
-		"note": "Counts all finals from 1930 to 2026. Spain won in 2010 and 2026. West Germany won in 1954, 1974 and 1990, and counts as Germany. England won in 1966 and counts as the United Kingdom.",
+		"note": "The list counts all finals from 1930 to 2026. Spain won in 2010 and 2026. West Germany won in 1954, 1974 and 1990, and counts as Germany. England won in 1966 and counts as the United Kingdom.",
 		"source": "https://en.wikipedia.org/wiki/List_of_FIFA_World_Cup_finals",
 		"asOf": "2026-11-27",
 		"status": "approved"
@@ -54,7 +54,7 @@
 		"id": "sports-winter-olympics-hosts",
 		"category": "sports",
 		"difficulty": 2,
-		"prompt": "Pick countries that have hosted the Winter Olympics",
+		"prompt": "Pick countries that hosted the Winter Olympics",
 		"answers": [
 			"FRA",
 			"CHE",
@@ -70,7 +70,7 @@
 			"KOR",
 			"CHN"
 		],
-		"note": "Counts the host country of each Games from 1924 to Milan Cortina 2026 (held in February 2026). Sarajevo 1984 was in Yugoslavia and counts as Bosnia and Herzegovina. Garmisch-Partenkirchen 1936 counts as Germany. Cancelled Games (1940, 1944) and future Games (2030 and later) do not count.",
+		"note": "The list counts the host country of each Games from 1924 to Milan Cortina 2026 (in February 2026). Sarajevo 1984 was in Yugoslavia and counts as Bosnia and Herzegovina. Garmisch-Partenkirchen 1936 counts as Germany. Cancelled Games (1940, 1944) and future Games (2030 and later) do not count.",
 		"source": "https://en.wikipedia.org/wiki/List_of_Olympic_Games_host_cities",
 		"asOf": "2026-11-27",
 		"status": "approved"
@@ -79,14 +79,14 @@
 		"id": "sports-rugby-world-cup-winners",
 		"category": "sports",
 		"difficulty": 2,
-		"prompt": "Pick countries that have won the Rugby World Cup (men's)",
+		"prompt": "Pick countries that won the Rugby World Cup (men's)",
 		"answers": [
 			"NZL",
 			"AUS",
 			"ZAF",
 			"GBR"
 		],
-		"note": "Counts the men's Rugby World Cup from 1987 to 2023. New Zealand won in 1987, 2011 and 2015. Australia won in 1991 and 1999. South Africa won in 1995, 2007, 2019 and 2023. England won in 2003 and counts as the United Kingdom. The 2027 edition is not played yet.",
+		"note": "The list counts the men's Rugby World Cup from 1987 to 2023. New Zealand won in 1987, 2011 and 2015. Australia won in 1991 and 1999. South Africa won in 1995, 2007, 2019 and 2023. England won in 2003 and counts as the United Kingdom. The 2027 edition is in the future.",
 		"source": "https://en.wikipedia.org/wiki/Rugby_World_Cup",
 		"asOf": "2026-11-27",
 		"status": "approved"
@@ -95,7 +95,7 @@
 		"id": "sports-womens-world-cup-winners",
 		"category": "sports",
 		"difficulty": 2,
-		"prompt": "Pick countries that have won the FIFA Women's World Cup",
+		"prompt": "Pick countries that won the FIFA Women's World Cup",
 		"answers": [
 			"USA",
 			"NOR",
@@ -103,7 +103,7 @@
 			"JPN",
 			"ESP"
 		],
-		"note": "Counts all editions from 1991 to 2023. The United States won in 1991, 1999, 2015 and 2019. Norway won in 1995. Germany won in 2003 and 2007. Japan won in 2011. Spain won in 2023. The 2027 edition is not played yet.",
+		"note": "The list counts all editions from 1991 to 2023. The United States won in 1991, 1999, 2015 and 2019. Norway won in 1995. Germany won in 2003 and 2007. Japan won in 2011. Spain won in 2023. The 2027 edition is in the future.",
 		"source": "https://en.wikipedia.org/wiki/List_of_FIFA_Women%27s_World_Cup_finals",
 		"asOf": "2026-11-27",
 		"status": "approved"
@@ -112,7 +112,7 @@
 		"id": "sports-womens-world-cup-hosts",
 		"category": "sports",
 		"difficulty": 3,
-		"prompt": "Pick countries that have hosted the FIFA Women's World Cup",
+		"prompt": "Pick countries that hosted the FIFA Women's World Cup",
 		"answers": [
 			"CHN",
 			"SWE",
@@ -123,7 +123,7 @@
 			"AUS",
 			"NZL"
 		],
-		"note": "Counts the host of each edition from 1991 to 2023: China (1991, 2007), Sweden (1995), the United States (1999, 2003), Germany (2011), Canada (2015), France (2019), and Australia with New Zealand (2023). Joint hosts both count. Brazil will host in 2027, which is in the future, so it does not count.",
+		"note": "The list counts the host of each edition from 1991 to 2023. The hosts were China (1991, 2007), Sweden (1995), the United States (1999, 2003), Germany (2011), Canada (2015), France (2019), and Australia with New Zealand (2023). Joint hosts both count. Brazil will host in 2027, which is in the future, so it does not count.",
 		"source": "https://en.wikipedia.org/wiki/FIFA_Women%27s_World_Cup",
 		"asOf": "2026-11-27",
 		"status": "approved"
@@ -132,7 +132,7 @@
 		"id": "sports-f1-champion-nationalities",
 		"category": "sports",
 		"difficulty": 3,
-		"prompt": "Pick countries of drivers who have won the Formula 1 drivers' title",
+		"prompt": "Pick countries of drivers who won the Formula 1 drivers' title",
 		"answers": [
 			"GBR",
 			"DEU",
@@ -150,7 +150,7 @@
 			"ZAF",
 			"NZL"
 		],
-		"note": "Uses the nationality that the champion raced under, from the 1950 season to the 2026 season. Italy counts for Giuseppe Farina (1950) and Alberto Ascari (1952, 1953). Examples: Jochen Rindt and Niki Lauda count for Austria. Nico Rosberg counts for Germany. Max Verstappen counts for the Netherlands. Jody Scheckter counts for South Africa. Denny Hulme counts for New Zealand.",
+		"note": "The list uses the nationality that each champion raced under, from the 1950 season to the 2025 season. Italy counts for Giuseppe Farina (1950) and Alberto Ascari (1952, 1953). Examples: Jochen Rindt and Niki Lauda count for Austria. Nico Rosberg counts for Germany. Max Verstappen counts for the Netherlands. Jody Scheckter counts for South Africa. Denny Hulme counts for New Zealand.",
 		"source": "https://en.wikipedia.org/wiki/List_of_Formula_One_World_Drivers%27_Champions",
 		"asOf": "2026-11-27",
 		"status": "approved"
@@ -159,7 +159,7 @@
 		"id": "sports-tour-de-france-winner-nationalities",
 		"category": "sports",
 		"difficulty": 3,
-		"prompt": "Pick countries of riders who have won the Tour de France overall title",
+		"prompt": "Pick countries of riders who won the Tour de France overall title",
 		"answers": [
 			"FRA",
 			"BEL",
@@ -177,7 +177,7 @@
 			"DEU",
 			"COL"
 		],
-		"note": "Uses the nationality of each overall winner from 1903 to 2026. Tadej Pogacar (Slovenia) won the 2026 race, his fifth title. Bradley Wiggins, Chris Froome and Geraint Thomas count for the United Kingdom. The United States counts for Greg LeMond (1986, 1989, 1990). Switzerland has Kubler and Koblet. Germany has Jan Ullrich (1997). Colombia has Egan Bernal (2019).",
+		"note": "The list uses the nationality of each overall winner from 1903 to 2026. Tadej Pogacar (Slovenia) won the 2026 race, his fifth title. Bradley Wiggins, Chris Froome and Geraint Thomas count for the United Kingdom. The United States counts for Greg LeMond (1986, 1989, 1990). Switzerland has Kubler and Koblet. Germany has Jan Ullrich (1997). Colombia has Egan Bernal (2019).",
 		"source": "https://en.wikipedia.org/wiki/List_of_Tour_de_France_general_classification_winners",
 		"asOf": "2026-11-27",
 		"status": "approved"
@@ -186,7 +186,7 @@
 		"id": "sports-copa-america-winners",
 		"category": "sports",
 		"difficulty": 1,
-		"prompt": "Pick countries that have won the men's Copa America football tournament",
+		"prompt": "Pick countries that won the men's Copa America football tournament",
 		"answers": [
 			"ARG",
 			"BRA",
@@ -197,7 +197,7 @@
 			"COL",
 			"BOL"
 		],
-		"note": "Counts all editions of the South American championship, from 1916 to 2024 (Argentina won in 2024). Ecuador and Venezuela have never won. No guest team from outside South America has won it. The next edition (2028) is not played yet.",
+		"note": "The list counts all editions of the South American championship, from 1916 to 2024 (Argentina won in 2024). Ecuador and Venezuela never won. No guest team from outside South America won it. The next edition (2028) is in the future.",
 		"source": "https://en.wikipedia.org/wiki/Copa_Am%C3%A9rica",
 		"asOf": "2026-11-27",
 		"status": "approved"
@@ -206,7 +206,7 @@
 		"id": "sports-euro-winners",
 		"category": "sports",
 		"difficulty": 1,
-		"prompt": "Pick countries that have won the men's UEFA European Championship",
+		"prompt": "Pick countries that won the men's UEFA European Championship",
 		"answers": [
 			"ESP",
 			"DEU",
@@ -220,7 +220,7 @@
 			"GRC",
 			"PRT"
 		],
-		"note": "Counts all finals from 1960 to Euro 2024. Spain won in 1964, 2008, 2012 and 2024. Germany won in 1996, and West Germany won in 1972 and 1980. West Germany counts as Germany. Italy won in 1968 and 2020. France won in 1984 and 2000. The Netherlands won in 1988, Denmark in 1992, Greece in 2004 and Portugal in 2016. The Soviet Union won in 1960. UEFA gives this title to Russia, so Russia counts. Czechoslovakia won in 1976. UEFA gives this title to both Czechia and Slovakia, so both count. England has never won. Euro 2028 is not played yet.",
+		"note": "The list counts all finals from 1960 to Euro 2024. Spain won in 1964, 2008, 2012 and 2024. Germany won in 1996, and West Germany won in 1972 and 1980. West Germany counts as Germany. Italy won in 1968 and 2020. France won in 1984 and 2000. The Netherlands won in 1988, Denmark in 1992, Greece in 2004 and Portugal in 2016. The Soviet Union won in 1960. UEFA gives this title to Russia, so Russia counts. Czechoslovakia won in 1976. UEFA gives this title to both Czechia and Slovakia, so both count. England never won. Euro 2028 is in the future.",
 		"source": "https://en.wikipedia.org/wiki/UEFA_European_Championship",
 		"asOf": "2026-11-28",
 		"status": "approved"
@@ -236,7 +236,7 @@
 			"GBR",
 			"USA"
 		],
-		"note": "The four tournaments are the Australian Open (Melbourne), the French Open (Paris), Wimbledon (London) and the US Open (New York). Wimbledon is in England, which counts as the United Kingdom. New Zealand held the early Australasian Championships in 1906 and 1912, but the tournament is not held there now. New Zealand does not count. Spain, Italy and Germany hold big tennis events, but no Grand Slam.",
+		"note": "The four tournaments are the Australian Open (Melbourne), the French Open (Paris), Wimbledon (London) and the US Open (New York). Wimbledon is in England, which counts as the United Kingdom. New Zealand held the early Australasian Championships in 1906 and 1912, but it does not hold the tournament now. New Zealand does not count. Spain, Italy and Germany hold big tennis events, but no Grand Slam.",
 		"source": "https://en.wikipedia.org/wiki/Grand_Slam_(tennis)",
 		"asOf": "2026-11-28",
 		"status": "approved"
@@ -245,7 +245,7 @@
 		"id": "sports-rugby-world-cup-hosts",
 		"category": "sports",
 		"difficulty": 2,
-		"prompt": "Pick countries that have hosted matches of the men's Rugby World Cup",
+		"prompt": "Pick countries that hosted matches of the men's Rugby World Cup",
 		"answers": [
 			"NZL",
 			"AUS",
@@ -255,7 +255,7 @@
 			"ZAF",
 			"JPN"
 		],
-		"note": "Counts the tournaments played from 1987 to 2023. Some tournaments had more than one host country. In 1987, New Zealand and Australia were co-hosts. The 1991 tournament was led by England, with matches also in Wales, Scotland, Ireland and France. The 1999 tournament was led by Wales, with matches also in England, Scotland, Ireland and France. The 2007 tournament was led by France, with matches also in Wales and Scotland. England, Wales, Scotland and Northern Ireland (Ravenhill in Belfast, 1991 and 1999) count as the United Kingdom. Ireland counts for its matches in Dublin and Limerick. Other hosts were South Africa (1995), Australia (2003), New Zealand (2011), England (2015), Japan (2019) and France (2023). The 2027 tournament in Australia is not played yet.",
+		"note": "The list counts the tournaments from 1987 to 2023. Some tournaments had more than one host country. In 1987, New Zealand and Australia were co-hosts. England was the main host of the 1991 tournament. There were also matches in Wales, Scotland, Ireland and France. Wales was the main host of the 1999 tournament. There were also matches in England, Scotland, Ireland and France. France was the main host of the 2007 tournament. There were also matches in Wales and Scotland. England, Wales, Scotland and Northern Ireland (Ravenhill in Belfast, 1991 and 1999) count as the United Kingdom. Ireland counts for its matches in Dublin and Limerick. Other hosts were South Africa (1995), Australia (2003), New Zealand (2011), England (2015), Japan (2019) and France (2023). The 2027 tournament in Australia is in the future.",
 		"source": "https://en.wikipedia.org/wiki/Rugby_World_Cup",
 		"asOf": "2026-11-28",
 		"status": "approved"
@@ -264,7 +264,7 @@
 		"id": "sports-asian-cup-winners",
 		"category": "sports",
 		"difficulty": 3,
-		"prompt": "Pick countries that have won the AFC Asian Cup (men's football)",
+		"prompt": "Pick countries that won the AFC Asian Cup (men's football)",
 		"answers": [
 			"KOR",
 			"ISR",
@@ -276,7 +276,7 @@
 			"AUS",
 			"QAT"
 		],
-		"note": "Counts all editions from 1956 to 2023. South Korea won in 1956 and 1960. Iran won in 1968, 1972 and 1976. Kuwait won in 1980. Saudi Arabia won in 1984, 1988 and 1996. Japan won in 1992, 2000, 2004 and 2011. Iraq won in 2007. Australia won in 2015. Qatar won in 2019 and 2023. Israel won in 1964, when it was a member of the Asian Football Confederation (AFC). Israel now plays in UEFA, but it still counts, because the test is who won. China and the United Arab Emirates reached the final but never won. The next edition (in Saudi Arabia, from December 2027 to January 2028) is not played yet.",
+		"note": "The list counts all editions from 1956 to 2023. South Korea won in 1956 and 1960. Iran won in 1968, 1972 and 1976. Kuwait won in 1980. Saudi Arabia won in 1984, 1988 and 1996. Japan won in 1992, 2000, 2004 and 2011. Iraq won in 2007. Australia won in 2015. Qatar won in 2019 and 2023. Israel won in 1964, when it was a member of the Asian Football Confederation (AFC). Israel now plays in UEFA, but it still counts, because the test is who won. China and the United Arab Emirates reached the final but never won. The next edition (in Saudi Arabia, from December 2027 to January 2028) is in the future.",
 		"source": "https://en.wikipedia.org/wiki/AFC_Asian_Cup",
 		"asOf": "2026-11-28",
 		"status": "approved"
@@ -285,7 +285,7 @@
 		"id": "sports-world-cup-hosts",
 		"category": "sports",
 		"difficulty": 1,
-		"prompt": "Pick countries that have hosted matches of the FIFA Men's World Cup",
+		"prompt": "Pick countries that hosted matches of the FIFA Men's World Cup",
 		"answers": [
 			"URY",
 			"ITA",
@@ -307,7 +307,7 @@
 			"QAT",
 			"CAN"
 		],
-		"note": "Counts every tournament from 1930 to 2026. A country counts if it held at least one match. The 2002 tournament had two hosts, Japan and South Korea. The 2026 tournament had three hosts, Canada, Mexico and the United States, and it is already played. England counts as the United Kingdom. West Germany counts as Germany. Future tournaments do not count. Spain, Portugal and Morocco host in 2030, with 3 centenary matches in Uruguay, Argentina and Paraguay. Saudi Arabia hosts in 2034. Morocco, Portugal, Paraguay and Saudi Arabia have not held a match yet.",
+		"note": "The list counts every tournament from 1930 to 2026. A country counts if it held at least one match. The 2002 tournament had two hosts, Japan and South Korea. The 2026 tournament had three hosts: Canada, Mexico and the United States. This tournament is complete. England counts as the United Kingdom. West Germany counts as Germany. Future tournaments do not count. Spain, Portugal and Morocco will host in 2030, with 3 centenary matches in Uruguay, Argentina and Paraguay. Saudi Arabia will host in 2034. Morocco, Portugal, Paraguay and Saudi Arabia held no match up to 2026.",
 		"source": "https://en.wikipedia.org/wiki/List_of_FIFA_World_Cup_hosts",
 		"asOf": "2026-11-28",
 		"status": "approved"
@@ -316,7 +316,7 @@
 		"id": "sports-womens-euro-winners",
 		"category": "sports",
 		"difficulty": 2,
-		"prompt": "Pick countries that have won the UEFA Women's European Championship",
+		"prompt": "Pick countries that won the UEFA Women's European Championship",
 		"answers": [
 			"DEU",
 			"NOR",
@@ -324,7 +324,7 @@
 			"NLD",
 			"GBR"
 		],
-		"note": "Counts all 14 official tournaments from 1984 to 2025. Sweden won in 1984. Norway won in 1987 and 1993. Germany won 8 times from 1989 to 2013, and West Germany counts as Germany for 1989. The Netherlands won in 2017. England won in 2022 and in 2025, and England counts as the United Kingdom. Spain lost the 2025 final on penalties. Italy and Denmark won earlier unofficial tournaments (1969 and 1979), which UEFA does not count. The next tournament (2029) is not played yet.",
+		"note": "The list counts all 14 official tournaments from 1984 to 2025. Sweden won in 1984. Norway won in 1987 and 1993. Germany won 8 times from 1989 to 2013, and West Germany counts as Germany for 1989. The Netherlands won in 2017. England won in 2022 and in 2025, and England counts as the United Kingdom. Spain lost the 2025 final on penalties. Italy and Denmark won earlier unofficial tournaments (1969 and 1979), which UEFA does not count. The next tournament (2029) is in the future.",
 		"source": "https://en.wikipedia.org/wiki/UEFA_Women%27s_Championship",
 		"asOf": "2026-11-28",
 		"status": "approved"
@@ -333,7 +333,7 @@
 		"id": "sports-afcon-winners",
 		"category": "sports",
 		"difficulty": 3,
-		"prompt": "Pick countries that have won the Africa Cup of Nations (men's football)",
+		"prompt": "Pick countries that won the Africa Cup of Nations (men's football)",
 		"answers": [
 			"EGY",
 			"ETH",
@@ -351,7 +351,7 @@
 			"ZMB",
 			"SEN"
 		],
-		"note": "Counts all editions from 1957 to 2025. Egypt won 7 times, and the 1959 title was won as the United Arab Republic, which the Confederation of African Football (CAF) counts for Egypt. The 1968 and 1974 titles were won as Congo-Kinshasa and Zaire. CAF counts both for the DR Congo. The Republic of Congo (COG) won in 1972, and the DR Congo is a different country. Sudan (SDN) won in 1970, and South Sudan is a different country. Morocco won in 1976 and Senegal won in 2021, so both count whatever the final result of 2025 is. In the 2025 final, Senegal beat Morocco 1-0 after extra time. CAF later gave the title to Morocco, but the Court of Arbitration for Sport confirmed the Senegal win on 24 November 2026. Morocco says it will challenge this. Mali, Burkina Faso, Libya and Uganda lost a final but never won.",
+		"note": "The list counts all editions from 1957 to 2025. Egypt won 7 times. Egypt won the 1959 title as the United Arab Republic, and the Confederation of African Football (CAF) counts it for Egypt. The DR Congo won the 1968 title as Congo-Kinshasa and the 1974 title as Zaire. CAF counts both for the DR Congo. The Republic of Congo (COG) won in 1972, and the DR Congo is a different country. Sudan (SDN) won in 1970, and South Sudan is a different country. Morocco won in 1976 and Senegal won in 2021, so both count whatever the final result of 2025 is. In the 2025 final, Senegal beat Morocco 1-0 after extra time. CAF later gave the title to Morocco, but the Court of Arbitration for Sport confirmed the Senegal win on 24 November 2026. Morocco says it will challenge this. Mali, Burkina Faso, Libya and Uganda lost a final but never won.",
 		"source": "https://en.wikipedia.org/wiki/Africa_Cup_of_Nations",
 		"asOf": "2026-11-28",
 		"status": "approved"
