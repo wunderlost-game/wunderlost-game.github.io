@@ -54,7 +54,8 @@
 		"answersExpected": 7,
 		"source": "https://en.wikipedia.org/wiki/Commonwealth_Games",
 		"asOf": false,
-		"risk": "Next Games is 2030. Hamilton 1930 counts for Canada."
+		"risk": "Next Games is 2030. Hamilton 1930 counts for Canada.",
+		"batch": 1
 	},
 	{
 		"difficulty": 2,

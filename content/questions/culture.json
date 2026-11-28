@@ -253,5 +253,220 @@
 		"source": "https://en.wikipedia.org/wiki/Swahili_language",
 		"asOf": "2026-11-28",
 		"status": "approved"
+	},
+	{
+		"id": "culture-spanish-main-official",
+		"category": "culture",
+		"difficulty": 1,
+		"prompt": "Pick countries where Spanish is the main official language",
+		"answers": [
+			"MEX",
+			"COL",
+			"ESP",
+			"ARG",
+			"PER",
+			"VEN",
+			"CHL",
+			"GTM",
+			"ECU",
+			"BOL",
+			"CUB",
+			"DOM",
+			"HND",
+			"PRY",
+			"SLV",
+			"NIC",
+			"CRI",
+			"PAN",
+			"URY",
+			"GNQ"
+		],
+		"note": "Mexico, Argentina, Chile and Uruguay have no official language in law. Spanish is the de facto language of the state, so they count. Paraguay, Bolivia and Equatorial Guinea also have other official languages, but Spanish is the main language of the state in all three. In May 2026, the Cabinet of Antigua and Barbuda made a policy that names Spanish a second official language. English is the main language there, so it does not count. Puerto Rico uses Spanish, but the United States does not, so the United States does not count.",
+		"source": "https://en.wikipedia.org/wiki/List_of_countries_and_territories_where_Spanish_is_an_official_language",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "culture-french-official-europe",
+		"category": "culture",
+		"difficulty": 1,
+		"prompt": "Pick European countries where French is an official language",
+		"answers": [
+			"FRA",
+			"BEL",
+			"LUX",
+			"MCO",
+			"CHE"
+		],
+		"note": "French is an official language of the state in all five countries. Andorra does not count, because Catalan is its only official language. Italy does not count, because French is official only in the Aosta Valley region. Jersey and Guernsey use French as an official language, but they are not part of the United Kingdom. The United Kingdom does not count.",
+		"source": "https://en.wikipedia.org/wiki/French_language",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "culture-italian-official",
+		"category": "culture",
+		"difficulty": 2,
+		"prompt": "Pick countries where Italian is an official language",
+		"answers": [
+			"ITA",
+			"SMR",
+			"CHE",
+			"VAT"
+		],
+		"note": "Switzerland has four official languages, and Italian is one of them. San Marino and Vatican City count, because Italian is the language of their state and their laws. Croatia and Slovenia give Italian official status only in some local areas, so they do not count. Malta ended the official use of Italian in 1934, so it does not count.",
+		"source": "https://en.wikipedia.org/wiki/Italian_language",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "culture-russian-official",
+		"category": "culture",
+		"difficulty": 2,
+		"prompt": "Pick countries where Russian is an official language",
+		"answers": [
+			"RUS",
+			"BLR",
+			"KAZ",
+			"KGZ",
+			"TJK"
+		],
+		"note": "Belarus and Kyrgyzstan give Russian official status next to their own language. In Kazakhstan, state bodies use Russian officially next to Kazakh. The Tajikistan constitution calls Russian the language of communication between the peoples of the country. Tajikistan counts, because this status is close to official. Ukraine and Moldova give Russian no national status, so they do not count.",
+		"source": "https://en.wikipedia.org/wiki/Russian_language",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "culture-left-hand-traffic-asia",
+		"category": "culture",
+		"difficulty": 1,
+		"prompt": "Pick Asian countries where cars drive on the left side of the road",
+		"answers": [
+			"JPN",
+			"IND",
+			"PAK",
+			"BGD",
+			"LKA",
+			"NPL",
+			"BTN",
+			"THA",
+			"MYS",
+			"SGP",
+			"BRN",
+			"IDN",
+			"TLS",
+			"MDV",
+			"CYP"
+		],
+		"note": "Cyprus counts, because it is in Asia by geography. Hong Kong and Macau drive on the left, but China drives on the right, so China does not count.",
+		"source": "https://en.wikipedia.org/wiki/Right-_and_left-hand_traffic",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "culture-riyal-rial-currencies",
+		"category": "culture",
+		"difficulty": 2,
+		"prompt": "Pick countries whose national currency is called the riyal or the rial",
+		"answers": [
+			"IRN",
+			"OMN",
+			"QAT",
+			"SAU",
+			"YEM"
+		],
+		"note": "Cambodia uses the riel, which is a different word, so it does not count. Iran plans to remove four zeros from the rial. The name will stay rial.",
+		"source": "https://en.wikipedia.org/wiki/Rial",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "riyal",
+				"definition": "A name for a unit of money. It is also written rial."
+			},
+			{
+				"term": "rial",
+				"definition": "A name for a unit of money. It is also written riyal."
+			}
+		]
+	},
+	{
+		"id": "culture-shilling-currencies",
+		"category": "culture",
+		"difficulty": 2,
+		"prompt": "Pick countries whose national currency is called the \"shilling\"",
+		"answers": [
+			"KEN",
+			"SOM",
+			"TZA",
+			"UGA"
+		],
+		"note": "Somaliland uses its own \"shilling\". It adds no country, because Somaliland counts as Somalia. South Sudan uses the pound, so it does not count. The East African Community plans a shared currency for 2031.",
+		"source": "https://en.wikipedia.org/wiki/Shilling",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "shilling",
+				"definition": "A name for a unit of money. It usually divides into 100 smaller parts."
+			}
+		]
+	},
+	{
+		"id": "culture-franc-not-cfa",
+		"category": "culture",
+		"difficulty": 3,
+		"prompt": "Pick countries that use a franc as their currency, but not the CFA franc",
+		"answers": [
+			"BDI",
+			"COM",
+			"COD",
+			"DJI",
+			"GIN",
+			"RWA",
+			"CHE",
+			"LIE",
+			"FRA"
+		],
+		"note": "Liechtenstein uses the Swiss franc. The Comorian franc is not a CFA franc, so Comoros counts. New Caledonia, French Polynesia, and Wallis and Futuna use the CFP franc. They are territories of France, so France counts. Monaco and Andorra use the euro now, so they do not count. Countries that use the CFA franc do not count.",
+		"source": "https://en.wikipedia.org/wiki/Franc",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "CFA franc",
+				"definition": "A franc that a group of countries share. Its value is tied to the euro."
+			}
+		]
+	},
+	{
+		"id": "culture-east-caribbean-dollar",
+		"category": "culture",
+		"difficulty": 3,
+		"prompt": "Pick countries that use the East Caribbean dollar",
+		"answers": [
+			"ATG",
+			"DMA",
+			"GRD",
+			"KNA",
+			"LCA",
+			"VCT",
+			"GBR"
+		],
+		"note": "Six independent countries of the Eastern Caribbean Currency Union use it. Anguilla and Montserrat use it too. They are territories of the United Kingdom, so the United Kingdom counts.",
+		"source": "https://en.wikipedia.org/wiki/East_Caribbean_dollar",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "East Caribbean dollar",
+				"definition": "A currency that a group of island countries share. A regional central bank issues it."
+			}
+		]
 	}
 ]

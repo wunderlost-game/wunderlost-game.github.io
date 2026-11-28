@@ -140,7 +140,8 @@
 		"answersExpected": 8,
 		"source": "https://www.iucnredlist.org/search?query=Vulpes%20lagopus&searchType=species",
 		"asOf": false,
-		"risk": "Introduced foxes on islands do not count. Greenland counts as Denmark."
+		"risk": "Introduced foxes on islands do not count. Greenland counts as Denmark.",
+		"batch": 1
 	},
 	{
 		"difficulty": 1,
@@ -155,7 +156,8 @@
 		"answersExpected": 5,
 		"source": "https://www.iucnredlist.org/search?query=Odobenus%20rosmarus&searchType=species",
 		"asOf": false,
-		"risk": "Greenland counts as Denmark. Svalbard counts as Norway."
+		"risk": "Greenland counts as Denmark. Svalbard counts as Norway.",
+		"batch": 1
 	},
 	{
 		"difficulty": 1,
@@ -579,7 +581,8 @@
 		"answersExpected": 10,
 		"source": "https://www.iucnredlist.org/search?query=Vulpes%20zerda&searchType=species",
 		"asOf": false,
-		"risk": "Check Israel and Western Sahara."
+		"risk": "Check Israel and Western Sahara.",
+		"batch": 1
 	},
 	{
 		"difficulty": 2,
@@ -594,7 +597,8 @@
 		"answersExpected": 5,
 		"source": "https://www.iucnredlist.org/search?query=Chrysocyon%20brachyurus&searchType=species",
 		"asOf": false,
-		"risk": "Check Uruguay and Peru."
+		"risk": "Check Uruguay and Peru.",
+		"batch": 1
 	},
 	{
 		"difficulty": 2,
@@ -609,7 +613,8 @@
 		"answersExpected": 11,
 		"source": "https://www.iucnredlist.org/search?query=Tapirus%20terrestris&searchType=species",
 		"asOf": false,
-		"risk": "Close relatives: Malayan tapir (already used)."
+		"risk": "Close relatives: Malayan tapir (already used).",
+		"batch": 1
 	},
 	{
 		"difficulty": 2,
@@ -894,8 +899,7 @@
 		"answersExpected": 16,
 		"source": "https://powo.science.kew.org/results?q=Theobroma%20cacao",
 		"asOf": false,
-		"risk": "POWO native range. Check each country.",
-		"batch": 1
+		"risk": "POWO native range. Check each country."
 	},
 	{
 		"difficulty": 2,
@@ -910,8 +914,7 @@
 		"answersExpected": 8,
 		"source": "https://powo.science.kew.org/results?q=Camellia%20sinensis",
 		"asOf": false,
-		"risk": "Cultivated everywhere. Use POWO native range only.",
-		"batch": 1
+		"risk": "Cultivated everywhere. Use POWO native range only."
 	},
 	{
 		"difficulty": 2,
@@ -926,8 +929,7 @@
 		"answersExpected": 4,
 		"source": "https://powo.science.kew.org/results?q=Tectona%20grandis",
 		"asOf": false,
-		"risk": "India, Laos, Myanmar, Thailand. Plantations do not count.",
-		"batch": 1
+		"risk": "India, Laos, Myanmar, Thailand. Plantations do not count."
 	},
 	{
 		"difficulty": 2,
@@ -1305,7 +1307,8 @@
 		"answersExpected": 12,
 		"source": "https://www.iucnredlist.org/search?query=Cuon%20alpinus&searchType=species",
 		"asOf": false,
-		"risk": "Check Bhutan and Bangladesh."
+		"risk": "Check Bhutan and Bangladesh.",
+		"batch": 1
 	},
 	{
 		"difficulty": 3,
@@ -1335,7 +1338,8 @@
 		"answersExpected": 11,
 		"source": "https://www.iucnredlist.org/search?query=Otocolobus%20manul&searchType=species",
 		"asOf": false,
-		"risk": "Check Iran and Pakistan."
+		"risk": "Check Iran and Pakistan.",
+		"batch": 1
 	},
 	{
 		"difficulty": 3,
@@ -1710,8 +1714,7 @@
 		"answersExpected": 8,
 		"source": "https://powo.science.kew.org/results?q=Pinus%20cembra",
 		"asOf": false,
-		"risk": "Alps and Carpathians.",
-		"batch": 1
+		"risk": "Alps and Carpathians."
 	},
 	{
 		"difficulty": 3,
@@ -1726,8 +1729,7 @@
 		"answersExpected": 9,
 		"source": "https://powo.science.kew.org/results?q=Larix%20decidua",
 		"asOf": false,
-		"risk": "Alps and Carpathians. Check Ukraine.",
-		"batch": 1
+		"risk": "Alps and Carpathians. Check Ukraine."
 	},
 	{
 		"difficulty": 3,

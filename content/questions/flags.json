@@ -59,5 +59,355 @@
 		"source": "https://en.wikipedia.org/wiki/List_of_national_flags_of_sovereign_states",
 		"asOf": "2026-11-28",
 		"status": "approved"
+	},
+	{
+		"id": "flags-three-plain-stripes",
+		"category": "flags",
+		"difficulty": 1,
+		"prompt": "Pick countries whose flag has three horizontal stripes and no other symbol",
+		"answers": [
+			"ARM",
+			"AUT",
+			"BGR",
+			"COL",
+			"DEU",
+			"EST",
+			"GAB",
+			"HUN",
+			"LTU",
+			"LUX",
+			"LVA",
+			"NLD",
+			"RUS",
+			"SLE",
+			"YEM",
+			"BOL",
+			"GMB"
+		],
+		"note": "Each flag has three horizontal stripes and no other symbol. The stripes may differ in width, as in Colombia. Bolivia counts for its civil flag, which has no coat of arms. The Gambia counts, although thin white lines divide its stripes. Flags with an emblem, a star or a triangle do not count, for example Egypt and Iran. Syria changed its flag in March 2025, and the new flag has three stars, so it does not count.",
+		"source": "https://en.wikipedia.org/wiki/Triband_(flag)",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "flags-two-plain-stripes",
+		"category": "flags",
+		"difficulty": 1,
+		"prompt": "Pick countries whose flag is only two horizontal stripes",
+		"answers": [
+			"IDN",
+			"MCO",
+			"POL",
+			"UKR",
+			"HTI",
+			"SMR"
+		],
+		"note": "Haiti and San Marino count for their civil flags, which have no coat of arms. Singapore and Liechtenstein have a symbol, so they do not count. Benin and Madagascar also have a vertical stripe, so they do not count. The flags of Indonesia and Monaco look almost the same, but their shape is different.",
+		"source": "https://en.wikipedia.org/wiki/List_of_flags_by_design",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "flags-red-and-white-only",
+		"category": "flags",
+		"difficulty": 1,
+		"prompt": "Pick countries whose flag has only red and white",
+		"answers": [
+			"AUT",
+			"BHR",
+			"CAN",
+			"CHE",
+			"DNK",
+			"GEO",
+			"IDN",
+			"JPN",
+			"LVA",
+			"MCO",
+			"PER",
+			"POL",
+			"QAT",
+			"SGP",
+			"TON",
+			"TUN",
+			"TUR",
+			"MLT"
+		],
+		"note": "Both colours appear on each flag. A symbol in red or white adds no new colour, for example the sun of Japan and the leaf of Canada. Latvia and Qatar count, although their red is dark. Peru counts for its civil flag, which has no coat of arms. Malta counts, because the source lists its flag as red and white. Its George Cross has some grey.",
+		"source": "https://en.wikipedia.org/wiki/List_of_flags_by_color_combination",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "flags-three-plain-vertical-stripes",
+		"category": "flags",
+		"difficulty": 1,
+		"prompt": "Pick countries whose flag has three vertical stripes and no other symbol",
+		"answers": [
+			"BEL",
+			"CIV",
+			"FRA",
+			"GIN",
+			"IRL",
+			"ITA",
+			"MLI",
+			"NGA",
+			"PER",
+			"ROU",
+			"TCD",
+			"GTM",
+			"AND"
+		],
+		"note": "Each flag has three vertical stripes and no other symbol. Peru, Guatemala and Andorra count for their civil flags, which have no coat of arms. Flags with an emblem do not count, for example Moldova and Mexico. The flags of Chad and Romania look almost the same.",
+		"source": "https://en.wikipedia.org/wiki/Triband_(flag)",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "flags-red-background",
+		"category": "flags",
+		"difficulty": 1,
+		"prompt": "Pick countries whose flag has a red background and no stripes",
+		"answers": [
+			"ALB",
+			"CHN",
+			"CHE",
+			"DNK",
+			"KGZ",
+			"MAR",
+			"MKD",
+			"MNE",
+			"NOR",
+			"TUN",
+			"TUR",
+			"VNM",
+			"NPL",
+			"TLS"
+		],
+		"note": "A cross, star, sun or emblem on the red background is allowed. Denmark, Norway and Switzerland count, because a cross sits on the red. Montenegro counts because its gold edge is thin. Nepal and Timor-Leste count, because red is their main colour. Tonga does not count because it has a large white box in the corner. Bahrain, Qatar and Trinidad and Tobago have a band, so they do not count.",
+		"source": "https://en.wikipedia.org/wiki/List_of_flags_by_design",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "flags-red-white-blue-americas",
+		"category": "flags",
+		"difficulty": 1,
+		"prompt": "Pick countries in the Americas whose flag has only red, white and blue",
+		"answers": [
+			"CHL",
+			"CRI",
+			"CUB",
+			"PAN",
+			"USA",
+			"DOM",
+			"FRA",
+			"NLD",
+			"GBR"
+		],
+		"note": "Each flag has all three colours and no other colour. Colours in a coat of arms count, so Paraguay does not count. Costa Rica and the Dominican Republic count by their civil flags, which have no coat of arms. France, the Netherlands and the United Kingdom count, because they have territories in the Americas. Canada has no blue.",
+		"source": "https://en.wikipedia.org/wiki/List_of_flags_by_color_combination",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "flags-blue-and-yellow-only",
+		"category": "flags",
+		"difficulty": 2,
+		"prompt": "Pick countries whose flag has only blue and yellow",
+		"answers": [
+			"KAZ",
+			"PLW",
+			"SWE",
+			"UKR"
+		],
+		"note": "Both colours appear on each flag. All shades of blue count as blue, for example the light blue of Kazakhstan and Palau. Kazakhstan counts because its sun and eagle are yellow. Bosnia and Herzegovina, Kosovo and Nauru do not count because they also have white.",
+		"source": "https://en.wikipedia.org/wiki/List_of_flags_by_color_combination",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "flags-blue-and-white-only",
+		"category": "flags",
+		"difficulty": 1,
+		"prompt": "Pick countries whose flag has only blue and white",
+		"answers": [
+			"FIN",
+			"FSM",
+			"GRC",
+			"HND",
+			"ISR",
+			"SOM"
+		],
+		"note": "Both colours appear on each flag. All shades of blue count as blue, for example the light blue of Somalia and the navy blue of Honduras. Argentina and Uruguay do not count because their sun is yellow. Flags with a coloured coat of arms do not count, for example Guatemala and San Marino.",
+		"source": "https://en.wikipedia.org/wiki/List_of_flags_by_color_combination",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "flags-five-stars",
+		"category": "flags",
+		"difficulty": 2,
+		"prompt": "Pick countries whose flag has exactly five stars",
+		"answers": [
+			"CHN",
+			"HND",
+			"PNG",
+			"SGP",
+			"SLB",
+			"TKM",
+			"WSM"
+		],
+		"note": "Count each star as its own symbol. Stars in a coat of arms do not count. China has one large star and four small stars. Singapore and Turkmenistan also have a crescent, which does not change the count. Australia has six stars and New Zealand has four, so they do not count.",
+		"source": "https://en.wikipedia.org/wiki/List_of_flags_by_design",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "flags-ten-or-more-stars",
+		"category": "flags",
+		"difficulty": 2,
+		"prompt": "Pick countries whose flag has ten or more stars",
+		"answers": [
+			"BRA",
+			"CPV",
+			"DMA",
+			"USA",
+			"UZB"
+		],
+		"note": "Brazil has 27 stars and the United States has 50. Uzbekistan has 12 stars. Cape Verde and Dominica have 10 stars each. Tuvalu has 9 stars. Bosnia and Herzegovina has 7 full stars and 2 half stars. Stars in a coat of arms do not count, for example the 10 stars on the state flag of Bolivia.",
+		"source": "https://en.wikipedia.org/wiki/List_of_flags_by_design",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "flags-one-yellow-star",
+		"category": "flags",
+		"difficulty": 2,
+		"prompt": "Pick countries whose flag has one yellow star and no crescent",
+		"answers": [
+			"BFA",
+			"CAF",
+			"CMR",
+			"COD",
+			"SSD",
+			"SUR",
+			"VNM",
+			"ETH",
+			"AGO",
+			"MOZ"
+		],
+		"note": "Ethiopia, Angola and Mozambique count, because a yellow star is part of their emblem. Malaysia and Mauritania have a crescent, so they do not count. China has five stars.",
+		"source": "https://en.wikipedia.org/wiki/List_of_flags_by_design",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "crescent",
+				"definition": "A thin curved shape that looks like a new moon."
+			}
+		]
+	},
+	{
+		"id": "flags-upright-cross",
+		"category": "flags",
+		"difficulty": 2,
+		"prompt": "Pick countries whose flag has an upright cross, but no Nordic cross or Union Jack",
+		"answers": [
+			"CHE",
+			"DMA",
+			"DOM",
+			"GEO",
+			"GRC",
+			"MLT",
+			"TON"
+		],
+		"note": "Malta counts for the George Cross in the corner. Dominica counts for its cross of three colours. The Dominican Republic counts for its white cross. Burundi and Jamaica have a diagonal cross, so they do not count. A cross inside a coat of arms or an emblem does not count, for example in Slovakia, Serbia and Portugal.",
+		"source": "https://en.wikipedia.org/wiki/List_of_flags_by_design",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "upright cross",
+				"definition": "A cross like a plus sign. Its bars go straight up and across."
+			},
+			{
+				"term": "Nordic cross",
+				"definition": "A cross that is off centre. Its long bar is near the pole side of the flag."
+			},
+			{
+				"term": "Union Jack",
+				"definition": "A flag with a red cross and red and white diagonal crosses on a blue background."
+			}
+		]
+	},
+	{
+		"id": "flags-star-six-or-more-points",
+		"category": "flags",
+		"difficulty": 3,
+		"prompt": "Pick countries whose flag has a star with six or more points",
+		"answers": [
+			"AUS",
+			"AZE",
+			"BDI",
+			"ISR",
+			"JOR",
+			"MHL",
+			"MYS",
+			"NRU",
+			"SVN",
+			"HRV",
+			"GNQ",
+			"MDA"
+		],
+		"note": "Count the points on each star. The stars are in Australia (7 points), Azerbaijan (8), Burundi (6), Israel (6), Jordan (7), Malaysia (14), the Marshall Islands (24) and Nauru (12). Stars in a coat of arms count too, as in Slovenia, Croatia, Equatorial Guinea and Moldova. A symbol that Wikipedia calls a sun does not count, for example in Rwanda and Namibia.",
+		"source": "https://en.wikipedia.org/wiki/List_of_flags_by_design",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "flags-blue-white-yellow",
+		"category": "flags",
+		"difficulty": 3,
+		"prompt": "Pick countries whose flag has blue, white and yellow and no other colour",
+		"answers": [
+			"ARG",
+			"BIH",
+			"NRU",
+			"URY",
+			"XKX"
+		],
+		"note": "All shades of blue count as blue. Gold counts as yellow. Argentina and Uruguay count, although their yellow sun has thin brown lines. Kosovo counts because its map is gold and its stars are white. The Marshall Islands do not count, because their stripe is orange. Ukraine and Sweden do not count because they have no white.",
+		"source": "https://en.wikipedia.org/wiki/List_of_flags_by_color_combination",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "flags-vertical-blue-yellow-red",
+		"category": "flags",
+		"difficulty": 3,
+		"prompt": "Pick countries whose flag has three vertical stripes of blue, yellow and red",
+		"answers": [
+			"AND",
+			"MDA",
+			"ROU",
+			"TCD"
+		],
+		"note": "Andorra and Moldova have a coat of arms on the yellow stripe, which is allowed. Andorra counts, although its yellow stripe is wider. Chad has a darker blue, which counts as blue. Colombia and Ecuador have horizontal stripes, so they do not count.",
+		"source": "https://en.wikipedia.org/wiki/List_of_flags_by_design",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": []
 	}
 ]

@@ -510,7 +510,8 @@
 		"answersExpected": 6,
 		"source": "https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_by_year_of_inscription",
 		"asOf": true,
-		"risk": "List checked by name: Jesuit Missions (Argentina, Brazil, Bolivia, Paraguay), Sierra Gorda (Mexico), San Antonio (United States)."
+		"risk": "List checked by name: Jesuit Missions (Argentina, Brazil, Bolivia, Paraguay), Sierra Gorda (Mexico), San Antonio (United States).",
+		"batch": 1
 	},
 	{
 		"difficulty": 3,
@@ -538,7 +539,8 @@
 		"answersExpected": 7,
 		"source": "https://en.wikipedia.org/wiki/New7Wonders_Cities",
 		"asOf": false,
-		"risk": "Checked: Lebanon, Qatar, South Africa, Cuba, Malaysia, Bolivia, Philippines. The New 7 Wonders question is a different list."
+		"risk": "Checked: Lebanon, Qatar, South Africa, Cuba, Malaysia, Bolivia, Philippines. The New 7 Wonders question is a different list.",
+		"batch": 1
 	},
 	{
 		"difficulty": 3,

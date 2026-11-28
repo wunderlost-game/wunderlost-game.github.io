@@ -313,5 +313,339 @@
 		"source": "https://www.iucnredlist.org/species/21472/45173636",
 		"asOf": "2026-11-28",
 		"status": "approved"
+	},
+	{
+		"id": "animals-green-anaconda-range",
+		"category": "animals",
+		"difficulty": 2,
+		"prompt": "Pick countries where wild green anacondas live",
+		"answers": [
+			"BOL",
+			"BRA",
+			"COL",
+			"ECU",
+			"FRA",
+			"GUY",
+			"PRY",
+			"PER",
+			"SUR",
+			"TTO",
+			"VEN"
+		],
+		"note": "The sources are the IUCN Red List and the Reptile Database. French Guiana counts as France. Paraguay is arguable because records come only from the east, so it counts. The snake is native on Trinidad. In 2024 scientists named the northern green anaconda as a new species, but this question uses the old, wide group. Introduced snakes in Florida do not count.",
+		"source": "https://www.iucnredlist.org/search?query=Eunectes%20murinus&searchType=species",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "green anacondas",
+				"definition": "A very large, heavy snake. It spends much of its time in water."
+			}
+		]
+	},
+	{
+		"id": "animals-king-cobra-range",
+		"category": "animals",
+		"difficulty": 2,
+		"prompt": "Pick countries where wild king cobras live",
+		"answers": [
+			"BGD",
+			"BTN",
+			"KHM",
+			"CHN",
+			"IND",
+			"IDN",
+			"LAO",
+			"MYS",
+			"MMR",
+			"NPL",
+			"PHL",
+			"SGP",
+			"THA",
+			"VNM",
+			"BRN",
+			"PAK"
+		],
+		"note": "The sources are the IUCN Red List and the Reptile Database. Pakistan counts, but nobody knows if king cobras still live there. Brunei counts, because a 1993 study recorded a king cobra in the Brunei-Muara district. In 2024, scientists split the king cobra into four species. This question uses all four.",
+		"source": "https://www.iucnredlist.org/search?query=Ophiophagus%20hannah&searchType=species",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "king cobras",
+				"definition": "The longest venomous snake in the world. It can raise the front of its body and spread its neck."
+			}
+		]
+	},
+	{
+		"id": "animals-saltwater-crocodile-range",
+		"category": "animals",
+		"difficulty": 2,
+		"prompt": "Pick countries where wild saltwater crocodiles live",
+		"answers": [
+			"AUS",
+			"BGD",
+			"BRN",
+			"IND",
+			"IDN",
+			"MYS",
+			"MMR",
+			"PLW",
+			"PNG",
+			"PHL",
+			"SGP",
+			"SLB",
+			"LKA",
+			"TLS",
+			"VUT"
+		],
+		"note": "The sources are the IUCN Red List and the Reptile Database. Singapore counts, because a few wild crocodiles live in its wetlands. Cambodia, China, Thailand and Vietnam do not count, because few or no wild saltwater crocodiles are left there. The Reptile Database still lists Cambodia, Thailand and Vietnam. Single crocodiles swim far out to sea, for example to Fiji and Japan. These animals do not count.",
+		"source": "https://www.iucnredlist.org/search?query=Crocodylus%20porosus&searchType=species",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "saltwater crocodiles",
+				"definition": "The largest living reptile. It lives in rivers and on coasts and it can swim far at sea."
+			}
+		]
+	},
+	{
+		"id": "animals-blue-peafowl-native",
+		"category": "animals",
+		"difficulty": 2,
+		"prompt": "Pick countries where wild blue peafowl are native",
+		"answers": [
+			"BGD",
+			"BTN",
+			"IND",
+			"NPL",
+			"PAK",
+			"LKA"
+		],
+		"note": "The sources are BirdLife International and the IUCN Red List. Bangladesh counts, because BirdLife lists it, although wild peafowl there are very rare. Peafowl that people brought in live in many other countries, for example the United States, Australia and New Zealand. They do not count. Myanmar is not in the native range.",
+		"source": "https://www.iucnredlist.org/search?query=Pavo%20cristatus&searchType=species",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "blue peafowl",
+				"definition": "A large bird. The male has a very long tail with blue and green eyespots."
+			}
+		]
+	},
+	{
+		"id": "animals-atlantic-puffin-breeding",
+		"category": "animals",
+		"difficulty": 1,
+		"prompt": "Pick countries where wild Atlantic puffins nest",
+		"answers": [
+			"CAN",
+			"DNK",
+			"FRA",
+			"ISL",
+			"IRL",
+			"NOR",
+			"RUS",
+			"GBR",
+			"USA"
+		],
+		"note": "Only countries where puffins nest in colonies count. Greenland and the Faroe Islands count as Denmark. Svalbard counts as Norway. Puffins that only spend winter at sea, for example near Spain and Morocco, do not count.",
+		"source": "https://www.iucnredlist.org/search?query=Fratercula%20arctica&searchType=species",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Atlantic puffins",
+				"definition": "A small sea bird with a large, bright beak. It nests in holes in the ground."
+			}
+		]
+	},
+	{
+		"id": "animals-harp-seal-range",
+		"category": "animals",
+		"difficulty": 2,
+		"prompt": "Pick countries where wild harp seals live",
+		"answers": [
+			"CAN",
+			"DNK",
+			"NOR",
+			"RUS",
+			"ISL"
+		],
+		"note": "Greenland counts as Denmark. Iceland counts, because IUCN lists it and harp seals come there each year. Single harp seals sometimes reach the United Kingdom, France and the United States. They do not count. In 1987 many harp seals swam into Norwegian fjords. Norway counts anyway.",
+		"source": "https://www.iucnredlist.org/search?query=Pagophilus%20groenlandicus&searchType=species",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "harp seals",
+				"definition": "A seal that lives on sea ice. Adults have a dark mark on the back and the young have white fur."
+			}
+		]
+	},
+	{
+		"id": "animals-rhesus-macaque-native",
+		"category": "animals",
+		"difficulty": 2,
+		"prompt": "Pick countries where wild rhesus macaques are native",
+		"answers": [
+			"AFG",
+			"BGD",
+			"BTN",
+			"CHN",
+			"IND",
+			"LAO",
+			"MMR",
+			"NPL",
+			"PAK",
+			"THA",
+			"VNM"
+		],
+		"note": "The sources are the IUCN Red List and the Mammal Diversity Database. Hong Kong counts as China. Introduced groups in the United States and Puerto Rico do not count.",
+		"source": "https://www.iucnredlist.org/search?query=Macaca%20mulatta&searchType=species",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "rhesus macaques",
+				"definition": "A medium monkey with brown fur and a pink face. It lives in groups."
+			}
+		]
+	},
+	{
+		"id": "animals-fennec-fox-range",
+		"category": "animals",
+		"difficulty": 2,
+		"prompt": "Pick countries where wild fennec foxes live",
+		"answers": [
+			"DZA",
+			"TCD",
+			"EGY",
+			"LBY",
+			"MLI",
+			"MRT",
+			"MAR",
+			"NER",
+			"SDN",
+			"TUN",
+			"KWT",
+			"SAU"
+		],
+		"note": "The sources are the IUCN Red List and the Mammal Diversity Database. Kuwait and Saudi Arabia count, but the records from there are weak. The Mammal Diversity Database names them only in the caption of its photo. Fennec foxes also live in Western Sahara, but it is not a country on this map.",
+		"source": "https://www.iucnredlist.org/search?query=Vulpes%20zerda&searchType=species",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "fennec foxes",
+				"definition": "A very small fox with huge ears. It lives in sand and hunts at night."
+			}
+		]
+	},
+	{
+		"id": "animals-maned-wolf-range",
+		"category": "animals",
+		"difficulty": 2,
+		"prompt": "Pick countries where wild maned wolves live",
+		"answers": [
+			"ARG",
+			"BOL",
+			"BRA",
+			"PRY",
+			"PER",
+			"URY"
+		],
+		"note": "Peru has a few animals near the border with Bolivia. IUCN lists Uruguay as possibly extinct, but a wild maned wolf was filmed there in 2021. Uruguay counts. The maned wolf is not a true wolf. It is the only member of its group.",
+		"source": "https://www.iucnredlist.org/search?query=Chrysocyon%20brachyurus&searchType=species",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "maned wolves",
+				"definition": "A tall wild dog with long legs and red-brown fur. It has a black mane."
+			}
+		]
+	},
+	{
+		"id": "animals-markhor-range",
+		"category": "animals",
+		"difficulty": 3,
+		"prompt": "Pick countries where wild markhors live",
+		"answers": [
+			"AFG",
+			"IND",
+			"PAK",
+			"TJK",
+			"TKM",
+			"UZB"
+		],
+		"note": "The sources are the IUCN Red List and the Mammal Diversity Database. In India, markhors live in the Pir Panjal range. Turkmenistan and Uzbekistan have small groups in the mountains near their shared border.",
+		"source": "https://www.iucnredlist.org/search?query=Capra%20falconeri&searchType=species",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "markhors",
+				"definition": "A large wild goat with long, twisted horns. It lives on steep mountain slopes."
+			}
+		]
+	},
+	{
+		"id": "animals-saiga-antelope-range",
+		"category": "animals",
+		"difficulty": 3,
+		"prompt": "Pick countries where wild saiga antelopes live",
+		"answers": [
+			"KAZ",
+			"MNG",
+			"RUS",
+			"TKM",
+			"UZB"
+		],
+		"note": "The sources are the IUCN Red List and the Mammal Diversity Database. The saiga of Mongolia is a separate type, but IUCN counts it in the same species. Turkmenistan counts, because the range lists name it. A 2025 report says that nobody has seen a saiga there for many years. China lost its saigas.",
+		"source": "https://www.iucnredlist.org/search?query=Saiga%20tatarica&searchType=species",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "saiga antelopes",
+				"definition": "An antelope with a large, soft nose that hangs over the mouth. It lives in groups on flat, dry land."
+			}
+		]
+	},
+	{
+		"id": "animals-pallas-cat-range",
+		"category": "animals",
+		"difficulty": 3,
+		"prompt": "Pick countries where wild Pallas's cats live",
+		"answers": [
+			"AFG",
+			"ARM",
+			"AZE",
+			"BTN",
+			"CHN",
+			"IND",
+			"IRN",
+			"KAZ",
+			"KGZ",
+			"MNG",
+			"NPL",
+			"PAK",
+			"RUS",
+			"TJK",
+			"TKM",
+			"UZB"
+		],
+		"note": "The sources are the IUCN Red List and the Mammal Diversity Database. Armenia, Azerbaijan, Tajikistan and Uzbekistan count, although their records are rare or old.",
+		"source": "https://www.iucnredlist.org/search?query=Otocolobus%20manul&searchType=species",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Pallas's cats",
+				"definition": "A small wild cat with thick, grey fur and a flat face. It has short legs."
+			}
+		]
 	}
 ]

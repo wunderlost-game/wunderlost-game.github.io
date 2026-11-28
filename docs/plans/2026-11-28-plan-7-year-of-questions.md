@@ -70,6 +70,23 @@ Start after the STE session pushes.
 
 | Batch | Questions approved | Days live to | Status |
 |---|---|---|---|
-| Task 1 (categories) | – | – | waits for the STE session |
-| Task 2 (topics) | – | – | started |
-| 1 | | | |
+| Task 1 (categories) | – | – | done, live on 2026-11-28 |
+| Task 2 (topics) | – | – | done: 9 lists, 904 topics |
+| 1 | 78, and 5 owner samples as drafts | 2027-01-19 | live on 2026-11-28 |
+
+### Notes on the topic supply (2026-11-28)
+
+- Topics for each list (difficulty 1/2/3): animals 33/49/41, culture 6/33/41, flags 33/41/49, food 27/49/39, landmarks 5/25/43, music 41/41/41, sports 2/23/45.
+- Difficulty 1 is short. The 7 lists have 147 difficulty 1 topics, but the year needs approximately 365. Later batches need new difficulty 1 topics.
+- `batch.mjs topics` now takes the counts for each category, for example `music:10,5,5`, and takes the topic kinds in turn.
+- Removed because a 2027 event can change the answers: the UNESCO date palm and cassava bread entries, and the Friday and Saturday weekend.
+- Nature has 10/22/42 topics and tech has 33/41/49. Together the 9 lists have 190 difficulty 1 topics.
+
+### Notes on batch 1 (2026-11-28)
+
+- Batch 1 had 102 drafts. Reviews dropped 16 of them, and the blind check dropped 3 more (moose, US dollar, African capitals). Their reasons are in the batch folder.
+- The blind check found 21 drafts with other answers. 2 came from old prompts. The other 19 got more answers by the inclusive rule, or a better note.
+- Rules that came from the blind check: a civil flag with no coat of arms counts (Peru, Bolivia, Guatemala, Andorra, Costa Rica, the Dominican Republic, Haiti, San Marino). A food or drink that is older than the division of Korea counts for both Koreas. A territory counts for its country when the question is about a place or a currency, but not for an official language of the state.
+- A fact check after the blind check fixed 6 questions. France now counts for the CFP franc, by the territory rule. 5 notes got better sources or more careful words (king cobra, fennec fox, saltwater crocodile, butter chicken, Spanish in Antigua and Barbuda).
+- The owner samples of the new kinds (composers, instruments and dances) wait in the content files as drafts.
+- 20 approved questions have no day yet, because batch 1 has fewer difficulty 1 questions than difficulty 2. Batch 2 needs more difficulty 1 questions.

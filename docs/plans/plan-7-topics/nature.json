@@ -1,0 +1,1043 @@
+[
+ {
+  "difficulty": 1,
+  "family": "2",
+  "topic": "Himalayas",
+  "test": "The Wikipedia article on the Himalayas names the country as one the range spans",
+  "prompt": "Pick countries that the Himalayas run through.",
+  "items": [
+   "Himalayas"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Himalayas",
+  "asOf": false,
+  "risk": "Draft: Bhutan, China, India, Nepal, Pakistan. Near misses: Afghanistan and Myanmar (Hindu Kush and Patkai edges)."
+ },
+ {
+  "difficulty": 1,
+  "family": "2",
+  "topic": "Red Sea coast",
+  "test": "The country has a coast on the Red Sea (Wikipedia infobox)",
+  "prompt": "Pick countries that have a coast on the Red Sea.",
+  "items": [
+   "Red Sea"
+  ],
+  "answersExpected": 8,
+  "source": "https://en.wikipedia.org/wiki/Red_Sea",
+  "asOf": false,
+  "risk": "Draft: Djibouti, Egypt, Eritrea, Israel, Jordan, Saudi Arabia, Sudan, Yemen. Djibouti is in the infobox but its coast is at the Bab-el-Mandeb end. Near miss: Somalia."
+ },
+ {
+  "difficulty": 1,
+  "family": "2",
+  "topic": "North Sea coast",
+  "test": "The country has a coast on the North Sea",
+  "prompt": "Pick countries that have a coast on the North Sea.",
+  "items": [
+   "North Sea"
+  ],
+  "answersExpected": 7,
+  "source": "https://en.wikipedia.org/wiki/North_Sea",
+  "asOf": false,
+  "risk": "Draft: Belgium, Denmark, France, Germany, Netherlands, Norway, United Kingdom. The infobox also lists drainage countries (Switzerland, Austria and others): they do not count."
+ },
+ {
+  "difficulty": 1,
+  "family": "2",
+  "topic": "Arctic Ocean coast",
+  "test": "The country has a coast on the Arctic Ocean",
+  "prompt": "Pick countries that have a coast on the Arctic Ocean.",
+  "items": [
+   "Arctic Ocean"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Arctic_Ocean",
+  "asOf": false,
+  "risk": "Draft: Canada, Denmark (Greenland), Norway, Russia, United States (Alaska). Near misses: Iceland, Finland, Sweden. Greenland counts for Denmark."
+ },
+ {
+  "difficulty": 1,
+  "family": "2",
+  "topic": "Mediterranean coast in Africa",
+  "test": "The country is in Africa and has a coast on the Mediterranean Sea",
+  "prompt": "Pick African countries that have a coast on the Mediterranean Sea.",
+  "items": [
+   "Mediterranean Sea"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Mediterranean_Sea",
+  "asOf": false,
+  "risk": "Draft: Algeria, Egypt, Libya, Morocco, Tunisia. All Mediterranean countries together are 21, so the question needs the Africa limit. Near miss: Mauritania."
+ },
+ {
+  "difficulty": 1,
+  "family": "2",
+  "topic": "Pacific coast in the Americas",
+  "test": "The country is in North or South America and has a coast on the Pacific Ocean",
+  "prompt": "Pick countries in the Americas that have a coast on the Pacific Ocean.",
+  "items": [
+   "Pacific Ocean"
+  ],
+  "answersExpected": 13,
+  "source": "https://en.wikipedia.org/wiki/Pacific_Ocean",
+  "asOf": false,
+  "risk": "Draft: Canada, Chile, Colombia, Costa Rica, Ecuador, El Salvador, Guatemala, Honduras, Mexico, Nicaragua, Panama, Peru, United States. Honduras counts for the Gulf of Fonseca. Near miss: Belize."
+ },
+ {
+  "difficulty": 1,
+  "family": "2",
+  "topic": "Island countries of the Caribbean",
+  "test": "The country is a sovereign state made of islands in the Caribbean",
+  "prompt": "Pick island countries in the Caribbean.",
+  "items": [
+   "Caribbean"
+  ],
+  "answersExpected": 13,
+  "source": "https://en.wikipedia.org/wiki/Caribbean",
+  "asOf": false,
+  "risk": "Draft: Antigua and Barbuda, Bahamas, Barbados, Cuba, Dominica, Dominican Republic, Grenada, Haiti, Jamaica, Saint Kitts and Nevis, Saint Lucia, Saint Vincent and the Grenadines, Trinidad and Tobago. The Bahamas lie in the Atlantic but Wikipedia lists them. Dependent territories add no country. Mainland Caribbean countries (Belize) do not count."
+ },
+ {
+  "difficulty": 1,
+  "family": "2",
+  "topic": "Island countries of Europe",
+  "test": "The country is a sovereign state made only of islands and is listed as European",
+  "prompt": "Pick island countries in Europe.",
+  "items": [
+   "island countries"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/List_of_island_countries",
+  "asOf": false,
+  "risk": "Draft: Iceland, Ireland, Malta, United Kingdom, Cyprus. Cyprus is in Asia by the UN scheme but is an EU member: inclusive rule, the note explains it."
+ },
+ {
+  "difficulty": 1,
+  "family": "3",
+  "topic": "Landlocked countries of Africa",
+  "test": "The country is in Africa and has no sea coast (Wikipedia list of landlocked countries)",
+  "prompt": "Pick countries in Africa that have no sea coast.",
+  "items": [
+   "landlocked countries"
+  ],
+  "answersExpected": 16,
+  "source": "https://en.wikipedia.org/wiki/Landlocked_country",
+  "asOf": false,
+  "risk": "Draft: Botswana, Burkina Faso, Burundi, Central African Republic, Chad, Eswatini, Ethiopia, Lesotho, Malawi, Mali, Niger, Rwanda, South Sudan, Uganda, Zambia, Zimbabwe. This is a negative test: family 2 says the feature must touch land. Owner may want a ruling."
+ },
+ {
+  "difficulty": 1,
+  "family": "3",
+  "topic": "Landlocked countries of Europe",
+  "test": "The country is in Europe and has no sea coast",
+  "prompt": "Pick countries in Europe that have no sea coast.",
+  "items": [
+   "landlocked countries"
+  ],
+  "answersExpected": 15,
+  "source": "https://en.wikipedia.org/wiki/Landlocked_country",
+  "asOf": false,
+  "risk": "Draft: Andorra, Austria, Belarus, Czechia, Hungary, Kosovo, Liechtenstein, Luxembourg, Moldova, North Macedonia, San Marino, Serbia, Slovakia, Switzerland, Vatican City. Kosovo is on the game map; the note says how it is listed. Same concept as the Africa and Asia topics, on a different continent."
+ },
+ {
+  "difficulty": 2,
+  "family": "2",
+  "topic": "Tropic of Cancer",
+  "test": "The Tropic of Cancer crosses land in the country (Wikipedia list)",
+  "prompt": "Pick countries where the Tropic of Cancer crosses land.",
+  "items": [
+   "Tropic of Cancer"
+  ],
+  "answersExpected": 17,
+  "source": "https://en.wikipedia.org/wiki/Tropic_of_Cancer",
+  "asOf": true,
+  "risk": "Draft: Algeria, Bahamas, Bangladesh, Chad, China, Egypt, India, Libya, Mali, Mauritania, Mexico, Myanmar, Niger, Oman, Saudi Arabia, Taiwan, United Arab Emirates. Western Sahara is not on the map. Taiwan is on the map. Bahamas counts for a small island. The line moves slowly, so asOf is set. Near miss: Morocco."
+ },
+ {
+  "difficulty": 2,
+  "family": "2",
+  "topic": "Prime meridian",
+  "test": "The prime meridian (0 degrees longitude) crosses land in the country",
+  "prompt": "Pick countries where the prime meridian crosses land.",
+  "items": [
+   "prime meridian"
+  ],
+  "answersExpected": 8,
+  "source": "https://en.wikipedia.org/wiki/Prime_meridian",
+  "asOf": false,
+  "risk": "Draft: Algeria, Burkina Faso, France, Ghana, Mali, Spain, Togo, United Kingdom. Near misses: Portugal, Nigeria, Netherlands."
+ },
+ {
+  "difficulty": 2,
+  "family": "2",
+  "topic": "30th parallel north",
+  "test": "The 30th parallel north crosses land in the country",
+  "prompt": "Pick countries where the 30th parallel north crosses land.",
+  "items": [
+   "30th parallel north"
+  ],
+  "answersExpected": 18,
+  "source": "https://en.wikipedia.org/wiki/30th_parallel_north",
+  "asOf": false,
+  "risk": "Draft: Afghanistan, Algeria, China, Egypt, India, Iran, Iraq, Israel, Japan, Jordan, Kuwait, Libya, Mexico, Morocco, Nepal, Pakistan, Saudi Arabia, United States. Draft list computed from Natural Earth 10 m borders; check tiny islands against the Wikipedia article."
+ },
+ {
+  "difficulty": 2,
+  "family": "2",
+  "topic": "40th parallel north",
+  "test": "The 40th parallel north crosses land in the country",
+  "prompt": "Pick countries where the 40th parallel north crosses land.",
+  "items": [
+   "40th parallel north"
+  ],
+  "answersExpected": 16,
+  "source": "https://en.wikipedia.org/wiki/40th_parallel_north",
+  "asOf": false,
+  "risk": "Draft: Albania, Armenia, Azerbaijan, China, Greece, Italy, Japan, Kyrgyzstan, North Korea, Portugal, Spain, Tajikistan, Turkey, Turkmenistan, Uzbekistan, United States. Draft list computed from Natural Earth 10 m borders; check tiny islands against the Wikipedia article."
+ },
+ {
+  "difficulty": 2,
+  "family": "2",
+  "topic": "Congo rainforest",
+  "test": "The country has a part of the Congo rainforest (Wikipedia article)",
+  "prompt": "Pick countries that have a part of the Congo rainforest.",
+  "items": [
+   "Congo rainforest"
+  ],
+  "answersExpected": 6,
+  "source": "https://en.wikipedia.org/wiki/Congo_rainforest",
+  "asOf": false,
+  "risk": "Draft: Cameroon, Central African Republic, Democratic Republic of the Congo, Equatorial Guinea, Gabon, Republic of the Congo. Near misses: Angola (Cabinda), Uganda. Check the article for Angola."
+ },
+ {
+  "difficulty": 2,
+  "family": "2",
+  "topic": "Niger River",
+  "test": "The Niger River flows through the country or forms its border",
+  "prompt": "Pick countries that the Niger River flows through or borders.",
+  "items": [
+   "Niger River"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Niger_River",
+  "asOf": false,
+  "risk": "Draft: Benin, Guinea, Mali, Niger, Nigeria. Benin counts for the border with Niger. Near misses: Cameroon and Chad (Benue and basin only)."
+ },
+ {
+  "difficulty": 2,
+  "family": "2",
+  "topic": "Zambezi River",
+  "test": "The Zambezi flows through the country or forms its border",
+  "prompt": "Pick countries that the Zambezi River flows through or borders.",
+  "items": [
+   "Zambezi"
+  ],
+  "answersExpected": 6,
+  "source": "https://en.wikipedia.org/wiki/Zambezi",
+  "asOf": false,
+  "risk": "Draft: Angola, Botswana, Mozambique, Namibia, Zambia, Zimbabwe. Botswana and Namibia count for short border stretches. Near misses: Malawi and Tanzania (basin only)."
+ },
+ {
+  "difficulty": 2,
+  "family": "2",
+  "topic": "Senegal River basin",
+  "test": "The country is in the Senegal River basin",
+  "prompt": "Pick countries that are in the Senegal River basin.",
+  "items": [
+   "Senegal River"
+  ],
+  "answersExpected": 4,
+  "source": "https://en.wikipedia.org/wiki/Senegal_River",
+  "asOf": false,
+  "risk": "Draft: Guinea, Mali, Mauritania, Senegal. The river itself touches 3 countries, so the question uses the basin. The prompt says basin."
+ },
+ {
+  "difficulty": 2,
+  "family": "2",
+  "topic": "Adriatic Sea coast",
+  "test": "The country has a coast on the Adriatic Sea",
+  "prompt": "Pick countries that have a coast on the Adriatic Sea.",
+  "items": [
+   "Adriatic Sea"
+  ],
+  "answersExpected": 6,
+  "source": "https://en.wikipedia.org/wiki/Adriatic_Sea",
+  "asOf": false,
+  "risk": "Draft: Albania, Bosnia and Herzegovina, Croatia, Italy, Montenegro, Slovenia. Bosnia counts for the Neum coast. Near misses: Greece, Serbia, North Macedonia."
+ },
+ {
+  "difficulty": 2,
+  "family": "2",
+  "topic": "Gulf of Guinea coast",
+  "test": "The country is in the Wikipedia infobox list for the Gulf of Guinea",
+  "prompt": "Pick countries that have a coast on the Gulf of Guinea.",
+  "items": [
+   "Gulf of Guinea"
+  ],
+  "answersExpected": 13,
+  "source": "https://en.wikipedia.org/wiki/Gulf_of_Guinea",
+  "asOf": false,
+  "risk": "Draft: Angola, Benin, Cameroon, Democratic Republic of the Congo, Equatorial Guinea, Gabon, Ghana, Ivory Coast, Liberia, Nigeria, Republic of the Congo, Sao Tome and Principe, Togo. The ends of the coast (Liberia, Angola) are arguable: inclusive rule, note explains. Check the infobox again."
+ },
+ {
+  "difficulty": 2,
+  "family": "2",
+  "topic": "Caribbean Sea coast on the mainland",
+  "test": "The country is on the mainland of the Americas and has a coast on the Caribbean Sea",
+  "prompt": "Pick mainland countries that have a coast on the Caribbean Sea.",
+  "items": [
+   "Caribbean Sea"
+  ],
+  "answersExpected": 9,
+  "source": "https://en.wikipedia.org/wiki/Caribbean_Sea",
+  "asOf": false,
+  "risk": "Draft: Belize, Colombia, Costa Rica, Guatemala, Honduras, Mexico, Nicaragua, Panama, Venezuela. Island countries do not count. Near miss: Guyana (Atlantic coast). Same sea as the Caribbean island topic, but a different test."
+ },
+ {
+  "difficulty": 2,
+  "family": "2",
+  "topic": "Bay of Bengal coast",
+  "test": "The country is in the Wikipedia infobox list for the Bay of Bengal",
+  "prompt": "Pick countries that have a coast on the Bay of Bengal.",
+  "items": [
+   "Bay of Bengal"
+  ],
+  "answersExpected": 6,
+  "source": "https://en.wikipedia.org/wiki/Bay_of_Bengal",
+  "asOf": false,
+  "risk": "Draft: Bangladesh, India, Indonesia, Myanmar, Sri Lanka, Thailand. Indonesia and Thailand count through the Andaman Sea limit: arguable, inclusive rule. Overlaps the Andaman Sea topic at difficulty 3: use one first."
+ },
+ {
+  "difficulty": 2,
+  "family": "2",
+  "topic": "Caucasus Mountains",
+  "test": "The country has part of the Caucasus Mountains (Greater or Lesser Caucasus)",
+  "prompt": "Pick countries that the Caucasus Mountains run through.",
+  "items": [
+   "Caucasus Mountains"
+  ],
+  "answersExpected": 4,
+  "source": "https://en.wikipedia.org/wiki/Caucasus_Mountains",
+  "asOf": false,
+  "risk": "Draft: Armenia, Azerbaijan, Georgia, Russia. The Lesser Caucasus edges reach Turkey and Iran: arguable. Check the article before use."
+ },
+ {
+  "difficulty": 2,
+  "family": "2",
+  "topic": "Ardennes",
+  "test": "The Wikipedia article on the Ardennes names the country as part of the region",
+  "prompt": "Pick countries that the Ardennes forest region runs through.",
+  "items": [
+   "Ardennes"
+  ],
+  "answersExpected": 4,
+  "source": "https://en.wikipedia.org/wiki/Ardennes",
+  "asOf": false,
+  "risk": "Draft: Belgium, France, Germany, Luxembourg. Germany counts through the Eifel. The Flemish Ardennes in Belgium is a different area."
+ },
+ {
+  "difficulty": 2,
+  "family": "2",
+  "topic": "Horn of Africa",
+  "test": "The country is in the core Horn of Africa (Wikipedia)",
+  "prompt": "Pick countries in the Horn of Africa.",
+  "items": [
+   "Horn of Africa"
+  ],
+  "answersExpected": 4,
+  "source": "https://en.wikipedia.org/wiki/Horn_of_Africa",
+  "asOf": false,
+  "risk": "Draft: Djibouti, Eritrea, Ethiopia, Somalia. Some sources add Kenya, Sudan and others. Settle in the note."
+ },
+ {
+  "difficulty": 2,
+  "family": "2",
+  "topic": "Island countries of Africa",
+  "test": "The country is a sovereign island state of Africa",
+  "prompt": "Pick island countries in Africa.",
+  "items": [
+   "island countries"
+  ],
+  "answersExpected": 6,
+  "source": "https://en.wikipedia.org/wiki/List_of_island_countries",
+  "asOf": false,
+  "risk": "Draft: Cape Verde, Comoros, Madagascar, Mauritius, Sao Tome and Principe, Seychelles. Zanzibar is part of Tanzania and adds no country."
+ },
+ {
+  "difficulty": 2,
+  "family": "2",
+  "topic": "Island countries of Oceania",
+  "test": "The country is a sovereign island state of Oceania",
+  "prompt": "Pick island countries in Oceania.",
+  "items": [
+   "island countries"
+  ],
+  "answersExpected": 14,
+  "source": "https://en.wikipedia.org/wiki/List_of_island_countries",
+  "asOf": false,
+  "risk": "Draft: Australia, Fiji, Kiribati, Marshall Islands, Micronesia, Nauru, New Zealand, Palau, Papua New Guinea, Samoa, Solomon Islands, Tonga, Tuvalu, Vanuatu. Australia is arguable (a continent): inclusive rule. Papua New Guinea shares its island."
+ },
+ {
+  "difficulty": 2,
+  "family": "2",
+  "topic": "Rio de la Plata basin",
+  "test": "The country is in the La Plata drainage basin",
+  "prompt": "Pick countries that are in the Rio de la Plata basin.",
+  "items": [
+   "Rio de la Plata"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/La_Plata_Basin",
+  "asOf": false,
+  "risk": "Draft: Argentina, Bolivia, Brazil, Paraguay, Uruguay. The prompt says basin."
+ },
+ {
+  "difficulty": 2,
+  "family": "3",
+  "topic": "Landlocked countries of Asia",
+  "test": "The country is in Asia and has no coast on any sea (the Caspian Sea counts as a sea)",
+  "prompt": "Pick countries in Asia that have no sea coast (the Caspian Sea counts as a sea).",
+  "items": [
+   "landlocked countries"
+  ],
+  "answersExpected": 9,
+  "source": "https://en.wikipedia.org/wiki/Landlocked_country",
+  "asOf": false,
+  "risk": "Draft: Afghanistan, Armenia, Bhutan, Kyrgyzstan, Laos, Mongolia, Nepal, Tajikistan, Uzbekistan. Azerbaijan, Kazakhstan, Turkmenistan have a Caspian coast, like the existing Caspian question. Negative test: owner may want a ruling."
+ },
+ {
+  "difficulty": 2,
+  "family": "3",
+  "topic": "Megadiverse countries",
+  "test": "The country is on the Conservation International list of 17 megadiverse countries",
+  "prompt": "Pick countries on the list of 17 megadiverse countries.",
+  "items": [
+   "megadiverse countries"
+  ],
+  "answersExpected": 17,
+  "source": "https://en.wikipedia.org/wiki/Megadiverse_countries",
+  "asOf": false,
+  "risk": "Draft: Australia, Brazil, China, Colombia, Democratic Republic of the Congo, Ecuador, India, Indonesia, Madagascar, Malaysia, Mexico, Papua New Guinea, Peru, Philippines, South Africa, United States, Venezuela. The list is about species, so it may fit Animals and plants better. The 1998 list is fixed."
+ },
+ {
+  "difficulty": 2,
+  "family": "3",
+  "topic": "Seven Summits",
+  "test": "The country has the highest mountain of a continent on a Seven Summits list",
+  "prompt": "Pick countries with the highest mountain of a continent (the Seven Summits).",
+  "items": [
+   "Seven Summits",
+   "Mount Everest",
+   "Aconcagua",
+   "Denali",
+   "Kilimanjaro",
+   "Elbrus"
+  ],
+  "answersExpected": 10,
+  "source": "https://en.wikipedia.org/wiki/Seven_Summits",
+  "asOf": false,
+  "risk": "Draft: Argentina, Australia, China, France, Indonesia, Italy, Nepal, Russia, Tanzania, United States. The lists differ: Elbrus or Mont Blanc (France, Italy), Puncak Jaya or Kosciuszko (Indonesia, Australia). Everest counts for Nepal and China. Antarctica has no country. Inclusive rule."
+ },
+ {
+  "difficulty": 2,
+  "family": "2",
+  "topic": "Indochinese Peninsula",
+  "test": "The country has land on the Indochinese Peninsula (Wikipedia)",
+  "prompt": "Pick countries on the Indochinese Peninsula.",
+  "items": [
+   "Indochinese Peninsula"
+  ],
+  "answersExpected": 6,
+  "source": "https://en.wikipedia.org/wiki/Mainland_Southeast_Asia",
+  "asOf": false,
+  "risk": "Draft: Cambodia, Laos, Malaysia, Myanmar, Thailand, Vietnam. Malaysia counts for Peninsular Malaysia: arguable. Singapore is an island. Check the exact article title."
+ },
+ {
+  "difficulty": 3,
+  "family": "2",
+  "topic": "20th parallel north",
+  "test": "The 20th parallel north crosses land in the country",
+  "prompt": "Pick countries where the 20th parallel north crosses land.",
+  "items": [
+   "20th parallel north"
+  ],
+  "answersExpected": 19,
+  "source": "https://en.wikipedia.org/wiki/20th_parallel_north",
+  "asOf": false,
+  "risk": "Draft: Algeria, Chad, China, Cuba, Haiti, India, Laos, Libya, Mali, Mauritania, Mexico, Myanmar, Niger, Oman, Saudi Arabia, Sudan, Thailand, United States (Hawaii), Vietnam. Draft list computed from Natural Earth 10 m borders; check tiny islands against the Wikipedia article."
+ },
+ {
+  "difficulty": 3,
+  "family": "2",
+  "topic": "50th parallel north",
+  "test": "The 50th parallel north crosses land in the country",
+  "prompt": "Pick countries where the 50th parallel north crosses land.",
+  "items": [
+   "50th parallel north"
+  ],
+  "answersExpected": 13,
+  "source": "https://en.wikipedia.org/wiki/50th_parallel_north",
+  "asOf": false,
+  "risk": "Draft: Belgium, Canada, China, Czechia, France, Germany, Kazakhstan, Luxembourg, Mongolia, Poland, Russia, Ukraine, United Kingdom. Draft list computed from Natural Earth 10 m borders; check tiny islands against the Wikipedia article. Near misses: Netherlands, Slovakia."
+ },
+ {
+  "difficulty": 3,
+  "family": "2",
+  "topic": "60th parallel north",
+  "test": "The 60th parallel north crosses land in the country",
+  "prompt": "Pick countries where the 60th parallel north crosses land.",
+  "items": [
+   "60th parallel north"
+  ],
+  "answersExpected": 8,
+  "source": "https://en.wikipedia.org/wiki/60th_parallel_north",
+  "asOf": false,
+  "risk": "Draft: Canada, Denmark (Greenland), Finland, Norway, Russia, Sweden, United Kingdom (Shetland), United States (Alaska). Draft list computed from Natural Earth 10 m borders; check tiny islands against the Wikipedia article. Greenland counts for Denmark; Aland counts for Finland. Near miss: Estonia."
+ },
+ {
+  "difficulty": 3,
+  "family": "2",
+  "topic": "30th parallel south",
+  "test": "The 30th parallel south crosses land in the country",
+  "prompt": "Pick countries where the 30th parallel south crosses land.",
+  "items": [
+   "30th parallel south"
+  ],
+  "answersExpected": 6,
+  "source": "https://en.wikipedia.org/wiki/30th_parallel_south",
+  "asOf": false,
+  "risk": "Draft: Argentina, Australia, Brazil, Chile, Lesotho, South Africa. Draft list computed from Natural Earth 10 m borders; check tiny islands against the Wikipedia article. Near miss: Uruguay (north tip about 30.1 S)."
+ },
+ {
+  "difficulty": 3,
+  "family": "2",
+  "topic": "40th parallel south",
+  "test": "The 40th parallel south crosses land in the country",
+  "prompt": "Pick countries where the 40th parallel south crosses land.",
+  "items": [
+   "40th parallel south"
+  ],
+  "answersExpected": 4,
+  "source": "https://en.wikipedia.org/wiki/40th_parallel_south",
+  "asOf": false,
+  "risk": "Draft: Argentina, Australia, Chile, New Zealand. Draft list computed from Natural Earth 10 m borders; check tiny islands against the Wikipedia article. Australia counts for King Island and the Furneaux Group: arguable, check the article."
+ },
+ {
+  "difficulty": 3,
+  "family": "2",
+  "topic": "10th meridian east",
+  "test": "The 10th meridian east crosses land in the country",
+  "prompt": "Pick countries where the 10th meridian east crosses land.",
+  "items": [
+   "10th meridian east"
+  ],
+  "answersExpected": 14,
+  "source": "https://en.wikipedia.org/wiki/10th_meridian_east",
+  "asOf": false,
+  "risk": "Draft: Algeria, Austria, Cameroon, Denmark, Equatorial Guinea, Gabon, Germany, Italy, Libya, Niger, Nigeria, Norway, Switzerland, Tunisia. Draft list computed from Natural Earth 10 m borders; check tiny islands against the Wikipedia article. Near misses: Sweden, Czechia."
+ },
+ {
+  "difficulty": 3,
+  "family": "2",
+  "topic": "20th meridian east",
+  "test": "The 20th meridian east crosses land in the country",
+  "prompt": "Pick countries where the 20th meridian east crosses land.",
+  "items": [
+   "20th meridian east"
+  ],
+  "answersExpected": 19,
+  "source": "https://en.wikipedia.org/wiki/20th_meridian_east",
+  "asOf": false,
+  "risk": "Draft: Albania, Angola, Botswana, Central African Republic, Chad, Democratic Republic of the Congo, Finland (Aland), Greece, Hungary, Libya, Montenegro, Namibia, Norway, Poland, Russia (Kaliningrad), Serbia, Slovakia, South Africa, Sweden. Draft list computed from Natural Earth 10 m borders; check tiny islands against the Wikipedia article. Kosovo is a near miss: check its western edge."
+ },
+ {
+  "difficulty": 3,
+  "family": "2",
+  "topic": "30th meridian east",
+  "test": "The 30th meridian east crosses land in the country",
+  "prompt": "Pick countries where the 30th meridian east crosses land.",
+  "items": [
+   "30th meridian east"
+  ],
+  "answersExpected": 18,
+  "source": "https://en.wikipedia.org/wiki/30th_meridian_east",
+  "asOf": false,
+  "risk": "Draft: Belarus, Burundi, Democratic Republic of the Congo, Egypt, Finland, Moldova, Norway, Russia, Rwanda, South Africa, South Sudan, Sudan, Tanzania, Turkey, Uganda, Ukraine, Zambia, Zimbabwe. Draft list computed from Natural Earth 10 m borders; check tiny islands against the Wikipedia article. Moldova counts for a thin strip in the east: arguable, politics may apply."
+ },
+ {
+  "difficulty": 3,
+  "family": "2",
+  "topic": "50th meridian east",
+  "test": "The 50th meridian east crosses land in the country",
+  "prompt": "Pick countries where the 50th meridian east crosses land.",
+  "items": [
+   "50th meridian east"
+  ],
+  "answersExpected": 8,
+  "source": "https://en.wikipedia.org/wiki/50th_meridian_east",
+  "asOf": false,
+  "risk": "Draft: Azerbaijan, Iran, Kazakhstan, Madagascar, Russia, Saudi Arabia, Somalia, Yemen. Draft list computed from Natural Earth 10 m borders; check tiny islands against the Wikipedia article. Near misses: Bahrain, Qatar."
+ },
+ {
+  "difficulty": 3,
+  "family": "2",
+  "topic": "60th meridian east",
+  "test": "The 60th meridian east crosses land in the country",
+  "prompt": "Pick countries where the 60th meridian east crosses land.",
+  "items": [
+   "60th meridian east"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/60th_meridian_east",
+  "asOf": false,
+  "risk": "Draft: Iran, Kazakhstan, Russia, Turkmenistan, Uzbekistan. Draft list computed from Natural Earth 10 m borders; check tiny islands against the Wikipedia article. Near miss: Afghanistan."
+ },
+ {
+  "difficulty": 3,
+  "family": "2",
+  "topic": "90th meridian east",
+  "test": "The 90th meridian east crosses land in the country",
+  "prompt": "Pick countries where the 90th meridian east crosses land.",
+  "items": [
+   "90th meridian east"
+  ],
+  "answersExpected": 6,
+  "source": "https://en.wikipedia.org/wiki/90th_meridian_east",
+  "asOf": false,
+  "risk": "Draft: Bangladesh, Bhutan, China, India, Mongolia, Russia. Draft list computed from Natural Earth 10 m borders; check tiny islands against the Wikipedia article. Near miss: Nepal."
+ },
+ {
+  "difficulty": 3,
+  "family": "2",
+  "topic": "Limpopo River",
+  "test": "The country is on the list in the source article",
+  "prompt": "Pick countries that the Limpopo River flows through or borders.",
+  "items": [
+   "Limpopo River"
+  ],
+  "answersExpected": 4,
+  "source": "https://en.wikipedia.org/wiki/Limpopo_River",
+  "asOf": false,
+  "risk": "Draft: Botswana, Mozambique, South Africa, Zimbabwe. Botswana and Zimbabwe count as river borders."
+ },
+ {
+  "difficulty": 3,
+  "family": "2",
+  "topic": "Amu Darya",
+  "test": "The country is on the list in the source article",
+  "prompt": "Pick countries that the Amu Darya flows through or borders.",
+  "items": [
+   "Amu Darya"
+  ],
+  "answersExpected": 4,
+  "source": "https://en.wikipedia.org/wiki/Amu_Darya",
+  "asOf": false,
+  "risk": "Draft: Afghanistan, Tajikistan, Turkmenistan, Uzbekistan. The river no longer reaches the Aral Sea: the note says so."
+ },
+ {
+  "difficulty": 3,
+  "family": "2",
+  "topic": "Syr Darya",
+  "test": "The country is on the list in the source article",
+  "prompt": "Pick countries that the Syr Darya flows through.",
+  "items": [
+   "Syr Darya"
+  ],
+  "answersExpected": 4,
+  "source": "https://en.wikipedia.org/wiki/Syr_Darya",
+  "asOf": false,
+  "risk": "Draft: Kazakhstan, Kyrgyzstan, Tajikistan, Uzbekistan. Kyrgyzstan counts for the headwaters."
+ },
+ {
+  "difficulty": 3,
+  "family": "2",
+  "topic": "Volta River basin",
+  "test": "The country is on the list in the source article",
+  "prompt": "Pick countries that are in the Volta River basin.",
+  "items": [
+   "Volta River"
+  ],
+  "answersExpected": 6,
+  "source": "https://en.wikipedia.org/wiki/Volta_River",
+  "asOf": false,
+  "risk": "Draft: Benin, Burkina Faso, Ivory Coast, Ghana, Mali, Togo. Verify the basin list; the Wikipedia article names Ghana, Burkina Faso, Ivory Coast and Togo (Oti). The prompt says basin."
+ },
+ {
+  "difficulty": 3,
+  "family": "2",
+  "topic": "Tisza",
+  "test": "The country is on the list in the source article",
+  "prompt": "Pick countries that the Tisza River flows through or borders.",
+  "items": [
+   "Tisza"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Tisza",
+  "asOf": false,
+  "risk": "Draft: Hungary, Romania, Serbia, Slovakia, Ukraine."
+ },
+ {
+  "difficulty": 3,
+  "family": "2",
+  "topic": "Sava",
+  "test": "The country is on the list in the source article",
+  "prompt": "Pick countries that the Sava River flows through or borders.",
+  "items": [
+   "Sava"
+  ],
+  "answersExpected": 4,
+  "source": "https://en.wikipedia.org/wiki/Sava",
+  "asOf": false,
+  "risk": "Draft: Bosnia and Herzegovina, Croatia, Serbia, Slovenia. Bosnia counts for the border stretch."
+ },
+ {
+  "difficulty": 3,
+  "family": "2",
+  "topic": "Drava",
+  "test": "The country is on the list in the source article",
+  "prompt": "Pick countries that the Drava River flows through or borders.",
+  "items": [
+   "Drava"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Drava",
+  "asOf": false,
+  "risk": "Draft: Austria, Croatia, Hungary, Italy, Slovenia. Hungary counts for the border with Croatia."
+ },
+ {
+  "difficulty": 3,
+  "family": "2",
+  "topic": "Aras River",
+  "test": "The country is on the list in the source article",
+  "prompt": "Pick countries that the Aras River flows through or borders.",
+  "items": [
+   "Aras River"
+  ],
+  "answersExpected": 4,
+  "source": "https://en.wikipedia.org/wiki/Aras_(river)",
+  "asOf": false,
+  "risk": "Draft: Armenia, Azerbaijan, Iran, Turkey. Mostly a border river."
+ },
+ {
+  "difficulty": 3,
+  "family": "2",
+  "topic": "Pamir Mountains",
+  "test": "The country is on the list in the source article",
+  "prompt": "Pick countries that the Pamir Mountains run through.",
+  "items": [
+   "Pamir Mountains"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Pamir_Mountains",
+  "asOf": false,
+  "risk": "Draft: Afghanistan, China, Kyrgyzstan, Pakistan, Tajikistan (Wikipedia infobox)."
+ },
+ {
+  "difficulty": 3,
+  "family": "2",
+  "topic": "Tian Shan",
+  "test": "The country is on the list in the source article",
+  "prompt": "Pick countries that the Tian Shan mountains run through.",
+  "items": [
+   "Tian Shan"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Tian_Shan",
+  "asOf": false,
+  "risk": "Draft: China, Kazakhstan, Kyrgyzstan, Tajikistan, Uzbekistan (Wikipedia infobox). Tajikistan is a small edge."
+ },
+ {
+  "difficulty": 3,
+  "family": "2",
+  "topic": "Altai Mountains",
+  "test": "The country is on the list in the source article",
+  "prompt": "Pick countries that the Altai Mountains run through.",
+  "items": [
+   "Altai Mountains"
+  ],
+  "answersExpected": 4,
+  "source": "https://en.wikipedia.org/wiki/Altai_Mountains",
+  "asOf": false,
+  "risk": "Draft: China, Kazakhstan, Mongolia, Russia."
+ },
+ {
+  "difficulty": 3,
+  "family": "2",
+  "topic": "Bohemian Massif",
+  "test": "The country is on the list in the source article",
+  "prompt": "Pick countries that have a part of the Bohemian Massif.",
+  "items": [
+   "Bohemian Massif"
+  ],
+  "answersExpected": 4,
+  "source": "https://en.wikipedia.org/wiki/Bohemian_Massif",
+  "asOf": false,
+  "risk": "Draft: Austria, Czechia, Germany, Poland."
+ },
+ {
+  "difficulty": 3,
+  "family": "2",
+  "topic": "Altiplano",
+  "test": "The country is on the list in the source article",
+  "prompt": "Pick countries that have a part of the Altiplano.",
+  "items": [
+   "Altiplano"
+  ],
+  "answersExpected": 4,
+  "source": "https://en.wikipedia.org/wiki/Altiplano",
+  "asOf": false,
+  "risk": "Draft: Argentina, Bolivia, Chile, Peru. Argentina and Chile are edges: the article says it extends into them."
+ },
+ {
+  "difficulty": 3,
+  "family": "2",
+  "topic": "Gran Chaco",
+  "test": "The country is on the list in the source article",
+  "prompt": "Pick countries that have a part of the Gran Chaco.",
+  "items": [
+   "Gran Chaco"
+  ],
+  "answersExpected": 4,
+  "source": "https://en.wikipedia.org/wiki/Gran_Chaco",
+  "asOf": false,
+  "risk": "Draft: Argentina, Bolivia, Brazil, Paraguay."
+ },
+ {
+  "difficulty": 3,
+  "family": "2",
+  "topic": "Guiana Shield",
+  "test": "The country is on the list in the source article",
+  "prompt": "Pick countries that have a part of the Guiana Shield.",
+  "items": [
+   "Guiana Shield"
+  ],
+  "answersExpected": 6,
+  "source": "https://en.wikipedia.org/wiki/Guiana_Shield",
+  "asOf": false,
+  "risk": "Draft: Brazil, Colombia, France (French Guiana), Guyana, Suriname, Venezuela. French Guiana counts for France."
+ },
+ {
+  "difficulty": 3,
+  "family": "2",
+  "topic": "Indo-Gangetic Plain",
+  "test": "The country is on the list in the source article",
+  "prompt": "Pick countries that have a part of the Indo-Gangetic Plain.",
+  "items": [
+   "Indo-Gangetic Plain"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Indo-Gangetic_Plain",
+  "asOf": false,
+  "risk": "Draft: Bangladesh, Bhutan, India, Nepal, Pakistan. Bhutan is a southern edge: arguable."
+ },
+ {
+  "difficulty": 3,
+  "family": "2",
+  "topic": "Fennoscandia",
+  "test": "The country is on the list in the source article",
+  "prompt": "Pick countries that have land in Fennoscandia.",
+  "items": [
+   "Fennoscandia"
+  ],
+  "answersExpected": 4,
+  "source": "https://en.wikipedia.org/wiki/Fennoscandia",
+  "asOf": false,
+  "risk": "Draft: Finland, Norway, Russia, Sweden. Russia counts for the Kola Peninsula and Karelia. Near miss: Denmark."
+ },
+ {
+  "difficulty": 3,
+  "family": "2",
+  "topic": "Syrian Desert",
+  "test": "The country is on the list in the source article",
+  "prompt": "Pick countries that have a part of the Syrian Desert.",
+  "items": [
+   "Syrian Desert"
+  ],
+  "answersExpected": 4,
+  "source": "https://en.wikipedia.org/wiki/Syrian_Desert",
+  "asOf": false,
+  "risk": "Draft: Iraq, Jordan, Saudi Arabia, Syria (Wikipedia infobox)."
+ },
+ {
+  "difficulty": 3,
+  "family": "2",
+  "topic": "Gulf of Aqaba",
+  "test": "The country is on the list in the source article",
+  "prompt": "Pick countries that have a coast on the Gulf of Aqaba.",
+  "items": [
+   "Gulf of Aqaba"
+  ],
+  "answersExpected": 4,
+  "source": "https://en.wikipedia.org/wiki/Gulf_of_Aqaba",
+  "asOf": false,
+  "risk": "Draft: Egypt, Israel, Jordan, Saudi Arabia."
+ },
+ {
+  "difficulty": 3,
+  "family": "2",
+  "topic": "Gulf of Oman",
+  "test": "The country is on the list in the source article",
+  "prompt": "Pick countries that have a coast on the Gulf of Oman.",
+  "items": [
+   "Gulf of Oman"
+  ],
+  "answersExpected": 4,
+  "source": "https://en.wikipedia.org/wiki/Gulf_of_Oman",
+  "asOf": false,
+  "risk": "Draft: Iran, Oman, Pakistan, United Arab Emirates."
+ },
+ {
+  "difficulty": 3,
+  "family": "2",
+  "topic": "Andaman Sea",
+  "test": "The country is on the list in the source article",
+  "prompt": "Pick countries that have a coast on the Andaman Sea.",
+  "items": [
+   "Andaman Sea"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Andaman_Sea",
+  "asOf": false,
+  "risk": "Draft: India (Andaman Islands), Indonesia, Malaysia, Myanmar, Thailand. India, Indonesia and Malaysia are edges: inclusive rule. Overlaps the Bay of Bengal topic: use one first."
+ },
+ {
+  "difficulty": 3,
+  "family": "2",
+  "topic": "Gulf of Thailand",
+  "test": "The country is on the list in the source article",
+  "prompt": "Pick countries that have a coast on the Gulf of Thailand.",
+  "items": [
+   "Gulf of Thailand"
+  ],
+  "answersExpected": 4,
+  "source": "https://en.wikipedia.org/wiki/Gulf_of_Thailand",
+  "asOf": false,
+  "risk": "Draft: Cambodia, Malaysia, Thailand, Vietnam."
+ },
+ {
+  "difficulty": 3,
+  "family": "2",
+  "topic": "Coral Sea",
+  "test": "The country is on the list in the source article",
+  "prompt": "Pick countries that have a coast on the Coral Sea.",
+  "items": [
+   "Coral Sea"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Coral_Sea",
+  "asOf": false,
+  "risk": "Draft: Australia, France (New Caledonia), Papua New Guinea, Solomon Islands, Vanuatu. New Caledonia counts for France."
+ },
+ {
+  "difficulty": 3,
+  "family": "2",
+  "topic": "Lake Victoria basin",
+  "test": "The country is on the list in the source article",
+  "prompt": "Pick countries that are in the Lake Victoria basin.",
+  "items": [
+   "Lake Victoria"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Lake_Victoria",
+  "asOf": false,
+  "risk": "Draft: Burundi, Kenya, Rwanda, Tanzania, Uganda. The prompt says basin. Only Kenya, Tanzania and Uganda have a shore."
+ },
+ {
+  "difficulty": 3,
+  "family": "2",
+  "topic": "Nubian Aquifer",
+  "test": "The country is on the list in the source article",
+  "prompt": "Pick countries that are over the Nubian Sandstone Aquifer System.",
+  "items": [
+   "Nubian Sandstone Aquifer System"
+  ],
+  "answersExpected": 4,
+  "source": "https://en.wikipedia.org/wiki/Nubian_Aquifer",
+  "asOf": false,
+  "risk": "Draft: Chad, Egypt, Libya, Sudan. Check the article."
+ },
+ {
+  "difficulty": 3,
+  "family": "2",
+  "topic": "Guarani Aquifer",
+  "test": "The country is on the list in the source article",
+  "prompt": "Pick countries that are over the Guarani Aquifer.",
+  "items": [
+   "Guarani Aquifer"
+  ],
+  "answersExpected": 4,
+  "source": "https://en.wikipedia.org/wiki/Guarani_Aquifer",
+  "asOf": false,
+  "risk": "Draft: Argentina, Brazil, Paraguay, Uruguay."
+ },
+ {
+  "difficulty": 3,
+  "family": "3",
+  "topic": "Primeval Beech Forests World Heritage Site",
+  "test": "The country is on the list in the source article",
+  "prompt": "Pick countries with a part of the Ancient and Primeval Beech Forests World Heritage Site.",
+  "items": [
+   "Ancient and Primeval Beech Forests"
+  ],
+  "answersExpected": 18,
+  "source": "https://en.wikipedia.org/wiki/Ancient_and_Primeval_Beech_Forests_of_the_Carpathians_and_Other_Regions_of_Europe",
+  "asOf": true,
+  "risk": "Draft: Albania, Austria, Belgium, Bosnia and Herzegovina, Bulgaria, Croatia, Czechia, France, Germany, Italy, North Macedonia, Poland, Romania, Slovakia, Slovenia, Spain, Switzerland, Ukraine. Count only inscribed parts. UNESCO can add countries: asOf set."
+ },
+ {
+  "difficulty": 3,
+  "family": "3",
+  "topic": "KAZA conservation area",
+  "test": "The country is on the list in the source article",
+  "prompt": "Pick countries in the Kavango-Zambezi Transfrontier Conservation Area.",
+  "items": [
+   "KAZA"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Kavango–Zambezi_Transfrontier_Conservation_Area",
+  "asOf": false,
+  "risk": "Draft: Angola, Botswana, Namibia, Zambia, Zimbabwe."
+ },
+ {
+  "difficulty": 3,
+  "family": "3",
+  "topic": "Coral Triangle",
+  "test": "The country is on the list in the source article",
+  "prompt": "Pick countries in the Coral Triangle.",
+  "items": [
+   "Coral Triangle"
+  ],
+  "answersExpected": 6,
+  "source": "https://en.wikipedia.org/wiki/Coral_Triangle",
+  "asOf": false,
+  "risk": "Draft: Indonesia, Malaysia, Papua New Guinea, Philippines, Solomon Islands, Timor-Leste."
+ },
+ {
+  "difficulty": 3,
+  "family": "3",
+  "topic": "Mesoamerican Barrier Reef",
+  "test": "The country is on the list in the source article",
+  "prompt": "Pick countries that the Mesoamerican Barrier Reef runs along.",
+  "items": [
+   "Mesoamerican Barrier Reef"
+  ],
+  "answersExpected": 4,
+  "source": "https://en.wikipedia.org/wiki/Mesoamerican_Barrier_Reef",
+  "asOf": false,
+  "risk": "Draft: Belize, Guatemala, Honduras, Mexico."
+ },
+ {
+  "difficulty": 3,
+  "family": "3",
+  "topic": "Decade Volcanoes",
+  "test": "The country is on the list in the source article",
+  "prompt": "Pick countries with one of the 16 Decade Volcanoes.",
+  "items": [
+   "Decade Volcanoes"
+  ],
+  "answersExpected": 13,
+  "source": "https://en.wikipedia.org/wiki/Decade_Volcanoes",
+  "asOf": false,
+  "risk": "Draft: Colombia, DR Congo, Greece, Guatemala, Indonesia, Italy, Japan, Mexico, Papua New Guinea, Philippines, Russia, Spain, United States. The IAVCEI list is fixed. Spain counts for Teide on the Canary Islands."
+ }
+]

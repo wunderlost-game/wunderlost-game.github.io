@@ -377,5 +377,617 @@
 		"source": "https://ich.unesco.org/en/RL/01984",
 		"asOf": "2026-11-28",
 		"status": "approved"
+	},
+	{
+		"id": "food-home-wines-famous",
+		"category": "food",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of Champagne, Prosecco, Cava and Port",
+		"answers": [
+			"FRA",
+			"ITA",
+			"ESP",
+			"PRT"
+		],
+		"note": "Each wine has one home country. Champagne is a protected name for wine from the Champagne area. Port is a wine with a spirit added.",
+		"source": "https://en.wikipedia.org/wiki/Champagne",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Prosecco",
+				"definition": "A light white wine with many small bubbles."
+			},
+			{
+				"term": "Cava",
+				"definition": "A wine with bubbles. Makers add the bubbles in the bottle."
+			},
+			{
+				"term": "Port",
+				"definition": "A strong, sweet red wine. Makers add a spirit to it."
+			}
+		]
+	},
+	{
+		"id": "food-home-spirits-famous",
+		"category": "food",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of Tequila, Cognac, Sake, Soju and Ouzo",
+		"answers": [
+			"MEX",
+			"FRA",
+			"JPN",
+			"KOR",
+			"GRC",
+			"PRK",
+			"CYP"
+		],
+		"note": "Soju is older than the division of Korea, so South Korea and North Korea both count. Ouzo has EU protection for Greece and Cyprus, so both count. Sake is a rice drink, and its home is Japan.",
+		"source": "https://en.wikipedia.org/wiki/Tequila",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Cognac",
+				"definition": "A strong drink made from grapes. Makers age it in wooden barrels."
+			},
+			{
+				"term": "Sake",
+				"definition": "A drink made when yeast ferments rice."
+			},
+			{
+				"term": "Soju",
+				"definition": "A clear drink made from rice or other grains. People often drink it neat."
+			},
+			{
+				"term": "Ouzo",
+				"definition": "A clear drink with the taste of anise. It turns white when people add water."
+			}
+		]
+	},
+	{
+		"id": "food-home-beer-brands",
+		"category": "food",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of Heineken, Guinness, Corona, Carlsberg and Stella Artois",
+		"answers": [
+			"NLD",
+			"IRL",
+			"MEX",
+			"DNK",
+			"BEL"
+		],
+		"note": "Each brand started in one country. International companies own most of these brands now, but this does not change the home country.",
+		"source": "https://en.wikipedia.org/wiki/Heineken",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Guinness",
+				"definition": "A dark beer with a thick, creamy white top."
+			},
+			{
+				"term": "Corona",
+				"definition": "A light beer. People often serve it with a slice of lime."
+			},
+			{
+				"term": "Carlsberg",
+				"definition": "A pale beer. A brewery started in 1847 first made it."
+			},
+			{
+				"term": "Stella Artois",
+				"definition": "A pale beer with a gold colour."
+			}
+		]
+	},
+	{
+		"id": "food-home-coffee-drinks",
+		"category": "food",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of Espresso, Frappé, Egg coffee and Café de olla",
+		"answers": [
+			"ITA",
+			"GRC",
+			"VNM",
+			"MEX"
+		],
+		"note": "Each drink started in one country. Turkish coffee is not in the question, because other countries also claim it.",
+		"source": "https://en.wikipedia.org/wiki/Espresso",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Espresso",
+				"definition": "A small, strong coffee. A machine pushes hot water through the coffee at high pressure."
+			},
+			{
+				"term": "Frappé",
+				"definition": "A cold coffee drink. Makers shake instant coffee with water, sugar and ice."
+			},
+			{
+				"term": "Egg coffee",
+				"definition": "A sweet coffee drink with a cream made from egg yolk and sugar."
+			},
+			{
+				"term": "Café de olla",
+				"definition": "A coffee that cooks in a clay pot with cinnamon and brown sugar."
+			}
+		]
+	},
+	{
+		"id": "food-home-sweets-brands",
+		"category": "food",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of Toblerone, Kit Kat, Nutella, Gummy bear and Hershey's Kisses",
+		"answers": [
+			"CHE",
+			"GBR",
+			"ITA",
+			"DEU",
+			"USA"
+		],
+		"note": "Each sweet started in one country. Kit Kat started in York, England, and England counts as the United Kingdom.",
+		"source": "https://en.wikipedia.org/wiki/Toblerone",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Toblerone",
+				"definition": "A chocolate bar with triangle pieces and bits of honey and almond."
+			},
+			{
+				"term": "Nutella",
+				"definition": "A sweet spread made from hazelnuts and cocoa."
+			},
+			{
+				"term": "Gummy bear",
+				"definition": "A small, soft sweet in the shape of a bear. Makers use gelatin."
+			},
+			{
+				"term": "Hershey's Kisses",
+				"definition": "Small cone-shaped pieces of chocolate. Each piece has a foil wrap."
+			}
+		]
+	},
+	{
+		"id": "food-home-noodle-dishes",
+		"category": "food",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Carbonara, Chow mein, Bibimbap and Pad kra pao",
+		"answers": [
+			"ITA",
+			"CHN",
+			"KOR",
+			"THA",
+			"PRK"
+		],
+		"note": "Bibimbap is older than the division of Korea, so South Korea and North Korea both count. The other dishes each have one home country. Ramen and pierogi are not in the question, because more than one country claims them.",
+		"source": "https://en.wikipedia.org/wiki/Carbonara",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Carbonara",
+				"definition": "A pasta dish with egg, hard cheese, pork and black pepper."
+			},
+			{
+				"term": "Chow mein",
+				"definition": "Fried noodles with vegetables and sometimes meat."
+			},
+			{
+				"term": "Bibimbap",
+				"definition": "A bowl of rice with vegetables, meat, egg and a hot sauce."
+			},
+			{
+				"term": "Pad kra pao",
+				"definition": "A fried dish of meat, basil and chilli, served with rice."
+			}
+		]
+	},
+	{
+		"id": "food-home-meat-dishes",
+		"category": "food",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of Haggis, Souvlaki, Bulgogi and Yakitori",
+		"answers": [
+			"GBR",
+			"GRC",
+			"KOR",
+			"JPN",
+			"PRK"
+		],
+		"note": "Haggis is a Scottish dish, and Scotland counts as the United Kingdom. Bulgogi is older than the division of Korea, so South Korea and North Korea both count. Wiener schnitzel and Swedish meatballs are not in the question, because more than one country claims them.",
+		"source": "https://en.wikipedia.org/wiki/Haggis",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Haggis",
+				"definition": "A pudding of sheep organs, oats and onion."
+			},
+			{
+				"term": "Souvlaki",
+				"definition": "Small pieces of grilled meat on a skewer."
+			},
+			{
+				"term": "Bulgogi",
+				"definition": "Thin slices of marinated meat. People cook it on a grill."
+			},
+			{
+				"term": "Yakitori",
+				"definition": "Small pieces of chicken on a skewer, grilled over charcoal."
+			}
+		]
+	},
+	{
+		"id": "food-home-cakes",
+		"category": "food",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Sachertorte, Dobos torte, Panettone and Victoria sponge",
+		"answers": [
+			"AUT",
+			"HUN",
+			"ITA",
+			"GBR"
+		],
+		"note": "Victoria sponge is an English cake, and England counts as the United Kingdom. Panettone is from Milan. Lamington and kransekake are not in the question, because two countries claim each one.",
+		"source": "https://en.wikipedia.org/wiki/Sachertorte",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Sachertorte",
+				"definition": "A chocolate cake with apricot jam and a dark chocolate cover."
+			},
+			{
+				"term": "Dobos torte",
+				"definition": "A sponge cake with layers of chocolate cream and a hard caramel top."
+			},
+			{
+				"term": "Panettone",
+				"definition": "A tall sweet bread with dried fruit. People often eat it at Christmas."
+			},
+			{
+				"term": "Victoria sponge",
+				"definition": "A cake with two layers of sponge, jam and cream."
+			}
+		]
+	},
+	{
+		"id": "food-home-biscuits",
+		"category": "food",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Oreo, Shortbread, Tim Tam and Pocky",
+		"answers": [
+			"USA",
+			"GBR",
+			"AUS",
+			"JPN"
+		],
+		"note": "Shortbread is a Scottish biscuit, and Scotland counts as the United Kingdom. Each item started in one country.",
+		"source": "https://en.wikipedia.org/wiki/Oreo",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Shortbread",
+				"definition": "A hard, sweet biscuit made from butter, sugar and flour."
+			},
+			{
+				"term": "Tim Tam",
+				"definition": "A chocolate biscuit with cream inside and a chocolate cover."
+			},
+			{
+				"term": "Pocky",
+				"definition": "A thin biscuit stick with a chocolate cover."
+			}
+		]
+	},
+	{
+		"id": "food-home-christmas-treats",
+		"category": "food",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Lebkuchen, Mince pie, Pandoro and Bibingka",
+		"answers": [
+			"DEU",
+			"GBR",
+			"ITA",
+			"PHL"
+		],
+		"note": "A mince pie is a British food. Pandoro is from Verona. People in Indonesia also eat bibingka, but its home is the Philippines. Stollen and bûche de Noël are not in the question, because other countries also claim them.",
+		"source": "https://en.wikipedia.org/wiki/Lebkuchen",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Lebkuchen",
+				"definition": "A soft biscuit with honey and spices. People often eat it at Christmas."
+			},
+			{
+				"term": "Mince pie",
+				"definition": "A small sweet pie filled with dried fruit and spice."
+			},
+			{
+				"term": "Pandoro",
+				"definition": "A tall, soft sweet bread with eight points. A layer of sugar covers it."
+			},
+			{
+				"term": "Bibingka",
+				"definition": "A baked rice cake that cooks in banana leaves."
+			}
+		]
+	},
+	{
+		"id": "food-home-seafood-dishes",
+		"category": "food",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Bouillabaisse, Cullen skink, Hákarl and Surströmming",
+		"answers": [
+			"FRA",
+			"GBR",
+			"ISL",
+			"SWE"
+		],
+		"note": "Cullen skink is a Scottish soup, and Scotland counts as the United Kingdom. Moules-frites and chilli crab are not in the question, because two countries claim each one.",
+		"source": "https://en.wikipedia.org/wiki/Bouillabaisse",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Bouillabaisse",
+				"definition": "A fish soup with several kinds of fish, tomato and herbs."
+			},
+			{
+				"term": "Cullen skink",
+				"definition": "A thick soup of smoked haddock, potato and onion."
+			},
+			{
+				"term": "Hákarl",
+				"definition": "Shark meat that people cure and dry for months. It has a strong smell."
+			},
+			{
+				"term": "Surströmming",
+				"definition": "Fish that people ferment in a tin. It has a very strong smell."
+			}
+		]
+	},
+	{
+		"id": "food-home-breakfast-dishes",
+		"category": "food",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Eggs Benedict, Huevos rancheros, Menemen and Omurice",
+		"answers": [
+			"USA",
+			"MEX",
+			"TUR",
+			"JPN"
+		],
+		"note": "All the stories of the start of Eggs Benedict are in New York City. Full breakfast is not in the question, because Ireland and the United Kingdom both claim it.",
+		"source": "https://en.wikipedia.org/wiki/Eggs_Benedict",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Eggs Benedict",
+				"definition": "Poached eggs and ham on a split muffin, with a sauce of egg yolk and butter."
+			},
+			{
+				"term": "Huevos rancheros",
+				"definition": "Fried eggs on a tortilla with a spicy tomato sauce."
+			},
+			{
+				"term": "Menemen",
+				"definition": "A dish of eggs cooked with tomato and green pepper."
+			},
+			{
+				"term": "Omurice",
+				"definition": "Fried rice wrapped in a thin omelette."
+			}
+		]
+	},
+	{
+		"id": "food-home-asian-dishes",
+		"category": "food",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Butter chicken, Green curry, Kare-kare and Mapo tofu",
+		"answers": [
+			"IND",
+			"THA",
+			"PHL",
+			"CHN",
+			"PAK"
+		],
+		"note": "Most sources say that butter chicken started in Delhi, India. A 2024 claim says that it started in Peshawar, now in Pakistan, so Pakistan counts too. Kare-kare is a stew, and mapo tofu is a tofu dish. Rogan josh is not in the question, because its home is not clear.",
+		"source": "https://en.wikipedia.org/wiki/Butter_chicken",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Butter chicken",
+				"definition": "Chicken in a creamy sauce made from tomato and butter."
+			},
+			{
+				"term": "Green curry",
+				"definition": "A hot curry with green chilli and coconut milk."
+			},
+			{
+				"term": "Kare-kare",
+				"definition": "A stew with a thick peanut sauce, oxtail and vegetables."
+			},
+			{
+				"term": "Mapo tofu",
+				"definition": "Soft tofu and minced meat in a hot, spicy sauce."
+			}
+		]
+	},
+	{
+		"id": "food-home-pastries",
+		"category": "food",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Cannoli, Madeleine, Mochi and Pączek",
+		"answers": [
+			"ITA",
+			"FRA",
+			"JPN",
+			"POL"
+		],
+		"note": "Cannoli started in Sicily, which is part of Italy. Each item has one home country.",
+		"source": "https://en.wikipedia.org/wiki/Cannoli",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Cannoli",
+				"definition": "A fried pastry tube filled with sweet ricotta cream."
+			},
+			{
+				"term": "Madeleine",
+				"definition": "A small sponge cake in the shape of a shell."
+			},
+			{
+				"term": "Mochi",
+				"definition": "A soft, chewy cake made from pounded rice."
+			},
+			{
+				"term": "Pączek",
+				"definition": "A round fried pastry with a sweet centre, like a doughnut."
+			}
+		]
+	},
+	{
+		"id": "food-home-rare-cheeses",
+		"category": "food",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of Oscypek, Havarti, Jarlsberg and Halloumi",
+		"answers": [
+			"POL",
+			"DNK",
+			"NOR",
+			"CYP"
+		],
+		"note": "Each cheese has one home country. Halloumi and hellim are the same cheese, and Cyprus counts. Brunost is not in the question, because more than one country makes it.",
+		"source": "https://en.wikipedia.org/wiki/Oscypek",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Oscypek",
+				"definition": "A smoked sheep cheese with a pattern pressed on its surface."
+			},
+			{
+				"term": "Havarti",
+				"definition": "A soft, mild cow cheese with small holes."
+			},
+			{
+				"term": "Jarlsberg",
+				"definition": "A mild cow cheese with large holes and a nutty taste."
+			},
+			{
+				"term": "Halloumi",
+				"definition": "A firm cheese that people grill or fry. It does not melt easily."
+			}
+		]
+	},
+	{
+		"id": "food-home-west-central-african-dishes",
+		"category": "food",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of Ndolé, Yassa, Kedjenou and Cachupa",
+		"answers": [
+			"CMR",
+			"SEN",
+			"CIV",
+			"CPV"
+		],
+		"note": "Yassa is from Senegal. Egusi soup, jollof rice and attiéké are not in the question, because more than one country claims them.",
+		"source": "https://en.wikipedia.org/wiki/Ndol%C3%A9",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Ndolé",
+				"definition": "A stew of bitter leaves, ground peanuts and fish or meat."
+			},
+			{
+				"term": "Yassa",
+				"definition": "Meat or fish cooked with onion and lemon."
+			},
+			{
+				"term": "Kedjenou",
+				"definition": "A stew of chicken and vegetables that cooks in a sealed clay pot."
+			},
+			{
+				"term": "Cachupa",
+				"definition": "A slow-cooked stew of corn, beans and meat or fish."
+			}
+		]
+	},
+	{
+		"id": "food-home-african-dishes-east-south",
+		"category": "food",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of Luwombo, Mukimo, Kitfo and Romazava",
+		"answers": [
+			"UGA",
+			"KEN",
+			"ETH",
+			"MDG"
+		],
+		"note": "Ugali is not in the question, because many countries share it under other names. Wikipedia gives Ethiopia as the home of kitfo, from the Gurage people.",
+		"source": "https://en.wikipedia.org/wiki/Luwombo",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Luwombo",
+				"definition": "A stew that steams in banana leaves."
+			},
+			{
+				"term": "Mukimo",
+				"definition": "Mashed potato mixed with green leaves, maize and beans."
+			},
+			{
+				"term": "Kitfo",
+				"definition": "Minced raw beef with butter and hot spice."
+			},
+			{
+				"term": "Romazava",
+				"definition": "A stew of beef and green leaves, often served with rice."
+			}
+		]
+	},
+	{
+		"id": "food-home-north-african-dishes",
+		"category": "food",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of Koshari, Rechta, Bazin and Tangia",
+		"answers": [
+			"EGY",
+			"DZA",
+			"LBY",
+			"MAR"
+		],
+		"note": "Harira and brik are not in the question, because more than one country claims them. Tangia is a stew from Marrakesh. Bazin is also eaten in Tunisia, but its Wikipedia article gives Libya.",
+		"source": "https://en.wikipedia.org/wiki/Koshary",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Koshari",
+				"definition": "A dish of rice, lentils and pasta with tomato sauce and fried onion."
+			},
+			{
+				"term": "Rechta",
+				"definition": "Thin strips of pasta in a sauce with chicken and vegetables."
+			},
+			{
+				"term": "Bazin",
+				"definition": "A hard dough of barley flour, served with a tomato sauce and meat."
+			},
+			{
+				"term": "Tangia",
+				"definition": "Meat that stews for hours in a clay pot."
+			}
+		]
 	}
 ]

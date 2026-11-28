@@ -1,0 +1,2204 @@
+[
+ {
+  "difficulty": 1,
+  "family": "5",
+  "topic": "Home of car brands: Toyota, Ford and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Toyota, Ford, Volkswagen, Ferrari, Renault and Volvo Cars.",
+  "items": [
+   "Toyota",
+   "Ford",
+   "Volkswagen",
+   "Ferrari",
+   "Renault",
+   "Volvo Cars"
+  ],
+  "answersExpected": 6,
+  "source": "https://en.wikipedia.org/wiki/Toyota",
+  "asOf": false,
+  "risk": "The note names the articles of Ford, Volkswagen, Ferrari, Renault, Volvo Cars."
+ },
+ {
+  "difficulty": 1,
+  "family": "5",
+  "topic": "Home of car brands: Honda, BMW and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Honda, BMW, Tesla, Hyundai and Jaguar.",
+  "items": [
+   "Honda",
+   "BMW",
+   "Tesla",
+   "Hyundai",
+   "Jaguar"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Honda",
+  "asOf": false,
+  "risk": "The note names the articles of BMW, Tesla, Hyundai, Jaguar."
+ },
+ {
+  "difficulty": 1,
+  "family": "5",
+  "topic": "Home of car brands: Mercedes-Benz, Chevrolet and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Mercedes-Benz, Chevrolet, Kia, Škoda, Lamborghini and Nissan.",
+  "items": [
+   "Mercedes-Benz",
+   "Chevrolet",
+   "Kia",
+   "Škoda",
+   "Lamborghini",
+   "Nissan"
+  ],
+  "answersExpected": 6,
+  "source": "https://en.wikipedia.org/wiki/Mercedes-Benz",
+  "asOf": false,
+  "risk": "The note names the articles of Chevrolet, Kia, Škoda, Lamborghini, Nissan."
+ },
+ {
+  "difficulty": 1,
+  "family": "5",
+  "topic": "Home of luxury car brands: Rolls-Royce, Cadillac and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Rolls-Royce, Cadillac, Audi, Maserati and Lexus.",
+  "items": [
+   "Rolls-Royce",
+   "Cadillac",
+   "Audi",
+   "Maserati",
+   "Lexus"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Rolls-Royce_Motor_Cars",
+  "asOf": false,
+  "risk": "The note names the articles of Cadillac, Audi, Maserati, Lexus."
+ },
+ {
+  "difficulty": 1,
+  "family": "5",
+  "topic": "Home of car brands: Porsche, Mazda and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Porsche, Mazda, Aston Martin, Alfa Romeo and Dodge.",
+  "items": [
+   "Porsche",
+   "Mazda",
+   "Aston Martin",
+   "Alfa Romeo",
+   "Dodge"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Porsche",
+  "asOf": false,
+  "risk": "Alfa Romeo and Dodge belong to Stellantis. Their own brand offices are in Italy and the United States. The note names the articles of Mazda, Aston Martin, Alfa Romeo, Dodge."
+ },
+ {
+  "difficulty": 1,
+  "family": "5",
+  "topic": "Home of phone makers: Apple, Samsung and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Apple, Samsung, Nokia and Huawei.",
+  "items": [
+   "Apple",
+   "Samsung",
+   "Nokia",
+   "Huawei"
+  ],
+  "answersExpected": 4,
+  "source": "https://en.wikipedia.org/wiki/Apple_Inc.",
+  "asOf": false,
+  "risk": "The note names the articles of Samsung, Nokia, Huawei."
+ },
+ {
+  "difficulty": 1,
+  "family": "5",
+  "topic": "Home of video game companies: Nintendo, Ubisoft and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Nintendo, Ubisoft, Rovio, Mojang and Electronic Arts.",
+  "items": [
+   "Nintendo",
+   "Ubisoft",
+   "Rovio",
+   "Mojang",
+   "Electronic Arts"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Nintendo",
+  "asOf": false,
+  "risk": "The note names the articles of Ubisoft, Rovio, Mojang, Electronic Arts."
+ },
+ {
+  "difficulty": 1,
+  "family": "5",
+  "topic": "Home of toy makers: Lego, Hasbro and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Lego, Hasbro, Bandai, Playmobil and Hornby.",
+  "items": [
+   "Lego",
+   "Hasbro",
+   "Bandai",
+   "Playmobil",
+   "Hornby"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Lego",
+  "asOf": false,
+  "risk": "The note names the articles of Hasbro, Bandai, Playmobil, Hornby."
+ },
+ {
+  "difficulty": 1,
+  "family": "5",
+  "topic": "Home of sport brands: Nike, Adidas and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Nike, Adidas, Asics, Decathlon and Anta.",
+  "items": [
+   "Nike",
+   "Adidas",
+   "Asics",
+   "Decathlon",
+   "Anta"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Nike,_Inc.",
+  "asOf": false,
+  "risk": "The note names the articles of Adidas, Asics, Decathlon, Anta."
+ },
+ {
+  "difficulty": 1,
+  "family": "5",
+  "topic": "Home of fashion brands: Zara, H&M and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Zara, H&M, Uniqlo, Levi's, Burberry and Gucci.",
+  "items": [
+   "Zara",
+   "H&M",
+   "Uniqlo",
+   "Levi's",
+   "Burberry",
+   "Gucci"
+  ],
+  "answersExpected": 6,
+  "source": "https://en.wikipedia.org/wiki/Zara_(retailer)",
+  "asOf": false,
+  "risk": "The note names the articles of H&M, Uniqlo, Levi's, Burberry, Gucci."
+ },
+ {
+  "difficulty": 1,
+  "family": "5",
+  "topic": "Home of fashion brands: Chanel, Armani and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Chanel, Armani, Calvin Klein, Mango and Primark.",
+  "items": [
+   "Chanel",
+   "Armani",
+   "Calvin Klein",
+   "Mango",
+   "Primark"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Chanel",
+  "asOf": false,
+  "risk": "The note names the articles of Armani, Calvin Klein, Mango, Primark."
+ },
+ {
+  "difficulty": 1,
+  "family": "5",
+  "topic": "Home of luxury brands: Louis Vuitton, Hugo Boss and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Louis Vuitton, Hugo Boss, Prada, Ralph Lauren and Swarovski.",
+  "items": [
+   "Louis Vuitton",
+   "Hugo Boss",
+   "Prada",
+   "Ralph Lauren",
+   "Swarovski"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Louis_Vuitton",
+  "asOf": false,
+  "risk": "The note names the articles of Hugo Boss, Prada, Ralph Lauren, Swarovski."
+ },
+ {
+  "difficulty": 1,
+  "family": "5",
+  "topic": "Home of airlines: Emirates, Lufthansa and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Emirates, Lufthansa, Qantas, Singapore Airlines, Air Canada and Qatar Airways.",
+  "items": [
+   "Emirates",
+   "Lufthansa",
+   "Qantas",
+   "Singapore Airlines",
+   "Air Canada",
+   "Qatar Airways"
+  ],
+  "answersExpected": 6,
+  "source": "https://en.wikipedia.org/wiki/Emirates_(airline)",
+  "asOf": false,
+  "risk": "The note names the articles of Lufthansa, Qantas, Singapore Airlines, Air Canada, Qatar Airways."
+ },
+ {
+  "difficulty": 1,
+  "family": "5",
+  "topic": "Home of home appliance brands: Philips, Bosch and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Philips, Bosch, Electrolux, LG, Panasonic and Dyson.",
+  "items": [
+   "Philips",
+   "Bosch",
+   "Electrolux",
+   "LG",
+   "Panasonic",
+   "Dyson"
+  ],
+  "answersExpected": 6,
+  "source": "https://en.wikipedia.org/wiki/Philips",
+  "asOf": false,
+  "risk": "The note names the articles of Bosch, Electrolux, LG, Panasonic, Dyson."
+ },
+ {
+  "difficulty": 1,
+  "family": "5",
+  "topic": "Home of software and internet companies: Microsoft, SAP and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Microsoft, SAP, Spotify, Alibaba and Opera.",
+  "items": [
+   "Microsoft",
+   "SAP",
+   "Spotify",
+   "Alibaba",
+   "Opera"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Microsoft",
+  "asOf": false,
+  "risk": "Spotify has a legal office in Luxembourg. Its main office is in Stockholm. Settle this in the note. The note names the articles of SAP, Spotify, Alibaba, Opera."
+ },
+ {
+  "difficulty": 1,
+  "family": "5",
+  "topic": "Home of space agencies: NASA, Roscosmos and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of NASA, Roscosmos, ISRO, JAXA and CNSA.",
+  "items": [
+   "NASA",
+   "Roscosmos",
+   "ISRO",
+   "JAXA",
+   "CNSA"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/NASA",
+  "asOf": false,
+  "risk": "The note names the articles of Roscosmos, ISRO, JAXA, CNSA."
+ },
+ {
+  "difficulty": 1,
+  "family": "5",
+  "topic": "Home of motorcycle makers: Harley-Davidson, Ducati and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Harley-Davidson, Ducati, Kawasaki, Triumph and KTM.",
+  "items": [
+   "Harley-Davidson",
+   "Ducati",
+   "Kawasaki",
+   "Triumph",
+   "KTM"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Harley-Davidson",
+  "asOf": false,
+  "risk": "The note names the articles of Ducati, Kawasaki, Triumph, KTM."
+ },
+ {
+  "difficulty": 1,
+  "family": "5",
+  "topic": "Home of technology companies: Amazon, Tencent and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Amazon, Tencent, Infosys, Ericsson and Rakuten.",
+  "items": [
+   "Amazon",
+   "Tencent",
+   "Infosys",
+   "Ericsson",
+   "Rakuten"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Amazon_(company)",
+  "asOf": false,
+  "risk": "The note names the articles of Tencent, Infosys, Ericsson, Rakuten."
+ },
+ {
+  "difficulty": 1,
+  "family": "5",
+  "topic": "Home of electronics and engineering companies: Sony, Siemens and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Sony, Siemens, General Electric, ABB and Schneider Electric.",
+  "items": [
+   "Sony",
+   "Siemens",
+   "General Electric",
+   "ABB",
+   "Schneider Electric"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Sony_Group_Corporation",
+  "asOf": false,
+  "risk": "The note names the articles of Siemens, General Electric, ABB, Schneider Electric."
+ },
+ {
+  "difficulty": 1,
+  "family": "5",
+  "topic": "Home of tyre makers: Michelin, Pirelli and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Michelin, Pirelli, Bridgestone, Goodyear, Continental and Hankook.",
+  "items": [
+   "Michelin",
+   "Pirelli",
+   "Bridgestone",
+   "Goodyear",
+   "Continental",
+   "Hankook"
+  ],
+  "answersExpected": 6,
+  "source": "https://en.wikipedia.org/wiki/Michelin",
+  "asOf": false,
+  "risk": "The note names the articles of Pirelli, Bridgestone, Goodyear, Continental, Hankook."
+ },
+ {
+  "difficulty": 1,
+  "family": "5",
+  "topic": "Home of watch brands: Rolex, Casio and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Rolex, Casio, Fossil and Daniel Wellington.",
+  "items": [
+   "Rolex",
+   "Casio",
+   "Fossil",
+   "Daniel Wellington"
+  ],
+  "answersExpected": 4,
+  "source": "https://en.wikipedia.org/wiki/Rolex",
+  "asOf": false,
+  "risk": "The note names the articles of Casio, Fossil, Daniel Wellington."
+ },
+ {
+  "difficulty": 1,
+  "family": "5",
+  "topic": "Home of camera makers: Canon, Leica and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Canon, Leica, Kodak and Hasselblad.",
+  "items": [
+   "Canon",
+   "Leica",
+   "Kodak",
+   "Hasselblad"
+  ],
+  "answersExpected": 4,
+  "source": "https://en.wikipedia.org/wiki/Canon_Inc.",
+  "asOf": false,
+  "risk": "The note names the articles of Leica, Kodak, Hasselblad."
+ },
+ {
+  "difficulty": 1,
+  "family": "5",
+  "topic": "Home of computer makers: IBM, Lenovo and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of IBM, Lenovo, Fujitsu, Olivetti and Raspberry Pi.",
+  "items": [
+   "IBM",
+   "Lenovo",
+   "Fujitsu",
+   "Olivetti",
+   "Raspberry Pi"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/IBM",
+  "asOf": false,
+  "risk": "Lenovo has offices in Beijing, Hong Kong and the United States. Wikipedia names China. The note names the articles of Lenovo, Fujitsu, Olivetti, Raspberry Pi."
+ },
+ {
+  "difficulty": 1,
+  "family": "5",
+  "topic": "Home of internet and messaging companies: Google, WeChat and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Google, WeChat, Line and KakaoTalk.",
+  "items": [
+   "Google",
+   "WeChat",
+   "Line",
+   "KakaoTalk"
+  ],
+  "answersExpected": 4,
+  "source": "https://en.wikipedia.org/wiki/Google",
+  "asOf": false,
+  "risk": "The note names the articles of WeChat, Line, KakaoTalk."
+ },
+ {
+  "difficulty": 1,
+  "family": "5",
+  "topic": "Home of airlines: KLM, Turkish Airlines and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of KLM, Turkish Airlines, Ryanair, Iberia, Finnair and Air New Zealand.",
+  "items": [
+   "KLM",
+   "Turkish Airlines",
+   "Ryanair",
+   "Iberia",
+   "Finnair",
+   "Air New Zealand"
+  ],
+  "answersExpected": 6,
+  "source": "https://en.wikipedia.org/wiki/KLM",
+  "asOf": false,
+  "risk": "The note names the articles of Turkish Airlines, Ryanair, Iberia, Finnair, Air New Zealand."
+ },
+ {
+  "difficulty": 1,
+  "family": "5",
+  "topic": "Home of telecom companies: Vodafone, Orange and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Vodafone, Orange, Telefónica, Deutsche Telekom, Telstra and NTT.",
+  "items": [
+   "Vodafone",
+   "Orange",
+   "Telefónica",
+   "Deutsche Telekom",
+   "Telstra",
+   "NTT"
+  ],
+  "answersExpected": 6,
+  "source": "https://en.wikipedia.org/wiki/Vodafone",
+  "asOf": false,
+  "risk": "The note names the articles of Orange, Telefónica, Deutsche Telekom, Telstra, NTT."
+ },
+ {
+  "difficulty": 1,
+  "family": "5",
+  "topic": "Home of beauty brands: L'Oréal, Shiseido and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of L'Oréal, Shiseido, Estée Lauder, Beiersdorf and Natura.",
+  "items": [
+   "L'Oréal",
+   "Shiseido",
+   "Estée Lauder",
+   "Beiersdorf",
+   "Natura"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/L'Oréal",
+  "asOf": false,
+  "risk": "The note names the articles of Shiseido, Estée Lauder, Beiersdorf, Natura."
+ },
+ {
+  "difficulty": 1,
+  "family": "5",
+  "topic": "Home of shoe brands: Converse, Dr. Martens and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Converse, Dr. Martens, Camper, Havaianas and Ecco.",
+  "items": [
+   "Converse",
+   "Dr. Martens",
+   "Camper",
+   "Havaianas",
+   "Ecco"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Converse_(shoe_company)",
+  "asOf": false,
+  "risk": "The note names the articles of Dr. Martens, Camper, Havaianas, Ecco."
+ },
+ {
+  "difficulty": 1,
+  "family": "5",
+  "topic": "Home of toy and game makers: Mattel, Ravensburger and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Mattel, Ravensburger, Tomy, BRIO and Games Workshop.",
+  "items": [
+   "Mattel",
+   "Ravensburger",
+   "Tomy",
+   "BRIO",
+   "Games Workshop"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Mattel",
+  "asOf": false,
+  "risk": "The note names the articles of Ravensburger, Tomy, BRIO, Games Workshop."
+ },
+ {
+  "difficulty": 1,
+  "family": "5",
+  "topic": "Home of car brands: Peugeot, Subaru and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Peugeot, Subaru, Bentley, Opel and Fiat.",
+  "items": [
+   "Peugeot",
+   "Subaru",
+   "Bentley",
+   "Opel",
+   "Fiat"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Peugeot",
+  "asOf": false,
+  "risk": "Peugeot, Opel and Fiat belong to Stellantis. The brands keep their own offices in France, Germany and Italy. The note names the articles of Subaru, Bentley, Opel, Fiat."
+ },
+ {
+  "difficulty": 1,
+  "family": "5",
+  "topic": "Home of search engines and web companies: Baidu, Yandex and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Baidu, Yandex, Naver and Seznam.",
+  "items": [
+   "Baidu",
+   "Yandex",
+   "Naver",
+   "Seznam"
+  ],
+  "answersExpected": 4,
+  "source": "https://en.wikipedia.org/wiki/Baidu",
+  "asOf": false,
+  "risk": "Yandex split its Russian and Dutch parts in 2024. Settle this in the note. The note names the articles of Yandex, Naver, Seznam."
+ },
+ {
+  "difficulty": 1,
+  "family": "5",
+  "topic": "Home of luxury brands: Hermès, Bulgari and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Hermès, Bulgari, Tiffany & Co. and Mulberry.",
+  "items": [
+   "Hermès",
+   "Bulgari",
+   "Tiffany & Co.",
+   "Mulberry"
+  ],
+  "answersExpected": 4,
+  "source": "https://en.wikipedia.org/wiki/Hermès",
+  "asOf": false,
+  "risk": "The note names the articles of Bulgari, Tiffany & Co., Mulberry."
+ },
+ {
+  "difficulty": 1,
+  "family": "3",
+  "topic": "Countries with a spacecraft that landed on the Moon",
+  "test": "A spacecraft of the country made a soft landing on the Moon (Wikipedia list of Moon landers)",
+  "prompt": "Pick countries with a spacecraft that landed on the Moon and did not crash.",
+  "items": [],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Moon_landing",
+  "asOf": true,
+  "risk": "Answers: China, India, Japan, Russia, United States. Russia counts for the Soviet Luna landings. A crash does not count (Israel 2019, Russia 2023). Japan SLIM landed on its side and counts. Check the date again before use."
+ },
+ {
+  "difficulty": 2,
+  "family": "5",
+  "topic": "Home of gaming gear brands: Logitech, Corsair and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Logitech, Corsair, SteelSeries and Cherry.",
+  "items": [
+   "Logitech",
+   "Corsair",
+   "SteelSeries",
+   "Cherry"
+  ],
+  "answersExpected": 4,
+  "source": "https://en.wikipedia.org/wiki/Logitech",
+  "asOf": false,
+  "risk": "The note names the articles of Corsair, SteelSeries, Cherry."
+ },
+ {
+  "difficulty": 2,
+  "family": "5",
+  "topic": "Home of car rental companies: Hertz, Europcar and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Hertz, Europcar, Sixt and Localiza.",
+  "items": [
+   "Hertz",
+   "Europcar",
+   "Sixt",
+   "Localiza"
+  ],
+  "answersExpected": 4,
+  "source": "https://en.wikipedia.org/wiki/Hertz_Global_Holdings",
+  "asOf": false,
+  "risk": "The note names the articles of Europcar, Sixt, Localiza."
+ },
+ {
+  "difficulty": 2,
+  "family": "5",
+  "topic": "Home of chip makers: Intel, ASML and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Intel, ASML, ARM, Infineon and Renesas.",
+  "items": [
+   "Intel",
+   "ASML",
+   "ARM",
+   "Infineon",
+   "Renesas"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Intel",
+  "asOf": false,
+  "risk": "The note names the articles of ASML, ARM, Infineon, Renesas."
+ },
+ {
+  "difficulty": 2,
+  "family": "5",
+  "topic": "Home of electric car makers: BYD, Rivian and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of BYD, Rivian, Polestar and VinFast.",
+  "items": [
+   "BYD",
+   "Rivian",
+   "Polestar",
+   "VinFast"
+  ],
+  "answersExpected": 4,
+  "source": "https://en.wikipedia.org/wiki/BYD_Company",
+  "asOf": false,
+  "risk": "Polestar and VinFast have holding companies in other countries. Settle the main office in the note. The note names the articles of Rivian, Polestar, VinFast."
+ },
+ {
+  "difficulty": 2,
+  "family": "5",
+  "topic": "Home of motorcycle makers: Bajaj, Piaggio and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Bajaj, Piaggio, Norton, Zero and Jawa.",
+  "items": [
+   "Bajaj",
+   "Piaggio",
+   "Norton",
+   "Zero",
+   "Jawa"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Bajaj_Auto",
+  "asOf": false,
+  "risk": "The note names the articles of Piaggio, Norton, Zero, Jawa."
+ },
+ {
+  "difficulty": 2,
+  "family": "5",
+  "topic": "Home of bicycle brands: Trek, Bianchi and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Trek, Bianchi, Brompton, Canyon and Gazelle.",
+  "items": [
+   "Trek",
+   "Bianchi",
+   "Brompton",
+   "Canyon",
+   "Gazelle"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Trek_Bicycle_Corporation",
+  "asOf": false,
+  "risk": "The note names the articles of Bianchi, Brompton, Canyon, Gazelle."
+ },
+ {
+  "difficulty": 2,
+  "family": "5",
+  "topic": "Home of power tool makers: Makita, Stihl and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Makita, Stihl, Black+Decker, Hilti and Husqvarna.",
+  "items": [
+   "Makita",
+   "Stihl",
+   "Black+Decker",
+   "Hilti",
+   "Husqvarna"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Makita",
+  "asOf": false,
+  "risk": "The note names the articles of Stihl, Black+Decker, Hilti, Husqvarna."
+ },
+ {
+  "difficulty": 2,
+  "family": "5",
+  "topic": "Home of drone and robot makers: DJI, Parrot and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of DJI, Parrot, Boston Dynamics, KUKA, Fanuc and Universal Robots.",
+  "items": [
+   "DJI",
+   "Parrot",
+   "Boston Dynamics",
+   "KUKA",
+   "Fanuc",
+   "Universal Robots"
+  ],
+  "answersExpected": 6,
+  "source": "https://en.wikipedia.org/wiki/DJI",
+  "asOf": false,
+  "risk": "The note names the articles of Parrot, Boston Dynamics, KUKA, Fanuc, Universal Robots."
+ },
+ {
+  "difficulty": 2,
+  "family": "5",
+  "topic": "Home of kitchen and household brands: Tefal, Smeg and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Tefal, Smeg, Zwilling, Fiskars and Victorinox.",
+  "items": [
+   "Tefal",
+   "Smeg",
+   "Zwilling",
+   "Fiskars",
+   "Victorinox"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Tefal",
+  "asOf": false,
+  "risk": "The note names the articles of Smeg, Zwilling, Fiskars, Victorinox."
+ },
+ {
+  "difficulty": 2,
+  "family": "5",
+  "topic": "Home of audio brands: Bose, Sennheiser and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Bose, Sennheiser, Bang & Olufsen, Bowers & Wilkins and Pioneer.",
+  "items": [
+   "Bose",
+   "Sennheiser",
+   "Bang & Olufsen",
+   "Bowers & Wilkins",
+   "Pioneer"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Bose_Corporation",
+  "asOf": false,
+  "risk": "The note names the articles of Sennheiser, Bang & Olufsen, Bowers & Wilkins, Pioneer."
+ },
+ {
+  "difficulty": 2,
+  "family": "5",
+  "topic": "Home of jeans and denim brands: Diesel, G-Star Raw and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Diesel, G-Star Raw, Wrangler, Pepe Jeans and Jack & Jones.",
+  "items": [
+   "Diesel",
+   "G-Star Raw",
+   "Wrangler",
+   "Pepe Jeans",
+   "Jack & Jones"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Diesel_(brand)",
+  "asOf": false,
+  "risk": "The note names the articles of G-Star Raw, Wrangler, Pepe Jeans, Jack & Jones."
+ },
+ {
+  "difficulty": 2,
+  "family": "5",
+  "topic": "Home of sport brands: Puma, Under Armour and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Puma, Under Armour, Mizuno, Lacoste and Kappa.",
+  "items": [
+   "Puma",
+   "Under Armour",
+   "Mizuno",
+   "Lacoste",
+   "Kappa"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Puma_(brand)",
+  "asOf": false,
+  "risk": "The note names the articles of Under Armour, Mizuno, Lacoste, Kappa."
+ },
+ {
+  "difficulty": 2,
+  "family": "5",
+  "topic": "Home of outdoor brands: Patagonia, Fjällräven and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Patagonia, Fjällräven, Arc'teryx, Salomon and Mammut.",
+  "items": [
+   "Patagonia",
+   "Fjällräven",
+   "Arc'teryx",
+   "Salomon",
+   "Mammut"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Patagonia,_Inc.",
+  "asOf": false,
+  "risk": "The note names the articles of Fjällräven, Arc'teryx, Salomon, Mammut."
+ },
+ {
+  "difficulty": 2,
+  "family": "5",
+  "topic": "Home of watch brands: Seiko, Omega and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Seiko, Omega, Timex and Junghans.",
+  "items": [
+   "Seiko",
+   "Omega",
+   "Timex",
+   "Junghans"
+  ],
+  "answersExpected": 4,
+  "source": "https://en.wikipedia.org/wiki/Seiko",
+  "asOf": false,
+  "risk": "The note names the articles of Omega, Timex, Junghans."
+ },
+ {
+  "difficulty": 2,
+  "family": "5",
+  "topic": "Home of video game studios: CD Projekt, Crytek and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of CD Projekt, Crytek, Paradox Interactive, Capcom and Rockstar Games.",
+  "items": [
+   "CD Projekt",
+   "Crytek",
+   "Paradox Interactive",
+   "Capcom",
+   "Rockstar Games"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/CD_Projekt",
+  "asOf": false,
+  "risk": "The note names the articles of Crytek, Paradox Interactive, Capcom, Rockstar Games."
+ },
+ {
+  "difficulty": 2,
+  "family": "5",
+  "topic": "Home of mobile game companies: Supercell, King and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Supercell, King, Niantic, Nexon and miHoYo.",
+  "items": [
+   "Supercell",
+   "King",
+   "Niantic",
+   "Nexon",
+   "miHoYo"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Supercell",
+  "asOf": false,
+  "risk": "The note names the articles of King, Niantic, Nexon, miHoYo."
+ },
+ {
+  "difficulty": 2,
+  "family": "5",
+  "topic": "Home of streaming services: Netflix, iQiyi and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Netflix, iQiyi, Viaplay and Canal+.",
+  "items": [
+   "Netflix",
+   "iQiyi",
+   "Viaplay",
+   "Canal+"
+  ],
+  "answersExpected": 4,
+  "source": "https://en.wikipedia.org/wiki/Netflix",
+  "asOf": false,
+  "risk": "The note names the articles of iQiyi, Viaplay, Canal+."
+ },
+ {
+  "difficulty": 2,
+  "family": "5",
+  "topic": "Home of payment companies: PayPal, Adyen and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of PayPal, Adyen, Klarna, Revolut and Paytm.",
+  "items": [
+   "PayPal",
+   "Adyen",
+   "Klarna",
+   "Revolut",
+   "Paytm"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/PayPal",
+  "asOf": false,
+  "risk": "The note names the articles of Adyen, Klarna, Revolut, Paytm."
+ },
+ {
+  "difficulty": 2,
+  "family": "5",
+  "topic": "Home of ride-hailing companies: Uber, Didi and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Uber, Didi, Ola and Cabify.",
+  "items": [
+   "Uber",
+   "Didi",
+   "Ola",
+   "Cabify"
+  ],
+  "answersExpected": 4,
+  "source": "https://en.wikipedia.org/wiki/Uber",
+  "asOf": false,
+  "risk": "The note names the articles of Didi, Ola, Cabify."
+ },
+ {
+  "difficulty": 2,
+  "family": "5",
+  "topic": "Home of online shops: eBay, Zalando and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of eBay, Zalando, Ozon and JD.com.",
+  "items": [
+   "eBay",
+   "Zalando",
+   "Ozon",
+   "JD.com"
+  ],
+  "answersExpected": 4,
+  "source": "https://en.wikipedia.org/wiki/eBay",
+  "asOf": false,
+  "risk": "The note names the articles of Zalando, Ozon, JD.com."
+ },
+ {
+  "difficulty": 2,
+  "family": "5",
+  "topic": "Home of oil and gas companies: Aramco, Petrobras and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Aramco, Petrobras, Equinor, TotalEnergies, Gazprom and PetroChina.",
+  "items": [
+   "Aramco",
+   "Petrobras",
+   "Equinor",
+   "TotalEnergies",
+   "Gazprom",
+   "PetroChina"
+  ],
+  "answersExpected": 6,
+  "source": "https://en.wikipedia.org/wiki/Saudi_Aramco",
+  "asOf": false,
+  "risk": "The note names the articles of Petrobras, Equinor, TotalEnergies, Gazprom, PetroChina."
+ },
+ {
+  "difficulty": 2,
+  "family": "5",
+  "topic": "Home of railway operators: Deutsche Bahn, SNCF and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Deutsche Bahn, SNCF, Renfe, SBB and Indian Railways.",
+  "items": [
+   "Deutsche Bahn",
+   "SNCF",
+   "Renfe",
+   "SBB",
+   "Indian Railways"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Deutsche_Bahn",
+  "asOf": false,
+  "risk": "The note names the articles of SNCF, Renfe, SBB, Indian Railways."
+ },
+ {
+  "difficulty": 2,
+  "family": "5",
+  "topic": "Home of farm machine makers: John Deere, Kubota and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of John Deere, Kubota, Claas, Mahindra and Valtra.",
+  "items": [
+   "John Deere",
+   "Kubota",
+   "Claas",
+   "Mahindra",
+   "Valtra"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/John_Deere",
+  "asOf": false,
+  "risk": "The note names the articles of Kubota, Claas, Mahindra, Valtra."
+ },
+ {
+  "difficulty": 2,
+  "family": "5",
+  "topic": "Home of construction machine makers: Caterpillar, Komatsu and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Caterpillar, Komatsu, JCB and Sandvik.",
+  "items": [
+   "Caterpillar",
+   "Komatsu",
+   "JCB",
+   "Sandvik"
+  ],
+  "answersExpected": 4,
+  "source": "https://en.wikipedia.org/wiki/Caterpillar_Inc.",
+  "asOf": false,
+  "risk": "The note names the articles of Komatsu, JCB, Sandvik."
+ },
+ {
+  "difficulty": 2,
+  "family": "5",
+  "topic": "Home of space agencies: CNES, DLR and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of CNES, DLR, ASI, CSA, KARI and UK Space Agency.",
+  "items": [
+   "CNES",
+   "DLR",
+   "ASI",
+   "CSA",
+   "KARI",
+   "UK Space Agency"
+  ],
+  "answersExpected": 6,
+  "source": "https://en.wikipedia.org/wiki/CNES",
+  "asOf": false,
+  "risk": "The note names the articles of DLR, ASI, CSA, KARI, UK Space Agency."
+ },
+ {
+  "difficulty": 2,
+  "family": "5",
+  "topic": "Home of truck makers: Scania, DAF and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Scania, DAF, Kenworth, Tatra, Hino and KamAZ.",
+  "items": [
+   "Scania",
+   "DAF",
+   "Kenworth",
+   "Tatra",
+   "Hino",
+   "KamAZ"
+  ],
+  "answersExpected": 6,
+  "source": "https://en.wikipedia.org/wiki/Scania_AB",
+  "asOf": false,
+  "risk": "The note names the articles of DAF, Kenworth, Tatra, Hino, KamAZ."
+ },
+ {
+  "difficulty": 2,
+  "family": "5",
+  "topic": "Home of aircraft makers: Boeing, Embraer and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Boeing, Embraer, Bombardier, Dassault Aviation and Saab.",
+  "items": [
+   "Boeing",
+   "Embraer",
+   "Bombardier",
+   "Dassault Aviation",
+   "Saab"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Boeing",
+  "asOf": false,
+  "risk": "The note names the articles of Embraer, Bombardier, Dassault Aviation, Saab."
+ },
+ {
+  "difficulty": 2,
+  "family": "5",
+  "topic": "Home of car brands: Lada, Tata Motors and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Lada, Tata Motors, Seat, Dacia and Geely.",
+  "items": [
+   "Lada",
+   "Tata Motors",
+   "Seat",
+   "Dacia",
+   "Geely"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Lada",
+  "asOf": false,
+  "risk": "Dacia belongs to Renault. Its own office is in Romania. Settle this in the note. The note names the articles of Tata Motors, Seat, Dacia, Geely."
+ },
+ {
+  "difficulty": 2,
+  "family": "5",
+  "topic": "Home of phone makers: Motorola, BlackBerry and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Motorola, BlackBerry, Fairphone, Nothing and Oppo.",
+  "items": [
+   "Motorola",
+   "BlackBerry",
+   "Fairphone",
+   "Nothing",
+   "Oppo"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Motorola_Mobility",
+  "asOf": false,
+  "risk": "The note names the articles of BlackBerry, Fairphone, Nothing, Oppo."
+ },
+ {
+  "difficulty": 2,
+  "family": "5",
+  "topic": "Home of camera makers: Nikon, Zeiss and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Nikon, Zeiss, GoPro and Phase One.",
+  "items": [
+   "Nikon",
+   "Zeiss",
+   "GoPro",
+   "Phase One"
+  ],
+  "answersExpected": 4,
+  "source": "https://en.wikipedia.org/wiki/Nikon",
+  "asOf": false,
+  "risk": "The note names the articles of Zeiss, GoPro, Phase One."
+ },
+ {
+  "difficulty": 2,
+  "family": "5",
+  "topic": "Home of online travel companies: Booking.com, Skyscanner and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Booking.com, Skyscanner, Airbnb, Trivago and Trip.com.",
+  "items": [
+   "Booking.com",
+   "Skyscanner",
+   "Airbnb",
+   "Trivago",
+   "Trip.com"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Booking.com",
+  "asOf": false,
+  "risk": "The note names the articles of Skyscanner, Airbnb, Trivago, Trip.com."
+ },
+ {
+  "difficulty": 2,
+  "family": "5",
+  "topic": "Home of home appliance brands: Haier, Whirlpool and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Haier, Whirlpool, Miele, Gorenje and Arçelik.",
+  "items": [
+   "Haier",
+   "Whirlpool",
+   "Miele",
+   "Gorenje",
+   "Arçelik"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Haier",
+  "asOf": false,
+  "risk": "Gorenje belongs to Hisense. Its own office is in Slovenia. Settle this in the note. The note names the articles of Whirlpool, Miele, Gorenje, Arçelik."
+ },
+ {
+  "difficulty": 2,
+  "family": "5",
+  "topic": "Home of business software companies: Adobe, Shopify and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Adobe, Shopify, Canva, Zoho and Dassault Systèmes.",
+  "items": [
+   "Adobe",
+   "Shopify",
+   "Canva",
+   "Zoho",
+   "Dassault Systèmes"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Adobe_Inc.",
+  "asOf": false,
+  "risk": "The note names the articles of Shopify, Canva, Zoho, Dassault Systèmes."
+ },
+ {
+  "difficulty": 2,
+  "family": "5",
+  "topic": "Home of pen makers: Montblanc, Pilot and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Montblanc, Pilot, Bic, Cross and Caran d'Ache.",
+  "items": [
+   "Montblanc",
+   "Pilot",
+   "Bic",
+   "Cross",
+   "Caran d'Ache"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Montblanc_(company)",
+  "asOf": false,
+  "risk": "The note names the articles of Pilot, Bic, Cross, Caran d'Ache."
+ },
+ {
+  "difficulty": 2,
+  "family": "5",
+  "topic": "Home of IT service companies: Capgemini, Wipro and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Capgemini, Wipro, NTT Data, CGI and Tietoevry.",
+  "items": [
+   "Capgemini",
+   "Wipro",
+   "NTT Data",
+   "CGI",
+   "Tietoevry"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Capgemini",
+  "asOf": false,
+  "risk": "The note names the articles of Wipro, NTT Data, CGI, Tietoevry."
+ },
+ {
+  "difficulty": 2,
+  "family": "5",
+  "topic": "Home of container shipping lines: Maersk, MSC and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Maersk, MSC, CMA CGM, Hapag-Lloyd and COSCO.",
+  "items": [
+   "Maersk",
+   "MSC",
+   "CMA CGM",
+   "Hapag-Lloyd",
+   "COSCO"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Maersk",
+  "asOf": false,
+  "risk": "The note names the articles of MSC, CMA CGM, Hapag-Lloyd, COSCO."
+ },
+ {
+  "difficulty": 2,
+  "family": "5",
+  "topic": "Home of airlines of the Americas: Avianca, LATAM Airlines and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Avianca, LATAM Airlines, Aeroméxico, Copa Airlines, Gol and Aerolíneas Argentinas.",
+  "items": [
+   "Avianca",
+   "LATAM Airlines",
+   "Aeroméxico",
+   "Copa Airlines",
+   "Gol",
+   "Aerolíneas Argentinas"
+  ],
+  "answersExpected": 6,
+  "source": "https://en.wikipedia.org/wiki/Avianca",
+  "asOf": false,
+  "risk": "The note names the articles of LATAM Airlines, Aeroméxico, Copa Airlines, Gol, Aerolíneas Argentinas."
+ },
+ {
+  "difficulty": 2,
+  "family": "5",
+  "topic": "Home of airlines of Asia: Garuda Indonesia, Thai Airways and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Garuda Indonesia, Thai Airways, Philippine Airlines, Vietnam Airlines, Malaysia Airlines and Air Astana.",
+  "items": [
+   "Garuda Indonesia",
+   "Thai Airways",
+   "Philippine Airlines",
+   "Vietnam Airlines",
+   "Malaysia Airlines",
+   "Air Astana"
+  ],
+  "answersExpected": 6,
+  "source": "https://en.wikipedia.org/wiki/Garuda_Indonesia",
+  "asOf": false,
+  "risk": "The note names the articles of Thai Airways, Philippine Airlines, Vietnam Airlines, Malaysia Airlines, Air Astana."
+ },
+ {
+  "difficulty": 2,
+  "family": "5",
+  "topic": "Home of supercar makers: McLaren, Koenigsegg and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of McLaren, Koenigsegg, Pagani, Spyker and Zenvo.",
+  "items": [
+   "McLaren",
+   "Koenigsegg",
+   "Pagani",
+   "Spyker",
+   "Zenvo"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/McLaren_Automotive",
+  "asOf": false,
+  "risk": "The note names the articles of Koenigsegg, Pagani, Spyker, Zenvo."
+ },
+ {
+  "difficulty": 2,
+  "family": "3",
+  "topic": "Countries with their own satellite navigation system",
+  "test": "The country runs a satellite navigation system (global or regional) of its own",
+  "prompt": "Pick countries that run their own satellite navigation system.",
+  "items": [
+   "GPS",
+   "GLONASS",
+   "BeiDou",
+   "NavIC",
+   "QZSS"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Satellite_navigation",
+  "asOf": true,
+  "risk": "Answers: China, India, Japan, Russia, United States. Galileo belongs to the European Union, not to one country, so it adds none. Japan QZSS is a regional system. Check the date again before use."
+ },
+ {
+  "difficulty": 2,
+  "family": "3",
+  "topic": "Countries that take part in the International Space Station programme",
+  "test": "The Wikipedia article on the International Space Station lists the country as a partner (NASA, Roscosmos, JAXA, CSA or an ESA member that takes part)",
+  "prompt": "Pick countries that take part in the International Space Station programme.",
+  "items": [
+   "International Space Station"
+  ],
+  "answersExpected": 15,
+  "source": "https://en.wikipedia.org/wiki/International_Space_Station",
+  "asOf": true,
+  "risk": "15 answers: Belgium, Canada, Denmark, France, Germany, Italy, Japan, Netherlands, Norway, Russia, Spain, Sweden, Switzerland, United Kingdom, United States. ESA members that do not take part do not count. Brazil has a NASA contract only and does not count."
+ },
+ {
+  "difficulty": 3,
+  "family": "5",
+  "topic": "Home of furniture brands: Vitra, Fritz Hansen and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Vitra, Fritz Hansen, Herman Miller, Kartell and Artek.",
+  "items": [
+   "Vitra",
+   "Fritz Hansen",
+   "Herman Miller",
+   "Kartell",
+   "Artek"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Vitra_(furniture)",
+  "asOf": false,
+  "risk": "The note names the articles of Fritz Hansen, Herman Miller, Kartell, Artek."
+ },
+ {
+  "difficulty": 3,
+  "family": "5",
+  "topic": "Home of lab equipment makers: Eppendorf, Shimadzu and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Eppendorf, Shimadzu, Thermo Fisher Scientific and Oxford Instruments.",
+  "items": [
+   "Eppendorf",
+   "Shimadzu",
+   "Thermo Fisher Scientific",
+   "Oxford Instruments"
+  ],
+  "answersExpected": 4,
+  "source": "https://en.wikipedia.org/wiki/Eppendorf_(company)",
+  "asOf": false,
+  "risk": "The note names the articles of Shimadzu, Thermo Fisher Scientific, Oxford Instruments."
+ },
+ {
+  "difficulty": 3,
+  "family": "5",
+  "topic": "Home of airlines of Europe: Icelandair, TAP Air Portugal and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Icelandair, TAP Air Portugal, LOT Polish Airlines, Aegean Airlines, airBaltic and Air Serbia.",
+  "items": [
+   "Icelandair",
+   "TAP Air Portugal",
+   "LOT Polish Airlines",
+   "Aegean Airlines",
+   "airBaltic",
+   "Air Serbia"
+  ],
+  "answersExpected": 6,
+  "source": "https://en.wikipedia.org/wiki/Icelandair",
+  "asOf": false,
+  "risk": "The note names the articles of TAP Air Portugal, LOT Polish Airlines, Aegean Airlines, airBaltic, Air Serbia."
+ },
+ {
+  "difficulty": 3,
+  "family": "5",
+  "topic": "Home of airlines of Africa and the Middle East: Ethiopian Airlines, Kenya Airways and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Ethiopian Airlines, Kenya Airways, Royal Jordanian, EgyptAir, Royal Air Maroc and Saudia.",
+  "items": [
+   "Ethiopian Airlines",
+   "Kenya Airways",
+   "Royal Jordanian",
+   "EgyptAir",
+   "Royal Air Maroc",
+   "Saudia"
+  ],
+  "answersExpected": 6,
+  "source": "https://en.wikipedia.org/wiki/Ethiopian_Airlines",
+  "asOf": false,
+  "risk": "The note names the articles of Kenya Airways, Royal Jordanian, EgyptAir, Royal Air Maroc, Saudia."
+ },
+ {
+  "difficulty": 3,
+  "family": "5",
+  "topic": "Home of telecom companies: Telenor, MTN Group and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Telenor, MTN Group, e&, Turkcell and Zain Group.",
+  "items": [
+   "Telenor",
+   "MTN Group",
+   "e&",
+   "Turkcell",
+   "Zain Group"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Telenor",
+  "asOf": false,
+  "risk": "The note names the articles of MTN Group, e&, Turkcell, Zain Group."
+ },
+ {
+  "difficulty": 3,
+  "family": "5",
+  "topic": "Home of mining and metal companies: Vale, Codelco and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Vale, Codelco, Norsk Hydro, Outokumpu and Sasol.",
+  "items": [
+   "Vale",
+   "Codelco",
+   "Norsk Hydro",
+   "Outokumpu",
+   "Sasol"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Vale_(mining_company)",
+  "asOf": false,
+  "risk": "The note names the articles of Codelco, Norsk Hydro, Outokumpu, Sasol."
+ },
+ {
+  "difficulty": 3,
+  "family": "5",
+  "topic": "Home of car makers: Proton, Rimac Automobili and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Proton, Rimac Automobili, Togg, Innoson and Lotus Cars.",
+  "items": [
+   "Proton",
+   "Rimac Automobili",
+   "Togg",
+   "Innoson",
+   "Lotus Cars"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Proton_(carmaker)",
+  "asOf": false,
+  "risk": "The note names the articles of Rimac Automobili, Togg, Innoson, Lotus Cars."
+ },
+ {
+  "difficulty": 3,
+  "family": "5",
+  "topic": "Home of bus and truck makers: Marcopolo, Solaris Bus & Coach and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Marcopolo, Solaris Bus & Coach, Otokar, BelAZ, Alexander Dennis and Yutong.",
+  "items": [
+   "Marcopolo",
+   "Solaris Bus & Coach",
+   "Otokar",
+   "BelAZ",
+   "Alexander Dennis",
+   "Yutong"
+  ],
+  "answersExpected": 6,
+  "source": "https://en.wikipedia.org/wiki/Marcopolo_S.A.",
+  "asOf": false,
+  "risk": "The note names the articles of Solaris Bus & Coach, Otokar, BelAZ, Alexander Dennis, Yutong."
+ },
+ {
+  "difficulty": 3,
+  "family": "5",
+  "topic": "Home of aircraft makers: Pilatus Aircraft, Antonov and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Pilatus Aircraft, Antonov, Sukhoi, COMAC, Diamond Aircraft and Pipistrel.",
+  "items": [
+   "Pilatus Aircraft",
+   "Antonov",
+   "Sukhoi",
+   "COMAC",
+   "Diamond Aircraft",
+   "Pipistrel"
+  ],
+  "answersExpected": 6,
+  "source": "https://en.wikipedia.org/wiki/Pilatus_Aircraft",
+  "asOf": false,
+  "risk": "The note names the articles of Antonov, Sukhoi, COMAC, Diamond Aircraft, Pipistrel."
+ },
+ {
+  "difficulty": 3,
+  "family": "5",
+  "topic": "Home of helicopter makers: Bell, Leonardo and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Bell, Leonardo, Russian Helicopters, PZL-Świdnik and Hindustan Aeronautics.",
+  "items": [
+   "Bell",
+   "Leonardo",
+   "Russian Helicopters",
+   "PZL-Świdnik",
+   "Hindustan Aeronautics"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Bell_Textron",
+  "asOf": false,
+  "risk": "The note names the articles of Leonardo, Russian Helicopters, PZL-Świdnik, Hindustan Aeronautics."
+ },
+ {
+  "difficulty": 3,
+  "family": "5",
+  "topic": "Home of elevator makers: Otis, Kone and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Otis, Kone, Schindler, TK Elevator and Mitsubishi Electric.",
+  "items": [
+   "Otis",
+   "Kone",
+   "Schindler",
+   "TK Elevator",
+   "Mitsubishi Electric"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Otis_Worldwide",
+  "asOf": false,
+  "risk": "The note names the articles of Kone, Schindler, TK Elevator, Mitsubishi Electric."
+ },
+ {
+  "difficulty": 3,
+  "family": "5",
+  "topic": "Home of train makers: Alstom, Stadler Rail and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Alstom, Stadler Rail, CAF, CRRC, Hyundai Rotem and Wabtec.",
+  "items": [
+   "Alstom",
+   "Stadler Rail",
+   "CAF",
+   "CRRC",
+   "Hyundai Rotem",
+   "Wabtec"
+  ],
+  "answersExpected": 6,
+  "source": "https://en.wikipedia.org/wiki/Alstom",
+  "asOf": false,
+  "risk": "The note names the articles of Stadler Rail, CAF, CRRC, Hyundai Rotem, Wabtec."
+ },
+ {
+  "difficulty": 3,
+  "family": "5",
+  "topic": "Home of shipbuilders: Fincantieri, HD Hyundai Heavy Industries and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Fincantieri, HD Hyundai Heavy Industries, Meyer Werft, Damen Shipyards and Navantia.",
+  "items": [
+   "Fincantieri",
+   "HD Hyundai Heavy Industries",
+   "Meyer Werft",
+   "Damen Shipyards",
+   "Navantia"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Fincantieri",
+  "asOf": false,
+  "risk": "The note names the articles of HD Hyundai Heavy Industries, Meyer Werft, Damen Shipyards, Navantia."
+ },
+ {
+  "difficulty": 3,
+  "family": "5",
+  "topic": "Home of cybersecurity companies: Kaspersky, ESET and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Kaspersky, ESET, Bitdefender, Check Point and F-Secure.",
+  "items": [
+   "Kaspersky",
+   "ESET",
+   "Bitdefender",
+   "Check Point",
+   "F-Secure"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Kaspersky_Lab",
+  "asOf": false,
+  "risk": "The note names the articles of ESET, Bitdefender, Check Point, F-Secure."
+ },
+ {
+  "difficulty": 3,
+  "family": "5",
+  "topic": "Home of business software companies: Sage, Visma and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Sage, Visma, Temenos, Nemetschek and Totvs.",
+  "items": [
+   "Sage",
+   "Visma",
+   "Temenos",
+   "Nemetschek",
+   "Totvs"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Sage_Group",
+  "asOf": false,
+  "risk": "The note names the articles of Visma, Temenos, Nemetschek, Totvs."
+ },
+ {
+  "difficulty": 3,
+  "family": "5",
+  "topic": "Home of internet companies of eastern Europe: Allegro, Vinted and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Allegro, Vinted, Bolt, MikroTik, Infobip and Kiwi.com.",
+  "items": [
+   "Allegro",
+   "Vinted",
+   "Bolt",
+   "MikroTik",
+   "Infobip",
+   "Kiwi.com"
+  ],
+  "answersExpected": 6,
+  "source": "https://en.wikipedia.org/wiki/Allegro_(website)",
+  "asOf": false,
+  "risk": "The note names the articles of Vinted, Bolt, MikroTik, Infobip, Kiwi.com."
+ },
+ {
+  "difficulty": 3,
+  "family": "5",
+  "topic": "Home of technology companies of the Nordic countries: Wolt, Kahoot! and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Wolt, Kahoot!, Trustpilot, Truecaller and CCP Games.",
+  "items": [
+   "Wolt",
+   "Kahoot!",
+   "Trustpilot",
+   "Truecaller",
+   "CCP Games"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Wolt",
+  "asOf": false,
+  "risk": "The note names the articles of Kahoot!, Trustpilot, Truecaller, CCP Games."
+ },
+ {
+  "difficulty": 3,
+  "family": "5",
+  "topic": "Home of technology companies of the Middle East: Wix, Careem and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Wix, Careem, Digikala, Trendyol and STC.",
+  "items": [
+   "Wix",
+   "Careem",
+   "Digikala",
+   "Trendyol",
+   "STC"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Wix.com",
+  "asOf": false,
+  "risk": "The note names the articles of Careem, Digikala, Trendyol, STC."
+ },
+ {
+  "difficulty": 3,
+  "family": "5",
+  "topic": "Home of technology companies of Africa: Takealot, Interswitch and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Takealot, Interswitch, M-KOPA and Maroc Telecom.",
+  "items": [
+   "Takealot",
+   "Interswitch",
+   "M-KOPA",
+   "Maroc Telecom"
+  ],
+  "answersExpected": 4,
+  "source": "https://en.wikipedia.org/wiki/Takealot_Group",
+  "asOf": false,
+  "risk": "The note names the articles of Interswitch, M-KOPA, Maroc Telecom."
+ },
+ {
+  "difficulty": 3,
+  "family": "5",
+  "topic": "Home of technology companies of Latin America: Nubank, Rappi and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Nubank, Rappi, Telmex, Falabella and dLocal.",
+  "items": [
+   "Nubank",
+   "Rappi",
+   "Telmex",
+   "Falabella",
+   "dLocal"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Nubank",
+  "asOf": false,
+  "risk": "The note names the articles of Rappi, Telmex, Falabella, dLocal."
+ },
+ {
+  "difficulty": 3,
+  "family": "5",
+  "topic": "Home of technology companies of South-East Asia: Gojek, Sea Limited and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Gojek, Sea Limited, FPT Corporation, Globe Telecom, AirAsia and True Corporation.",
+  "items": [
+   "Gojek",
+   "Sea Limited",
+   "FPT Corporation",
+   "Globe Telecom",
+   "AirAsia",
+   "True Corporation"
+  ],
+  "answersExpected": 6,
+  "source": "https://en.wikipedia.org/wiki/Gojek",
+  "asOf": false,
+  "risk": "The note names the articles of Sea Limited, FPT Corporation, Globe Telecom, AirAsia, True Corporation."
+ },
+ {
+  "difficulty": 3,
+  "family": "5",
+  "topic": "Home of technology companies of South Asia: Tata Consultancy Services, bKash and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Tata Consultancy Services, bKash, Dialog Axiata, Easypaisa and Nepal Telecom.",
+  "items": [
+   "Tata Consultancy Services",
+   "bKash",
+   "Dialog Axiata",
+   "Easypaisa",
+   "Nepal Telecom"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Tata_Consultancy_Services",
+  "asOf": false,
+  "risk": "The note names the articles of bKash, Dialog Axiata, Easypaisa, Nepal Telecom."
+ },
+ {
+  "difficulty": 3,
+  "family": "5",
+  "topic": "Home of industrial and technology companies of central Europe: Končar, Zetor and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Končar, Zetor, Graphisoft, Orlen and Slovnaft.",
+  "items": [
+   "Končar",
+   "Zetor",
+   "Graphisoft",
+   "Orlen",
+   "Slovnaft"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/KONČAR_Group",
+  "asOf": false,
+  "risk": "The note names the articles of Zetor, Graphisoft, Orlen, Slovnaft."
+ },
+ {
+  "difficulty": 3,
+  "family": "5",
+  "topic": "Home of ski makers: Atomic, Rossignol and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Atomic, Rossignol, Elan, Völkl, K2 Sports and Tecnica.",
+  "items": [
+   "Atomic",
+   "Rossignol",
+   "Elan",
+   "Völkl",
+   "K2 Sports",
+   "Tecnica"
+  ],
+  "answersExpected": 6,
+  "source": "https://en.wikipedia.org/wiki/Atomic_Skis",
+  "asOf": false,
+  "risk": "The note names the articles of Rossignol, Elan, Völkl, K2 Sports, Tecnica."
+ },
+ {
+  "difficulty": 3,
+  "family": "5",
+  "topic": "Home of ski lift and snow machine makers: Doppelmayr, Leitner and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Doppelmayr, Leitner, Poma and PistenBully.",
+  "items": [
+   "Doppelmayr",
+   "Leitner",
+   "Poma",
+   "PistenBully"
+  ],
+  "answersExpected": 4,
+  "source": "https://en.wikipedia.org/wiki/Doppelmayr/Garaventa_Group",
+  "asOf": false,
+  "risk": "The note names the articles of Leitner, Poma, PistenBully."
+ },
+ {
+  "difficulty": 3,
+  "family": "5",
+  "topic": "Home of glass and china brands: Villeroy & Boch, Wedgwood and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Villeroy & Boch, Wedgwood, Iittala, Orrefors, Moser and Waterford Crystal.",
+  "items": [
+   "Villeroy & Boch",
+   "Wedgwood",
+   "Iittala",
+   "Orrefors",
+   "Moser",
+   "Waterford Crystal"
+  ],
+  "answersExpected": 6,
+  "source": "https://en.wikipedia.org/wiki/Villeroy_&_Boch",
+  "asOf": false,
+  "risk": "The note names the articles of Wedgwood, Iittala, Orrefors, Moser, Waterford Crystal."
+ },
+ {
+  "difficulty": 3,
+  "family": "5",
+  "topic": "Home of bag and luggage brands: Rimowa, Longchamp and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Rimowa, Longchamp, Herschel, Kipling and Tumi.",
+  "items": [
+   "Rimowa",
+   "Longchamp",
+   "Herschel",
+   "Kipling",
+   "Tumi"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Rimowa",
+  "asOf": false,
+  "risk": "The note names the articles of Longchamp, Herschel, Kipling, Tumi."
+ },
+ {
+  "difficulty": 3,
+  "family": "5",
+  "topic": "Home of medical device makers: Cochlear, Oticon and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Cochlear, Oticon, Össur, Sonova and Elekta.",
+  "items": [
+   "Cochlear",
+   "Oticon",
+   "Össur",
+   "Sonova",
+   "Elekta"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Cochlear_Limited",
+  "asOf": false,
+  "risk": "The note names the articles of Oticon, Össur, Sonova, Elekta."
+ },
+ {
+  "difficulty": 3,
+  "family": "5",
+  "topic": "Home of video game studios: Remedy Entertainment, Larian Studios and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Remedy Entertainment, Larian Studios, IO Interactive, Nordeus, Bohemia Interactive and Frogwares.",
+  "items": [
+   "Remedy Entertainment",
+   "Larian Studios",
+   "IO Interactive",
+   "Nordeus",
+   "Bohemia Interactive",
+   "Frogwares"
+  ],
+  "answersExpected": 6,
+  "source": "https://en.wikipedia.org/wiki/Remedy_Entertainment",
+  "asOf": false,
+  "risk": "The note names the articles of Larian Studios, IO Interactive, Nordeus, Bohemia Interactive, Frogwares."
+ },
+ {
+  "difficulty": 3,
+  "family": "5",
+  "topic": "Home of wind and power equipment makers: Vestas, Enercon and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Vestas, Enercon, Goldwind, Suzlon and Iberdrola.",
+  "items": [
+   "Vestas",
+   "Enercon",
+   "Goldwind",
+   "Suzlon",
+   "Iberdrola"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Vestas",
+  "asOf": false,
+  "risk": "The note names the articles of Enercon, Goldwind, Suzlon, Iberdrola."
+ },
+ {
+  "difficulty": 3,
+  "family": "5",
+  "topic": "Home of solar companies: First Solar, JinkoSolar and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of First Solar, JinkoSolar, SolarEdge and SMA Solar.",
+  "items": [
+   "First Solar",
+   "JinkoSolar",
+   "SolarEdge",
+   "SMA Solar"
+  ],
+  "answersExpected": 4,
+  "source": "https://en.wikipedia.org/wiki/First_Solar",
+  "asOf": false,
+  "risk": "The note names the articles of JinkoSolar, SolarEdge, SMA Solar."
+ },
+ {
+  "difficulty": 3,
+  "family": "5",
+  "topic": "Home of battery makers: CATL, LG Energy Solution and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of CATL, LG Energy Solution, Varta, Duracell and Saft.",
+  "items": [
+   "CATL",
+   "LG Energy Solution",
+   "Varta",
+   "Duracell",
+   "Saft"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Contemporary_Amperex_Technology",
+  "asOf": false,
+  "risk": "The note names the articles of LG Energy Solution, Varta, Duracell, Saft."
+ },
+ {
+  "difficulty": 3,
+  "family": "5",
+  "topic": "Home of television makers: Hisense, Vestel and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Hisense, Vestel, Loewe and Sharp.",
+  "items": [
+   "Hisense",
+   "Vestel",
+   "Loewe",
+   "Sharp"
+  ],
+  "answersExpected": 4,
+  "source": "https://en.wikipedia.org/wiki/Hisense",
+  "asOf": false,
+  "risk": "The note names the articles of Vestel, Loewe, Sharp."
+ },
+ {
+  "difficulty": 3,
+  "family": "5",
+  "topic": "Home of smart home brands: Xiaomi, Tado and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Xiaomi, Tado, Netatmo and Sonos.",
+  "items": [
+   "Xiaomi",
+   "Tado",
+   "Netatmo",
+   "Sonos"
+  ],
+  "answersExpected": 4,
+  "source": "https://en.wikipedia.org/wiki/Xiaomi",
+  "asOf": false,
+  "risk": "The note names the articles of Tado, Netatmo, Sonos."
+ },
+ {
+  "difficulty": 3,
+  "family": "5",
+  "topic": "Home of learning app companies: Duolingo, Babbel and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Duolingo, Babbel, Busuu, Brainly and Photomath.",
+  "items": [
+   "Duolingo",
+   "Babbel",
+   "Busuu",
+   "Brainly",
+   "Photomath"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Duolingo",
+  "asOf": false,
+  "risk": "The note names the articles of Babbel, Busuu, Brainly, Photomath."
+ },
+ {
+  "difficulty": 3,
+  "family": "5",
+  "topic": "Home of aircraft engine makers: Safran, MTU Aero Engines and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Safran, MTU Aero Engines, Pratt & Whitney and GKN Aerospace.",
+  "items": [
+   "Safran",
+   "MTU Aero Engines",
+   "Pratt & Whitney",
+   "GKN Aerospace"
+  ],
+  "answersExpected": 4,
+  "source": "https://en.wikipedia.org/wiki/Safran",
+  "asOf": false,
+  "risk": "The note names the articles of MTU Aero Engines, Pratt & Whitney, GKN Aerospace."
+ },
+ {
+  "difficulty": 3,
+  "family": "5",
+  "topic": "Home of power utilities: Enel, EDF and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Enel, EDF, Vattenfall, Fortum, Statkraft and Eskom.",
+  "items": [
+   "Enel",
+   "EDF",
+   "Vattenfall",
+   "Fortum",
+   "Statkraft",
+   "Eskom"
+  ],
+  "answersExpected": 6,
+  "source": "https://en.wikipedia.org/wiki/Enel",
+  "asOf": false,
+  "risk": "The note names the articles of EDF, Vattenfall, Fortum, Statkraft, Eskom."
+ },
+ {
+  "difficulty": 3,
+  "family": "5",
+  "topic": "Home of oil and gas companies: Pemex, YPF and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Pemex, YPF, Ecopetrol, Sonatrach and SOCAR.",
+  "items": [
+   "Pemex",
+   "YPF",
+   "Ecopetrol",
+   "Sonatrach",
+   "SOCAR"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Pemex",
+  "asOf": false,
+  "risk": "The note names the articles of YPF, Ecopetrol, Sonatrach, SOCAR."
+ },
+ {
+  "difficulty": 3,
+  "family": "5",
+  "topic": "Home of chemical companies: BASF, Dow and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of BASF, Dow, Solvay, AkzoNobel and Sika.",
+  "items": [
+   "BASF",
+   "Dow",
+   "Solvay",
+   "AkzoNobel",
+   "Sika"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/BASF",
+  "asOf": false,
+  "risk": "The note names the articles of Dow, Solvay, AkzoNobel, Sika."
+ },
+ {
+  "difficulty": 3,
+  "family": "5",
+  "topic": "Home of cement makers: Cemex, Holcim and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Cemex, Holcim, Heidelberg Materials, CRH and UltraTech Cement.",
+  "items": [
+   "Cemex",
+   "Holcim",
+   "Heidelberg Materials",
+   "CRH",
+   "UltraTech Cement"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Cemex",
+  "asOf": false,
+  "risk": "The note names the articles of Holcim, Heidelberg Materials, CRH, UltraTech Cement."
+ },
+ {
+  "difficulty": 3,
+  "family": "5",
+  "topic": "Home of fashion brands: Marimekko, Canada Goose and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Marimekko, Canada Goose, Acne Studios, Trussardi and Desigual.",
+  "items": [
+   "Marimekko",
+   "Canada Goose",
+   "Acne Studios",
+   "Trussardi",
+   "Desigual"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Marimekko",
+  "asOf": false,
+  "risk": "The note names the articles of Canada Goose, Acne Studios, Trussardi, Desigual."
+ },
+ {
+  "difficulty": 3,
+  "family": "5",
+  "topic": "Home of sports equipment brands: Wilson, Babolat and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Wilson, Babolat, Yonex, Kookaburra, Hummel and Joma.",
+  "items": [
+   "Wilson",
+   "Babolat",
+   "Yonex",
+   "Kookaburra",
+   "Hummel",
+   "Joma"
+  ],
+  "answersExpected": 6,
+  "source": "https://en.wikipedia.org/wiki/Wilson_Sporting_Goods",
+  "asOf": false,
+  "risk": "The note names the articles of Babolat, Yonex, Kookaburra, Hummel, Joma."
+ },
+ {
+  "difficulty": 3,
+  "family": "5",
+  "topic": "Home of yacht makers: Beneteau, Azimut and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Beneteau, Azimut, Sunseeker, Hallberg-Rassy and Hanse Yachts.",
+  "items": [
+   "Beneteau",
+   "Azimut",
+   "Sunseeker",
+   "Hallberg-Rassy",
+   "Hanse Yachts"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Beneteau",
+  "asOf": false,
+  "risk": "The note names the articles of Azimut, Sunseeker, Hallberg-Rassy, Hanse Yachts."
+ },
+ {
+  "difficulty": 3,
+  "family": "5",
+  "topic": "Home of lighting brands: Signify, Zumtobel and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Signify, Zumtobel, Artemide and Louis Poulsen.",
+  "items": [
+   "Signify",
+   "Zumtobel",
+   "Artemide",
+   "Louis Poulsen"
+  ],
+  "answersExpected": 4,
+  "source": "https://en.wikipedia.org/wiki/Signify_N.V.",
+  "asOf": false,
+  "risk": "The note names the articles of Zumtobel, Artemide, Louis Poulsen."
+ },
+ {
+  "difficulty": 3,
+  "family": "5",
+  "topic": "Home of space agencies: Israel Space Agency, UAE Space Agency and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Israel Space Agency, UAE Space Agency, Turkish Space Agency, Brazilian Space Agency and NASRDA.",
+  "items": [
+   "Israel Space Agency",
+   "UAE Space Agency",
+   "Turkish Space Agency",
+   "Brazilian Space Agency",
+   "NASRDA"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Israel_Space_Agency",
+  "asOf": false,
+  "risk": "The note names the articles of UAE Space Agency, Turkish Space Agency, Brazilian Space Agency, NASRDA."
+ },
+ {
+  "difficulty": 3,
+  "family": "5",
+  "topic": "Home of rocket companies: Arianespace, Isar Aerospace and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Arianespace, Isar Aerospace, PLD Space, Gilmour Space, Innospace and Skyrora.",
+  "items": [
+   "Arianespace",
+   "Isar Aerospace",
+   "PLD Space",
+   "Gilmour Space",
+   "Innospace",
+   "Skyrora"
+  ],
+  "answersExpected": 6,
+  "source": "https://en.wikipedia.org/wiki/Arianespace",
+  "asOf": false,
+  "risk": "The note names the articles of Isar Aerospace, PLD Space, Gilmour Space, Innospace, Skyrora."
+ },
+ {
+  "difficulty": 3,
+  "family": "5",
+  "topic": "Home of 3D printer makers: Prusa Research, Ultimaker and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Prusa Research, Ultimaker, Formlabs and Creality.",
+  "items": [
+   "Prusa Research",
+   "Ultimaker",
+   "Formlabs",
+   "Creality"
+  ],
+  "answersExpected": 4,
+  "source": "https://en.wikipedia.org/wiki/Prusa_Research",
+  "asOf": false,
+  "risk": "The note names the articles of Ultimaker, Formlabs, Creality."
+ },
+ {
+  "difficulty": 3,
+  "family": "5",
+  "topic": "Home of web hosting companies: OVHcloud, Hetzner and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of OVHcloud, Hetzner, Hostinger and SiteGround.",
+  "items": [
+   "OVHcloud",
+   "Hetzner",
+   "Hostinger",
+   "SiteGround"
+  ],
+  "answersExpected": 4,
+  "source": "https://en.wikipedia.org/wiki/OVH",
+  "asOf": false,
+  "risk": "The note names the articles of Hetzner, Hostinger, SiteGround."
+ },
+ {
+  "difficulty": 3,
+  "family": "3",
+  "topic": "Countries with an Airbus final assembly line for airliners",
+  "test": "The country has a final assembly line for Airbus airliners (A220, A320 family, A330, A350)",
+  "prompt": "Pick countries that have a final assembly line for Airbus airliners.",
+  "items": [
+   "Airbus"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Airbus",
+  "asOf": true,
+  "risk": "Answers: Canada (Mirabel), China (Tianjin), France (Toulouse), Germany (Hamburg), United States (Mobile). Spain (Seville) assembles the A400M and C295 only, so it does not count. The United Kingdom makes wings only. Check the date again before use: Airbus may add a line."
+ }
+]

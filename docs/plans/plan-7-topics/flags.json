@@ -52,7 +52,8 @@
 		],
 		"source": "https://en.wikipedia.org/wiki/Triband_(flag)",
 		"asOf": false,
-		"risk": "Peru counts for its national flag (Bandera Nacional), which has no arms; the state flag with arms is a separate flag. Remove Peru if the checker prefers the state flag."
+		"risk": "Peru counts for its national flag (Bandera Nacional), which has no arms; the state flag with arms is a separate flag. Remove Peru if the checker prefers the state flag.",
+		"batch": 1
 	},
 	{
 		"difficulty": 1,
@@ -120,7 +121,8 @@
 		],
 		"source": "https://en.wikipedia.org/wiki/List_of_flags_by_color_combination",
 		"asOf": false,
-		"risk": "Kazakhstan counts because its sun and eagle are yellow."
+		"risk": "Kazakhstan counts because its sun and eagle are yellow.",
+		"batch": 1
 	},
 	{
 		"difficulty": 1,
@@ -140,7 +142,8 @@
 		],
 		"source": "https://en.wikipedia.org/wiki/List_of_flags_by_color_combination",
 		"asOf": false,
-		"risk": "Argentina and Uruguay are out because their sun is yellow. Botswana is out because it has black."
+		"risk": "Argentina and Uruguay are out because their sun is yellow. Botswana is out because it has black.",
+		"batch": 1
 	},
 	{
 		"difficulty": 1,

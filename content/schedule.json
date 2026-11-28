@@ -277,5 +277,203 @@
 			"food-dish-cheese-homes-less-known",
 			"sports-afcon-winners"
 		]
+	},
+	{
+		"date": "2026-12-29",
+		"number": 32,
+		"questions": [
+			"culture-french-official-europe",
+			"flags-blue-and-yellow-only",
+			"music-home-bands-lacuna-coil-sonata"
+		]
+	},
+	{
+		"date": "2026-12-30",
+		"number": 33,
+		"questions": [
+			"food-home-beer-brands",
+			"nature-tropic-of-capricorn-land",
+			"animals-markhor-range"
+		]
+	},
+	{
+		"date": "2026-12-31",
+		"number": 34,
+		"questions": [
+			"culture-left-hand-traffic-asia",
+			"sports-club-world-cup-winners",
+			"landmarks-first-world-heritage-sites"
+		]
+	},
+	{
+		"date": "2027-01-01",
+		"number": 35,
+		"questions": [
+			"food-home-meat-dishes",
+			"flags-five-stars",
+			"music-home-bands-sigur-ros-volbeat"
+		]
+	},
+	{
+		"date": "2027-01-02",
+		"number": 36,
+		"questions": [
+			"animals-atlantic-puffin-breeding",
+			"sports-commonwealth-games-hosts",
+			"culture-east-caribbean-dollar"
+		]
+	},
+	{
+		"date": "2027-01-03",
+		"number": 37,
+		"questions": [
+			"food-home-spirits-famous",
+			"landmarks-east-african-campaign",
+			"flags-blue-white-yellow"
+		]
+	},
+	{
+		"date": "2027-01-04",
+		"number": 38,
+		"questions": [
+			"culture-spanish-main-official",
+			"animals-blue-peafowl-native",
+			"music-home-films-lagaan-amores"
+		]
+	},
+	{
+		"date": "2027-01-05",
+		"number": 39,
+		"questions": [
+			"food-home-sweets-brands",
+			"sports-cup-winners-cup-winners",
+			"landmarks-garibaldi-battles"
+		]
+	},
+	{
+		"date": "2027-01-06",
+		"number": 40,
+		"questions": [
+			"flags-blue-and-white-only",
+			"animals-fennec-fox-range",
+			"culture-franc-not-cfa"
+		]
+	},
+	{
+		"date": "2027-01-07",
+		"number": 41,
+		"questions": [
+			"food-home-wines-famous",
+			"sports-olympic-baseball-gold",
+			"music-home-films-son-of-saul-raid"
+		]
+	},
+	{
+		"date": "2027-01-08",
+		"number": 42,
+		"questions": [
+			"landmarks-north-african-campaign",
+			"animals-green-anaconda-range",
+			"flags-star-six-or-more-points"
+		]
+	},
+	{
+		"date": "2027-01-09",
+		"number": 43,
+		"questions": [
+			"music-home-bands-abba-beatles",
+			"culture-italian-official",
+			"food-home-african-dishes-east-south"
+		]
+	},
+	{
+		"date": "2027-01-10",
+		"number": 44,
+		"questions": [
+			"landmarks-ww2-western-front",
+			"animals-harp-seal-range",
+			"sports-olympic-golf-gold"
+		]
+	},
+	{
+		"date": "2027-01-11",
+		"number": 45,
+		"questions": [
+			"flags-red-and-white-only",
+			"food-home-asian-dishes",
+			"music-home-films-touki-bouki-yacoubian"
+		]
+	},
+	{
+		"date": "2027-01-12",
+		"number": 46,
+		"questions": [
+			"flags-red-background",
+			"culture-riyal-rial-currencies",
+			"animals-pallas-cat-range"
+		]
+	},
+	{
+		"date": "2027-01-13",
+		"number": 47,
+		"questions": [
+			"music-home-films-parasite-titanic",
+			"landmarks-hannibal-battles",
+			"sports-olympic-womens-hockey-gold"
+		]
+	},
+	{
+		"date": "2027-01-14",
+		"number": 48,
+		"questions": [
+			"flags-red-white-blue-americas",
+			"food-home-biscuits",
+			"animals-saiga-antelope-range"
+		]
+	},
+	{
+		"date": "2027-01-15",
+		"number": 49,
+		"questions": [
+			"music-home-singers-elvis-piaf",
+			"culture-russian-official",
+			"landmarks-moravian-church-settlements"
+		]
+	},
+	{
+		"date": "2027-01-16",
+		"number": 50,
+		"questions": [
+			"flags-three-plain-stripes",
+			"animals-king-cobra-range",
+			"food-home-coffee-drinks"
+		]
+	},
+	{
+		"date": "2027-01-17",
+		"number": 51,
+		"questions": [
+			"music-home-singers-shakira-adele",
+			"culture-shilling-currencies",
+			"landmarks-new7wonders-cities"
+		]
+	},
+	{
+		"date": "2027-01-18",
+		"number": 52,
+		"questions": [
+			"flags-three-plain-vertical-stripes",
+			"animals-maned-wolf-range",
+			"food-home-north-african-dishes"
+		]
+	},
+	{
+		"date": "2027-01-19",
+		"number": 53,
+		"questions": [
+			"flags-two-plain-stripes",
+			"landmarks-korean-war-combat-troops",
+			"music-home-singers-ali-farka-masekela"
+		]
 	}
 ]

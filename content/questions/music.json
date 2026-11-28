@@ -29,5 +29,666 @@
 		"source": "https://en.wikipedia.org/wiki/List_of_Eurovision_Song_Contest_winners",
 		"asOf": "2026-11-27",
 		"status": "approved"
+	},
+	{
+		"id": "music-home-bands-abba-beatles",
+		"category": "music",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of the bands ABBA, The Beatles, U2, AC/DC, Rammstein and BTS",
+		"answers": [
+			"SWE",
+			"GBR",
+			"IRL",
+			"AUS",
+			"DEU",
+			"KOR"
+		],
+		"note": "Each answer is the country in the Origin field of the Wikipedia article of the band. The Beatles formed in Liverpool, England. England counts as the United Kingdom. Members from other countries do not change the home of a band.",
+		"source": "https://en.wikipedia.org/wiki/ABBA",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "ABBA",
+				"definition": "A pop group of two women and two men. It was very successful in the 1970s."
+			},
+			{
+				"term": "Rammstein",
+				"definition": "A heavy metal band of six members. Its shows use fire and loud effects."
+			},
+			{
+				"term": "BTS",
+				"definition": "A pop group of seven young men. It has a very large group of fans."
+			},
+			{
+				"term": "AC/DC",
+				"definition": "A hard rock band that started in 1973. Its songs are loud and simple."
+			}
+		]
+	},
+	{
+		"id": "music-home-singers-shakira-adele",
+		"category": "music",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of Shakira, Rihanna, Celine Dion, Adele, Björk and Bob Marley",
+		"answers": [
+			"COL",
+			"BRB",
+			"CAN",
+			"GBR",
+			"ISL",
+			"JAM"
+		],
+		"note": "Each singer was born in the answer country and has its nationality, as the Wikipedia article of the singer says. Adele was born in England. England counts as the United Kingdom. Rihanna was born in Barbados and now lives in the United States. Barbados is her home country.",
+		"source": "https://en.wikipedia.org/wiki/Shakira",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Celine Dion",
+				"definition": "A singer of powerful ballads. She sang the theme song of a film about a ship."
+			},
+			{
+				"term": "Björk",
+				"definition": "A singer and songwriter. Her music mixes pop, electronic sounds and strings."
+			},
+			{
+				"term": "Bob Marley",
+				"definition": "A singer of reggae music. He died in 1981."
+			},
+			{
+				"term": "Rihanna",
+				"definition": "A pop and R&B singer. She also owns a make-up company."
+			}
+		]
+	},
+	{
+		"id": "music-home-films-parasite-titanic",
+		"category": "music",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of the films Parasite, Spirited Away, Run Lola Run and Titanic",
+		"answers": [
+			"KOR",
+			"JPN",
+			"DEU",
+			"USA"
+		],
+		"note": "Each answer is the only production country in the Wikipedia infobox of the film. A film with several production countries is not in this question. The other articles are on Wikipedia under the names of the films.",
+		"source": "https://en.wikipedia.org/wiki/Parasite_(2019_film)",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Parasite",
+				"definition": "A film about a poor family that enters the home of a rich family."
+			},
+			{
+				"term": "Spirited Away",
+				"definition": "An animated film about a girl in a world of spirits."
+			},
+			{
+				"term": "Run Lola Run",
+				"definition": "A fast film about a woman who has 20 minutes to find money."
+			},
+			{
+				"term": "Titanic",
+				"definition": "A film about a love story on a large ship that hits ice."
+			}
+		]
+	},
+	{
+		"id": "music-home-directors-kurosawa-fellini",
+		"category": "music",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Kurosawa, Fellini, Almodóvar, Bong Joon-ho and Satyajit Ray",
+		"answers": [
+			"JPN",
+			"ITA",
+			"ESP",
+			"KOR",
+			"IND"
+		],
+		"note": "Each director was born in the answer country and has its nationality, as the Wikipedia article says. The five directors are Akira Kurosawa, Federico Fellini, Pedro Almodóvar, Bong Joon-ho and Satyajit Ray.",
+		"source": "https://en.wikipedia.org/wiki/Akira_Kurosawa",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Almodóvar",
+				"definition": "A director of bright, bold dramas and comedies about love and family."
+			},
+			{
+				"term": "Bong Joon-ho",
+				"definition": "A director of dark thrillers and comedies about rich and poor people."
+			},
+			{
+				"term": "Satyajit Ray",
+				"definition": "A director of films about poor families. His first film came out in 1955."
+			}
+		]
+	},
+	{
+		"id": "music-home-composers-beethoven-tchaikovsky",
+		"category": "music",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of Schubert, Beethoven, Tchaikovsky, Chopin, Vivaldi and Debussy",
+		"answers": [
+			"AUT",
+			"DEU",
+			"RUS",
+			"POL",
+			"ITA",
+			"FRA"
+		],
+		"note": "Each composer was born in the answer country as it is today, and has its nationality, as the Wikipedia article says. Chopin lived in Paris from 1831 and became a French citizen, but Poland is his home, because he was born there.",
+		"source": "https://en.wikipedia.org/wiki/Franz_Schubert",
+		"asOf": "",
+		"status": "draft",
+		"terms": [
+			{
+				"term": "Schubert",
+				"definition": "A composer who wrote more than 600 songs. He died at 31 years old."
+			},
+			{
+				"term": "Chopin",
+				"definition": "A composer who wrote mostly for the piano."
+			},
+			{
+				"term": "Vivaldi",
+				"definition": "A composer of violin music. He wrote \"The Four Seasons\"."
+			},
+			{
+				"term": "Debussy",
+				"definition": "A composer of piano and orchestra music with a soft, dreamy sound."
+			}
+		]
+	},
+	{
+		"id": "music-home-instruments-didgeridoo-koto",
+		"category": "music",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of the didgeridoo, balalaika, bouzouki, koto and steelpan",
+		"answers": [
+			"AUS",
+			"RUS",
+			"GRC",
+			"JPN",
+			"TTO"
+		],
+		"note": "Each answer is the home country of the instrument in its Wikipedia article. Wikipedia calls the balalaika Russian and the koto Japanese. Greek refugees from Anatolia brought the bouzouki to Greece, and it became a Greek instrument there.",
+		"source": "https://en.wikipedia.org/wiki/Didgeridoo",
+		"asOf": "",
+		"status": "draft",
+		"terms": [
+			{
+				"term": "didgeridoo",
+				"definition": "A long wooden tube. The player blows into it to make a deep, low sound."
+			},
+			{
+				"term": "bouzouki",
+				"definition": "An instrument with a long neck and a round back. The player plucks the strings."
+			},
+			{
+				"term": "koto",
+				"definition": "A long instrument that lies flat. The player plucks the strings with picks on the fingers."
+			},
+			{
+				"term": "steelpan",
+				"definition": "A drum made from a metal barrel. The player hits it with sticks to make notes."
+			}
+		]
+	},
+	{
+		"id": "music-home-dances-flamenco-samba",
+		"category": "music",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of the dances flamenco, samba, haka, polka, hula and tarantella",
+		"answers": [
+			"ESP",
+			"BRA",
+			"NZL",
+			"CZE",
+			"USA",
+			"ITA"
+		],
+		"note": "Each answer is the home country of the dance in its Wikipedia article. Polka started in Bohemia, which is now Czechia. Hula started in Hawaii, and Hawaii counts as the United States. Haka are dances of several Polynesian peoples, but the article is about the haka of New Zealand. Tarantella started in southern Italy.",
+		"source": "https://en.wikipedia.org/wiki/Flamenco",
+		"asOf": "",
+		"status": "draft",
+		"terms": [
+			{
+				"term": "haka",
+				"definition": "A group dance with strong stamps and loud shouts. People use it to show strength."
+			},
+			{
+				"term": "polka",
+				"definition": "A quick dance for couples. The music has two beats in each bar."
+			},
+			{
+				"term": "hula",
+				"definition": "A dance with slow hand and hip moves. The dancers tell a story with the moves."
+			},
+			{
+				"term": "tarantella",
+				"definition": "A very fast dance with a light step and small jumps. The music gets faster and faster."
+			}
+		]
+	},
+	{
+		"id": "music-home-bands-metallica-queen",
+		"category": "music",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Metallica, Scorpions, Roxette, Nightwish, Sepultura and Queen",
+		"answers": [
+			"USA",
+			"DEU",
+			"SWE",
+			"FIN",
+			"BRA",
+			"GBR"
+		],
+		"note": "Each answer is the country in the Origin field of the Wikipedia article of the band. Metallica formed in Los Angeles. Scorpions formed in West Germany, and West Germany counts as Germany. Queen formed in England, and England counts as the United Kingdom.",
+		"source": "https://en.wikipedia.org/wiki/Metallica",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Scorpions",
+				"definition": "A hard rock band that started in 1965."
+			},
+			{
+				"term": "Roxette",
+				"definition": "A pop duo of one man and one woman."
+			},
+			{
+				"term": "Nightwish",
+				"definition": "A metal band that mixes loud guitars with opera voices."
+			},
+			{
+				"term": "Sepultura",
+				"definition": "A heavy metal band that started in 1984. Its sound is fast and hard."
+			}
+		]
+	},
+	{
+		"id": "music-home-singers-elvis-piaf",
+		"category": "music",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of Elvis Presley, Édith Piaf, Pavarotti, Julio Iglesias and Enya",
+		"answers": [
+			"USA",
+			"FRA",
+			"ITA",
+			"ESP",
+			"IRL"
+		],
+		"note": "Each singer was born in the answer country and has its nationality, as the Wikipedia article says. Enya was born in County Donegal, which is in Ireland and not in the United Kingdom. Julio Iglesias also became a citizen of the Dominican Republic in 2005. Only Spain counts for him, because he was born there.",
+		"source": "https://en.wikipedia.org/wiki/Elvis_Presley",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Édith Piaf",
+				"definition": "A singer of sad, emotional songs. Her nickname was \"the little sparrow\"."
+			},
+			{
+				"term": "Pavarotti",
+				"definition": "An opera singer with a very strong voice. He was one of the Three Tenors."
+			},
+			{
+				"term": "Julio Iglesias",
+				"definition": "A singer of romantic songs. He sold millions of records."
+			},
+			{
+				"term": "Enya",
+				"definition": "A singer of calm, dreamy music with many layers of voice."
+			}
+		]
+	},
+	{
+		"id": "music-home-films-lagaan-amores",
+		"category": "music",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of Lagaan, Let the Right One In, Amores perros and A Separation",
+		"answers": [
+			"IND",
+			"SWE",
+			"MEX",
+			"IRN"
+		],
+		"note": "Each answer is the only production country in the Wikipedia infobox of the film. A film with several production countries is not in this question. The other articles are on Wikipedia under the names of the films.",
+		"source": "https://en.wikipedia.org/wiki/Lagaan",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Lagaan",
+				"definition": "A film about villagers who play a cricket match to avoid a tax."
+			},
+			{
+				"term": "Let the Right One In",
+				"definition": "A horror film about a lonely boy and a young vampire."
+			},
+			{
+				"term": "Amores perros",
+				"definition": "A film about three linked stories that start with a car crash."
+			},
+			{
+				"term": "A Separation",
+				"definition": "A drama about a couple who split and a court case that follows."
+			}
+		]
+	},
+	{
+		"id": "music-home-bands-sigur-ros-volbeat",
+		"category": "music",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of the bands Sigur Rós, Epica, Los Bunkers and Volbeat",
+		"answers": [
+			"ISL",
+			"NLD",
+			"CHL",
+			"DNK"
+		],
+		"note": "Each answer is the country in the Origin field of the Wikipedia article of the band. Members from other countries do not change the home of a band.",
+		"source": "https://en.wikipedia.org/wiki/Sigur_R%C3%B3s",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Sigur Rós",
+				"definition": "A band with slow, dreamy music and a singer with a very high voice."
+			},
+			{
+				"term": "Epica",
+				"definition": "A metal band with a female singer, loud guitars and a choir."
+			},
+			{
+				"term": "Los Bunkers",
+				"definition": "A rock band that mixes folk music with loud guitars."
+			},
+			{
+				"term": "Volbeat",
+				"definition": "A rock band that mixes heavy metal with rock and roll from the 1950s."
+			}
+		]
+	},
+	{
+		"id": "music-home-singers-sigrid-twain",
+		"category": "music",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Sigrid, Zara Larsson, MØ, Juan Luis Guerra and Shania Twain",
+		"answers": [
+			"NOR",
+			"SWE",
+			"DNK",
+			"DOM",
+			"CAN"
+		],
+		"note": "Each singer was born in the answer country and has its nationality, as the Wikipedia article says.",
+		"source": "https://en.wikipedia.org/wiki/Sigrid_(singer)",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Sigrid",
+				"definition": "A young pop singer. Her hit songs include \"Strangers\" and \"Don't Kill My Vibe\"."
+			},
+			{
+				"term": "MØ",
+				"definition": "A pop singer. She sang on the hit song \"Lean On\"."
+			},
+			{
+				"term": "Juan Luis Guerra",
+				"definition": "A singer and songwriter who won many Latin Grammy awards."
+			},
+			{
+				"term": "Shania Twain",
+				"definition": "A country and pop singer. She sold more than 100 million records."
+			}
+		]
+	},
+	{
+		"id": "music-home-films-son-of-saul-raid",
+		"category": "music",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of Nine Queens, The Raid, Mommy and Pather Panchali",
+		"answers": [
+			"ARG",
+			"IDN",
+			"CAN",
+			"IND"
+		],
+		"note": "Each answer is the only production country in the Wikipedia infobox of the film. A film with several production countries is not in this question. Pather Panchali is the first film of the director Satyajit Ray.",
+		"source": "https://en.wikipedia.org/wiki/Son_of_Saul",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Nine Queens",
+				"definition": "A film about two thieves and a set of rare stamps."
+			},
+			{
+				"term": "The Raid",
+				"definition": "An action film about police officers in a tall block of flats full of criminals."
+			},
+			{
+				"term": "Mommy",
+				"definition": "A drama about a mother and her difficult teenage son."
+			},
+			{
+				"term": "Pather Panchali",
+				"definition": "A film about a poor family in a village. It was the first film of its director."
+			}
+		]
+	},
+	{
+		"id": "music-home-directors-farhadi-sorrentino",
+		"category": "music",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Villeneuve, Kore-eda, Lanthimos, Farhadi and Sorrentino",
+		"answers": [
+			"CAN",
+			"JPN",
+			"GRC",
+			"IRN",
+			"ITA"
+		],
+		"note": "Each director was born in the answer country and has its nationality, as the Wikipedia article says. The five directors are Denis Villeneuve, Hirokazu Kore-eda, Yorgos Lanthimos, Asghar Farhadi and Paolo Sorrentino.",
+		"source": "https://en.wikipedia.org/wiki/Denis_Villeneuve",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Kore-eda",
+				"definition": "A director of quiet family dramas. One of his films won a top prize at a big film festival."
+			},
+			{
+				"term": "Lanthimos",
+				"definition": "A director of strange, dark comedies. He made the film \"The Favourite\"."
+			},
+			{
+				"term": "Farhadi",
+				"definition": "A director of family dramas that won two Oscars."
+			},
+			{
+				"term": "Villeneuve",
+				"definition": "A director of large science fiction films, for example \"Dune\" and \"Arrival\"."
+			}
+		]
+	},
+	{
+		"id": "music-home-composers-schumann-ginastera",
+		"category": "music",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Schumann, Saint-Saëns, Janáček, Lecuona and Ginastera",
+		"answers": [
+			"DEU",
+			"FRA",
+			"CZE",
+			"CUB",
+			"ARG"
+		],
+		"note": "Each composer was born in the answer country as it is today, and has its nationality, as the Wikipedia article says. Janáček was born in Moravia, which is now part of Czechia. Lecuona was born in Cuba when Spain ruled it, so Cuba counts.",
+		"source": "https://en.wikipedia.org/wiki/Robert_Schumann",
+		"asOf": "",
+		"status": "draft",
+		"terms": [
+			{
+				"term": "Saint-Saëns",
+				"definition": "A composer who wrote \"The Carnival of the Animals\" for orchestra."
+			},
+			{
+				"term": "Janáček",
+				"definition": "A composer of operas. His music follows the rhythm of speech."
+			},
+			{
+				"term": "Lecuona",
+				"definition": "A composer and pianist. He wrote many songs and short pieces for the piano."
+			},
+			{
+				"term": "Ginastera",
+				"definition": "A composer of the 1900s. He wrote ballets, operas and music for orchestra."
+			}
+		]
+	},
+	{
+		"id": "music-home-bands-lacuna-coil-sonata",
+		"category": "music",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of Lacuna Coil, Mägo de Oz, Blind Guardian and Sonata Arctica",
+		"answers": [
+			"ITA",
+			"ESP",
+			"DEU",
+			"FIN"
+		],
+		"note": "Each answer is the country in the Origin field of the Wikipedia article of the band. Members from other countries do not change the home of a band.",
+		"source": "https://en.wikipedia.org/wiki/Lacuna_Coil",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Lacuna Coil",
+				"definition": "A gothic metal band with one female singer and one male singer."
+			},
+			{
+				"term": "Mägo de Oz",
+				"definition": "A folk metal band that uses a violin and a flute with loud guitars."
+			},
+			{
+				"term": "Blind Guardian",
+				"definition": "A power metal band whose songs tell fantasy stories."
+			},
+			{
+				"term": "Sonata Arctica",
+				"definition": "A power metal band with fast keyboards and a high, clear voice."
+			}
+		]
+	},
+	{
+		"id": "music-home-singers-ali-farka-masekela",
+		"category": "music",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of Ali Farka Touré, Évora, Dibango, Mapfumo and Masekela",
+		"answers": [
+			"MLI",
+			"CPV",
+			"CMR",
+			"ZWE",
+			"ZAF"
+		],
+		"note": "Each musician was born in the answer country as it is today, and has its nationality, as the Wikipedia article says. The musicians are Ali Farka Touré, Cesária Évora, Manu Dibango, Thomas Mapfumo and Hugh Masekela. Dibango and Mapfumo lived in other countries for many years.",
+		"source": "https://en.wikipedia.org/wiki/Ali_Farka_Tour%C3%A9",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Ali Farka Touré",
+				"definition": "A guitar player and singer. His music sounds like the blues."
+			},
+			{
+				"term": "Évora",
+				"definition": "A singer who often sang with no shoes. Her nickname was \"the Barefoot Diva\"."
+			},
+			{
+				"term": "Mapfumo",
+				"definition": "A singer with the nickname \"the Lion\". His songs talk about politics."
+			},
+			{
+				"term": "Masekela",
+				"definition": "A trumpet player and singer. His song \"Grazing in the Grass\" was a number one hit in 1968."
+			}
+		]
+	},
+	{
+		"id": "music-home-films-touki-bouki-yacoubian",
+		"category": "music",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of Touki Bouki, The Figurine, Difret and The Yacoubian Building",
+		"answers": [
+			"SEN",
+			"NGA",
+			"ETH",
+			"EGY"
+		],
+		"note": "Each answer is the only production country in the Wikipedia infobox of the film. A film with several production countries is not in this question. The Yacoubian Building is also a novel. The novel and the film are both from Egypt.",
+		"source": "https://en.wikipedia.org/wiki/Touki_Bouki",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Touki Bouki",
+				"definition": "A film about a young couple who dream of a new life. Its style is wild and full of symbols."
+			},
+			{
+				"term": "The Figurine",
+				"definition": "A thriller about three friends and a small statue that brings luck and then bad luck."
+			},
+			{
+				"term": "Difret",
+				"definition": "A drama about a young lawyer who defends a girl in court."
+			},
+			{
+				"term": "The Yacoubian Building",
+				"definition": "A drama about the people who live in one old block of flats."
+			}
+		]
+	},
+	{
+		"id": "music-home-composers-kodaly-sibelius",
+		"category": "music",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of Kodály, Lutosławski, Martinů, Čiurlionis, Vasks and Sibelius",
+		"answers": [
+			"HUN",
+			"POL",
+			"CZE",
+			"LTU",
+			"LVA",
+			"FIN"
+		],
+		"note": "Each composer was born in the answer country as it is today, and has its nationality, as the Wikipedia article says. Čiurlionis was born in a town that was then part of the Russian Empire. Martinů lived in other countries but he was born in Czechia.",
+		"source": "https://en.wikipedia.org/wiki/Zolt%C3%A1n_Kod%C3%A1ly",
+		"asOf": "",
+		"status": "draft",
+		"terms": [
+			{
+				"term": "Kodály",
+				"definition": "A composer and teacher who made a famous method of music lessons."
+			},
+			{
+				"term": "Lutosławski",
+				"definition": "A composer of orchestra music where the players choose some of the notes."
+			},
+			{
+				"term": "Čiurlionis",
+				"definition": "A composer who was also a painter."
+			},
+			{
+				"term": "Vasks",
+				"definition": "A composer of calm, emotional music for instruments with strings."
+			}
+		]
 	}
 ]

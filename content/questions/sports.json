@@ -403,5 +403,146 @@
 		"source": "https://en.wikipedia.org/wiki/Africa_Cup_of_Nations",
 		"asOf": "2026-11-28",
 		"status": "approved"
+	},
+	{
+		"id": "sports-club-world-cup-winners",
+		"category": "sports",
+		"difficulty": 2,
+		"prompt": "Pick countries of clubs that won the FIFA Club World Cup",
+		"answers": [
+			"BRA",
+			"GBR",
+			"DEU",
+			"ITA",
+			"ESP"
+		],
+		"note": "The source is the FIFA list of Club World Cup winners. England counts as the United Kingdom. The old Intercontinental Cup and the new FIFA Intercontinental Cup are different competitions. Their winners from other countries, for example Argentina and France, do not count. The next Club World Cup will take place in 2029.",
+		"source": "https://en.wikipedia.org/wiki/FIFA_Club_World_Cup",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "FIFA Club World Cup",
+				"definition": "A football tournament for the best club teams. FIFA runs it."
+			}
+		]
+	},
+	{
+		"id": "sports-commonwealth-games-hosts",
+		"category": "sports",
+		"difficulty": 2,
+		"prompt": "Pick countries that hosted the Commonwealth Games",
+		"answers": [
+			"CAN",
+			"GBR",
+			"AUS",
+			"NZL",
+			"JAM",
+			"MYS",
+			"IND"
+		],
+		"note": "England, Scotland and Wales count as the United Kingdom. Hamilton 1930 was in Canada. The early Games had the name British Empire Games. They count too. The 2026 Games took place in Glasgow. The next Games will take place in Ahmedabad, India, in 2030. India is already an answer.",
+		"source": "https://en.wikipedia.org/wiki/Commonwealth_Games",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Commonwealth Games",
+				"definition": "A multi-sport event for teams from one group of countries. It takes place every 4 years."
+			}
+		]
+	},
+	{
+		"id": "sports-cup-winners-cup-winners",
+		"category": "sports",
+		"difficulty": 2,
+		"prompt": "Pick countries of clubs that won the European Cup Winners' Cup",
+		"answers": [
+			"ITA",
+			"ESP",
+			"GBR",
+			"PRT",
+			"DEU",
+			"SVK",
+			"BEL",
+			"UKR",
+			"GEO",
+			"NLD",
+			"FRA"
+		],
+		"note": "UEFA ended this cup after 1998-99, so no new winner is possible. England and Scotland count as the United Kingdom. A West German or East German club counts as Germany. Some winners came from former countries: Slovan Bratislava counts for Slovakia, Dynamo Kyiv for Ukraine, and Dinamo Tbilisi for Georgia. No Russian club won. UEFA lists each club under its present-day country.",
+		"source": "https://en.wikipedia.org/wiki/UEFA_Cup_Winners%27_Cup",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Cup Winners' Cup",
+				"definition": "A football tournament for clubs that won a national cup. It ended in 1999."
+			}
+		]
+	},
+	{
+		"id": "sports-olympic-womens-hockey-gold",
+		"category": "sports",
+		"difficulty": 3,
+		"prompt": "Pick countries that won Olympic gold in women's field hockey",
+		"answers": [
+			"ZWE",
+			"NLD",
+			"AUS",
+			"ESP",
+			"DEU",
+			"GBR"
+		],
+		"note": "Zimbabwe won in 1980. Many countries did not go to those Games, but the medals count. Great Britain counts as the United Kingdom. Argentina won silver and bronze medals but never gold. The next Games will take place in July 2028.",
+		"source": "https://en.wikipedia.org/wiki/Field_hockey_at_the_Summer_Olympics",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "field hockey",
+				"definition": "A team game on grass or turf. Players use curved sticks to hit a small hard ball into a goal."
+			}
+		]
+	},
+	{
+		"id": "sports-olympic-baseball-gold",
+		"category": "sports",
+		"difficulty": 2,
+		"prompt": "Pick countries that won Olympic gold in baseball",
+		"answers": [
+			"CUB",
+			"USA",
+			"KOR",
+			"JPN"
+		],
+		"note": "Baseball was a medal sport from 1992 to 2008 and in 2020. Cuba won three times. The United States, South Korea and Japan won once each. Demonstration tournaments do not count. Baseball will return at the Los Angeles Games in July 2028.",
+		"source": "https://en.wikipedia.org/wiki/Baseball_at_the_Summer_Olympics",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "baseball",
+				"definition": "A team game. A player hits a ball with a bat and then runs around four bases."
+			}
+		]
+	},
+	{
+		"id": "sports-olympic-golf-gold",
+		"category": "sports",
+		"difficulty": 3,
+		"prompt": "Pick countries of Olympic golf gold medal winners",
+		"answers": [
+			"USA",
+			"CAN",
+			"GBR",
+			"KOR",
+			"NZL"
+		],
+		"note": "Golf was in the Games in 1900, 1904, 2016, 2020 and 2024. The United States won in most of these years. Justin Rose won for Great Britain in 2016, which counts as the United Kingdom. Inbee Park won for South Korea in 2016, and George Lyon won for Canada in 1904. Lydia Ko won for New Zealand in 2024.",
+		"source": "https://en.wikipedia.org/wiki/Golf_at_the_Summer_Olympics",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": []
 	}
 ]

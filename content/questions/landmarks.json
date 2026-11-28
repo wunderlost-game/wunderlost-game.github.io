@@ -561,5 +561,99 @@
 		"source": "https://en.wikipedia.org/wiki/Giuseppe_Garibaldi",
 		"asOf": "",
 		"status": "approved"
+	},
+	{
+		"id": "landmarks-un-main-offices",
+		"category": "landmarks",
+		"difficulty": 2,
+		"prompt": "Pick countries with the UN headquarters or a main UN office",
+		"answers": [
+			"AUT",
+			"KEN",
+			"CHE",
+			"USA"
+		],
+		"note": "The UN names 4 main Secretariat offices. They are the headquarters in New York and the offices in Geneva, Vienna and Nairobi. Other UN offices, for example in Bonn and Addis Ababa, are not main offices. The International Court of Justice in The Hague is not a Secretariat office, so the Netherlands does not count.",
+		"source": "https://www.ungeneva.org/en/about/who-we-are",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "UN",
+				"definition": "An organization of countries. It works for peace and for cooperation between countries."
+			}
+		]
+	},
+	{
+		"id": "landmarks-first-world-heritage-sites",
+		"category": "landmarks",
+		"difficulty": 3,
+		"prompt": "Pick countries with one of the first 12 World Heritage Sites",
+		"answers": [
+			"CAN",
+			"ECU",
+			"ETH",
+			"DEU",
+			"POL",
+			"SEN",
+			"USA"
+		],
+		"note": "UNESCO inscribed the first 12 sites in 1978. Canada has Nahanni and L'Anse aux Meadows. Ecuador has Quito and the Galapagos. Ethiopia has Lalibela and Simien. Poland has Krakow and Wieliczka. The United States has Mesa Verde and Yellowstone. Germany has Aachen Cathedral and Senegal has Goree Island. West Germany counts as Germany.",
+		"source": "https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_by_year_of_inscription",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "World Heritage Sites",
+				"definition": "Places that UNESCO lists as important for all people. UNESCO helps to protect them."
+			}
+		]
+	},
+	{
+		"id": "landmarks-moravian-church-settlements",
+		"category": "landmarks",
+		"difficulty": 3,
+		"prompt": "Pick countries with a part of the Moravian Church Settlements World Heritage Site",
+		"answers": [
+			"DNK",
+			"DEU",
+			"GBR",
+			"USA"
+		],
+		"note": "The site has 4 settlements. They are Christiansfeld in Denmark, Herrnhut in Germany, Gracehill in Northern Ireland and Bethlehem in the United States. Northern Ireland counts as the United Kingdom. UNESCO added 3 settlements to the first site in 2024. Czechia has no part in this site, although the church started in Moravia.",
+		"source": "https://whc.unesco.org/en/list/1468",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Moravian Church",
+				"definition": "A small Christian church. Its members built planned towns for their communities."
+			}
+		]
+	},
+	{
+		"id": "landmarks-new7wonders-cities",
+		"category": "landmarks",
+		"difficulty": 3,
+		"prompt": "Pick countries with a city in the New7Wonders Cities list",
+		"answers": [
+			"LBN",
+			"QAT",
+			"ZAF",
+			"CUB",
+			"MYS",
+			"BOL",
+			"PHL"
+		],
+		"note": "The vote ended in 2014. The 7 cities are Beirut, Doha, Durban, Havana, Kuala Lumpur, La Paz and Vigan. It is a different list from the New 7 Wonders of the World.",
+		"source": "https://en.wikipedia.org/wiki/New7Wonders_Cities",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "New7Wonders Cities",
+				"definition": "A public vote that chose 7 cities. A private foundation ran the vote."
+			}
+		]
 	}
 ]
