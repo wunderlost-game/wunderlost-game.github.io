@@ -1,7 +1,10 @@
 <script lang="ts">
-	import '@fontsource/cinzel/700.css';
-	import '@fontsource/alegreya-sans/400.css';
-	import '@fontsource/alegreya-sans/700.css';
+	import '@fontsource/im-fell-english-sc/400.css';
+	import '@fontsource/im-fell-english/400.css';
+	import '@fontsource/im-fell-english/400-italic.css';
+	import '@fontsource/alegreya/400.css';
+	import '@fontsource/alegreya/400-italic.css';
+	import '@fontsource/alegreya/700.css';
 	import '../app.css';
 	import favicon from '#lib/assets/favicon.svg';
 	import { asset, resolve } from '$app/paths';
@@ -77,7 +80,7 @@
 	.logo {
 		display: inline-block;
 		padding: 0.3rem 0;
-		color: var(--text);
+		color: var(--ink);
 		font-size: 2rem;
 		text-decoration: none;
 	}

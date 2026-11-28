@@ -60,7 +60,9 @@
 	}
 
 	h1 {
+		font-family: var(--font-prompt);
 		font-size: 1.6rem;
+		line-height: 1.12;
 	}
 
 	/* Stacked on a narrow screen: a smaller prompt leaves more room for the map. */
@@ -74,7 +76,7 @@
 		background: none;
 		color: inherit;
 		font: inherit;
-		text-decoration: underline dotted var(--ember);
+		text-decoration: underline dotted var(--wax);
 		text-decoration-thickness: 0.08em;
 		text-underline-offset: 0.2em;
 		cursor: help;
@@ -93,7 +95,7 @@
 		z-index: 2;
 		margin: 0;
 		padding: 0.55rem 0.75rem 0.6rem;
-		color: var(--text);
+		color: var(--ink);
 		font-size: 1rem;
 		line-height: 1.35;
 	}

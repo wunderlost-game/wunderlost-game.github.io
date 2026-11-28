@@ -59,7 +59,7 @@
 	th,
 	td {
 		padding: 0.3rem 0.6rem;
-		border-bottom: 1px solid var(--line);
+		border-bottom: 1px solid var(--sepia);
 		text-align: left;
 	}
 </style>

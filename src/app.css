@@ -1,26 +1,25 @@
-/* Lampblack Atlas tokens. Every text colour meets 4.5:1 on --surface. */
+/* Wayfarer tokens: iron-gall ink on vellum, as on an old sea chart.
+   Every text colour meets 4.5:1 on --vellum, --card and --paper. */
 :root {
-	--abyss: #0e0b0c; /* the ink line, the panels */
-	--oxblood: #43181b; /* the sea */
-	--bone: #e6dbc3; /* the land */
-	--blood: #c8142c; /* picked land and correct land */
-	--blood-deep: #a8102a; /* the main button */
-	--on-blood: #f3ead6;
-	--acid: #b6f03c; /* rim light: a right pick, the focus ring */
-	--ember: #f07a2a; /* sparks on the sea, links */
-	--surface: rgb(14 11 12 / 0.95);
-	--text: #ece2cc;
-	--quiet: #8f8275;
-	--line: #5a4c44;
-	--accent: var(--ember);
-	--ok: var(--acid);
-	--bad: #ff4b5c;
-	--font-display: 'Cinzel', 'Trajan Pro', Georgia, serif;
-	--font-body: 'Alegreya Sans', 'Gill Sans', 'Trebuchet MS', sans-serif;
-	/* The size of the cut corners of a plate. */
-	--cut: 9px;
-	color-scheme: dark;
-	scrollbar-color: var(--quiet) transparent;
+	--vellum: #f2e8cf; /* the land, the page */
+	--card: #f4ebd6; /* the cards, the buttons */
+	--paper: #fbf6ea; /* a filled slot, a text box */
+	--sea: #cbbe9a; /* the sea wash */
+	--ink: #2b1f16; /* lines and text */
+	--sepia: #6a4c33; /* quiet text, borders. Only 4.2:1 on --sea: no text on the sea. */
+	--faded: #9c8466; /* dashed empty slots only. Never text. */
+	--wax: #8c1d18; /* picks, seals, the main button, links */
+	--wax-deep: #5e110e;
+	--on-wax: #f7ecd5;
+	--blue: #24476b; /* correct answers, the focus ring */
+	--gilt: #a57c2c; /* small ornaments only. Never text. */
+	/* The thin second rule inside a card. */
+	--rule: inset 0 0 0 4px var(--card), inset 0 0 0 5px rgb(106 76 51 / 0.6);
+	--font-display: 'IM Fell English SC', Georgia, serif;
+	--font-prompt: 'IM Fell English', Georgia, serif;
+	--font-body: 'Alegreya', Georgia, serif;
+	color-scheme: light;
+	scrollbar-color: var(--sepia) transparent;
 }
 
 * {
@@ -35,26 +34,40 @@ body {
 
 body {
 	margin: 0;
-	background: radial-gradient(ellipse at 50% 20%, #2a0f12, var(--abyss) 70%) fixed var(--abyss);
-	color: var(--text);
+	background:
+		radial-gradient(circle at 88% 6%, rgb(122 82 34 / 0.12), transparent 16%),
+		radial-gradient(ellipse at 50% 40%, transparent 60%, rgb(90 60 28 / 0.16)) var(--vellum);
+	color: var(--ink);
 	font: 1.15rem/1.45 var(--font-body);
 }
 
+/* The paper grain: one still image above everything, the map too. It takes no taps. */
+body::after {
+	content: '';
+	position: fixed;
+	inset: 0;
+	z-index: 2;
+	background: url('/grain.png');
+	mix-blend-mode: multiply;
+	opacity: 0.12;
+	pointer-events: none;
+}
+
 ::selection {
-	background: var(--blood);
-	color: var(--on-blood);
+	background: var(--wax);
+	color: var(--on-wax);
 }
 
 input,
 textarea {
-	caret-color: var(--acid);
+	caret-color: var(--wax);
 }
 
 h1,
 h2,
 .display {
 	font-family: var(--font-display);
-	font-weight: 700;
+	font-weight: 400;
 	line-height: 1.15;
 	text-wrap: balance;
 }
@@ -70,12 +83,16 @@ h2 {
 }
 
 a {
-	color: var(--accent);
+	color: var(--wax);
 	text-underline-offset: 0.18em;
 }
 
+a:hover {
+	color: var(--wax-deep);
+}
+
 :focus-visible {
-	outline: 2px solid var(--acid);
+	outline: 2px solid var(--blue);
 	outline-offset: 3px;
 }
 
@@ -84,29 +101,14 @@ h1:focus {
 	outline: none;
 }
 
-/* A black plate with cut corners and a red top edge. The shape is on a layer behind the content,
-   so a focus ring or a definition can go outside it. The element must have a position. */
+/* A vellum card: an ink border, a thin second rule inside it and a soft shadow. */
 .plate {
-	isolation: isolate;
-}
-
-.plate::before {
-	content: '';
-	position: absolute;
-	inset: 0;
-	z-index: -1;
-	border-top: 2px solid var(--blood);
-	background: var(--surface);
-	clip-path: polygon(
-		var(--cut) 0,
-		calc(100% - var(--cut)) 0,
-		100% var(--cut),
-		100% calc(100% - var(--cut)),
-		calc(100% - var(--cut)) 100%,
-		var(--cut) 100%,
-		0 calc(100% - var(--cut)),
-		0 var(--cut)
-	);
+	border: 1px solid var(--ink);
+	border-radius: 2px;
+	background: var(--card);
+	box-shadow:
+		var(--rule),
+		0 10px 22px -8px rgb(43 31 22 / 0.55);
 }
 
 .button {
@@ -115,13 +117,14 @@ h1:focus {
 	justify-content: center;
 	min-width: 44px;
 	min-height: 44px;
-	padding: 0.35rem 1.1rem;
-	border: 1.5px solid var(--bone);
-	background: var(--abyss);
-	color: var(--text);
-	font: 700 0.95rem/1.1 var(--font-display);
-	letter-spacing: 0.08em;
-	text-transform: uppercase;
+	padding: 0.35rem 1rem;
+	border: 1.5px solid var(--ink);
+	border-radius: 3px;
+	background: var(--card);
+	box-shadow: 0 4px 10px -4px rgb(43 31 22 / 0.5);
+	color: var(--ink);
+	font: 1.1rem/1.1 var(--font-display);
+	letter-spacing: 0.1em;
 	text-decoration: none;
 	cursor: pointer;
 	transition:
@@ -147,18 +150,25 @@ h1:focus {
 }
 
 .button:hover:not(:disabled) {
-	background: #241b1c;
+	background: var(--paper);
+	color: var(--ink);
 }
 
+/* The main button is a stamp of red wax. */
 .button.primary {
-	border-color: var(--blood-deep);
-	background: var(--blood-deep);
-	color: var(--on-blood);
+	border: 1px solid var(--wax-deep);
+	background: var(--wax);
+	box-shadow:
+		inset 0 1px 0 rgb(255 236 210 / 0.2),
+		0 4px 10px -3px rgb(43 31 22 / 0.5);
+	color: var(--on-wax);
+	font-size: 1.3rem;
+	letter-spacing: 0.14em;
 }
 
 .button.primary:hover:not(:disabled) {
-	border-color: var(--blood);
-	background: var(--blood);
+	background: var(--wax-deep);
+	color: var(--on-wax);
 }
 
 .button:disabled {
@@ -166,32 +176,30 @@ h1:focus {
 	cursor: not-allowed;
 }
 
+/* A category name: quiet italic text. */
 .chip {
 	display: inline-block;
-	padding: 0.2rem 0.55rem 0.15rem;
-	border: 1px solid var(--quiet);
-	color: var(--text);
-	font: 700 0.72rem/1.2 var(--font-display);
-	letter-spacing: 0.1em;
-	text-transform: uppercase;
+	color: var(--sepia);
+	font-size: 0.9em;
+	font-style: italic;
 }
 
 .message {
 	margin: 0;
 	padding: 0.6rem 0.9rem;
-	border: 1.5px dashed var(--ember);
+	border: 1.5px dashed var(--wax);
 }
 
 .muted {
-	color: var(--quiet);
+	color: var(--sepia);
 }
 
 .ok {
-	color: var(--ok);
+	color: var(--blue);
 }
 
 .bad {
-	color: var(--bad);
+	color: var(--wax);
 }
 
 .sr-only {

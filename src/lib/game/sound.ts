@@ -3,7 +3,7 @@ import type { Reveal } from '../api/types';
 /** The sound effects. The browser makes each one, so the game has no sound files. */
 export type Cue = 'place' | 'remove' | 'lock' | 'right' | 'wrong' | 'bonus';
 
-/** Seconds from a new pick to the moment its pin hits the map (the drop animation in WorldMap). */
+/** Seconds from a new pick to the moment its seal is down on the map (the press animation in WorldMap). */
 export const PIN_HIT = 0.14;
 
 /** The reveal: after REVEAL_LEAD ms, one pick changes each REVEAL_STEP ms. Then the score counts up for SCORE_MS. */

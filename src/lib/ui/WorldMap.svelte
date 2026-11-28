@@ -47,15 +47,34 @@
 	const GAP_PX = 8;
 	/** On a portrait screen narrower than this, the question is at the top, the map in the middle and the picks at the bottom. */
 	const STACK_PX = 640;
-	/** The ink line and its gaps, in screen pixels, the same at every zoom (Lampblack Atlas). */
-	const LINE_PX = 1.4;
-	const DASH_PX = [22, 1.8, 34, 1.4, 14, 2.2];
-	/** The shadow crescent on the lower right of each coast, in screen pixels. */
-	const SHADE_PX = [2.4, 1.8];
+	/** The lines of the map, in screen pixels, the same at every zoom (Wayfarer).
+	    The ink coast line: half of the stroke is under the land. */
+	const COAST_PX = 0.95;
+	/** Ripple lines on the sea side of each coast: the distance from the coast, largest first, and the line width. */
+	const RIPPLE_PX = [6.2, 3.2];
+	const RIPPLE_W = 0.6;
+	/** The dashed sepia country borders. */
+	const BORDER_PX = 0.6;
+	const DASH_PX = [2.4, 1.8];
+	/** The space between the lines of the blue hatch on a missed answer. */
+	const HATCH_PX = 3.2;
+	/** The ink dot in the middle of a town mark. */
+	const PIP_PX = 1.2;
 	/** A button zoom moves in 4 held steps, 12 each second, like a hand-drawn film (stop motion). The steps get smaller at the end. */
 	const STOP_MOTION = [1, 2, 3, 4].map((n) => quadOut(n / 4));
 	const STEP_MS = 1000 / 12;
-	const PIN = 'M0 0C-6-9-9-13-9-18a9 9 0 1 1 18 0c0 5-3 9-9 18z';
+	/** The wax seal of a pick, in screen pixels: an edge with 12 lobes, a ring and a small star with 4 points. */
+	const SEAL_R = 7;
+	const SEAL = Array.from({ length: 72 }, (_, i) => {
+		const a = (i / 72) * 2 * Math.PI;
+		const r = SEAL_R * (1 + 0.07 * Math.sin(12 * a));
+		return `${(r * Math.cos(a)).toFixed(2)},${(r * Math.sin(a)).toFixed(2)}`;
+	}).join(' ');
+	const [TIP, WAIST] = [SEAL_R * 0.46, SEAL_R * 0.12];
+	const STAR = `0,${-TIP} ${WAIST},${-WAIST} ${TIP},0 ${WAIST},${WAIST} 0,${TIP} ${-WAIST},${WAIST} ${-TIP},0 ${-WAIST},${-WAIST}`;
+	const CROSS = 'M-5-5l10 10M5-5l-10 10';
+	/** The rhumb lines of the compass rose, in degrees. */
+	const RHUMBS = [0, 22.5, 45, 67.5, 90, 112.5, 135, 157.5];
 
 	let {
 		picked = [],
@@ -93,6 +112,8 @@
 	let stepper: ReturnType<typeof setTimeout> | undefined;
 	/** The zoom at the end of the button zoom in progress. A second tap continues from there. */
 	let goal: number | undefined;
+	/** The player moves the map. Until it stops, the ripple lines hide and the borders have no dashes: both make each frame slow (WebKit). */
+	let moving = $state(false);
 
 	onMount(() => {
 		loadWorld()
@@ -135,7 +156,7 @@
 	const scale = $derived((view && boxWidth ? boxWidth / view.w : 1) * transform.k);
 	const items = $derived((world?.shapes ?? []).map((shape, i) => ({ shape, i })));
 	const land = $derived(items.filter(({ shape }) => shape.d));
-	/** All land as one path. WebKit clips with a slow mask image when a clip path has more than one child. */
+	/** All land as one path, for the ripple lines, the coast and the borders. */
 	const allLand = $derived(land.map(({ shape }) => shape.d).join(''));
 	const dots = $derived(
 		items.flatMap(({ shape, i }) =>
@@ -153,12 +174,15 @@
 		})
 	);
 	const order = $derived(new Map(picked.map((code, step) => [code, step])));
-	/** On the reveal, the land of each wrong pick gets a dotted outline. */
-	const wrongLand = $derived(
-		answers ? land.filter(({ shape }) => shape.code && pickedSet.has(shape.code) && !answerSet.has(shape.code)) : []
-	);
+	/** On the reveal, the land of each missed answer gets a blue hatch. */
+	const missedLand = $derived(land.filter(({ shape }) => missed(shape.code)));
 	const dashes = $derived(DASH_PX.map((n) => n / scale).join(' '));
 	const uid = $props.id();
+
+	/** On the reveal: a correct country that the player did not pick. */
+	function missed(code: string | null): boolean {
+		return !!answers && !!code && answerSet.has(code) && !pickedSet.has(code);
+	}
 
 	/** The colour class of a shape. */
 	function kind(code: string | null): string {
@@ -199,7 +223,12 @@
 				// A finger, the mouse or the wheel stops a button zoom.
 				if (event.sourceEvent) stopSteps();
 			})
-			.on('zoom', (event: D3ZoomEvent<SVGSVGElement, unknown>) => (transform = event.transform));
+			.on('zoom', (event: D3ZoomEvent<SVGSVGElement, unknown>) => {
+				transform = event.transform;
+				// A tap does not move the map, so the ripple lines stay. A button zoom keeps them too.
+				if (event.sourceEvent) moving = true;
+			})
+			.on('end', () => (moving = false));
 		const selection = select(element).call(behaviour).on('dblclick.zoom', null);
 		// A new view (a turned screen or a new overlay height) can leave the map out of bounds.
 		selection.call(behaviour.translateBy, 0, 0);
@@ -219,6 +248,7 @@
 		element.addEventListener('pointerover', over);
 		return () => {
 			stopSteps();
+			moving = false;
 			selection.on('.zoom', null);
 			element.removeEventListener('click', click);
 			element.removeEventListener('pointerover', over);
@@ -287,6 +317,26 @@
 	{#if failed}
 		<p class="message status">The map did not load. Use the search box to pick countries.</p>
 	{:else if world && view}
+		<!-- A compass rose with rhumb lines, as on a portolan chart. It stays still, under the map, in free sea. -->
+		<svg class="rose" viewBox="-50 -62 100 112" aria-hidden="true">
+			{#each RHUMBS as a (a)}
+				<line class:main={a % 90 === 0} x1="-4000" x2="4000" transform="rotate({a})" />
+			{/each}
+			<circle r="46" />
+			<circle class="gilt" r="40" />
+			<g class="points">
+				<polygon points="0,0 19.8,-19.8 6,0" /><polygon class="lit" points="0,0 19.8,-19.8 0,-6" />
+				<polygon points="0,0 19.8,19.8 0,6" /><polygon class="lit" points="0,0 19.8,19.8 6,0" />
+				<polygon points="0,0 -19.8,19.8 -6,0" /><polygon class="lit" points="0,0 -19.8,19.8 0,6" />
+				<polygon points="0,0 -19.8,-19.8 0,-6" /><polygon class="lit" points="0,0 -19.8,-19.8 -6,0" />
+				<polygon points="0,0 0,-44 5.66,-5.66" /><polygon class="lit" points="0,0 0,-44 -5.66,-5.66" />
+				<polygon points="0,0 44,0 5.66,5.66" /><polygon class="lit" points="0,0 44,0 5.66,-5.66" />
+				<polygon points="0,0 0,44 -5.66,5.66" /><polygon class="lit" points="0,0 0,44 5.66,5.66" />
+				<polygon points="0,0 -44,0 -5.66,-5.66" /><polygon class="lit" points="0,0 -44,0 -5.66,5.66" />
+			</g>
+			<circle class="hub" r="2.8" />
+			<text y="-50">N</text>
+		</svg>
 		<svg
 			bind:this={svg}
 			viewBox="{view.x} {view.y} {view.w} {view.h}"
@@ -296,34 +346,51 @@
 				: 'World map. Tap a country to pick it, or use the search box.'}
 		>
 			<defs>
-				<g id="{uid}-coasts">{#each land as { shape, i } (i)}<path d={shape.d} />{/each}</g>
-				<clipPath id="{uid}-land"><path d={allLand} /></clipPath>
+				<path id="{uid}-land" d={allLand} />
+				{#if answers}
+					<pattern
+						id="{uid}-hatch"
+						patternUnits="userSpaceOnUse"
+						width={HATCH_PX / scale}
+						height={HATCH_PX / scale}
+						patternTransform="rotate(45)"
+					>
+						<line
+							class="hatch-line"
+							x1={HATCH_PX / 2 / scale}
+							x2={HATCH_PX / 2 / scale}
+							y2={HATCH_PX / scale}
+							stroke-width={1.1 / scale}
+						/>
+					</pattern>
+				{/if}
 			</defs>
 			<g transform={transform.toString()}>
 				<!-- Tap areas go under the land: a tap on a neighbour's land picks the neighbour. -->
 				{#each dots as dot (dot.i)}
 					<circle class="tap" data-i={dot.i} cx={dot.x} cy={dot.y} r={TAP_PX / scale} />
 				{/each}
-				<!-- The land is black under its colours, and the colours move up and left a little.
-				     The black that stays is a crescent of shadow on the lower right of each coast. -->
-				<use class="shade" href="#{uid}-coasts" />
-				<g clip-path="url(#{uid}-land)">
-					<g transform="translate({-SHADE_PX[0] / scale} {-SHADE_PX[1] / scale})">
-						{#each land as { shape, i } (i)}
-							<path class="land {kind(shape.code)}" data-i={i} d={shape.d} style:--at={at(shape.code)} />
-						{/each}
-					</g>
+				<!-- Each ripple line is a wide ink stroke under a slightly narrower sea stroke. The land covers the inner half. -->
+				<g class="ripples" style:display={moving ? 'none' : null}>
+					{#each RIPPLE_PX as gap (gap)}
+						<use class="ripple" href="#{uid}-land" stroke-width={(2 * gap + RIPPLE_W) / scale} />
+						<use class="wash" href="#{uid}-land" stroke-width={(2 * gap - RIPPLE_W) / scale} />
+					{/each}
 				</g>
-				<use class="coast" href="#{uid}-coasts" stroke-width={LINE_PX / scale} stroke-dasharray={dashes} />
-				{#each wrongLand as { shape, i } (i)}
-					<path
-						class="scar"
-						d={shape.d}
-						stroke-width={1.2 / scale}
-						stroke-dasharray="{2.5 / scale} {2 / scale}"
-						style:--at={at(shape.code)}
-					/>
+				<use class="coast" href="#{uid}-land" stroke-width={(2 * COAST_PX) / scale} />
+				{#each land as { shape, i } (i)}
+					<path class="land {kind(shape.code)}" data-i={i} d={shape.d} style:--at={at(shape.code)} />
 				{/each}
+				<use
+					class="border"
+					href="#{uid}-land"
+					stroke-width={BORDER_PX / scale}
+					stroke-dasharray={moving ? null : dashes}
+				/>
+				{#each missedLand as { shape, i } (i)}
+					<path class="hatch" d={shape.d} fill="url(#{uid}-hatch)" style:--at={at(shape.code)} />
+				{/each}
+				<!-- A small country is a town mark: a ring with an ink dot. -->
 				{#each dots as dot (dot.i)}
 					<circle
 						class="dot {kind(dot.code)}"
@@ -333,16 +400,28 @@
 						r={DOT_PX / scale}
 						style:--at={at(dot.code)}
 					/>
+					{#if missed(dot.code)}
+						<circle
+							class="hatch"
+							cx={dot.x}
+							cy={dot.y}
+							r={DOT_PX / scale}
+							fill="url(#{uid}-hatch)"
+							style:--at={at(dot.code)}
+						/>
+					{/if}
+					<circle class="pip" cx={dot.x} cy={dot.y} r={PIP_PX / scale} />
 				{/each}
 				<!-- No block between the each and the pin, so the pin can lift out when the player removes it. -->
 				{#each pinList as pin (pin.code)}
 					{@const state = answers ? (answerSet.has(pin.code) ? 'ok' : 'bad') : ''}
 					<g transform="translate({pin.x} {pin.y}) scale({1 / scale})">
 						<g class="pin {state}" style:--at={answers ? `${revealAt(pin.step)}ms` : undefined} out:lift>
-							<path class="rim" d={PIN} transform="translate(-2.2 -1.6)" />
-							<path class="body" d={PIN} />
-							<circle cy="-18" r="3.4" />
-							{#if state === 'bad'}<path class="x" d="M-4-22l8 8M4-22l-8 8" />{/if}
+							<ellipse class="shadow" cx={SEAL_R * 0.12} cy={SEAL_R * 0.22} rx={SEAL_R} ry={SEAL_R * 0.96} />
+							<polygon class="wax" points={SEAL} />
+							<circle class="ring" r={SEAL_R * 0.72} />
+							<polygon class="star" points={STAR} />
+							{#if state === 'bad'}<g class="x"><path class="halo" d={CROSS} /><path d={CROSS} /></g>{/if}
 						</g>
 					</g>
 				{/each}
@@ -363,29 +442,79 @@
 
 <style>
 	/* The map fills the window. The question and the controls are on top of it.
-	   The sea is oxblood, with small sparks. The sparks stay still when the map moves. */
+	   The sea is a flat wash. The vignette and the paper grain are above the map. */
 	.stage {
 		position: fixed;
 		inset: 0;
 		z-index: 1;
 		overflow: hidden;
-		/* Tiles of different prime sizes, so the sparks do not make a grid. */
-		background:
-			radial-gradient(circle at 37px 61px, var(--ember) 0.9px, transparent 1.5px) 0 0 / 149px 113px,
-			radial-gradient(circle at 101px 23px, var(--blood) 0.9px, transparent 1.5px) 0 0 / 173px 131px,
-			radial-gradient(circle at 13px 89px, #ffb347 0.7px, transparent 1.3px) 0 0 / 211px 157px,
-			radial-gradient(circle at 71px 140px, var(--ember) 0.6px, transparent 1.2px) 0 0 / 239px 181px,
-			radial-gradient(circle at 160px 40px, #ffb347 0.6px, transparent 1.2px) 0 0 / 197px 223px,
-			radial-gradient(circle at 20px 20px, var(--ember) 0.7px, transparent 1.3px) 0 0 / 263px 107px,
-			radial-gradient(ellipse at 40% 55%, var(--oxblood), #220d0f 55%, #070405);
+		background: var(--sea);
+		/* Picked land is a little lighter than its wax seal, so the seal shows. */
+		--pick: color-mix(in srgb, var(--wax) 90%, var(--vellum));
 	}
 
-	/* The screen edges fall to black. */
+	/* The screen edges get darker, as on old paper. */
 	.vignette {
 		position: absolute;
 		inset: 0;
-		background: radial-gradient(ellipse at 40% 55%, transparent 50%, rgb(5 3 4 / 0.9));
+		background: radial-gradient(ellipse at 50% 48%, transparent 55%, rgb(90 60 28 / 0.3));
 		pointer-events: none;
+	}
+
+	/* Under the map (z-index -1), so it never covers land. Bottom left, above the country name. */
+	.rose {
+		position: absolute;
+		bottom: 56px;
+		left: 24px;
+		z-index: -1;
+		width: 88px;
+		height: 99px;
+		overflow: visible;
+		pointer-events: none;
+	}
+
+	.rose line {
+		stroke: var(--sepia);
+		stroke-width: 0.7px;
+		stroke-opacity: 0.3;
+		vector-effect: non-scaling-stroke;
+	}
+
+	.rose line.main {
+		stroke-opacity: 0.45;
+	}
+
+	.rose circle {
+		fill: none;
+		stroke: var(--ink);
+		stroke-width: 0.9;
+	}
+
+	.rose .gilt {
+		stroke: var(--gilt);
+		stroke-width: 0.8;
+	}
+
+	.rose .points {
+		fill: var(--ink);
+		stroke: var(--ink);
+		stroke-width: 0.8;
+		stroke-linejoin: round;
+	}
+
+	.rose .lit {
+		fill: var(--vellum);
+	}
+
+	.rose .hub {
+		fill: var(--gilt);
+		stroke-width: 0.6;
+	}
+
+	.rose text {
+		fill: var(--ink);
+		font: 13px var(--font-display);
+		text-anchor: middle;
 	}
 
 	/* The question, the picks and the result are in a column at the top right. */
@@ -416,6 +545,13 @@
 		padding: 0.6rem 0.9rem 0.7rem;
 	}
 
+	/* Own layers: a new map frame does not paint the cards, the buttons and the name again. */
+	.card,
+	.zoom,
+	.label {
+		will-change: transform;
+	}
+
 	/* The question card is on top, so a definition under the prompt covers the card below. */
 	.card:first-child {
 		z-index: 1;
@@ -427,6 +563,8 @@
 		bottom: 8px;
 		left: 8px;
 		max-width: calc(100% - 16px);
+		padding: 0.3rem 0.7rem;
+		background: var(--card);
 	}
 
 	svg {
@@ -436,73 +574,93 @@
 		cursor: grab;
 	}
 
-	.shade {
-		fill: var(--abyss);
+	/* Bevel joins draw much faster than round joins on the long land path (WebKit). */
+	.ripple,
+	.wash,
+	.coast,
+	.border {
+		fill: none;
+		stroke-linejoin: bevel;
 		pointer-events: none;
 	}
 
+	.ripple {
+		stroke: var(--ink);
+		stroke-opacity: 0.5;
+	}
+
+	.wash {
+		stroke: var(--sea);
+	}
+
+	.coast {
+		stroke: var(--ink);
+	}
+
+	.border {
+		stroke: var(--sepia);
+	}
+
 	.land {
-		fill: var(--bone);
+		fill: var(--vellum);
 		cursor: pointer;
 		transition: fill 0.18s ease-out;
 	}
 
 	.land.none {
-		fill: var(--quiet);
+		fill: color-mix(in srgb, var(--sepia) 18%, var(--vellum));
 		cursor: default;
 	}
 
-	/* One line weight of black ink, with small gaps. */
-	.coast {
-		fill: none;
-		stroke: var(--abyss);
-		stroke-linejoin: round;
-		pointer-events: none;
-	}
-
 	.dot {
-		fill: var(--bone);
-		stroke: var(--abyss);
+		fill: var(--vellum);
+		stroke: var(--ink);
 		stroke-width: 1px;
 		vector-effect: non-scaling-stroke;
 		cursor: pointer;
 		transition: fill 0.18s ease-out;
 	}
 
+	.pip {
+		fill: var(--ink);
+		pointer-events: none;
+	}
+
+	/* A pick is wax red. On the reveal, a wrong pick stays red and its seal gets an ink cross. */
 	.land.picked,
 	.dot.picked,
+	.land.wrong,
+	.dot.wrong {
+		fill: var(--pick);
+	}
+
 	.land.answer,
 	.dot.answer {
-		fill: var(--blood);
+		fill: var(--blue);
 	}
 
-	/* A wrong pick turns black, with a dotted outline. */
-	.land.wrong,
-	.dot.wrong {
-		fill: var(--abyss);
-	}
-
-	.dot.wrong {
-		stroke: var(--bone);
-		stroke-dasharray: 2 1.5;
-	}
-
-	.scar {
-		fill: none;
-		stroke: var(--bone);
-		pointer-events: none;
-		animation: show 0.3s ease-out var(--at) both;
-	}
-
-	/* The reveal: each wrong pick turns black when its pin changes. Then the missed answers fill with blood. */
-	.land.wrong,
-	.dot.wrong {
-		animation: char 0.4s ease-out var(--at) both;
-	}
-
+	/* A missed answer stays vellum under its blue hatch. */
 	.land.missed,
 	.dot.missed {
-		animation: bleed 0.6s ease-out var(--at) both;
+		fill: var(--vellum);
+	}
+
+	/* The reveal: each right pick turns from wax red to blue-black when its seal stamps. Then the missed answers get their hatch. */
+	.land.answer:not(.missed),
+	.dot.answer:not(.missed) {
+		animation: verify 0.4s ease-out var(--at) both;
+	}
+
+	.hatch {
+		stroke: var(--blue);
+		stroke-width: 1px;
+		vector-effect: non-scaling-stroke;
+		pointer-events: none;
+		animation: show 0.6s ease-out var(--at) both;
+	}
+
+	.hatch-line {
+		stroke: var(--blue);
 	}
 
 	.tap {
@@ -510,57 +668,53 @@
 		cursor: pointer;
 	}
 
-	/* A pin drops when the player adds a pick, and the tip hits the map at 140 ms (PIN_HIT in sound.ts) (spec section 9.4, item 1). */
+	/* A seal presses into the map when the player adds a pick. The sound plays at 140 ms (PIN_HIT in sound.ts) (spec section 9.4, item 1). */
 	.pin {
 		pointer-events: none;
 		transform-box: fill-box;
-		transform-origin: 50% 100%;
-		animation: drop 0.28s ease-in;
+		transform-origin: 50% 50%;
+		animation: press 0.18s ease-out;
 	}
 
-	/* On the reveal, the pins do not drop again. Each pin stamps when its pick gets its points. */
+	/* On the reveal, the seals do not press again. Each seal stamps when its pick gets its points. */
 	.pin.ok,
 	.pin.bad {
 		animation: stamp 0.4s cubic-bezier(0.16, 1, 0.3, 1) var(--at) both;
 	}
 
-	.pin .body {
-		fill: var(--abyss);
+	.pin .shadow {
+		fill: var(--ink);
+		fill-opacity: 0.35;
 	}
 
-	.pin circle {
-		fill: var(--bone);
+	.pin .wax {
+		fill: var(--wax);
 	}
 
-	/* A wrong pick: the pin looks the same until its turn on the reveal. Then the centre goes and an X shows. */
-	.pin.bad circle {
-		animation: hide 0.25s ease-out var(--at) both;
+	.pin .ring {
+		fill: none;
+		stroke: var(--on-wax);
+		stroke-opacity: 0.4;
+		stroke-width: 0.64;
 	}
 
-	.pin .rim {
-		fill: var(--acid);
-		opacity: 0;
+	.pin .star {
+		fill: var(--on-wax);
+		fill-opacity: 0.85;
 	}
 
-	/* A right pick: the acid rim flares once when the answers show. */
-	.pin.ok .rim {
-		opacity: 1;
-		animation: flare 1.1s cubic-bezier(0.16, 1, 0.3, 1) var(--at) both;
-	}
-
-	.pin.bad .body {
-		fill: var(--bone);
-		stroke: var(--abyss);
-		stroke-width: 1.8;
-		animation: turn 0.3s ease-out var(--at) both;
-	}
-
+	/* A wrong pick: the seal looks the same until its turn on the reveal. Then an ink cross shows on it. */
 	.pin .x {
 		fill: none;
-		stroke: var(--blood);
-		stroke-width: 2.6;
+		stroke: var(--ink);
+		stroke-width: 2.2;
 		stroke-linecap: round;
 		animation: show 0.25s ease-out var(--at) both;
+	}
+
+	.pin .x .halo {
+		stroke: var(--on-wax);
+		stroke-width: 4.2;
 	}
 
 	.zoom {
@@ -580,8 +734,10 @@
 		margin: 0;
 		padding: 0.3rem 0.7rem;
 		overflow: hidden;
-		border: 1px solid var(--line);
-		background: var(--surface);
+		border: 1px solid var(--ink);
+		border-radius: 2px;
+		background: var(--card);
+		box-shadow: 0 4px 10px -4px rgb(43 31 22 / 0.5);
 		white-space: nowrap;
 		text-overflow: ellipsis;
 		pointer-events: none;
@@ -604,9 +760,22 @@
 	.stacked .card {
 		pointer-events: auto;
 	}
+	/* The picks are at the bottom, so their shadow goes up. */
+	.stacked .card:last-child {
+		box-shadow:
+			var(--rule),
+			0 -6px 22px -10px rgb(43 31 22 / 0.5);
+	}
 	.stacked .zoom,
 	.stacked .status {
 		bottom: calc(var(--body) + 16px);
+	}
+	/* Stacked, the rose is left of the zoom buttons. */
+	.stacked .rose {
+		bottom: calc(var(--body) + 16px);
+		left: 16px;
+		width: 40px;
+		height: 45px;
 	}
 	.stacked .label {
 		top: calc(var(--head) + 16px);
@@ -614,19 +783,9 @@
 		max-width: calc(100% - 16px);
 	}
 
-	@keyframes drop {
-		0% {
-			transform: translateY(-16px);
-			opacity: 0;
-		}
-		50% {
-			transform: none;
-			opacity: 1;
-			animation-timing-function: ease-out;
-		}
-		70% {
-			transform: scale(1.12, 0.86);
-			animation-timing-function: ease-out;
+	@keyframes press {
+		from {
+			transform: scale(1.25);
 		}
 	}
 
@@ -636,43 +795,15 @@
 		}
 	}
 
-	@keyframes turn {
+	@keyframes verify {
 		from {
-			fill: var(--abyss);
-		}
-	}
-
-	@keyframes char {
-		from {
-			fill: var(--blood);
-		}
-	}
-
-	@keyframes bleed {
-		from {
-			fill: var(--bone);
+			fill: var(--pick);
 		}
 	}
 
 	@keyframes show {
 		from {
 			opacity: 0;
-		}
-	}
-
-	@keyframes hide {
-		to {
-			opacity: 0;
-		}
-	}
-
-	@keyframes flare {
-		0% {
-			opacity: 0;
-		}
-		30% {
-			opacity: 1;
-			filter: drop-shadow(0 0 6px var(--acid));
 		}
 	}
 </style>
