@@ -234,7 +234,7 @@
 			<button class="button" onclick={reset}>Reset</button>
 		</div>
 	{:else}
-		<p class="muted status">Loading the map…</p>
+		<p class="muted status">Wait for the map.</p>
 	{/if}
 	<p class="label" aria-live="polite">{label}</p>
 </div>

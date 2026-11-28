@@ -21,7 +21,7 @@
 			{:else}
 				<span class="slot empty" class:fourth={i === 3}>
 					<span class="n">{i + 1}</span>
-					<span class="name">{i === 3 ? 'Risk a 4th, ×3' : 'Empty'}</span>
+					<span class="name">{i === 3 ? 'Risk a 4th for ×3' : 'Empty'}</span>
 				</span>
 			{/if}
 		</li>

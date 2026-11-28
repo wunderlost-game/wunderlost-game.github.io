@@ -36,13 +36,13 @@
 <svelte:head><title>Play · Wunderlost</title></svelte:head>
 
 {#if play.phase.kind === 'loading' || play.phase.kind === 'done'}
-	<p class="muted">Loading today's puzzle…</p>
+	<p class="muted">Wait for today's puzzle.</p>
 {:else if play.phase.kind === 'failed'}
 	<p class="message" role="alert">{play.message}</p>
 	<p><button class="button" onclick={retry} disabled={busy}>Retry</button></p>
 {:else if play.phase.kind === 'empty'}
 	<p class="message">{play.message}</p>
-	<p>Next puzzle in {#key play}<Countdown onzero={start} />{/key}</p>
+	<p>The next puzzle starts in {#key play}<Countdown onzero={start} />{/key}</p>
 	<p><a class="button" href={resolve('/')}>Home</a></p>
 {:else if play.puzzle && play.phase.kind === 'question'}
 	{#key `${play.puzzle.date}:${play.phase.index}`}

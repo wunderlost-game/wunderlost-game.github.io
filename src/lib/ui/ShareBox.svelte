@@ -8,7 +8,7 @@
 	async function share() {
 		try {
 			await navigator.clipboard.writeText(text);
-			status = 'Copied. Paste it anywhere.';
+			status = 'The game copied the text. Paste it anywhere.';
 		} catch {
 			box?.focus();
 			box?.select();

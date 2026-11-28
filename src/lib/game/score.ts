@@ -13,9 +13,9 @@ export function signed(points: number): string {
 
 /** The hint under the pick slots, for the number of picks (spec sections 3.1 and 4). */
 export function scoreHint(count: number): string {
-	if (count >= 4) return 'All 4 correct: ×3, 1,200 points. One wrong pick loses every +100.';
-	if (count === 3) return 'All 3 correct: ×2, 600 points. Or risk a 4th pick for ×3.';
-	return 'Each correct pick +100. Each wrong pick −50.';
+	if (count >= 4) return 'All 4 correct: ×3 (1,200 points). One wrong pick removes all +100 points.';
+	if (count === 3) return 'All 3 correct: ×2 (600 points). You can risk a 4th pick for ×3.';
+	return 'Each correct pick gives +100. Each wrong pick gives −50.';
 }
 
 /** The points of each pick on the reveal. In a lost gamble, a correct pick gives 0. */
@@ -27,6 +27,6 @@ export function pickPoints(reveal: Reveal): number[] {
 export function bonusLine(multiplier: number): string | null {
 	if (multiplier === 2) return 'All 3 correct: ×2';
 	if (multiplier === 3) return 'All 4 correct: ×3';
-	if (multiplier === 0) return 'Gamble lost: the +100s do not count';
+	if (multiplier === 0) return 'You lost the gamble. The +100 points do not count.';
 	return null;
 }

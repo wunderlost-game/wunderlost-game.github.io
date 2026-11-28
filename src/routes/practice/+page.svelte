@@ -72,20 +72,20 @@
 <!-- On a question or a reveal, the map covers the page. -->
 {#if play.phase.kind !== 'question' && play.phase.kind !== 'reveal'}
 	<h1>Practice day</h1>
-	<p class="muted">Practice scores do not count for your streak or stats.</p>
+	<p class="muted">Practice scores do not change your streak or your statistics.</p>
 {/if}
 
 {#if missing}
-	<p class="message">Practice needs a tester link.</p>
+	<p class="message">You need a tester link to practice.</p>
 	<p><a class="button" href={resolve('/')}>Home</a></p>
 {:else if play.phase.kind === 'loading'}
-	<p class="muted">Loading your practice day…</p>
+	<p class="muted">Wait for your practice day.</p>
 {:else if play.phase.kind === 'failed'}
 	<p class="message" role="alert">{play.message}</p>
 	{#if play.retry}<p><button class="button" onclick={retry} disabled={busy}>Retry</button></p>{/if}
 	<p><a class="button" href={resolve('/')}>Home</a></p>
 {:else if play.phase.kind === 'empty'}
-	<p class="message">There are not enough approved questions for a practice day.</p>
+	<p class="message">The game has too few questions for a practice day.</p>
 	<p><a class="button" href={resolve('/')}>Home</a></p>
 {:else if play.puzzle && play.phase.kind === 'question'}
 	{#key play.phase.index}

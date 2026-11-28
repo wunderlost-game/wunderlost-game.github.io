@@ -36,10 +36,10 @@ describe('signed', () => {
 
 describe('scoreHint', () => {
 	it('explains the next bonus for the number of picks', () => {
-		expect(scoreHint(0)).toBe('Each correct pick +100. Each wrong pick −50.');
-		expect(scoreHint(2)).toBe('Each correct pick +100. Each wrong pick −50.');
-		expect(scoreHint(3)).toBe('All 3 correct: ×2, 600 points. Or risk a 4th pick for ×3.');
-		expect(scoreHint(4)).toBe('All 4 correct: ×3, 1,200 points. One wrong pick loses every +100.');
+		expect(scoreHint(0)).toBe('Each correct pick gives +100. Each wrong pick gives −50.');
+		expect(scoreHint(2)).toBe('Each correct pick gives +100. Each wrong pick gives −50.');
+		expect(scoreHint(3)).toBe('All 3 correct: ×2 (600 points). You can risk a 4th pick for ×3.');
+		expect(scoreHint(4)).toBe('All 4 correct: ×3 (1,200 points). One wrong pick removes all +100 points.');
 	});
 });
 
@@ -59,7 +59,7 @@ describe('bonusLine', () => {
 			null,
 			'All 3 correct: ×2',
 			'All 4 correct: ×3',
-			'Gamble lost: the +100s do not count'
+			'You lost the gamble. The +100 points do not count.'
 		]);
 	});
 });

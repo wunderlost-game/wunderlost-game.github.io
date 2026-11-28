@@ -79,7 +79,7 @@
 					{#if source}<a href={source.href} target="_blank" rel="noopener noreferrer"
 							>Source: {source.hostname}</a
 						>{/if}
-					{#if reveal.asOf}· As of {formatDate(reveal.asOf)}{/if}
+					{#if reveal.asOf}· Checked on {formatDate(reveal.asOf)}{/if}
 				</p>
 			</div>
 		</details>

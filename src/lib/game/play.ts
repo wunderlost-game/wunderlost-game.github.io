@@ -23,11 +23,11 @@ export type Play = {
 
 /** The messages of spec section 10. */
 export const MESSAGES = {
-	offline: "Can't reach the server. Check your connection and try again.",
+	offline: 'The game cannot connect to the server. Check your connection. Then try again.',
 	closed: "This puzzle ended at 00:00 UTC. Today's puzzle is ready.",
-	empty: 'No puzzle today. Come back tomorrow.',
-	picks: 'Something went wrong with your picks. Try again.',
-	tester: 'This tester link is not valid. Ask for a new one.'
+	empty: 'There is no puzzle today. Come back tomorrow.',
+	picks: 'The game cannot accept your picks. Pick again.',
+	tester: 'This tester link is not valid. Ask for a new tester link.'
 } as const;
 
 export const loading: Play = { puzzle: null, phase: { kind: 'loading' }, picks: [], message: null, retry: null };

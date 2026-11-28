@@ -7,7 +7,7 @@
 <article>
 	<h1>How to play</h1>
 	<p>
-		Each day has 3 questions from 3 categories. Question 1 is the easiest and question 3 is the
+		Each day has 3 questions from 3 categories. Question 1 is the easiest. Question 3 is the
 		hardest. A new puzzle starts every day at 00:00 UTC. You can play each puzzle once.
 	</p>
 
@@ -16,20 +16,20 @@
 		<li>Tap a country on the map, or type 2 or more letters in the search box.</li>
 		<li>Pick 1, 2 or 3 different countries. Tap a pick again to remove it.</li>
 		<li>After 3 picks, you can risk a 4th pick.</li>
-		<li>A territory counts for its country. For example, Greenland counts for Denmark.</li>
+		<li>A territory counts as its country. For example, Greenland counts as Denmark.</li>
 		<li>Select "Lock in" when you are ready. There is no time limit.</li>
 	</ul>
 
 	<h2>Score</h2>
 	<ul>
 		<li>Each correct pick gives +100. Each wrong pick gives −50.</li>
-		<li>3 picks, all correct: the score is doubled (600).</li>
-		<li>4 picks, all correct: the score is tripled (1,200).</li>
-		<li>4 picks with one or more wrong: you lose all the +100s and keep the −50s.</li>
+		<li>3 picks, all correct: the game multiplies the score by 2 (600).</li>
+		<li>4 picks, all correct: the game multiplies the score by 3 (1,200).</li>
+		<li>4 picks, one or more wrong: you lose all the +100 points and keep the −50 points.</li>
 	</ul>
 
 	<h2>Example</h2>
-	<p>The question is "Pick countries that have won the FIFA Men's World Cup".</p>
+	<p>The question is "Pick countries that won the FIFA Men's World Cup".</p>
 	<div class="table">
 		<table>
 			<thead>
@@ -39,7 +39,7 @@
 				<tr><td>Brazil, Germany, Mexico</td><td>✓ ✓ ✗</td><td>100 + 100 − 50 = 150</td></tr>
 				<tr><td>Brazil, Germany, Italy</td><td>✓ ✓ ✓</td><td>300 × 2 = 600</td></tr>
 				<tr><td>Brazil, Germany, Italy, France</td><td>✓ ✓ ✓ ✓</td><td>400 × 3 = 1,200</td></tr>
-				<tr><td>Brazil, Germany, Italy, Mexico</td><td>✓ ✓ ✓ ✗</td><td>Gamble lost: −50</td></tr>
+				<tr><td>Brazil, Germany, Italy, Mexico</td><td>✓ ✓ ✓ ✗</td><td>You lost the gamble: −50</td></tr>
 			</tbody>
 		</table>
 	</div>

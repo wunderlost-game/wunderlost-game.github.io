@@ -41,14 +41,14 @@
 <svelte:head><title>Wunderlost</title></svelte:head>
 
 {#if home.kind === 'loading'}
-	<p class="muted">Loading today's puzzle…</p>
+	<p class="muted">Wait for today's puzzle.</p>
 {:else if home.kind === 'failed'}
 	<p class="message" role="alert">{MESSAGES.offline}</p>
 	<p><button class="button" onclick={load}>Retry</button></p>
 {:else if home.kind === 'empty'}
 	<p class="message">{MESSAGES.empty}</p>
 	<!-- Each load replaces `home`, so the key mounts a new countdown after a reload. -->
-	<p>Next puzzle in {#key home}<Countdown onzero={load} />{/key}</p>
+	<p>The next puzzle starts in {#key home}<Countdown onzero={load} />{/key}</p>
 {:else}
 	{@const puzzle = home.puzzle}
 	<section class="intro">
@@ -77,7 +77,7 @@
 			</table>
 			<ShareBox text={shareText(puzzle)} />
 			<p>Streak: {home.stats.currentStreak} · Best streak: {home.stats.bestStreak}</p>
-			<p>Next puzzle in {#key home}<Countdown onzero={load} />{/key}</p>
+			<p>The next puzzle starts in {#key home}<Countdown onzero={load} />{/key}</p>
 		</section>
 	{:else}
 		{@const answered = puzzle.questions.filter((q) => q.reveal).length}

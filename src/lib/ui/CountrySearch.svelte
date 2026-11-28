@@ -50,7 +50,7 @@
 		{onkeydown}
 	/>
 	{#if results.length}
-		<ul id="{id}-list" role="listbox" aria-label="Matching countries">
+		<ul id="{id}-list" role="listbox" aria-label="Countries that match">
 			{#each results as country, i (country.code)}
 				{@const picked = picks.includes(country.code)}
 				<!-- The input handles the keys (combobox pattern), so the option needs no key handler. -->
@@ -66,7 +66,7 @@
 					onclick={() => choose(country.code)}
 				>
 					{country.name}
-					{#if picked}<span class="muted">picked</span>{:else if full}<span class="muted">slots full</span>{/if}
+					{#if picked}<span class="muted">picked</span>{:else if full}<span class="muted">no free slot</span>{/if}
 				</li>
 			{/each}
 		</ul>

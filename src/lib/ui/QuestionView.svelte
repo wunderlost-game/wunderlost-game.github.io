@@ -56,7 +56,7 @@
 			</div>
 		{/if}
 		<button class="button primary" onclick={onlockin} disabled={busy || !canLockIn(picks)}>
-			{busy ? 'Locking in…' : 'Lock in'}
+			{busy ? 'Lock in…' : 'Lock in'}
 		</button>
 	{/snippet}
 </WorldMap>
