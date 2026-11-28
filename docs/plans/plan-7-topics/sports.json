@@ -1,0 +1,990 @@
+[
+	{
+		"difficulty": 1,
+		"family": "6",
+		"topic": "Finalists of the men's FIFA World Cup",
+		"test": "Country of a team that played in a final (1930-2026; 1950 decider counts)",
+		"prompt": "Pick countries that played in a men's FIFA World Cup final",
+		"items": [
+			"FIFA World Cup finalists"
+		],
+		"answersExpected": 14,
+		"source": "https://en.wikipedia.org/wiki/List_of_FIFA_World_Cup_finals",
+		"asOf": true,
+		"risk": "Spain beat Argentina in 2026. Czechoslovakia counts for Czechia and Slovakia, West Germany for Germany, England for the United Kingdom. 2026 final result checked on the web."
+	},
+	{
+		"difficulty": 1,
+		"family": "6",
+		"topic": "Finalists of the men's UEFA European Championship",
+		"test": "Country of a team that played in a final",
+		"prompt": "Pick countries that played in a men's UEFA European Championship final",
+		"items": [
+			"UEFA European Championship finalists"
+		],
+		"answersExpected": 14,
+		"source": "https://en.wikipedia.org/wiki/UEFA_European_Championship",
+		"asOf": false,
+		"risk": "Soviet Union counts for Russia, Yugoslavia for Serbia (as UEFA does), Czechoslovakia for Czechia and Slovakia, West Germany for Germany. Next edition 2028. Checked on the Wikipedia article. "
+	},
+	{
+		"difficulty": 2,
+		"family": "6",
+		"topic": "Hosts of the Summer Paralympic Games",
+		"test": "The country of a host city of a Summer Paralympic Games already played",
+		"prompt": "Pick countries that hosted the Summer Paralympic Games",
+		"items": [
+			"Summer Paralympic Games"
+		],
+		"answersExpected": 15,
+		"source": "https://en.wikipedia.org/wiki/Summer_Paralympic_Games",
+		"asOf": false,
+		"risk": "1984 had two hosts (UK Stoke Mandeville, US New York). 1960 Rome, 1968 Tel Aviv.",
+		"batch": 1
+	},
+	{
+		"difficulty": 2,
+		"family": "6",
+		"topic": "Hosts of the Commonwealth Games",
+		"test": "The country of a host city of a Games already played (England, Scotland and Wales count as the United Kingdom)",
+		"prompt": "Pick countries that hosted the Commonwealth Games",
+		"items": [
+			"Commonwealth Games"
+		],
+		"answersExpected": 7,
+		"source": "https://en.wikipedia.org/wiki/Commonwealth_Games",
+		"asOf": false,
+		"risk": "Next Games is 2030. Hamilton 1930 counts for Canada."
+	},
+	{
+		"difficulty": 2,
+		"family": "6",
+		"topic": "Hosts of the Asian Games",
+		"test": "The country of a host city of an Asian Games already played",
+		"prompt": "Pick countries that hosted the Asian Games",
+		"items": [
+			"Asian Games"
+		],
+		"answersExpected": 9,
+		"source": "https://en.wikipedia.org/wiki/Asian_Games",
+		"asOf": true,
+		"risk": "Check that Japan 2026 (Aichi-Nagoya) is played before the note date. Japan is already a host."
+	},
+	{
+		"difficulty": 2,
+		"family": "6",
+		"topic": "Host countries of the Abbott World Marathon Majors",
+		"test": "The country of a race in the World Marathon Majors series",
+		"prompt": "Pick countries that host a World Marathon Major race",
+		"items": [
+			"World Marathon Majors"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/World_Marathon_Majors",
+		"asOf": true,
+		"risk": "A series, not one event. Sydney joined in 2025. A new major before 2028 would change the list.",
+		"batch": 1
+	},
+	{
+		"difficulty": 2,
+		"family": "6",
+		"topic": "Winners of the FIFA Club World Cup",
+		"test": "The country of a club that won the FIFA Club World Cup (not the Intercontinental Cup)",
+		"prompt": "Pick countries of clubs that won the FIFA Club World Cup",
+		"items": [
+			"FIFA Club World Cup"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/FIFA_Club_World_Cup",
+		"asOf": true,
+		"risk": "Brazil, England, Germany, Italy, Spain. England counts as the United Kingdom. Next edition is 2029.",
+		"batch": 1
+	},
+	{
+		"difficulty": 2,
+		"family": "6",
+		"topic": "Winners of the Women's Cricket World Cup",
+		"test": "The country of a team that won the ICC Women's Cricket World Cup",
+		"prompt": "Pick countries that won the Women's Cricket World Cup",
+		"items": [
+			"Women's Cricket World Cup"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Women's_Cricket_World_Cup",
+		"asOf": true,
+		"risk": "Checked: India won 2025. Next edition 2029."
+	},
+	{
+		"difficulty": 2,
+		"family": "6",
+		"topic": "Winners of the ICC Champions Trophy",
+		"test": "The country of a team that won the ICC Champions Trophy",
+		"prompt": "Pick countries that won the ICC Champions Trophy in cricket",
+		"items": [
+			"ICC Champions Trophy"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/ICC_Champions_Trophy",
+		"asOf": true,
+		"risk": "India, Pakistan, Australia, South Africa, New Zealand, Sri Lanka (shared 2002). West Indies 2004 does not count (team of several countries). Next edition 2029."
+	},
+	{
+		"difficulty": 2,
+		"family": "6",
+		"topic": "Hosts of the Ryder Cup",
+		"test": "The country where a Ryder Cup was played",
+		"prompt": "Pick countries that hosted the Ryder Cup in golf",
+		"items": [
+			"Ryder Cup"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Ryder_Cup",
+		"asOf": true,
+		"risk": "United States, United Kingdom, Ireland, Spain, France, Italy. 2027 is in Ireland, already a host. Germany hosts in 2031."
+	},
+	{
+		"difficulty": 2,
+		"family": "6",
+		"topic": "Hosts of the Copa America",
+		"test": "The country that hosted a Copa America",
+		"prompt": "Pick countries that hosted the Copa America football tournament",
+		"items": [
+			"Copa America"
+		],
+		"answersExpected": 11,
+		"source": "https://en.wikipedia.org/wiki/Copa_Am%C3%A9rica",
+		"asOf": true,
+		"risk": "Confirm that no host outside the list is set before 2028. Uses hosts of 1975 onward and earlier single hosts. Same competition as an existing winners question."
+	},
+	{
+		"difficulty": 2,
+		"family": "6",
+		"topic": "Hosts of the World Athletics Championships",
+		"test": "The country of a host city of an edition of the outdoor championships",
+		"prompt": "Pick countries that hosted the World Athletics Championships",
+		"items": [
+			"World Athletics Championships"
+		],
+		"answersExpected": 16,
+		"source": "https://en.wikipedia.org/wiki/World_Athletics_Championships",
+		"asOf": true,
+		"risk": "2027 is in Beijing (China already a host). Count approximately."
+	},
+	{
+		"difficulty": 2,
+		"family": "6",
+		"topic": "Countries that hosted a men's FIFA World Cup final",
+		"test": "Country where the final match (or decider) was played",
+		"prompt": "Pick countries that hosted a men's FIFA World Cup final",
+		"items": [
+			"FIFA World Cup final venues"
+		],
+		"answersExpected": 17,
+		"source": "https://en.wikipedia.org/wiki/List_of_FIFA_World_Cup_finals",
+		"asOf": false,
+		"risk": "Japan (2002 Yokohama), United States (1994, 2026). Checked on the Wikipedia article. "
+	},
+	{
+		"difficulty": 2,
+		"family": "6",
+		"topic": "Winners of the men's T20 World Cup",
+		"test": "Country of the winning team",
+		"prompt": "Pick countries that won the men's T20 World Cup in cricket",
+		"items": [
+			"Men's T20 World Cup"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/ICC_Men%27s_T20_World_Cup",
+		"asOf": true,
+		"risk": "Australia, England (United Kingdom), India (2007, 2024, 2026), Pakistan, Sri Lanka. West Indies (2012, 2016) does not count. 2026 checked. Next edition 2028."
+	},
+	{
+		"difficulty": 2,
+		"family": "6",
+		"topic": "Winners of the FIFA Confederations Cup",
+		"test": "Country of the winning team (1992-2017)",
+		"prompt": "Pick countries that won the FIFA Confederations Cup",
+		"items": [
+			"FIFA Confederations Cup winners"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/FIFA_Confederations_Cup",
+		"asOf": false,
+		"risk": "Brazil, Denmark, France, Germany, Mexico, Saudi Arabia. 1992 and 1995 were the King Fahd Cup, recognised by FIFA. Event ended in 2017. Checked on the Wikipedia article. "
+	},
+	{
+		"difficulty": 2,
+		"family": "6",
+		"topic": "Men's Olympic basketball medals",
+		"test": "Country of a team with an Olympic medal in the men's tournament",
+		"prompt": "Pick countries that won a medal in men's Olympic basketball",
+		"items": [
+			"Olympic men's basketball"
+		],
+		"answersExpected": 15,
+		"source": "https://en.wikipedia.org/wiki/Basketball_at_the_Summer_Olympics",
+		"asOf": false,
+		"risk": "Argentina, Australia, Brazil, Canada, Croatia, Cuba, France, Italy, Lithuania, Mexico, Russia, Serbia, Spain, Uruguay, United States. The Soviet Union, Yugoslavia and Serbia and Montenegro count for no country. Check Russia 2012 and the successor rule."
+	},
+	{
+		"difficulty": 2,
+		"family": "6",
+		"topic": "Men's Olympic volleyball gold",
+		"test": "Country of the gold medal team",
+		"prompt": "Pick countries that won Olympic gold in men's volleyball",
+		"items": [
+			"Olympic men's volleyball"
+		],
+		"answersExpected": 7,
+		"source": "https://en.wikipedia.org/wiki/Volleyball_at_the_Summer_Olympics",
+		"asOf": false,
+		"risk": "Brazil, France, Japan, Netherlands, Poland, Russia, United States. USSR counts for no country. FR Yugoslavia 2000 may count for Serbia: settle in the note. Checked on the Wikipedia article. "
+	},
+	{
+		"difficulty": 2,
+		"family": "6",
+		"topic": "Winners of the Olympic women's football tournament",
+		"test": "Country of the gold medal team",
+		"prompt": "Pick countries that won Olympic gold in women's football",
+		"items": [
+			"Olympic women's football"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Football_at_the_Summer_Olympics",
+		"asOf": false,
+		"risk": "Canada, Germany, Norway, United States. Next Games 2028."
+	},
+	{
+		"difficulty": 2,
+		"family": "6",
+		"topic": "Winners of the FIFA Futsal World Cup",
+		"test": "Country of the winning team",
+		"prompt": "Pick countries that won the FIFA Futsal World Cup",
+		"items": [
+			"FIFA Futsal World Cup"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/FIFA_Futsal_World_Cup",
+		"asOf": true,
+		"risk": "Argentina, Brazil, Portugal, Spain. Next edition 2028."
+	},
+	{
+		"difficulty": 2,
+		"family": "6",
+		"topic": "Olympic men's field hockey gold",
+		"test": "Country of the gold medal team",
+		"prompt": "Pick countries that won Olympic gold in men's field hockey",
+		"items": [
+			"Olympic men's field hockey"
+		],
+		"answersExpected": 9,
+		"source": "https://en.wikipedia.org/wiki/Field_hockey_at_the_Summer_Olympics",
+		"asOf": false,
+		"risk": "Verify list. West Germany counts as Germany, England as United Kingdom."
+	},
+	{
+		"difficulty": 2,
+		"family": "6",
+		"topic": "Finalists of the UEFA Women's Championship",
+		"test": "Country of a team that played in a final",
+		"prompt": "Pick countries that played in a UEFA Women's Championship final",
+		"items": [
+			"UEFA Women's Championship finalists"
+		],
+		"answersExpected": 8,
+		"source": "https://en.wikipedia.org/wiki/UEFA_Women%27s_Championship",
+		"asOf": false,
+		"risk": "England, Denmark, Germany, Italy, Netherlands, Norway, Spain, Sweden. West Germany counts for Germany. Next edition 2029. Checked on the Wikipedia article. "
+	},
+	{
+		"difficulty": 2,
+		"family": "6",
+		"topic": "Hosts of the UEFA Women's Championship",
+		"test": "Country that hosted an edition (1984 and 1995 had no host)",
+		"prompt": "Pick countries that hosted the UEFA Women's Championship",
+		"items": [
+			"UEFA Women's Championship hosts"
+		],
+		"answersExpected": 9,
+		"source": "https://en.wikipedia.org/wiki/UEFA_Women%27s_Championship",
+		"asOf": false,
+		"risk": "Denmark, Finland, Germany, Italy, Netherlands, Norway, Sweden, Switzerland, United Kingdom. Next is Germany 2029. Checked on the Wikipedia article. "
+	},
+	{
+		"difficulty": 2,
+		"family": "6",
+		"topic": "Finalists of the FIFA Confederations Cup",
+		"test": "Country of a team in a final",
+		"prompt": "Pick countries that played in a FIFA Confederations Cup final",
+		"items": [
+			"FIFA Confederations Cup finalists"
+		],
+		"answersExpected": 13,
+		"source": "https://en.wikipedia.org/wiki/FIFA_Confederations_Cup",
+		"asOf": false,
+		"risk": "Argentina, Australia, Brazil, Cameroon, Chile, Denmark, France, Germany, Japan, Mexico, Saudi Arabia, Spain, United States. Checked on the Wikipedia article. "
+	},
+	{
+		"difficulty": 2,
+		"family": "6",
+		"topic": "Finalists of the FIFA Club World Cup",
+		"test": "Country of a club in a final (2000-2025)",
+		"prompt": "Pick countries of clubs that played in a FIFA Club World Cup final",
+		"items": [
+			"FIFA Club World Cup finalists"
+		],
+		"answersExpected": 14,
+		"source": "https://en.wikipedia.org/wiki/FIFA_Club_World_Cup",
+		"asOf": true,
+		"risk": "Argentina, Brazil, DR Congo, Ecuador, England, France, Germany, Italy, Japan, Mexico, Morocco, Saudi Arabia, Spain, United Arab Emirates. England counts as the United Kingdom. Next edition 2029. Checked on the Wikipedia article. "
+	},
+	{
+		"difficulty": 2,
+		"family": "6",
+		"topic": "Olympic curling gold",
+		"test": "Country of a gold medal team (1924-2026)",
+		"prompt": "Pick countries that won Olympic gold in curling",
+		"items": [
+			"Olympic curling"
+		],
+		"answersExpected": 7,
+		"source": "https://en.wikipedia.org/wiki/List_of_Olympic_medalists_in_curling",
+		"asOf": false,
+		"risk": "Canada, Great Britain, Italy, Norway, Sweden, Switzerland, United States. 2026 results included on the page. England and Scotland count as the United Kingdom."
+	},
+	{
+		"difficulty": 3,
+		"family": "6",
+		"topic": "Hosts of the Winter Paralympic Games",
+		"test": "The country of a host city of a Winter Paralympic Games",
+		"prompt": "Pick countries that hosted the Winter Paralympic Games",
+		"items": [
+			"Winter Paralympic Games"
+		],
+		"answersExpected": 11,
+		"source": "https://en.wikipedia.org/wiki/Winter_Paralympic_Games",
+		"asOf": false,
+		"risk": "Next Games is 2030.",
+		"batch": 1
+	},
+	{
+		"difficulty": 3,
+		"family": "6",
+		"topic": "Hosts of the Mediterranean Games",
+		"test": "The country of a host city; Split 1979 counts for Croatia",
+		"prompt": "Pick countries that hosted the Mediterranean Games",
+		"items": [
+			"Mediterranean Games"
+		],
+		"answersExpected": 12,
+		"source": "https://en.wikipedia.org/wiki/Mediterranean_Games",
+		"asOf": false,
+		"risk": "Taranto 2026 is in Italy, already a host."
+	},
+	{
+		"difficulty": 3,
+		"family": "6",
+		"topic": "Hosts of the Winter Asian Games",
+		"test": "The country of a host city",
+		"prompt": "Pick countries that hosted the Asian Winter Games",
+		"items": [
+			"Asian Winter Games"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Asian_Winter_Games",
+		"asOf": false,
+		"risk": "Japan, China, South Korea, Kazakhstan. Only 4 answers."
+	},
+	{
+		"difficulty": 3,
+		"family": "6",
+		"topic": "Hosts of the Youth Olympic Games",
+		"test": "The country of a host city of a Summer or Winter Youth Olympic Games already played",
+		"prompt": "Pick countries that hosted the Youth Olympic Games",
+		"items": [
+			"Youth Olympic Games"
+		],
+		"answersExpected": 8,
+		"source": "https://en.wikipedia.org/wiki/Youth_Olympic_Games",
+		"asOf": true,
+		"risk": "Check that Dakar 2026 is played. Summer and Winter counted together."
+	},
+	{
+		"difficulty": 3,
+		"family": "6",
+		"topic": "Hosts of the World Aquatics Championships",
+		"test": "The country of a host city",
+		"prompt": "Pick countries that hosted the World Aquatics Championships",
+		"items": [
+			"World Aquatics Championships"
+		],
+		"answersExpected": 15,
+		"source": "https://en.wikipedia.org/wiki/World_Aquatics_Championships",
+		"asOf": true,
+		"risk": "Checked: Belgrade 1973 counts for Serbia. 2027 is Budapest, 2029 Beijing."
+	},
+	{
+		"difficulty": 3,
+		"family": "6",
+		"topic": "Hosts of the Women's Rugby World Cup",
+		"test": "The country that hosted an edition",
+		"prompt": "Pick countries that hosted the Women's Rugby World Cup",
+		"items": [
+			"Women's Rugby World Cup"
+		],
+		"answersExpected": 7,
+		"source": "https://en.wikipedia.org/wiki/Women's_Rugby_World_Cup",
+		"asOf": false,
+		"risk": "Wales, Scotland and England count as the United Kingdom. 2029 in Australia is later."
+	},
+	{
+		"difficulty": 3,
+		"family": "6",
+		"topic": "Hosts of the Presidents Cup",
+		"test": "The country where a Presidents Cup was played",
+		"prompt": "Pick countries that hosted the Presidents Cup in golf",
+		"items": [
+			"Presidents Cup"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Presidents_Cup_(golf)",
+		"asOf": true,
+		"risk": "Australia, Canada, South Korea, South Africa, United States. Held in even years."
+	},
+	{
+		"difficulty": 3,
+		"family": "6",
+		"topic": "Hosts of the Women's Cricket World Cup",
+		"test": "The country where matches were played",
+		"prompt": "Pick countries that hosted matches of the Women's Cricket World Cup",
+		"items": [
+			"Women's Cricket World Cup hosts"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Women's_Cricket_World_Cup",
+		"asOf": true,
+		"risk": "Same competition as the winners topic: use only one of the two."
+	},
+	{
+		"difficulty": 3,
+		"family": "6",
+		"topic": "Hosts of the FIFA Confederations Cup",
+		"test": "The country that hosted an edition",
+		"prompt": "Pick countries that hosted the FIFA Confederations Cup",
+		"items": [
+			"FIFA Confederations Cup"
+		],
+		"answersExpected": 9,
+		"source": "https://en.wikipedia.org/wiki/FIFA_Confederations_Cup",
+		"asOf": false,
+		"risk": "Saudi Arabia, Mexico, Japan, South Korea, France, Germany, South Africa, Brazil, Russia. Event ended in 2017."
+	},
+	{
+		"difficulty": 3,
+		"family": "6",
+		"topic": "Winners of the European Cup Winners' Cup",
+		"test": "Country of the winning club (1961-1999)",
+		"prompt": "Pick countries of clubs that won the European Cup Winners' Cup",
+		"items": [
+			"UEFA Cup Winners' Cup"
+		],
+		"answersExpected": 11,
+		"source": "https://en.wikipedia.org/wiki/UEFA_Cup_Winners%27_Cup",
+		"asOf": false,
+		"risk": "Slovan Bratislava (1969) counts for Slovakia, Magdeburg for Germany, Dynamo Kyiv for Ukraine, Dinamo Tbilisi for Georgia.",
+		"batch": 1
+	},
+	{
+		"difficulty": 3,
+		"family": "6",
+		"topic": "Winners of the Inter-Cities Fairs Cup",
+		"test": "Country of the winning club (1958-1971)",
+		"prompt": "Pick countries of clubs that won the Inter-Cities Fairs Cup in football",
+		"items": [
+			"Inter-Cities Fairs Cup"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Inter-Cities_Fairs_Cup",
+		"asOf": false,
+		"risk": "Croatia (Dinamo Zagreb), England, Hungary, Italy, Spain."
+	},
+	{
+		"difficulty": 3,
+		"family": "6",
+		"topic": "Olympic women's field hockey gold",
+		"test": "Country of the gold medal team",
+		"prompt": "Pick countries that won Olympic gold in women's field hockey",
+		"items": [
+			"Olympic women's field hockey"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Field_hockey_at_the_Summer_Olympics",
+		"asOf": false,
+		"risk": "Argentina has no gold. Verify list.",
+		"batch": 1
+	},
+	{
+		"difficulty": 3,
+		"family": "6",
+		"topic": "Olympic baseball gold",
+		"test": "Country of the gold medal team",
+		"prompt": "Pick countries that won Olympic gold in baseball",
+		"items": [
+			"Olympic baseball"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Baseball_at_the_Summer_Olympics",
+		"asOf": false,
+		"risk": "Cuba, Japan, South Korea, United States. Baseball returns in 2028.",
+		"batch": 1
+	},
+	{
+		"difficulty": 3,
+		"family": "6",
+		"topic": "Olympic golf gold",
+		"test": "Country of a gold medal winner (1900, 1904, 2016, 2020, 2024)",
+		"prompt": "Pick countries of Olympic golf gold medal winners",
+		"items": [
+			"Olympic golf"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Golf_at_the_Summer_Olympics",
+		"asOf": false,
+		"risk": "Canada (1904), New Zealand, South Korea, United Kingdom, United States. Verify 1900.",
+		"batch": 1
+	},
+	{
+		"difficulty": 3,
+		"family": "6",
+		"topic": "Olympic badminton gold",
+		"test": "Country of a gold medal winner",
+		"prompt": "Pick countries that won Olympic gold in badminton",
+		"items": [
+			"Olympic badminton"
+		],
+		"answersExpected": 8,
+		"source": "https://en.wikipedia.org/wiki/Badminton_at_the_Summer_Olympics",
+		"asOf": false,
+		"risk": "China, Denmark, Indonesia, Japan, South Korea, Spain, Taiwan, Thailand. Checked on Wikipedia list."
+	},
+	{
+		"difficulty": 3,
+		"family": "6",
+		"topic": "Olympic table tennis gold",
+		"test": "Country of a gold medal winner",
+		"prompt": "Pick countries that won Olympic gold in table tennis",
+		"items": [
+			"Olympic table tennis"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Table_tennis_at_the_Summer_Olympics",
+		"asOf": false,
+		"risk": "China, Japan, South Korea, Sweden. Verify."
+	},
+	{
+		"difficulty": 3,
+		"family": "6",
+		"topic": "Olympic rugby sevens gold",
+		"test": "Country of a gold medal team",
+		"prompt": "Pick countries that won Olympic gold in rugby sevens",
+		"items": [
+			"Olympic rugby sevens"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Rugby_sevens_at_the_Summer_Olympics",
+		"asOf": false,
+		"risk": "Australia, Fiji, France, New Zealand. Verify."
+	},
+	{
+		"difficulty": 3,
+		"family": "6",
+		"topic": "Hosts of the men's UEFA European Championship",
+		"test": "Country that staged matches of the final tournament",
+		"prompt": "Pick countries that hosted matches of the men's UEFA European Championship",
+		"items": [
+			"UEFA European Championship hosts"
+		],
+		"answersExpected": 20,
+		"source": "https://en.wikipedia.org/wiki/UEFA_European_Championship",
+		"asOf": false,
+		"risk": "20 answers (maximum). 1976 Yugoslavia: Belgrade counts for Serbia, Zagreb for Croatia. 2020 had 11 host countries. Count needs a check. Euro 2028 adds Ireland after 2027."
+	},
+	{
+		"difficulty": 3,
+		"family": "6",
+		"topic": "Finalists of the men's T20 World Cup",
+		"test": "Country of a team in a final",
+		"prompt": "Pick countries that played in a men's T20 World Cup final",
+		"items": [
+			"Men's T20 World Cup finalists"
+		],
+		"answersExpected": 7,
+		"source": "https://en.wikipedia.org/wiki/ICC_Men%27s_T20_World_Cup",
+		"asOf": true,
+		"risk": "Australia, England, India, New Zealand, Pakistan, South Africa, Sri Lanka. West Indies does not count. Checked on the Wikipedia article. "
+	},
+	{
+		"difficulty": 3,
+		"family": "6",
+		"topic": "Finalists of the Women's Cricket World Cup",
+		"test": "Country of a team in a final",
+		"prompt": "Pick countries that played in a Women's Cricket World Cup final",
+		"items": [
+			"Women's Cricket World Cup finalists"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Women's_Cricket_World_Cup",
+		"asOf": true,
+		"risk": "Australia, England, India, New Zealand, South Africa. West Indies (2013) does not count. Same list as Women's T20 finalists. Next edition 2029. Checked on the Wikipedia article. "
+	},
+	{
+		"difficulty": 3,
+		"family": "6",
+		"topic": "Finalists of the ICC Champions Trophy",
+		"test": "Country of a team in a final",
+		"prompt": "Pick countries that played in an ICC Champions Trophy final",
+		"items": [
+			"ICC Champions Trophy finalists"
+		],
+		"answersExpected": 7,
+		"source": "https://en.wikipedia.org/wiki/ICC_Champions_Trophy",
+		"asOf": true,
+		"risk": "Australia, England, India, New Zealand, Pakistan, South Africa, Sri Lanka. West Indies does not count. Next edition 2029. Checked on the Wikipedia article. "
+	},
+	{
+		"difficulty": 3,
+		"family": "6",
+		"topic": "Hosts of the ICC Champions Trophy",
+		"test": "Country that hosted matches",
+		"prompt": "Pick countries that hosted the ICC Champions Trophy in cricket",
+		"items": [
+			"ICC Champions Trophy hosts"
+		],
+		"answersExpected": 8,
+		"source": "https://en.wikipedia.org/wiki/ICC_Champions_Trophy",
+		"asOf": true,
+		"risk": "Bangladesh, Kenya, Sri Lanka, United Kingdom, India, South Africa, Pakistan, United Arab Emirates (2025 final in Dubai). Next edition 2029 in India (already a host). Checked on the Wikipedia article. "
+	},
+	{
+		"difficulty": 3,
+		"family": "6",
+		"topic": "Finalists of the UEFA Cup Winners' Cup",
+		"test": "Country of a club in a final (1961-1999)",
+		"prompt": "Pick countries of clubs that played in a UEFA Cup Winners' Cup final",
+		"items": [
+			"UEFA Cup Winners' Cup finalists"
+		],
+		"answersExpected": 15,
+		"source": "https://en.wikipedia.org/wiki/UEFA_Cup_Winners%27_Cup",
+		"asOf": false,
+		"risk": "Austria, Belgium, France, Georgia, Germany, Hungary, Italy, Netherlands, Poland, Portugal, Russia, Slovakia, Spain, Ukraine, United Kingdom. Soviet clubs count for their city's country today; East German clubs for Germany. Checked on the Wikipedia article. "
+	},
+	{
+		"difficulty": 3,
+		"family": "6",
+		"topic": "Finalists of the Inter-Cities Fairs Cup",
+		"test": "Country of a club in a final (1958-1971)",
+		"prompt": "Pick countries of clubs that played in an Inter-Cities Fairs Cup final",
+		"items": [
+			"Inter-Cities Fairs Cup finalists"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Inter-Cities_Fairs_Cup",
+		"asOf": false,
+		"risk": "Belgium, Croatia (Dinamo Zagreb), Hungary, Italy, Spain, United Kingdom. Checked on the Wikipedia article. "
+	},
+	{
+		"difficulty": 3,
+		"family": "6",
+		"topic": "Finalists of the FIFA Futsal World Cup",
+		"test": "Country of a team in a final",
+		"prompt": "Pick countries that played in a FIFA Futsal World Cup final",
+		"items": [
+			"FIFA Futsal World Cup finalists"
+		],
+		"answersExpected": 8,
+		"source": "https://en.wikipedia.org/wiki/FIFA_Futsal_World_Cup",
+		"asOf": true,
+		"risk": "Argentina, Brazil, Italy, Netherlands, Portugal, Russia, Spain, United States. Next edition 2028. Checked on the Wikipedia article. "
+	},
+	{
+		"difficulty": 3,
+		"family": "6",
+		"topic": "Hosts of the FIFA Futsal World Cup",
+		"test": "Country that hosted an edition",
+		"prompt": "Pick countries that hosted the FIFA Futsal World Cup",
+		"items": [
+			"FIFA Futsal World Cup hosts"
+		],
+		"answersExpected": 10,
+		"source": "https://en.wikipedia.org/wiki/FIFA_Futsal_World_Cup",
+		"asOf": true,
+		"risk": "Brazil, China (Hong Kong 1992), Colombia, Guatemala, Lithuania, Netherlands, Spain, Taiwan, Thailand, Uzbekistan. Next edition 2028. Checked on the Wikipedia article. "
+	},
+	{
+		"difficulty": 3,
+		"family": "6",
+		"topic": "Finalists of the Women's Rugby World Cup",
+		"test": "Country of a team in a final",
+		"prompt": "Pick countries that played in a Women's Rugby World Cup final",
+		"items": [
+			"Women's Rugby World Cup finalists"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Women's_Rugby_World_Cup",
+		"asOf": false,
+		"risk": "Canada, New Zealand, United Kingdom (England), United States. Next edition 2029. Checked on the Wikipedia article. "
+	},
+	{
+		"difficulty": 3,
+		"family": "6",
+		"topic": "Men's Olympic handball gold",
+		"test": "Country of the gold medal team",
+		"prompt": "Pick countries that won Olympic gold in men's handball",
+		"items": [
+			"Olympic men's handball"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Handball_at_the_Summer_Olympics",
+		"asOf": false,
+		"risk": "Croatia, Denmark, France, Germany, Russia. USSR, Yugoslavia and the Unified Team count for no country. Checked on the Wikipedia article. "
+	},
+	{
+		"difficulty": 3,
+		"family": "6",
+		"topic": "Women's Olympic volleyball gold",
+		"test": "Country of the gold medal team",
+		"prompt": "Pick countries that won Olympic gold in women's volleyball",
+		"items": [
+			"Olympic women's volleyball"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Volleyball_at_the_Summer_Olympics",
+		"asOf": false,
+		"risk": "Brazil, China, Cuba, Italy, Japan, United States. USSR counts for no country. Checked on the Wikipedia article. "
+	},
+	{
+		"difficulty": 3,
+		"family": "6",
+		"topic": "Olympic rugby sevens medals",
+		"test": "Country with any Olympic medal (2016, 2020, 2024)",
+		"prompt": "Pick countries that won a medal in Olympic rugby sevens",
+		"items": [
+			"Olympic rugby sevens medals"
+		],
+		"answersExpected": 9,
+		"source": "https://en.wikipedia.org/wiki/Rugby_sevens_at_the_Summer_Olympics",
+		"asOf": false,
+		"risk": "Argentina, Australia, Canada, Fiji, France, New Zealand, South Africa, United Kingdom, United States. Checked on the Wikipedia article. "
+	},
+	{
+		"difficulty": 3,
+		"family": "6",
+		"topic": "Olympic triathlon gold",
+		"test": "Country of a gold medal winner or team",
+		"prompt": "Pick countries that won Olympic gold in triathlon",
+		"items": [
+			"Olympic triathlon"
+		],
+		"answersExpected": 10,
+		"source": "https://en.wikipedia.org/wiki/List_of_Olympic_medalists_in_triathlon",
+		"asOf": false,
+		"risk": "Australia, Austria, Canada, France, Germany, New Zealand, Norway, Switzerland, United Kingdom, United States. Bermuda counts for the United Kingdom. Checked on the Wikipedia article. "
+	},
+	{
+		"difficulty": 3,
+		"family": "6",
+		"topic": "Olympic triathlon medals",
+		"test": "Country with any Olympic triathlon medal",
+		"prompt": "Pick countries that won a medal in Olympic triathlon",
+		"items": [
+			"Olympic triathlon medals"
+		],
+		"answersExpected": 15,
+		"source": "https://en.wikipedia.org/wiki/List_of_Olympic_medalists_in_triathlon",
+		"asOf": false,
+		"risk": "Gold list plus Czechia, Portugal, South Africa, Spain, Sweden (Bermuda counts for the United Kingdom). Checked on the Wikipedia article. "
+	},
+	{
+		"difficulty": 3,
+		"family": "6",
+		"topic": "Olympic curling medals",
+		"test": "Country with any Olympic curling medal",
+		"prompt": "Pick countries that won a medal in Olympic curling",
+		"items": [
+			"Olympic curling medals"
+		],
+		"answersExpected": 13,
+		"source": "https://en.wikipedia.org/wiki/List_of_Olympic_medalists_in_curling",
+		"asOf": false,
+		"risk": "Gold list plus China, Denmark, Finland, France, Japan, South Korea. Checked on the Wikipedia article. "
+	},
+	{
+		"difficulty": 3,
+		"family": "6",
+		"topic": "Olympic artistic swimming gold",
+		"test": "Country of a gold medal team or duet",
+		"prompt": "Pick countries that won Olympic gold in artistic swimming",
+		"items": [
+			"Olympic artistic swimming"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/List_of_Olympic_medalists_in_artistic_swimming",
+		"asOf": false,
+		"risk": "Canada, China, Russia, United States. The ROC of 2020 counts for no country; Russia has other golds. Checked on the Wikipedia article. "
+	},
+	{
+		"difficulty": 3,
+		"family": "6",
+		"topic": "Olympic artistic swimming medals",
+		"test": "Country with any Olympic medal",
+		"prompt": "Pick countries that won a medal in Olympic artistic swimming",
+		"items": [
+			"Olympic artistic swimming medals"
+		],
+		"answersExpected": 10,
+		"source": "https://en.wikipedia.org/wiki/List_of_Olympic_medalists_in_artistic_swimming",
+		"asOf": false,
+		"risk": "Canada, China, France, Japan, Netherlands, Russia, Spain, Ukraine, United Kingdom, United States. Checked on the Wikipedia article. "
+	},
+	{
+		"difficulty": 3,
+		"family": "6",
+		"topic": "Olympic modern pentathlon gold",
+		"test": "Country of a gold medal winner or team",
+		"prompt": "Pick countries that won Olympic gold in modern pentathlon",
+		"items": [
+			"Olympic modern pentathlon"
+		],
+		"answersExpected": 12,
+		"source": "https://en.wikipedia.org/wiki/List_of_Olympic_medalists_in_modern_pentathlon",
+		"asOf": false,
+		"risk": "Australia, Czechia, Egypt, Germany, Hungary, Italy, Kazakhstan, Lithuania, Poland, Russia, Sweden, United Kingdom. The Soviet Union counts for no country. Checked on the Wikipedia article. "
+	},
+	{
+		"difficulty": 3,
+		"family": "6",
+		"topic": "Olympic golf medals",
+		"test": "Country with any Olympic golf medal",
+		"prompt": "Pick countries that won a medal in Olympic golf",
+		"items": [
+			"Olympic golf medals"
+		],
+		"answersExpected": 11,
+		"source": "https://en.wikipedia.org/wiki/List_of_Olympic_medalists_in_golf",
+		"asOf": false,
+		"risk": "Canada, China, Germany, Japan, New Zealand, Slovakia, South Korea, Sweden, Taiwan, United Kingdom, United States. 1900 women's medals have disputed countries (France, Switzerland). Same sport as the golf gold topic. Checked on the Wikipedia article. "
+	},
+	{
+		"difficulty": 3,
+		"family": "6",
+		"topic": "Olympic badminton medals",
+		"test": "Country with any Olympic badminton medal",
+		"prompt": "Pick countries that won a medal in Olympic badminton",
+		"items": [
+			"Olympic badminton medals"
+		],
+		"answersExpected": 13,
+		"source": "https://en.wikipedia.org/wiki/List_of_Olympic_medalists_in_badminton",
+		"asOf": false,
+		"risk": "China, Denmark, India, Indonesia, Japan, Malaysia, Netherlands, Russia, South Korea, Spain, Taiwan, Thailand, United Kingdom. Checked on the Wikipedia article. "
+	},
+	{
+		"difficulty": 3,
+		"family": "6",
+		"topic": "Olympic table tennis medals",
+		"test": "Country with any Olympic table tennis medal",
+		"prompt": "Pick countries that won a medal in Olympic table tennis",
+		"items": [
+			"Olympic table tennis medals"
+		],
+		"answersExpected": 10,
+		"source": "https://en.wikipedia.org/wiki/List_of_Olympic_medalists_in_table_tennis",
+		"asOf": false,
+		"risk": "China (Hong Kong counts), Denmark, France, Germany, Japan, North Korea, Singapore, South Korea, Sweden, Taiwan. Yugoslavia counts for no country. 2020 and 2024 women's team tables were cut off: check. "
+	},
+	{
+		"difficulty": 3,
+		"family": "6",
+		"topic": "Olympic skateboarding medals",
+		"test": "Country with any Olympic skateboarding medal",
+		"prompt": "Pick countries that won a medal in Olympic skateboarding",
+		"items": [
+			"Olympic skateboarding"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/List_of_Olympic_medalists_in_skateboarding",
+		"asOf": false,
+		"risk": "Australia, Brazil, Japan, United Kingdom, United States. Checked on the Wikipedia article. "
+	},
+	{
+		"difficulty": 3,
+		"family": "6",
+		"topic": "Olympic sport climbing medals",
+		"test": "Country with any Olympic sport climbing medal",
+		"prompt": "Pick countries that won a medal in Olympic sport climbing",
+		"items": [
+			"Olympic sport climbing"
+		],
+		"answersExpected": 9,
+		"source": "https://en.wikipedia.org/wiki/List_of_Olympic_medalists_in_sport_climbing",
+		"asOf": false,
+		"risk": "Austria, China, Indonesia, Japan, Poland, Slovenia, Spain, United Kingdom, United States. Checked on the Wikipedia article. "
+	},
+	{
+		"difficulty": 3,
+		"family": "6",
+		"topic": "Olympic surfing medals",
+		"test": "Country with any Olympic surfing medal",
+		"prompt": "Pick countries that won a medal in Olympic surfing",
+		"items": [
+			"Olympic surfing"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/List_of_Olympic_medalists_in_surfing",
+		"asOf": false,
+		"risk": "Australia, Brazil, France, Japan, South Africa, United States. Tahiti 2024 counts for France. Checked on the Wikipedia article. "
+	},
+	{
+		"difficulty": 3,
+		"family": "6",
+		"topic": "Olympic skeleton gold",
+		"test": "Country of a gold medal winner",
+		"prompt": "Pick countries that won Olympic gold in skeleton",
+		"items": [
+			"Olympic skeleton"
+		],
+		"answersExpected": 9,
+		"source": "https://en.wikipedia.org/wiki/List_of_Olympic_medalists_in_skeleton",
+		"asOf": false,
+		"risk": "Austria, Canada, Germany, Italy, Russia, South Korea, Switzerland, United Kingdom, United States. 2026 included. Russia count needs a check (2018 athlete status). Checked on the Wikipedia article. "
+	},
+	{
+		"difficulty": 3,
+		"family": "6",
+		"topic": "Olympic skeleton medals",
+		"test": "Country with any Olympic skeleton medal",
+		"prompt": "Pick countries that won a medal in Olympic skeleton",
+		"items": [
+			"Olympic skeleton medals"
+		],
+		"answersExpected": 13,
+		"source": "https://en.wikipedia.org/wiki/List_of_Olympic_medalists_in_skeleton",
+		"asOf": false,
+		"risk": "Gold list plus Australia, China, Latvia, Netherlands. Olympic Athletes from Russia count for no country. 2026 included. Checked on the Wikipedia article. "
+	},
+	{
+		"difficulty": 3,
+		"family": "6",
+		"topic": "Men's Olympic field hockey medals",
+		"test": "Country with any men's Olympic hockey medal",
+		"prompt": "Pick countries that won a medal in men's Olympic field hockey",
+		"items": [
+			"Olympic men's field hockey medals"
+		],
+		"answersExpected": 14,
+		"source": "https://en.wikipedia.org/wiki/Field_hockey_at_the_Summer_Olympics",
+		"asOf": false,
+		"risk": "Argentina, Australia, Belgium, Denmark, Germany, India, Japan, Netherlands, New Zealand, Pakistan, South Korea, Spain, United Kingdom, United States. West Germany counts as Germany. USSR counts for no country. Checked on the Wikipedia article. "
+	}
+]

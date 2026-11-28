@@ -1,0 +1,2088 @@
+[
+	{
+		"difficulty": 1,
+		"family": "K",
+		"topic": "Home of sparkling wines",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Champagne, Prosecco, Cava and Sekt",
+		"items": [
+			"Champagne",
+			"Prosecco",
+			"Cava",
+			"Sekt"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Champagne",
+		"asOf": false,
+		"risk": "",
+		"batch": 1
+	},
+	{
+		"difficulty": 1,
+		"family": "K",
+		"topic": "Home of famous spirits",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Tequila, Cognac, Sake, Soju and Ouzo",
+		"items": [
+			"Tequila",
+			"Cognac",
+			"Sake",
+			"Soju",
+			"Ouzo"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Tequila",
+		"asOf": false,
+		"risk": "Sake is rice wine by law; the article gives Japan.",
+		"batch": 1
+	},
+	{
+		"difficulty": 1,
+		"family": "K",
+		"topic": "Home of beer brands",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Heineken, Guinness, Corona, Carlsberg and Stella Artois",
+		"items": [
+			"Heineken",
+			"Guinness",
+			"Corona",
+			"Carlsberg",
+			"Stella Artois"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Heineken",
+		"asOf": false,
+		"risk": "Use the country where the brand started.",
+		"batch": 1
+	},
+	{
+		"difficulty": 1,
+		"family": "K",
+		"topic": "Home of famous cocktails",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Mojito, Caipirinha, Sangria, Bellini and Old Fashioned",
+		"items": [
+			"Mojito",
+			"Caipirinha",
+			"Sangria",
+			"Bellini",
+			"Old Fashioned"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Mojito",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 1,
+		"family": "K",
+		"topic": "Home of coffee drinks",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Espresso, Turkish coffee, Irish coffee, Frappé coffee and Cuban espresso",
+		"items": [
+			"Espresso",
+			"Turkish coffee",
+			"Irish coffee",
+			"Frappé coffee",
+			"Cuban espresso"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Espresso",
+		"asOf": false,
+		"risk": "Turkish coffee also has a place in Balkan and Arab culture. The article names the Ottoman heartland, so Turkey counts.",
+		"batch": 1
+	},
+	{
+		"difficulty": 1,
+		"family": "K",
+		"topic": "Home of sweet brands",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Toblerone, Kit Kat, Nutella, Gummy bear and Hershey's Kisses",
+		"items": [
+			"Toblerone",
+			"Kit Kat",
+			"Nutella",
+			"Gummy bear",
+			"Hershey's Kisses"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Toblerone",
+		"asOf": false,
+		"risk": "",
+		"batch": 1
+	},
+	{
+		"difficulty": 1,
+		"family": "K",
+		"topic": "Home of famous desserts",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Tiramisu, Éclair, Black Forest gateau, Chocolate brownie, Mochi and Gulab jamun",
+		"items": [
+			"Tiramisu",
+			"Éclair",
+			"Black Forest gateau",
+			"Chocolate brownie",
+			"Mochi",
+			"Gulab jamun"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Tiramisu",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 1,
+		"family": "K",
+		"topic": "Home of famous breads",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Baguette, Ciabatta, Pumpernickel and Soda bread",
+		"items": [
+			"Baguette",
+			"Ciabatta",
+			"Pumpernickel",
+			"Soda bread"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Baguette",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 1,
+		"family": "5",
+		"topic": "Home of noodle and dumpling dishes",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Carbonara, Ramen, Chow mein and Pierogi",
+		"items": [
+			"Carbonara",
+			"Ramen",
+			"Chow mein",
+			"Pierogi"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Carbonara",
+		"asOf": false,
+		"risk": "Pierogi are also common in Ukraine and Slovakia. The article names Poland.",
+		"batch": 1
+	},
+	{
+		"difficulty": 1,
+		"family": "5",
+		"topic": "Home of meat dishes",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Wiener schnitzel, Haggis, Souvlaki, Swedish meatballs and Butter chicken",
+		"items": [
+			"Wiener schnitzel",
+			"Haggis",
+			"Souvlaki",
+			"Swedish meatballs",
+			"Butter chicken"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Wiener_schnitzel",
+		"asOf": false,
+		"risk": "",
+		"batch": 1
+	},
+	{
+		"difficulty": 1,
+		"family": "5",
+		"topic": "Home of soups",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Gazpacho, Miso soup, Tom yum, French onion soup and Irish stew",
+		"items": [
+			"Gazpacho",
+			"Miso soup",
+			"Tom yum",
+			"French onion soup",
+			"Irish stew"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Gazpacho",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 1,
+		"family": "K",
+		"topic": "Home of sauces and dips",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Worcestershire sauce, Pesto, Sriracha, Guacamole, Teriyaki and Tabasco sauce",
+		"items": [
+			"Worcestershire sauce",
+			"Pesto",
+			"Sriracha",
+			"Guacamole",
+			"Teriyaki",
+			"Tabasco sauce"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Worcestershire_sauce",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 1,
+		"family": "5",
+		"topic": "Home of street snacks",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Currywurst, Crêpe, Takoyaki and Pani puri",
+		"items": [
+			"Currywurst",
+			"Crêpe",
+			"Takoyaki",
+			"Pani puri"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Currywurst",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 1,
+		"family": "5",
+		"topic": "Home of rice dishes",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Risotto, Jambalaya, Nasi goreng, Bibimbap and Congee",
+		"items": [
+			"Risotto",
+			"Jambalaya",
+			"Nasi goreng",
+			"Bibimbap",
+			"Congee"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Risotto",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 1,
+		"family": "K",
+		"topic": "Home of wine names",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Bordeaux wine, Chianti, Rioja and Port wine",
+		"items": [
+			"Bordeaux wine",
+			"Chianti",
+			"Rioja",
+			"Port wine"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Bordeaux_wine",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 1,
+		"family": "5",
+		"topic": "Home of Asian dishes",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Kung Pao chicken, Tempura, Bulgogi, Nasi lemak and Dosa",
+		"items": [
+			"Kung Pao chicken",
+			"Tempura",
+			"Bulgogi",
+			"Nasi lemak",
+			"Dosa"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Kung_Pao_chicken",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 1,
+		"family": "5",
+		"topic": "Home of salads",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Caprese salad, Greek salad, Waldorf salad and Salade niçoise",
+		"items": [
+			"Caprese salad",
+			"Greek salad",
+			"Waldorf salad",
+			"Salade niçoise"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Caprese_salad",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 1,
+		"family": "5",
+		"topic": "Home of famous dishes (set A)",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Burrito, Philadelphia cheesesteak, Shepherd's pie, Ravioli and Soufflé",
+		"items": [
+			"Burrito",
+			"Philadelphia cheesesteak",
+			"Shepherd's pie",
+			"Ravioli",
+			"Soufflé"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Burrito",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 1,
+		"family": "5",
+		"topic": "Home of famous dishes (set B)",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Weisswurst, Tafelspitz, Bitterballen, Belgian waffle and Muesli",
+		"items": [
+			"Weisswurst",
+			"Tafelspitz",
+			"Bitterballen",
+			"Belgian waffle",
+			"Muesli"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Weisswurst",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 1,
+		"family": "5",
+		"topic": "Home of famous dishes (set C)",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Samgyeopsal, Wonton, Tonkatsu, Massaman curry, Lumpia and Bakso",
+		"items": [
+			"Samgyeopsal",
+			"Wonton",
+			"Tonkatsu",
+			"Massaman curry",
+			"Lumpia",
+			"Bakso"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Samgyeopsal",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 1,
+		"family": "K",
+		"topic": "Home of liqueurs",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Baileys Irish Cream, Limoncello, Kahlúa, Jägermeister, Cointreau and Drambuie",
+		"items": [
+			"Baileys Irish Cream",
+			"Limoncello",
+			"Kahlúa",
+			"Jägermeister",
+			"Cointreau",
+			"Drambuie"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Baileys_Irish_Cream",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 1,
+		"family": "K",
+		"topic": "Home of teas",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Earl Grey tea, Darjeeling tea, Rooibos and Sencha",
+		"items": [
+			"Earl Grey tea",
+			"Darjeeling tea",
+			"Rooibos",
+			"Sencha"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Earl_Grey_tea",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 1,
+		"family": "K",
+		"topic": "Home of soft drinks",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Coca-Cola, Fanta, Irn-Bru, Inca Kola and Guaraná Antarctica",
+		"items": [
+			"Coca-Cola",
+			"Fanta",
+			"Irn-Bru",
+			"Inca Kola",
+			"Guaraná Antarctica"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Coca-Cola",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 1,
+		"family": "5",
+		"topic": "Home of famous dishes (set D)",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Gnocchi, Sunday roast, Enchilada, Dim sum, Soba and Pain au chocolat",
+		"items": [
+			"Gnocchi",
+			"Sunday roast",
+			"Enchilada",
+			"Dim sum",
+			"Soba",
+			"Pain au chocolat"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Gnocchi",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 1,
+		"family": "5",
+		"topic": "Home of famous dishes (set E)",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Rouladen, Jamón ibérico, Poffertjes, Pirozhki and Gyros",
+		"items": [
+			"Rouladen",
+			"Jamón ibérico",
+			"Poffertjes",
+			"Pirozhki",
+			"Gyros"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Rouladen",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 1,
+		"family": "K",
+		"topic": "Home of more desserts",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Panna cotta, Sticky toffee pudding, Linzer torte, Mille-feuille, Pumpkin pie and Kulfi",
+		"items": [
+			"Panna cotta",
+			"Sticky toffee pudding",
+			"Linzer torte",
+			"Mille-feuille",
+			"Pumpkin pie",
+			"Kulfi"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Panna_cotta",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 1,
+		"family": "K",
+		"topic": "Home of chocolate brands",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Ferrero Rocher, Lindt, Cadbury, Godiva Chocolatier and Reese's Peanut Butter Cups",
+		"items": [
+			"Ferrero Rocher",
+			"Lindt",
+			"Cadbury",
+			"Godiva Chocolatier",
+			"Reese's Peanut Butter Cups"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Ferrero_Rocher",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 2,
+		"family": "K",
+		"topic": "Home of cakes",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Sachertorte, Victoria sponge cake, Lamington, Dobos torte, Panettone and Kransekake",
+		"items": [
+			"Sachertorte",
+			"Victoria sponge cake",
+			"Lamington",
+			"Dobos torte",
+			"Panettone",
+			"Kransekake"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Sachertorte",
+		"asOf": false,
+		"risk": "",
+		"batch": 1
+	},
+	{
+		"difficulty": 2,
+		"family": "K",
+		"topic": "Home of biscuits and cookies",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Oreo, Shortbread, Lebkuchen, Tim Tam and Pocky",
+		"items": [
+			"Oreo",
+			"Shortbread",
+			"Lebkuchen",
+			"Tim Tam",
+			"Pocky"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Oreo",
+		"asOf": false,
+		"risk": "",
+		"batch": 1
+	},
+	{
+		"difficulty": 2,
+		"family": "K",
+		"topic": "Home of Christmas treats",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Stollen, Mince pie, Bûche de Noël, Turrón and Pandoro",
+		"items": [
+			"Stollen",
+			"Mince pie",
+			"Bûche de Noël",
+			"Turrón",
+			"Pandoro"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Stollen",
+		"asOf": false,
+		"risk": "",
+		"batch": 1
+	},
+	{
+		"difficulty": 2,
+		"family": "5",
+		"topic": "Home of seafood dishes",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Bouillabaisse, New England clam chowder, Chilli crab, Moules-frites and Cullen skink",
+		"items": [
+			"Bouillabaisse",
+			"New England clam chowder",
+			"Chilli crab",
+			"Moules-frites",
+			"Cullen skink"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Bouillabaisse",
+		"asOf": false,
+		"risk": "",
+		"batch": 1
+	},
+	{
+		"difficulty": 2,
+		"family": "5",
+		"topic": "Home of breakfast dishes",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Full breakfast, Eggs Benedict, Huevos rancheros, Menemen and Omurice",
+		"items": [
+			"Full breakfast",
+			"Eggs Benedict",
+			"Huevos rancheros",
+			"Menemen",
+			"Omurice"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Full_breakfast",
+		"asOf": false,
+		"risk": "",
+		"batch": 1
+	},
+	{
+		"difficulty": 2,
+		"family": "5",
+		"topic": "Home of curries",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Rogan josh, Green curry, Japanese curry and Kare-kare",
+		"items": [
+			"Rogan josh",
+			"Green curry",
+			"Japanese curry",
+			"Kare-kare"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Rogan_josh",
+		"asOf": false,
+		"risk": "",
+		"batch": 1
+	},
+	{
+		"difficulty": 2,
+		"family": "K",
+		"topic": "Home of pastries",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Cannoli, Madeleine, Scone, Cinnamon roll and Pączek",
+		"items": [
+			"Cannoli",
+			"Madeleine",
+			"Scone",
+			"Cinnamon roll",
+			"Pączek"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Cannoli",
+		"asOf": false,
+		"risk": "Cinnamon rolls have other claims. The Swedish kanelbulle article names Sweden.",
+		"batch": 1
+	},
+	{
+		"difficulty": 2,
+		"family": "5",
+		"topic": "Home of cheesy dishes",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Lasagne, Quesadilla, Raclette, Welsh rarebit and Croque monsieur",
+		"items": [
+			"Lasagne",
+			"Quesadilla",
+			"Raclette",
+			"Welsh rarebit",
+			"Croque monsieur"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Lasagne",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 2,
+		"family": "K",
+		"topic": "Home of more cheeses",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Roquefort, Mozzarella, Havarti, Cotija cheese, Wensleydale cheese and Jarlsberg cheese",
+		"items": [
+			"Roquefort",
+			"Mozzarella",
+			"Havarti",
+			"Cotija cheese",
+			"Wensleydale cheese",
+			"Jarlsberg cheese"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Roquefort",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 2,
+		"family": "5",
+		"topic": "Home of Latin American dishes",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Lomo saltado, Coxinha, Chivito, Ajiaco and Pupusa",
+		"items": [
+			"Lomo saltado",
+			"Coxinha",
+			"Chivito",
+			"Ajiaco",
+			"Pupusa"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Lomo_saltado",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 2,
+		"family": "5",
+		"topic": "Home of African dishes",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Tagine, Koshari, Bobotie, Doro wat, Suya and Ndolé",
+		"items": [
+			"Tagine",
+			"Koshari",
+			"Bobotie",
+			"Doro wat",
+			"Suya",
+			"Ndolé"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Tagine",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 2,
+		"family": "5",
+		"topic": "Home of Middle East dishes",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Mansaf, Kabsa, Fesenjān, Khinkali and İskender kebap",
+		"items": [
+			"Mansaf",
+			"Kabsa",
+			"Fesenjān",
+			"Khinkali",
+			"İskender kebap"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Mansaf",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 2,
+		"family": "5",
+		"topic": "Home of Caribbean dishes",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Ackee and saltfish, Ropa vieja, Doubles, Mangú and Griot",
+		"items": [
+			"Ackee and saltfish",
+			"Ropa vieja",
+			"Doubles",
+			"Mangú",
+			"Griot"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Ackee_and_saltfish",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 2,
+		"family": "5",
+		"topic": "Home of Central European dishes",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Svíčková, Bigos, Lángos, Bryndzové halušky and Prekmurska gibanica",
+		"items": [
+			"Svíčková",
+			"Bigos",
+			"Lángos",
+			"Bryndzové halušky",
+			"Prekmurska gibanica"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Sv%C3%AD%C4%8Dkov%C3%A1",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 2,
+		"family": "5",
+		"topic": "Home of Nordic dishes",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Smørrebrød, Karelian pasty, Hákarl, Fårikål and Gravlax",
+		"items": [
+			"Smørrebrød",
+			"Karelian pasty",
+			"Hákarl",
+			"Fårikål",
+			"Gravlax"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Sm%C3%B8rrebr%C3%B8d",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 2,
+		"family": "5",
+		"topic": "Home of Southeast Asian dishes",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Fish amok, Chicken adobo, Gỏi cuốn, Gado-gado and Lahpet",
+		"items": [
+			"Fish amok",
+			"Chicken adobo",
+			"Gỏi cuốn",
+			"Gado-gado",
+			"Lahpet"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Fish_amok",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 2,
+		"family": "5",
+		"topic": "Home of East Asian dishes",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Mapo doufu, Okonomiyaki, Tteokbokki and Buuz",
+		"items": [
+			"Mapo doufu",
+			"Okonomiyaki",
+			"Tteokbokki",
+			"Buuz"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Mapo_doufu",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 2,
+		"family": "K",
+		"topic": "Home of more wines",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Tokaji, Sherry, Retsina, Pinotage and Marsala wine",
+		"items": [
+			"Tokaji",
+			"Sherry",
+			"Retsina",
+			"Pinotage",
+			"Marsala wine"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Tokaji",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 2,
+		"family": "K",
+		"topic": "Home of beer styles",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Pilsner, Hefeweizen, Lambic and India pale ale",
+		"items": [
+			"Pilsner",
+			"Hefeweizen",
+			"Lambic",
+			"India pale ale"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Pilsner",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 2,
+		"family": "K",
+		"topic": "Home of more spirits",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Cachaça, Baijiu, Absinthe, Calvados and Grappa",
+		"items": [
+			"Cachaça",
+			"Baijiu",
+			"Absinthe",
+			"Calvados",
+			"Grappa"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Cacha%C3%A7a",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 2,
+		"family": "K",
+		"topic": "Home of malt and milk drinks",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Milo, Horlicks, Ovaltine, Yakult and Skyr",
+		"items": [
+			"Milo",
+			"Horlicks",
+			"Ovaltine",
+			"Yakult",
+			"Skyr"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Milo_(drink)",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 2,
+		"family": "K",
+		"topic": "Home of spreads and pastes",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Vegemite, Marmite, Sambal, Gochujang, Harissa and Dijon mustard",
+		"items": [
+			"Vegemite",
+			"Marmite",
+			"Sambal",
+			"Gochujang",
+			"Harissa",
+			"Dijon mustard"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Vegemite",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 2,
+		"family": "K",
+		"topic": "Home of more sauces",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Mole sauce, Hoisin sauce, Nước chấm, Bolognese sauce and Hollandaise sauce",
+		"items": [
+			"Mole sauce",
+			"Hoisin sauce",
+			"Nước chấm",
+			"Bolognese sauce",
+			"Hollandaise sauce"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Mole_sauce",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 2,
+		"family": "5",
+		"topic": "Home of dumplings",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Pelmeni, Mandu, Maultasche, Kroppkaka and Jiaozi",
+		"items": [
+			"Pelmeni",
+			"Mandu",
+			"Maultasche",
+			"Kroppkaka",
+			"Jiaozi"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Pelmeni",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 2,
+		"family": "5",
+		"topic": "Home of sausages and cured meats",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Chorizo, Prosciutto, Kielbasa, Cumberland sausage and Boerewors",
+		"items": [
+			"Chorizo",
+			"Prosciutto",
+			"Kielbasa",
+			"Cumberland sausage",
+			"Boerewors"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Chorizo",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 2,
+		"family": "K",
+		"topic": "Home of Asian sweets",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Mooncake, Rasgulla, Dorayaki, Bingsu and Halo-halo",
+		"items": [
+			"Mooncake",
+			"Rasgulla",
+			"Dorayaki",
+			"Bingsu",
+			"Halo-halo"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Mooncake",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 2,
+		"family": "5",
+		"topic": "Home of stews",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Cassoulet, Cocido madrileño, Waterzooi, Stamppot and Lancashire hotpot",
+		"items": [
+			"Cassoulet",
+			"Cocido madrileño",
+			"Waterzooi",
+			"Stamppot",
+			"Lancashire hotpot"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Cassoulet",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 2,
+		"family": "5",
+		"topic": "Home of potato dishes",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Tortilla de patatas, Colcannon, Gratin dauphinois, Papa a la huancaína and Aloo gobi",
+		"items": [
+			"Tortilla de patatas",
+			"Colcannon",
+			"Gratin dauphinois",
+			"Papa a la huancaína",
+			"Aloo gobi"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Tortilla_de_patatas",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 2,
+		"family": "5",
+		"topic": "Home of grilled dishes",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Yakitori, Tandoori chicken, Nyama choma, Barbacoa and Braai",
+		"items": [
+			"Yakitori",
+			"Tandoori chicken",
+			"Nyama choma",
+			"Barbacoa",
+			"Braai"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Yakitori",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 2,
+		"family": "K",
+		"topic": "Home of more breads",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Pão de queijo, Pandesal, Knäckebröd, Zopf, Bolo do caco and Pan de bono",
+		"items": [
+			"Pão de queijo",
+			"Pandesal",
+			"Knäckebröd",
+			"Zopf",
+			"Bolo do caco",
+			"Pan de bono"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/P%C3%A3o_de_queijo",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 2,
+		"family": "K",
+		"topic": "Home of candy brands",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Chupa Chups, Pez, Mentos, Ricola and Kinder Surprise",
+		"items": [
+			"Chupa Chups",
+			"Pez",
+			"Mentos",
+			"Ricola",
+			"Kinder Surprise"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Chupa_Chups",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 2,
+		"family": "5",
+		"topic": "Home of pancakes",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Blini, Pannenkoek, Kaiserschmarrn, Bánh xèo and Hotteok",
+		"items": [
+			"Blini",
+			"Pannenkoek",
+			"Kaiserschmarrn",
+			"Bánh xèo",
+			"Hotteok"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Blini",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 2,
+		"family": "5",
+		"topic": "Home of sandwiches",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Francesinha, Choripán, Chacarero, Gatsby and Torta",
+		"items": [
+			"Francesinha",
+			"Choripán",
+			"Chacarero",
+			"Gatsby",
+			"Torta"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Francesinha",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 2,
+		"family": "5",
+		"topic": "Home of Asian street food",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Jianbing, Gimbap, Siomay, Isaw and Vada pav",
+		"items": [
+			"Jianbing",
+			"Gimbap",
+			"Siomay",
+			"Isaw",
+			"Vada pav"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Jianbing",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 2,
+		"family": "5",
+		"topic": "Home of noodle dishes",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Udon, Japchae, Dan dan noodles, Pancit, Bún chả and Mie goreng",
+		"items": [
+			"Udon",
+			"Japchae",
+			"Dan dan noodles",
+			"Pancit",
+			"Bún chả",
+			"Mie goreng"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Udon",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 2,
+		"family": "5",
+		"topic": "Home of chicken dishes",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Buffalo wings, Coq au vin, Pollo a la brasa, Karaage, Korean fried chicken and Yassa",
+		"items": [
+			"Buffalo wings",
+			"Coq au vin",
+			"Pollo a la brasa",
+			"Karaage",
+			"Korean fried chicken",
+			"Yassa"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Buffalo_wings",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 2,
+		"family": "K",
+		"topic": "Home of mixed drinks",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Aperol Spritz, Pimm's, Fernet con coca, Caesar and Becherovka",
+		"items": [
+			"Aperol Spritz",
+			"Pimm's",
+			"Fernet con coca",
+			"Caesar",
+			"Becherovka"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Aperol",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 2,
+		"family": "K",
+		"topic": "Home of bread rolls and buns",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Focaccia, Brioche, Bagel, Crumpet and Anpan",
+		"items": [
+			"Focaccia",
+			"Brioche",
+			"Bagel",
+			"Crumpet",
+			"Anpan"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Focaccia",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 2,
+		"family": "5",
+		"topic": "Home of comfort food",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Bangers and mash, Meatloaf, Pot-au-feu, Pasta e fagioli and Schweinshaxe",
+		"items": [
+			"Bangers and mash",
+			"Meatloaf",
+			"Pot-au-feu",
+			"Pasta e fagioli",
+			"Schweinshaxe"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Bangers_and_mash",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 2,
+		"family": "K",
+		"topic": "Home of Asian drinks",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Masala chai, Thai iced tea, Makgeolli, Ramune and Bubble tea",
+		"items": [
+			"Masala chai",
+			"Thai iced tea",
+			"Makgeolli",
+			"Ramune",
+			"Bubble tea"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Masala_chai",
+		"asOf": false,
+		"risk": "Taiwan is in the 197-country list. Check that the list policy still treats it as an answer."
+	},
+	{
+		"difficulty": 2,
+		"family": "K",
+		"topic": "Home of snack brands",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Pringles, Walkers Crisps, Bamba, Takis and Calbee",
+		"items": [
+			"Pringles",
+			"Walkers Crisps",
+			"Bamba",
+			"Takis",
+			"Calbee"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Pringles",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 2,
+		"family": "5",
+		"topic": "Home of more sandwiches",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Reuben sandwich, Bocadillo, Katsu sando, Bauru and Panini",
+		"items": [
+			"Reuben sandwich",
+			"Bocadillo",
+			"Katsu sando",
+			"Bauru",
+			"Panini"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Reuben_sandwich",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 2,
+		"family": "5",
+		"topic": "Home of North American and Oceanian dishes",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Gumbo, Butter tart, Chiko Roll and Hāngī",
+		"items": [
+			"Gumbo",
+			"Butter tart",
+			"Chiko Roll",
+			"Hāngī"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Gumbo",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 2,
+		"family": "5",
+		"topic": "Home of Western European dishes",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Zürcher Geschnetzeltes, Frikandel, Carbonnade flamande and Boxty",
+		"items": [
+			"Zürcher Geschnetzeltes",
+			"Frikandel",
+			"Carbonnade flamande",
+			"Boxty"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Z%C3%BCrcher_Geschnetzeltes",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 2,
+		"family": "5",
+		"topic": "Home of Slavic and Hungarian classics",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Sernik, Medovik, Knedlíky, Pörkölt and Mici",
+		"items": [
+			"Sernik",
+			"Medovik",
+			"Knedlíky",
+			"Pörkölt",
+			"Mici"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Sernik",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 2,
+		"family": "K",
+		"topic": "Home of wine styles and grapes",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Vinho verde, Vin Santo, Assyrtiko, Albariño and Riesling",
+		"items": [
+			"Vinho verde",
+			"Vin Santo",
+			"Assyrtiko",
+			"Albariño",
+			"Riesling"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Vinho_verde",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 2,
+		"family": "K",
+		"topic": "Home of Nordic sweets and drinks",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Brennivín, Salmiakki, Brunost, Æbleskiver and Semla",
+		"items": [
+			"Brennivín",
+			"Salmiakki",
+			"Brunost",
+			"Æbleskiver",
+			"Semla"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Brenniv%C3%ADn",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 2,
+		"family": "5",
+		"topic": "Home of Asian soups",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Tom kha kai, Soto, Bún bò Huế, Sundubu-jjigae and Hot and sour soup",
+		"items": [
+			"Tom kha kai",
+			"Soto",
+			"Bún bò Huế",
+			"Sundubu-jjigae",
+			"Hot and sour soup"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Tom_kha_kai",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 2,
+		"family": "K",
+		"topic": "Home of frozen desserts",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Gelato, Kakigōri, Banana split and Knickerbocker glory",
+		"items": [
+			"Gelato",
+			"Kakigōri",
+			"Banana split",
+			"Knickerbocker glory"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Gelato",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 3,
+		"family": "K",
+		"topic": "Home of rare cheeses",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Oscypek, Västerbotten cheese, Olomouc cheese, Paški sir, Cashel Blue and Gjetost",
+		"items": [
+			"Oscypek",
+			"Västerbotten cheese",
+			"Olomouc cheese",
+			"Paški sir",
+			"Cashel Blue",
+			"Gjetost"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Oscypek",
+		"asOf": false,
+		"risk": "",
+		"batch": 1
+	},
+	{
+		"difficulty": 3,
+		"family": "5",
+		"topic": "Home of West African dishes",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Egusi soup, Banku, Attiéké, Thieboudienne, Domoda and Cachupa",
+		"items": [
+			"Egusi soup",
+			"Banku",
+			"Attiéké",
+			"Thieboudienne",
+			"Domoda",
+			"Cachupa"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Egusi_soup",
+		"asOf": false,
+		"risk": "",
+		"batch": 1
+	},
+	{
+		"difficulty": 3,
+		"family": "5",
+		"topic": "Home of East and Central African dishes",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Matoke, Nsima, Sadza, Muamba de galinha, Mukimo and Kitfo",
+		"items": [
+			"Matoke",
+			"Nsima",
+			"Sadza",
+			"Muamba de galinha",
+			"Mukimo",
+			"Kitfo"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Matoke",
+		"asOf": false,
+		"risk": "",
+		"batch": 1
+	},
+	{
+		"difficulty": 3,
+		"family": "5",
+		"topic": "Home of North African dishes",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Harira, Brik, Bazin and Molokhia",
+		"items": [
+			"Harira",
+			"Brik",
+			"Bazin",
+			"Molokhia"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Harira",
+		"asOf": false,
+		"risk": "",
+		"batch": 1
+	},
+	{
+		"difficulty": 3,
+		"family": "5",
+		"topic": "Home of Caucasus and Central Asian dishes",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Beshbarmak, Qutab, Lobio, Ghapama and Kuurdak",
+		"items": [
+			"Beshbarmak",
+			"Qutab",
+			"Lobio",
+			"Ghapama",
+			"Kuurdak"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Beshbarmak",
+		"asOf": false,
+		"risk": "",
+		"batch": 1
+	},
+	{
+		"difficulty": 3,
+		"family": "5",
+		"topic": "Home of Balkan dishes",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Tavče gravče, Banitsa, Fërgesë, Štrukli, Potica and Bosanski lonac",
+		"items": [
+			"Tavče gravče",
+			"Banitsa",
+			"Fërgesë",
+			"Štrukli",
+			"Potica",
+			"Bosanski lonac"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Tav%C4%8De_grav%C4%8De",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 3,
+		"family": "5",
+		"topic": "Home of Baltic and Belarus dishes",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Cepelinai, Draniki, Mulgipuder and Rupjmaize",
+		"items": [
+			"Cepelinai",
+			"Draniki",
+			"Mulgipuder",
+			"Rupjmaize"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Cepelinai",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 3,
+		"family": "5",
+		"topic": "Home of South American dishes",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Salteñas, Pastel de choclo, Hornado, Pepperpot, Pom and Cachapa",
+		"items": [
+			"Salteñas",
+			"Pastel de choclo",
+			"Hornado",
+			"Pepperpot",
+			"Pom",
+			"Cachapa"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Salte%C3%B1as",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 3,
+		"family": "5",
+		"topic": "Home of Central American dishes",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Baleada, Vigorón, Pepián and Casado",
+		"items": [
+			"Baleada",
+			"Vigorón",
+			"Pepián",
+			"Casado"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Baleada",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 3,
+		"family": "5",
+		"topic": "Home of Middle East dishes (set 2)",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Masgouf, Shuwa, Sabich, Mandi and Muhammara",
+		"items": [
+			"Masgouf",
+			"Shuwa",
+			"Sabich",
+			"Mandi",
+			"Muhammara"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Masgouf",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 3,
+		"family": "K",
+		"topic": "Home of more beer brands",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Singha, Tiger Beer, Red Stripe, Quilmes, Tusker and Efes Pilsen",
+		"items": [
+			"Singha",
+			"Tiger Beer",
+			"Red Stripe",
+			"Quilmes",
+			"Tusker",
+			"Efes Pilsen"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Singha",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 3,
+		"family": "K",
+		"topic": "Home of wine grapes",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Grüner Veltliner, Plavac mali, Vranac, Saperavi, Touriga Nacional and Furmint",
+		"items": [
+			"Grüner Veltliner",
+			"Plavac mali",
+			"Vranac",
+			"Saperavi",
+			"Touriga Nacional",
+			"Furmint"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Gr%C3%BCner_Veltliner",
+		"asOf": false,
+		"risk": "Check the origin country in each article. Furmint may name Hungary and Croatia."
+	},
+	{
+		"difficulty": 3,
+		"family": "K",
+		"topic": "Home of more sweets",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Brigadeiro, Basbousa, Turkish delight and Kürtőskalács",
+		"items": [
+			"Brigadeiro",
+			"Basbousa",
+			"Turkish delight",
+			"Kürtőskalács"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Brigadeiro",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 3,
+		"family": "K",
+		"topic": "Home of rare breads",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Rúgbrauð, Tsoureki, Bammy, Mantou, Bolillo and Kaiser roll",
+		"items": [
+			"Rúgbrauð",
+			"Tsoureki",
+			"Bammy",
+			"Mantou",
+			"Bolillo",
+			"Kaiser roll"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/R%C3%BAgbrau%C3%B0",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 3,
+		"family": "K",
+		"topic": "Home of more cakes",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Prinsesstårta, Runebergintorttu, Tarta de Santiago, Esterházy torte, Baumkuchen and Torta caprese",
+		"items": [
+			"Prinsesstårta",
+			"Runebergintorttu",
+			"Tarta de Santiago",
+			"Esterházy torte",
+			"Baumkuchen",
+			"Torta caprese"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Prinsesst%C3%A5rta",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 3,
+		"family": "5",
+		"topic": "Home of more seafood dishes",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Bacalhau à Brás, Moqueca, Kinilaw, Pulpo a la gallega and Surströmming",
+		"items": [
+			"Bacalhau à Brás",
+			"Moqueca",
+			"Kinilaw",
+			"Pulpo a la gallega",
+			"Surströmming"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Bacalhau_%C3%A0_Br%C3%A1s",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 3,
+		"family": "5",
+		"topic": "Home of more soups",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Żurek, Caldo verde, Ribollita, Pozole, Sinigang and Sopa de ajo",
+		"items": [
+			"Żurek",
+			"Caldo verde",
+			"Ribollita",
+			"Pozole",
+			"Sinigang",
+			"Sopa de ajo"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/%C5%BBurek",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 3,
+		"family": "5",
+		"topic": "Home of Southeast Asian dishes (set 2)",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Ambuyat, Khao piak sen, Ohn no khao swè, Nasi kandar and Kuy teav",
+		"items": [
+			"Ambuyat",
+			"Khao piak sen",
+			"Ohn no khao swè",
+			"Nasi kandar",
+			"Kuy teav"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Ambuyat",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 3,
+		"family": "5",
+		"topic": "Home of South Asian dishes",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Hoppers, Dal bhat, Ema datshi and Mas huni",
+		"items": [
+			"Hoppers",
+			"Dal bhat",
+			"Ema datshi",
+			"Mas huni"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Hoppers",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 3,
+		"family": "5",
+		"topic": "Home of small European state dishes",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Judd mat Gaardebounen, Barbajuan, Torta Tre Monti and Pastizzi",
+		"items": [
+			"Judd mat Gaardebounen",
+			"Barbajuan",
+			"Torta Tre Monti",
+			"Pastizzi"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Judd_mat_Gaardebounen",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 3,
+		"family": "5",
+		"topic": "Home of more Nordic dishes",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Smalahove, Poronkäristys, Stegt flæsk and Janssons frestelse",
+		"items": [
+			"Smalahove",
+			"Poronkäristys",
+			"Stegt flæsk",
+			"Janssons frestelse"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Smalahove",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 3,
+		"family": "K",
+		"topic": "Home of more sauces and condiments",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Tkemali, Skordalia, Ponzu, Salsa golf, Doenjang and Romesco",
+		"items": [
+			"Tkemali",
+			"Skordalia",
+			"Ponzu",
+			"Salsa golf",
+			"Doenjang",
+			"Romesco"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Tkemali",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 3,
+		"family": "5",
+		"topic": "Home of Central Asian dishes",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Tahdig, Bolani, Qurutob and Dimlama",
+		"items": [
+			"Tahdig",
+			"Bolani",
+			"Qurutob",
+			"Dimlama"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Tahdig",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 3,
+		"family": "K",
+		"topic": "Home of rare drinks",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Tej, Amarula, Sikhye, Cola de mono and Sima",
+		"items": [
+			"Tej",
+			"Amarula",
+			"Sikhye",
+			"Cola de mono",
+			"Sima"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Tej",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 3,
+		"family": "K",
+		"topic": "Home of festive breads",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Kozunak, Šakotis, Vánočka, Cozonac, Kulich and Beigli",
+		"items": [
+			"Kozunak",
+			"Šakotis",
+			"Vánočka",
+			"Cozonac",
+			"Kulich",
+			"Beigli"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Kozunak",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 3,
+		"family": "K",
+		"topic": "Home of more rare cheeses",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Taleggio cheese, Appenzeller cheese, Cabrales cheese, Reblochon, Esrom and Kasseri",
+		"items": [
+			"Taleggio cheese",
+			"Appenzeller cheese",
+			"Cabrales cheese",
+			"Reblochon",
+			"Esrom",
+			"Kasseri"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Taleggio_cheese",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 3,
+		"family": "K",
+		"topic": "Home of more teas",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Pu-erh tea, Ceylon tea, Moroccan tea and Genmaicha",
+		"items": [
+			"Pu-erh tea",
+			"Ceylon tea",
+			"Moroccan tea",
+			"Genmaicha"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Pu-erh_tea",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 3,
+		"family": "K",
+		"topic": "Home of more soft drinks",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Almdudler, Club-Mate, Vimto, Appletiser, L&P and Calpis",
+		"items": [
+			"Almdudler",
+			"Club-Mate",
+			"Vimto",
+			"Appletiser",
+			"L&P",
+			"Calpis"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Almdudler",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 3,
+		"family": "5",
+		"topic": "Home of Mediterranean island and coast dishes",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Tavë kosi, Sheftalia, Aljotta and Njeguški pršut",
+		"items": [
+			"Tavë kosi",
+			"Sheftalia",
+			"Aljotta",
+			"Njeguški pršut"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Tav%C3%AB_kosi",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 3,
+		"family": "K",
+		"topic": "Home of liqueurs (set 2)",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Advocaat, Unicum, Metaxa, Chartreuse and Amaretto",
+		"items": [
+			"Advocaat",
+			"Unicum",
+			"Metaxa",
+			"Chartreuse",
+			"Amaretto"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Advocaat",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 3,
+		"family": "K",
+		"topic": "Home of more pastries",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Bougatsa, Koeksister, Beignet and Berliner",
+		"items": [
+			"Bougatsa",
+			"Koeksister",
+			"Beignet",
+			"Berliner"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Bougatsa",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 3,
+		"family": "5",
+		"topic": "Home of more Western European dishes",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Hagelslag, Älplermagronen, Stoemp and Coddle",
+		"items": [
+			"Hagelslag",
+			"Älplermagronen",
+			"Stoemp",
+			"Coddle"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Hagelslag",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 3,
+		"family": "K",
+		"topic": "Home of more dips and relishes",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Tapenade, Pebre, Piccalilli, Bagna càuda, Pico de gallo and Nam phrik",
+		"items": [
+			"Tapenade",
+			"Pebre",
+			"Piccalilli",
+			"Bagna càuda",
+			"Pico de gallo",
+			"Nam phrik"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Tapenade",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 3,
+		"family": "5",
+		"topic": "Home of Eastern European dishes (set 2)",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Syrniki, Papanași, Shopska salad and Kyiv cake",
+		"items": [
+			"Syrniki",
+			"Papanași",
+			"Shopska salad",
+			"Kyiv cake"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Syrniki",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 3,
+		"family": "5",
+		"topic": "Home of Latin American dishes (set 3)",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Causa rellena, Bandeja paisa, Completo and Pabellón criollo",
+		"items": [
+			"Causa rellena",
+			"Bandeja paisa",
+			"Completo",
+			"Pabellón criollo"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Causa_lime%C3%B1a",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 3,
+		"family": "5",
+		"topic": "Home of Mediterranean dishes",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Simit, Spanakopita, Pisto and Sardinhas assadas",
+		"items": [
+			"Simit",
+			"Spanakopita",
+			"Pisto",
+			"Sardinhas assadas"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Simit",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 3,
+		"family": "5",
+		"topic": "Home of Southern African and Indian Ocean foods",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Seswaa, Oshikundu, Umqombothi, Romazava and Ladob",
+		"items": [
+			"Seswaa",
+			"Oshikundu",
+			"Umqombothi",
+			"Romazava",
+			"Ladob"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Seswaa",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 3,
+		"family": "K",
+		"topic": "Home of cured meats",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Bresaola, Bündnerfleisch, Pastırma, Kabanos, Lap cheong and Chistorra",
+		"items": [
+			"Bresaola",
+			"Bündnerfleisch",
+			"Pastırma",
+			"Kabanos",
+			"Lap cheong",
+			"Chistorra"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Bresaola",
+		"asOf": false,
+		"risk": ""
+	},
+	{
+		"difficulty": 3,
+		"family": "6",
+		"topic": "Winners of the ASI Best Sommelier of the World",
+		"test": "A sommelier of this nationality won the ASI Best Sommelier of the World contest",
+		"prompt": "Pick countries of the winners of the Best Sommelier of the World contest",
+		"items": [
+			"ASI Best Sommelier of the World"
+		],
+		"answersExpected": 9,
+		"source": "https://en.wikipedia.org/wiki/Association_de_la_Sommellerie_Internationale",
+		"asOf": true,
+		"risk": "9 countries: France, Italy, Sweden, Germany, Switzerland, United Kingdom, Japan, Latvia, Norway (2026 winner). The contest runs every 3 years, so the next edition is expected in 2029. Confirm that ASI sets no edition in 2027. Count the nationality the winner competed under."
+	}
+]

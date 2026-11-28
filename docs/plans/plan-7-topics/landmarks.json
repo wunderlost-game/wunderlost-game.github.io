@@ -1,0 +1,1033 @@
+[
+	{
+		"difficulty": 1,
+		"family": "3",
+		"topic": "Republics of Yugoslavia",
+		"test": "The country is one of the 6 republics of socialist Yugoslavia",
+		"prompt": "Pick countries that were republics of Yugoslavia",
+		"items": [
+			"Yugoslavia"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Socialist_Federal_Republic_of_Yugoslavia",
+		"asOf": false,
+		"risk": "Kosovo was a province of Serbia, not a republic. Kosovo is on the game map, so the note must say it is not an answer.",
+		"batch": 1
+	},
+	{
+		"difficulty": 1,
+		"family": "3",
+		"topic": "Seven Wonders of the Modern World",
+		"test": "The country has a wonder of the ASCE list",
+		"prompt": "Pick countries with one of the Seven Wonders of the Modern World",
+		"items": [
+			"Seven Wonders of the Modern World"
+		],
+		"answersExpected": 8,
+		"source": "https://en.wikipedia.org/wiki/Seven_Wonders_of_the_Modern_World",
+		"asOf": false,
+		"risk": "Opened and checked: Channel Tunnel (UK, France), CN Tower (Canada), Empire State Building and Golden Gate Bridge (US), Itaipu Dam (Brazil, Paraguay), North Sea Protection Works (Netherlands), Panama Canal (Panama). Channel Tunnel is also in the rail tunnel topic; CN Tower is not used elsewhere."
+	},
+	{
+		"difficulty": 1,
+		"family": "3",
+		"topic": "Countries with 50 or more World Heritage Sites",
+		"test": "UNESCO lists at least 50 sites for the country, territories included",
+		"prompt": "Pick countries with at least 50 World Heritage Sites",
+		"items": [
+			"World Heritage count"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_by_year_of_inscription",
+		"asOf": true,
+		"risk": "My count of the Wikipedia list: Italy 62, China 61, Germany 57, France 56, Spain 50 (India 45, UK 37 with territories). Spain is at the line, so check the UNESCO number. A transboundary site counts once for each country in my count; the note must settle this."
+	},
+	{
+		"difficulty": 1,
+		"family": "7",
+		"topic": "Eastern Front of the Second World War",
+		"test": "The country holds the site of a named land battle or offensive of the Eastern Front",
+		"prompt": "Pick countries where battles of the Eastern Front of the Second World War were fought",
+		"items": [
+			"Eastern Front (WWII)"
+		],
+		"answersExpected": 16,
+		"source": "https://en.wikipedia.org/wiki/Eastern_Front_(World_War_II)",
+		"asOf": false,
+		"risk": "Checked on the page: Russia, Ukraine, Belarus, Poland, Romania, Hungary, Germany, Austria, Czechia, Slovakia, Serbia, Moldova, Estonia, Latvia, Lithuania. Edge: Norway (Kirkenes), Finland (page names no battle on Finnish land). Crimea battles must not be the only reason for Ukraine; Kyiv and Kharkiv are enough."
+	},
+	{
+		"difficulty": 1,
+		"family": "7",
+		"topic": "Pacific War of the Second World War",
+		"test": "The country holds the site of a named land battle of the Pacific War",
+		"prompt": "Pick countries where land battles of the Pacific War of the Second World War were fought",
+		"items": [
+			"Pacific War"
+		],
+		"answersExpected": 16,
+		"source": "https://en.wikipedia.org/wiki/Pacific_War",
+		"asOf": false,
+		"risk": "Checked on the page: Philippines, Papua New Guinea, Solomon Islands, Japan, China, Malaysia, Singapore, Indonesia, Timor-Leste, Myanmar, Thailand, India, Marshall Islands, Kiribati, Palau, United States. Edge: Vietnam, Laos, Cambodia (1940 invasion). Soviet fighting on the Kuril Islands is disputed land and does not count."
+	},
+	{
+		"difficulty": 2,
+		"family": "3",
+		"topic": "Orient Express original route",
+		"test": "The first Orient Express route ran through the country",
+		"prompt": "Pick countries that the original Orient Express route ran through",
+		"items": [
+			"Orient Express"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Orient_Express",
+		"asOf": false,
+		"risk": "Page names Paris, Munich, Vienna, Giurgiu, Ruse, Varna, Istanbul: France, Germany, Austria, Romania, Bulgaria, Turkey. Budapest (Hungary) was on the line but the page does not say so; settle in the note.",
+		"batch": 1
+	},
+	{
+		"difficulty": 2,
+		"family": "3",
+		"topic": "Main UN offices",
+		"test": "The UN names the country as the seat of its headquarters or of a main UN Office",
+		"prompt": "Pick countries with the UN headquarters or a main UN office",
+		"items": [
+			"United Nations"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/United_Nations",
+		"asOf": true,
+		"risk": "Not opened in this run. Answers: Austria (Vienna), Kenya (Nairobi), Switzerland (Geneva), United States (New York). Check on the UN site.",
+		"batch": 1
+	},
+	{
+		"difficulty": 2,
+		"family": "3",
+		"topic": "Inca Empire",
+		"test": "The land of the country was part of the Inca Empire",
+		"prompt": "Pick countries with land that was part of the Inca Empire",
+		"items": [
+			"Inca Empire"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Inca_Empire",
+		"asOf": false,
+		"risk": "Page lead: Peru, Ecuador, Bolivia, Argentina, Colombia, Chile. Same 6 answers as the Qhapaq Nan topic; use only one of the two.",
+		"batch": 1
+	},
+	{
+		"difficulty": 2,
+		"family": "3",
+		"topic": "Mughal Empire",
+		"test": "The land of the country was part of the Mughal Empire",
+		"prompt": "Pick countries with land that was part of the Mughal Empire",
+		"items": [
+			"Mughal Empire"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Mughal_Empire",
+		"asOf": false,
+		"risk": "Infobox: India, Pakistan, Bangladesh, Afghanistan. Kashmir is disputed, but the test is country level."
+	},
+	{
+		"difficulty": 2,
+		"family": "3",
+		"topic": "German Empire",
+		"test": "The land of the country was part of the German Empire",
+		"prompt": "Pick countries with land that was part of the German Empire",
+		"items": [
+			"German Empire"
+		],
+		"answersExpected": 9,
+		"source": "https://en.wikipedia.org/wiki/German_Empire",
+		"asOf": false,
+		"risk": "Infobox: Germany, Poland, Russia, Lithuania, France, Denmark, Belgium, Netherlands, Czechia. Colonies are not counted. Check the full infobox."
+	},
+	{
+		"difficulty": 2,
+		"family": "3",
+		"topic": "Holy Roman Empire",
+		"test": "The land of the country was part of the Holy Roman Empire",
+		"prompt": "Pick countries with land that was part of the Holy Roman Empire",
+		"items": [
+			"Holy Roman Empire"
+		],
+		"answersExpected": 13,
+		"source": "https://en.wikipedia.org/wiki/Holy_Roman_Empire",
+		"asOf": false,
+		"risk": "Infobox: France, Belgium, Netherlands, Germany, Italy, Luxembourg, Switzerland, Liechtenstein, Austria, Czechia, Slovenia, Poland. The lead adds Monaco. Inclusive rule: Monaco counts."
+	},
+	{
+		"difficulty": 2,
+		"family": "3",
+		"topic": "Frankish Empire",
+		"test": "The land of the country was part of the Frankish or Carolingian Empire",
+		"prompt": "Pick countries with land that was part of the Carolingian Empire",
+		"items": [
+			"Carolingian Empire"
+		],
+		"answersExpected": 16,
+		"source": "https://en.wikipedia.org/wiki/Carolingian_Empire",
+		"asOf": false,
+		"risk": "Infobox: Andorra, Austria, Belgium, France, Germany, Hungary, Italy, Liechtenstein, Luxembourg, Monaco, Netherlands, San Marino, Slovenia, Spain, Switzerland, Vatican City."
+	},
+	{
+		"difficulty": 2,
+		"family": "3",
+		"topic": "Federal Republic of Central America",
+		"test": "The country was a state of the Federal Republic of Central America",
+		"prompt": "Pick countries that were states of the Federal Republic of Central America",
+		"items": [
+			"Federal Republic of Central America"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Federal_Republic_of_Central_America",
+		"asOf": false,
+		"risk": "Checked: Costa Rica, El Salvador, Guatemala, Honduras, Nicaragua. Page does not put Chiapas or Belize in the republic."
+	},
+	{
+		"difficulty": 2,
+		"family": "3",
+		"topic": "French West Africa",
+		"test": "The country was a territory of French West Africa",
+		"prompt": "Pick countries that were part of French West Africa",
+		"items": [
+			"French West Africa"
+		],
+		"answersExpected": 8,
+		"source": "https://en.wikipedia.org/wiki/French_West_Africa",
+		"asOf": false,
+		"risk": "Checked: Benin, Burkina Faso, Guinea, Ivory Coast, Mali, Mauritania, Niger, Senegal. Togo was a mandate and does not count."
+	},
+	{
+		"difficulty": 2,
+		"family": "3",
+		"topic": "French Indochina",
+		"test": "The land of the country was part of French Indochina",
+		"prompt": "Pick countries with land that was part of French Indochina",
+		"items": [
+			"French Indochina"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/French_Indochina",
+		"asOf": false,
+		"risk": "Infobox: Vietnam, Laos, Cambodia, China (Guangzhouwan). China is a hard edge; inclusive rule says it counts."
+	},
+	{
+		"difficulty": 2,
+		"family": "3",
+		"topic": "Independence from Portugal",
+		"test": "The country became independent from Portugal",
+		"prompt": "Pick countries that became independent from Portugal",
+		"items": [
+			"Portuguese Empire"
+		],
+		"answersExpected": 7,
+		"source": "https://en.wikipedia.org/wiki/List_of_national_independence_days",
+		"asOf": false,
+		"risk": "Angola, Brazil, Cape Verde, Guinea-Bissau, Mozambique, Sao Tome and Principe, Timor-Leste. Goa and Macau went to India and China, so they do not count. Timor-Leste later took independence from Indonesia; settle in the note."
+	},
+	{
+		"difficulty": 2,
+		"family": "3",
+		"topic": "Khmer Empire",
+		"test": "The land of the country was part of the Khmer Empire",
+		"prompt": "Pick countries with land that was part of the Khmer Empire",
+		"items": [
+			"Khmer Empire"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Khmer_Empire",
+		"asOf": false,
+		"risk": "Infobox: Cambodia, Laos, Thailand, Vietnam, Myanmar, China. Myanmar and China are hard edges."
+	},
+	{
+		"difficulty": 2,
+		"family": "3",
+		"topic": "Oldest universities",
+		"test": "The country has a university in the first 10 rows of the oldest universities in continuous operation",
+		"prompt": "Pick countries with a university among the 10 oldest universities in continuous operation",
+		"items": [
+			"oldest universities list"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/List_of_oldest_universities_in_continuous_operation",
+		"asOf": false,
+		"risk": "Table checked: Italy (Bologna, Padua, Naples, Perugia), United Kingdom (Oxford, Cambridge), Spain (Salamanca, Valladolid), Portugal (Coimbra), Czechia (Charles). The Wikipedia page may list Al-Qarawiyyin and Al-Azhar in another table, which would add Morocco and Egypt. Settle before use."
+	},
+	{
+		"difficulty": 2,
+		"family": "7",
+		"topic": "Gallic Wars of Julius Caesar",
+		"test": "The country holds the site of a battle or siege of the Gallic Wars",
+		"prompt": "Pick countries where battles of the Gallic Wars were fought",
+		"items": [
+			"Gallic Wars"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Gallic_Wars",
+		"asOf": false,
+		"risk": "Page: France, Belgium, Switzerland (Octodurus), United Kingdom (Britain). Germany and Luxembourg only appear in region text; settle in the note."
+	},
+	{
+		"difficulty": 2,
+		"family": "3",
+		"topic": "Canal World Heritage Sites",
+		"test": "The country has a WHS that is a canal",
+		"prompt": "Pick countries with a canal as a World Heritage Site",
+		"items": [
+			"canal WHS"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_by_year_of_inscription",
+		"asOf": true,
+		"risk": "List checked by name: Canal du Midi (France), Canal du Centre (Belgium), Rideau (Canada), Pontcysyllte (UK), Amsterdam Canal Ring (Netherlands), Grand Canal (China)."
+	},
+	{
+		"difficulty": 2,
+		"family": "3",
+		"topic": "Gran Colombia",
+		"test": "The land of the country was part of Gran Colombia",
+		"prompt": "Pick countries with land that was part of Gran Colombia",
+		"items": [
+			"Gran Colombia"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Gran_Colombia",
+		"asOf": false,
+		"risk": "Lead: Colombia, Ecuador, Panama, Venezuela, parts of Peru and Brazil. Essequibo (Guyana) is disputed land, so Guyana is not an answer."
+	},
+	{
+		"difficulty": 2,
+		"family": "3",
+		"topic": "Mali Empire",
+		"test": "The land of the country was part of the Mali Empire",
+		"prompt": "Pick countries with land that was part of the Mali Empire",
+		"items": [
+			"Mali Empire"
+		],
+		"answersExpected": 10,
+		"source": "https://en.wikipedia.org/wiki/Mali_Empire",
+		"asOf": false,
+		"risk": "Text: Senegal, Mauritania, Mali, Burkina Faso, Niger, Gambia, Guinea-Bissau, Guinea, Ivory Coast, Ghana. No infobox list."
+	},
+	{
+		"difficulty": 2,
+		"family": "3",
+		"topic": "Rail tunnels among the longest",
+		"test": "The country has a railway tunnel among the 10 longest in use",
+		"prompt": "Pick countries with a railway tunnel among the 10 longest in the world",
+		"items": [
+			"longest rail tunnels list"
+		],
+		"answersExpected": 8,
+		"source": "https://en.wikipedia.org/wiki/List_of_longest_tunnels",
+		"asOf": true,
+		"risk": "Checked: Switzerland, Japan, United Kingdom, France, South Korea, China, Austria (Koralm), Spain. Channel Tunnel also in the Modern Wonders topic."
+	},
+	{
+		"difficulty": 2,
+		"family": "3",
+		"topic": "Tallest statues",
+		"test": "The country has a statue among the 10 tallest",
+		"prompt": "Pick countries with a statue among the 10 tallest statues in the world",
+		"items": [
+			"tallest statues list"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/List_of_tallest_statues",
+		"asOf": true,
+		"risk": "Checked: India, China, Myanmar, Japan, Philippines, Thailand. A new statue in a new country would change it."
+	},
+	{
+		"difficulty": 2,
+		"family": "7",
+		"topic": "Caesar's Civil War",
+		"test": "The country holds the site of a battle or siege of the civil war",
+		"prompt": "Pick countries where battles of Caesar's Civil War were fought",
+		"items": [
+			"Caesar's Civil War"
+		],
+		"answersExpected": 10,
+		"source": "https://en.wikipedia.org/wiki/Caesar%27s_Civil_War",
+		"asOf": false,
+		"risk": "Checked: Italy, France, Spain, Albania, Greece, Croatia, Egypt, Turkey, Tunisia, Algeria (Hippo Regius). Libya had no battle."
+	},
+	{
+		"difficulty": 2,
+		"family": "7",
+		"topic": "Mongol invasion of Europe",
+		"test": "The country holds the site of a battle or siege of the invasion",
+		"prompt": "Pick countries where battles of the Mongol invasion of Europe were fought",
+		"items": [
+			"Mongol invasion of Europe"
+		],
+		"answersExpected": 11,
+		"source": "https://en.wikipedia.org/wiki/Mongol_invasion_of_Europe",
+		"asOf": false,
+		"risk": "Checked: Ukraine, Russia, Poland, Hungary, Romania, Croatia, Czechia, Austria, Slovakia, Bulgaria, Germany. Crimea is disputed land and does not count."
+	},
+	{
+		"difficulty": 2,
+		"family": "7",
+		"topic": "Duke of Wellington",
+		"test": "The country holds the site of a land battle of Wellington",
+		"prompt": "Pick countries where the Duke of Wellington fought a battle on land",
+		"items": [
+			"Duke of Wellington"
+		],
+		"answersExpected": 7,
+		"source": "https://en.wikipedia.org/wiki/Arthur_Wellesley,_1st_Duke_of_Wellington",
+		"asOf": false,
+		"risk": "Checked: India, Netherlands (Boxtel), Denmark, Belgium, Spain, Portugal; France (Toulouse, Orthez) from my own knowledge."
+	},
+	{
+		"difficulty": 2,
+		"family": "7",
+		"topic": "Thirty Years' War",
+		"test": "The country holds the site of a battle or siege of the war",
+		"prompt": "Pick countries where battles of the Thirty Years' War were fought",
+		"items": [
+			"Thirty Years' War"
+		],
+		"answersExpected": 10,
+		"source": "https://en.wikipedia.org/wiki/Thirty_Years%27_War",
+		"asOf": false,
+		"risk": "Checked in the page campaign box: Austria, Belgium, Czechia, Denmark, France, Germany, Italy, Netherlands, Poland, Spain."
+	},
+	{
+		"difficulty": 2,
+		"family": "7",
+		"topic": "Eastern Front of the First World War",
+		"test": "The country holds the site of a battle of the Eastern Front",
+		"prompt": "Pick countries where battles of the Eastern Front of the First World War were fought",
+		"items": [
+			"Eastern Front (WWI)"
+		],
+		"answersExpected": 11,
+		"source": "https://en.wikipedia.org/wiki/Eastern_Front_(World_War_I)",
+		"asOf": false,
+		"risk": "Checked: Poland, Russia, Lithuania, Latvia, Estonia, Belarus, Ukraine, Romania, Moldova, Slovakia, Hungary. Crimea is disputed land and does not count."
+	},
+	{
+		"difficulty": 2,
+		"family": "7",
+		"topic": "War of the Sixth Coalition",
+		"test": "The country holds the site of a battle or siege of the war",
+		"prompt": "Pick countries where battles of the War of the Sixth Coalition were fought",
+		"items": [
+			"War of the Sixth Coalition"
+		],
+		"answersExpected": 11,
+		"source": "https://en.wikipedia.org/wiki/War_of_the_Sixth_Coalition",
+		"asOf": false,
+		"risk": "Checked: Poland, Germany, Czechia, Denmark, France, Italy, Croatia, Montenegro, Slovenia, Netherlands, Belgium. Country mapping by place name. The Napoleon question in existing.json is a different test."
+	},
+	{
+		"difficulty": 3,
+		"family": "3",
+		"topic": "First World Heritage Sites",
+		"test": "The country has one of the 12 sites that UNESCO inscribed first",
+		"prompt": "Pick countries with one of the first 12 World Heritage Sites",
+		"items": [
+			"World Heritage first 12"
+		],
+		"answersExpected": 7,
+		"source": "https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_by_year_of_inscription",
+		"asOf": false,
+		"risk": "Checked: Canada, Ecuador, Ethiopia, Germany, Poland, Senegal, United States.",
+		"batch": 1
+	},
+	{
+		"difficulty": 3,
+		"family": "3",
+		"topic": "Prehistoric pile dwellings",
+		"test": "The country has a part of the WHS Prehistoric Pile Dwellings around the Alps",
+		"prompt": "Pick countries with a part of the Prehistoric Pile Dwellings around the Alps World Heritage Site",
+		"items": [
+			"Prehistoric Pile Dwellings around the Alps"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Prehistoric_Pile_dwellings_around_the_Alps",
+		"asOf": false,
+		"risk": "Checked in the UNESCO list on Wikipedia: Austria, France, Germany, Italy, Slovenia, Switzerland.",
+		"batch": 1
+	},
+	{
+		"difficulty": 3,
+		"family": "3",
+		"topic": "Moravian Church settlements",
+		"test": "The country has a part of the WHS Moravian Church Settlements",
+		"prompt": "Pick countries with a part of the Moravian Church Settlements World Heritage Site",
+		"items": [
+			"Moravian Church Settlements"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Moravian_Church_Settlements",
+		"asOf": false,
+		"risk": "Checked: Denmark, Germany, United Kingdom, United States. Only 4 answers.",
+		"batch": 1
+	},
+	{
+		"difficulty": 3,
+		"family": "3",
+		"topic": "Qhapaq Nan road system",
+		"test": "The country has a part of the WHS Qhapaq Nan, Andean Road System",
+		"prompt": "Pick countries with a part of the Qhapaq Nan Andean Road System World Heritage Site",
+		"items": [
+			"Qhapaq Nan"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Qhapaq_%C3%91an",
+		"asOf": false,
+		"risk": "Checked: Argentina, Bolivia, Chile, Colombia, Ecuador, Peru. Same answers as the Inca Empire topic; use only one. The Andes question is a near match too.",
+		"batch": 1
+	},
+	{
+		"difficulty": 3,
+		"family": "3",
+		"topic": "Railway World Heritage Sites",
+		"test": "The country has a WHS that is a railway",
+		"prompt": "Pick countries with a railway as a World Heritage Site",
+		"items": [
+			"railway WHS"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_by_year_of_inscription",
+		"asOf": true,
+		"risk": "List checked by name: Semmering (Austria), Mountain Railways of India, Rhaetian (Italy, Switzerland), Trans-Iranian (Iran). New sites in 2026 or 2027 can change it.",
+		"batch": 1
+	},
+	{
+		"difficulty": 3,
+		"family": "3",
+		"topic": "Mission World Heritage Sites",
+		"test": "The country has a WHS named for missions",
+		"prompt": "Pick countries with a mission as a World Heritage Site",
+		"items": [
+			"mission WHS"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_by_year_of_inscription",
+		"asOf": true,
+		"risk": "List checked by name: Jesuit Missions (Argentina, Brazil, Bolivia, Paraguay), Sierra Gorda (Mexico), San Antonio (United States)."
+	},
+	{
+		"difficulty": 3,
+		"family": "3",
+		"topic": "Mine World Heritage Sites",
+		"test": "The name of a WHS has mine or mining in it",
+		"prompt": "Pick countries with a mine as a World Heritage Site",
+		"items": [
+			"mine WHS"
+		],
+		"answersExpected": 13,
+		"source": "https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_by_year_of_inscription",
+		"asOf": true,
+		"risk": "Name test on the Wikipedia list: Belgium, Chile, Czechia, Germany, France, UK, Indonesia, Japan, Mexico, Norway, Poland, Romania, Sweden. Check for new sites in 2026 or 2027."
+	},
+	{
+		"difficulty": 3,
+		"family": "3",
+		"topic": "New7Wonders of Cities",
+		"test": "The country has a winner of the New7Wonders Cities vote",
+		"prompt": "Pick countries with a city in the New7Wonders Cities list",
+		"items": [
+			"New7Wonders Cities"
+		],
+		"answersExpected": 7,
+		"source": "https://en.wikipedia.org/wiki/New7Wonders_Cities",
+		"asOf": false,
+		"risk": "Checked: Lebanon, Qatar, South Africa, Cuba, Malaysia, Bolivia, Philippines. The New 7 Wonders question is a different list."
+	},
+	{
+		"difficulty": 3,
+		"family": "3",
+		"topic": "Via Egnatia",
+		"test": "The Roman road Via Egnatia ran through the country",
+		"prompt": "Pick countries that the Roman road Via Egnatia ran through",
+		"items": [
+			"Via Egnatia"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Via_Egnatia",
+		"asOf": false,
+		"risk": "Checked: Albania, North Macedonia, Greece, Turkey."
+	},
+	{
+		"difficulty": 3,
+		"family": "3",
+		"topic": "French Equatorial Africa",
+		"test": "The country was a territory of French Equatorial Africa",
+		"prompt": "Pick countries that were part of French Equatorial Africa",
+		"items": [
+			"French Equatorial Africa"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/French_Equatorial_Africa",
+		"asOf": false,
+		"risk": "Checked: Central African Republic, Chad, Gabon, Republic of the Congo."
+	},
+	{
+		"difficulty": 3,
+		"family": "3",
+		"topic": "British West Africa",
+		"test": "The country was a British colony in British West Africa",
+		"prompt": "Pick countries that were part of British West Africa",
+		"items": [
+			"British West Africa"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/British_West_Africa",
+		"asOf": false,
+		"risk": "Checked: Gambia, Ghana, Nigeria, Sierra Leone. The infobox flag for Cameroon is not explained; leave it out."
+	},
+	{
+		"difficulty": 3,
+		"family": "3",
+		"topic": "West Indies Federation",
+		"test": "The country had land in the West Indies Federation",
+		"prompt": "Pick countries with land that was part of the West Indies Federation",
+		"items": [
+			"West Indies Federation"
+		],
+		"answersExpected": 10,
+		"source": "https://en.wikipedia.org/wiki/West_Indies_Federation",
+		"asOf": false,
+		"risk": "Checked: Antigua and Barbuda, Barbados, Dominica, Grenada, Jamaica, Saint Kitts and Nevis, Saint Lucia, Saint Vincent and the Grenadines, Trinidad and Tobago. Montserrat, Anguilla, Cayman and Turks and Caicos count for the United Kingdom (hard edge)."
+	},
+	{
+		"difficulty": 3,
+		"family": "3",
+		"topic": "Kingdom of Aksum",
+		"test": "The land of the country was part of the Kingdom of Aksum",
+		"prompt": "Pick countries with land that was part of the Kingdom of Aksum",
+		"items": [
+			"Kingdom of Aksum"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Kingdom_of_Aksum",
+		"asOf": false,
+		"risk": "Infobox: Eritrea, Ethiopia, Sudan, Djibouti, Yemen, Saudi Arabia."
+	},
+	{
+		"difficulty": 3,
+		"family": "3",
+		"topic": "Songhai Empire",
+		"test": "The land of the country was part of the Songhai Empire",
+		"prompt": "Pick countries with land that was part of the Songhai Empire",
+		"items": [
+			"Songhai Empire"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Songhai_Empire",
+		"asOf": false,
+		"risk": "Text: Mali, Niger, Nigeria, Mauritania, Senegal, Algeria. Page says influence reached Cameroon; this does not count."
+	},
+	{
+		"difficulty": 3,
+		"family": "3",
+		"topic": "Kanem-Bornu Empire",
+		"test": "The land of the country was part of the Kanem-Bornu Empire",
+		"prompt": "Pick countries with land that was part of the Kanem-Bornu Empire",
+		"items": [
+			"Kanem-Bornu Empire"
+		],
+		"answersExpected": 7,
+		"source": "https://en.wikipedia.org/wiki/Kanem%E2%80%93Bornu_Empire",
+		"asOf": false,
+		"risk": "Lead: Nigeria, Niger, Cameroon, Libya, Algeria, Sudan, Chad."
+	},
+	{
+		"difficulty": 3,
+		"family": "3",
+		"topic": "Visigothic Kingdom",
+		"test": "The land of the country was part of the Visigothic Kingdom",
+		"prompt": "Pick countries with land that was part of the Visigothic Kingdom",
+		"items": [
+			"Visigothic Kingdom"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Visigothic_Kingdom",
+		"asOf": false,
+		"risk": "Infobox: Portugal, Spain, Andorra, France."
+	},
+	{
+		"difficulty": 3,
+		"family": "3",
+		"topic": "Kingdom of Bohemia",
+		"test": "The land of the country was part of the Kingdom of Bohemia",
+		"prompt": "Pick countries with land that was part of the Kingdom of Bohemia",
+		"items": [
+			"Kingdom of Bohemia"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Kingdom_of_Bohemia",
+		"asOf": false,
+		"risk": "Infobox: Czechia, Germany, Poland, Slovakia."
+	},
+	{
+		"difficulty": 3,
+		"family": "3",
+		"topic": "Crown of Aragon",
+		"test": "The land of the country was part of the Crown of Aragon",
+		"prompt": "Pick countries with land that was part of the Crown of Aragon",
+		"items": [
+			"Crown of Aragon"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Crown_of_Aragon",
+		"asOf": false,
+		"risk": "Infobox: Spain, France, Italy, Malta, Greece. Andorra is an edge."
+	},
+	{
+		"difficulty": 3,
+		"family": "3",
+		"topic": "Majapahit Empire",
+		"test": "The land of the country was part of the Majapahit Empire",
+		"prompt": "Pick countries with land that was part of the Majapahit Empire",
+		"items": [
+			"Majapahit"
+		],
+		"answersExpected": 7,
+		"source": "https://en.wikipedia.org/wiki/Majapahit",
+		"asOf": false,
+		"risk": "Infobox: Indonesia, Singapore, Malaysia, Brunei, Thailand, Timor-Leste, Philippines. Historians disagree on the outer parts."
+	},
+	{
+		"difficulty": 3,
+		"family": "3",
+		"topic": "Ayutthaya Kingdom",
+		"test": "The land of the country was part of the Ayutthaya Kingdom",
+		"prompt": "Pick countries with land that was part of the Ayutthaya Kingdom",
+		"items": [
+			"Ayutthaya Kingdom"
+		],
+		"answersExpected": 7,
+		"source": "https://en.wikipedia.org/wiki/Ayutthaya_Kingdom",
+		"asOf": false,
+		"risk": "Infobox match: Thailand, Cambodia, Laos, Malaysia, Myanmar, Vietnam, China. Read the full infobox; China and Vietnam are doubtful."
+	},
+	{
+		"difficulty": 3,
+		"family": "3",
+		"topic": "Konbaung dynasty",
+		"test": "The land of the country was part of the Konbaung kingdom",
+		"prompt": "Pick countries with land that was part of the Konbaung kingdom",
+		"items": [
+			"Konbaung dynasty"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Konbaung_dynasty",
+		"asOf": false,
+		"risk": "Infobox: Myanmar, Thailand, India, Laos, China."
+	},
+	{
+		"difficulty": 3,
+		"family": "3",
+		"topic": "Malacca Sultanate",
+		"test": "The land of the country was part of the Malacca Sultanate",
+		"prompt": "Pick countries with land that was part of the Malacca Sultanate",
+		"items": [
+			"Malacca Sultanate"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Malacca_Sultanate",
+		"asOf": false,
+		"risk": "Infobox: Malaysia, Indonesia, Singapore, Thailand."
+	},
+	{
+		"difficulty": 3,
+		"family": "3",
+		"topic": "Kingdom of Romania",
+		"test": "The land of the country was part of the Kingdom of Romania",
+		"prompt": "Pick countries with land that was part of the Kingdom of Romania",
+		"items": [
+			"Kingdom of Romania"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Kingdom_of_Romania",
+		"asOf": false,
+		"risk": "Infobox: Romania, Moldova, Ukraine, Bulgaria."
+	},
+	{
+		"difficulty": 3,
+		"family": "3",
+		"topic": "Spanish Netherlands",
+		"test": "The land of the country was part of the Spanish Netherlands",
+		"prompt": "Pick countries with land that was part of the Spanish Netherlands",
+		"items": [
+			"Spanish Netherlands"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Spanish_Netherlands",
+		"asOf": false,
+		"risk": "Infobox: Belgium, France, Germany, Netherlands, Luxembourg."
+	},
+	{
+		"difficulty": 3,
+		"family": "3",
+		"topic": "Dutch Republic",
+		"test": "The land of the country was part of the Dutch Republic",
+		"prompt": "Pick countries with land that was part of the Dutch Republic",
+		"items": [
+			"Dutch Republic"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Dutch_Republic",
+		"asOf": false,
+		"risk": "Infobox: Netherlands, Belgium, Germany, France."
+	},
+	{
+		"difficulty": 3,
+		"family": "3",
+		"topic": "Despotate of Epirus",
+		"test": "The land of the country was part of the Despotate of Epirus",
+		"prompt": "Pick countries with land that was part of the Despotate of Epirus",
+		"items": [
+			"Despotate of Epirus"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Despotate_of_Epirus",
+		"asOf": false,
+		"risk": "Infobox: Albania, Bulgaria, Greece, North Macedonia. Very obscure."
+	},
+	{
+		"difficulty": 3,
+		"family": "3",
+		"topic": "Mahdist State",
+		"test": "The land of the country was part of the Mahdist State",
+		"prompt": "Pick countries with land that was part of the Mahdist State",
+		"items": [
+			"Mahdist State"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Mahdist_State",
+		"asOf": false,
+		"risk": "Infobox: Sudan, South Sudan, Central African Republic, Ethiopia, Eritrea, Chad. Abyei and other border land is disputed; the answers stay at country level."
+	},
+	{
+		"difficulty": 3,
+		"family": "3",
+		"topic": "Sultanate of Zanzibar",
+		"test": "The land of the country was part of the Sultanate of Zanzibar",
+		"prompt": "Pick countries with land that was part of the Sultanate of Zanzibar",
+		"items": [
+			"Sultanate of Zanzibar"
+		],
+		"answersExpected": 10,
+		"source": "https://en.wikipedia.org/wiki/Sultanate_of_Zanzibar",
+		"asOf": false,
+		"risk": "Infobox: Kenya, Tanzania, Mozambique, DR Congo, Uganda, Rwanda, Burundi, Zambia, Madagascar, Comoros. The outer parts are influence zones; inclusive rule."
+	},
+	{
+		"difficulty": 3,
+		"family": "3",
+		"topic": "German East Africa",
+		"test": "The land of the country was part of German East Africa",
+		"prompt": "Pick countries with land that was part of German East Africa",
+		"items": [
+			"German East Africa"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/German_East_Africa",
+		"asOf": false,
+		"risk": "Infobox: Burundi, Rwanda, Tanzania, Mozambique (Kionga)."
+	},
+	{
+		"difficulty": 3,
+		"family": "3",
+		"topic": "German Kamerun",
+		"test": "The land of the country was part of German Kamerun",
+		"prompt": "Pick countries with land that was part of German Kamerun",
+		"items": [
+			"German Kamerun"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/German_Kamerun",
+		"asOf": false,
+		"risk": "Infobox: Cameroon, Nigeria, Gabon, Republic of the Congo, Chad, Central African Republic."
+	},
+	{
+		"difficulty": 3,
+		"family": "3",
+		"topic": "Longest cable-stayed bridge spans",
+		"test": "The country has a bridge among the 10 longest cable-stayed spans",
+		"prompt": "Pick countries with a bridge among the 10 longest cable-stayed spans",
+		"items": [
+			"cable-stayed spans list"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/List_of_longest_cable-stayed_bridge_spans",
+		"asOf": true,
+		"risk": "Checked: China, Russia, Japan, France. Gordie Howe (Canada, United States) is 853 m, just under the cut-off at 856 m; check the live list."
+	},
+	{
+		"difficulty": 3,
+		"family": "3",
+		"topic": "Tallest bridges",
+		"test": "The country has a bridge among the 10 tallest by height",
+		"prompt": "Pick countries with a bridge among the 10 tallest bridges in the world",
+		"items": [
+			"tallest bridges list"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/List_of_tallest_bridges",
+		"asOf": true,
+		"risk": "Checked: China, France, Turkey, Russia. New Chinese bridges do not add a country. Russky and Sutong are also in the cable-stayed topic."
+	},
+	{
+		"difficulty": 3,
+		"family": "3",
+		"topic": "Tallest churches",
+		"test": "The country has a church among the 10 tallest",
+		"prompt": "Pick countries with a church among the 10 tallest churches in the world",
+		"items": [
+			"tallest churches list"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/List_of_tallest_church_buildings",
+		"asOf": true,
+		"risk": "Checked: Spain (Sagrada Familia, 2026), Germany, Ivory Coast, France, Vatican City, Austria. Spain depends on Sagrada Familia counting as complete."
+	},
+	{
+		"difficulty": 3,
+		"family": "3",
+		"topic": "Largest churches by floor area",
+		"test": "The country has a church among the 10 largest by floor area",
+		"prompt": "Pick countries with a church among the 10 largest churches by floor area",
+		"items": [
+			"largest churches list"
+		],
+		"answersExpected": 8,
+		"source": "https://en.wikipedia.org/wiki/List_of_largest_church_buildings",
+		"asOf": false,
+		"risk": "Checked: Vatican City, Brazil, Poland, Spain, Italy, United States, United Kingdom, Portugal. Some areas lack a citation."
+	},
+	{
+		"difficulty": 3,
+		"family": "3",
+		"topic": "Tallest minarets",
+		"test": "The country has a minaret among the 8 tallest",
+		"prompt": "Pick countries with a minaret among the 8 tallest minarets in the world",
+		"items": [
+			"tallest minarets list"
+		],
+		"answersExpected": 7,
+		"source": "https://en.wikipedia.org/wiki/List_of_tallest_minarets",
+		"asOf": true,
+		"risk": "Checked: Algeria, Morocco, Indonesia, Malaysia, Egypt, Venezuela, Saudi Arabia. The page says the list is incomplete."
+	},
+	{
+		"difficulty": 3,
+		"family": "3",
+		"topic": "Largest palaces",
+		"test": "The country has a palace among the 10 largest by floor area",
+		"prompt": "Pick countries with a palace among the 10 largest palaces by floor area",
+		"items": [
+			"largest palaces list"
+		],
+		"answersExpected": 10,
+		"source": "https://en.wikipedia.org/wiki/List_of_largest_palaces",
+		"asOf": false,
+		"risk": "Checked: Austria, France, Russia, Brunei, Vatican City, China, Poland, Spain, United Arab Emirates, Italy. The page says the ranking is contested (Romania's Palace of the Parliament is not in the table)."
+	},
+	{
+		"difficulty": 3,
+		"family": "3",
+		"topic": "Tallest buildings in South America",
+		"test": "The country has a building among the 10 tallest in South America",
+		"prompt": "Pick countries with a tower among the 10 tallest buildings in South America",
+		"items": [
+			"tallest buildings South America"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_South_America",
+		"asOf": true,
+		"risk": "Checked: Chile, Brazil, Argentina, Venezuela, Colombia. New towers can change it before 2028."
+	},
+	{
+		"difficulty": 3,
+		"family": "3",
+		"topic": "Tallest lighthouses",
+		"test": "The country has a lighthouse among the 10 tallest",
+		"prompt": "Pick countries with a lighthouse among the 10 tallest lighthouses in the world",
+		"items": [
+			"tallest lighthouses list"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/List_of_tallest_lighthouses",
+		"asOf": false,
+		"risk": "Checked: France, Italy, Russia, China. Ties give 11 entries. The list comes from the Lighthouse Directory; a tower can be lost."
+	},
+	{
+		"difficulty": 3,
+		"family": "7",
+		"topic": "Macedonian front of the First World War",
+		"test": "The country holds the site of a battle of the Macedonian front",
+		"prompt": "Pick countries where battles of the Macedonian front of the First World War were fought",
+		"items": [
+			"Macedonian front"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Macedonian_front_(World_War_I)",
+		"asOf": false,
+		"risk": "Checked: Greece, North Macedonia, Serbia, Albania, Bulgaria. Montenegro was another campaign."
+	},
+	{
+		"difficulty": 3,
+		"family": "7",
+		"topic": "East African campaign of the First World War",
+		"test": "The country holds the site of a battle of the campaign",
+		"prompt": "Pick countries where battles of the East African campaign of the First World War were fought",
+		"items": [
+			"East African campaign (WWI)"
+		],
+		"answersExpected": 9,
+		"source": "https://en.wikipedia.org/wiki/East_African_campaign_(World_War_I)",
+		"asOf": false,
+		"risk": "Checked: Tanzania, Kenya, Uganda, Mozambique, Zambia, Rwanda, Burundi, DR Congo, Malawi. The East African campaign of the Second World War (existing.json) is a different war."
+	},
+	{
+		"difficulty": 3,
+		"family": "7",
+		"topic": "French invasion of Russia",
+		"test": "The country holds the site of a battle of the invasion",
+		"prompt": "Pick countries where battles of the French invasion of Russia were fought",
+		"items": [
+			"French invasion of Russia"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/French_invasion_of_Russia",
+		"asOf": false,
+		"risk": "Checked: Russia, Belarus, Lithuania, Latvia. Ukraine and Poland are doubtful. The Napoleon question in existing.json is a different test."
+	},
+	{
+		"difficulty": 3,
+		"family": "7",
+		"topic": "Polish-Soviet War",
+		"test": "The country holds the site of a battle of the war",
+		"prompt": "Pick countries where battles of the Polish-Soviet War were fought",
+		"items": [
+			"Polish-Soviet War"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Polish%E2%80%93Soviet_War",
+		"asOf": false,
+		"risk": "Checked: Poland, Ukraine, Belarus, Lithuania, Latvia."
+	},
+	{
+		"difficulty": 3,
+		"family": "7",
+		"topic": "Great Northern War",
+		"test": "The country holds the site of a land battle or siege of the war",
+		"prompt": "Pick countries where land battles of the Great Northern War were fought",
+		"items": [
+			"Great Northern War"
+		],
+		"answersExpected": 13,
+		"source": "https://en.wikipedia.org/wiki/Great_Northern_War",
+		"asOf": false,
+		"risk": "Checked: Denmark, Germany, Sweden, Norway, Finland, Estonia, Latvia, Lithuania, Belarus, Poland, Russia, Ukraine, Romania. Bender (Transnistria) is disputed land, so Moldova is not an answer."
+	}
+]

@@ -1,0 +1,1231 @@
+[
+	{
+		"difficulty": 1,
+		"family": "4",
+		"topic": "Spanish as main official language",
+		"test": "Spanish is the main official language at national level",
+		"prompt": "Pick countries where Spanish is the main official language",
+		"items": [
+			"Spanish"
+		],
+		"answersExpected": 20,
+		"source": "https://en.wikipedia.org/wiki/List_of_countries_and_territories_where_Spanish_is_an_official_language",
+		"asOf": false,
+		"risk": "Count checked on the Wikipedia page in this session. 20 states with Spanish as main or only official language. The page also lists Antigua and Barbuda as a secondary case: that would make 21, so the prompt says main official language. Puerto Rico is a territory.",
+		"batch": 1
+	},
+	{
+		"difficulty": 1,
+		"family": "4",
+		"topic": "French as official language in Europe",
+		"test": "French is an official language at national level",
+		"prompt": "Pick European countries where French is an official language",
+		"items": [
+			"French"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/French_language",
+		"asOf": false,
+		"risk": "France, Belgium, Luxembourg, Monaco, Switzerland. From memory, page not opened.",
+		"batch": 1
+	},
+	{
+		"difficulty": 1,
+		"family": "4",
+		"topic": "Nordic Council members",
+		"test": "The country is a member of the Nordic Council",
+		"prompt": "Pick the countries that are members of the Nordic Council",
+		"items": [
+			"Nordic Council"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Nordic_Council",
+		"asOf": true,
+		"risk": "From memory. Faroe Islands, Greenland and Aland have seats but count for Denmark and Finland."
+	},
+	{
+		"difficulty": 1,
+		"family": "4",
+		"topic": "First members of the euro area",
+		"test": "The country was one of the first 12 euro area members",
+		"prompt": "Pick countries that were among the first 12 members of the euro area",
+		"items": [
+			"euro"
+		],
+		"answersExpected": 12,
+		"source": "https://en.wikipedia.org/wiki/Eurozone",
+		"asOf": false,
+		"risk": "Eurozone page: 12 founding members introduced euro notes and coins in 2002 (Austria, Belgium, Finland, France, Germany, Greece, Ireland, Italy, Luxembourg, Netherlands, Portugal, Spain). Greece joined in 2001 and the page counts it. The current euro area has 21 members, so a topic for all members is not possible. Euro item shared with 2 other topics."
+	},
+	{
+		"difficulty": 1,
+		"family": "5",
+		"topic": "Home of famous painters (1)",
+		"test": "The Wikipedia article on each item names this country as its home",
+		"prompt": "Pick the home countries of Picasso, Monet, Van Gogh, Leonardo da Vinci and Frida Kahlo",
+		"items": [
+			"Pablo Picasso",
+			"Claude Monet",
+			"Vincent van Gogh",
+			"Leonardo da Vinci",
+			"Frida Kahlo"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Pablo_Picasso",
+		"asOf": false,
+		"risk": "Spain, France, Netherlands, Italy, Mexico. Wikipedia first sentences checked: Spanish, French, Dutch, Italian, Mexican."
+	},
+	{
+		"difficulty": 1,
+		"family": "5",
+		"topic": "Home of famous writers (1)",
+		"test": "The Wikipedia article on each item names this country as its home",
+		"prompt": "Pick the home countries of Shakespeare, Cervantes, Tolstoy, Goethe, Dante and Victor Hugo",
+		"items": [
+			"William Shakespeare",
+			"Miguel de Cervantes",
+			"Leo Tolstoy",
+			"Johann Wolfgang von Goethe",
+			"Dante Alighieri",
+			"Victor Hugo"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/William_Shakespeare",
+		"asOf": false,
+		"risk": "United Kingdom (England), Spain, Russia, Germany, Italy, France. Checked on Wikipedia."
+	},
+	{
+		"difficulty": 2,
+		"family": "4",
+		"topic": "Italian as official language",
+		"test": "Italian is an official language at national level",
+		"prompt": "Pick countries where Italian is an official language",
+		"items": [
+			"Italian"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Italian_language",
+		"asOf": false,
+		"risk": "Italy, San Marino, Switzerland, Vatican City. From memory, page not opened.",
+		"batch": 1
+	},
+	{
+		"difficulty": 2,
+		"family": "4",
+		"topic": "Russian as official language",
+		"test": "Russian is an official language at national level",
+		"prompt": "Pick countries where Russian is an official language",
+		"items": [
+			"Russian"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Russian_language",
+		"asOf": false,
+		"risk": "Count checked on the Wikipedia page in this session. Russia, Belarus, Kazakhstan, Kyrgyzstan. Tajikistan: language of inter-ethnic communication only, so it does not count.",
+		"batch": 1
+	},
+	{
+		"difficulty": 2,
+		"family": "4",
+		"topic": "Left-hand traffic in Asia",
+		"test": "Cars drive on the left side of the road",
+		"prompt": "Pick Asian countries where cars drive on the left side of the road",
+		"items": [
+			"left-hand traffic"
+		],
+		"answersExpected": 14,
+		"source": "https://en.wikipedia.org/wiki/Left-_and_right-hand_traffic",
+		"asOf": false,
+		"risk": "Japan, India, Pakistan, Bangladesh, Sri Lanka, Nepal, Bhutan, Thailand, Malaysia, Singapore, Brunei, Indonesia, Timor-Leste, Maldives. Timor-Leste and Samoa facts checked on the page. Cyprus is left-hand too: decide its continent in the note.",
+		"batch": 1
+	},
+	{
+		"difficulty": 2,
+		"family": "4",
+		"topic": "Left-hand traffic in Africa",
+		"test": "Cars drive on the left side of the road",
+		"prompt": "Pick African countries where cars drive on the left side of the road",
+		"items": [
+			"left-hand traffic"
+		],
+		"answersExpected": 14,
+		"source": "https://en.wikipedia.org/wiki/Left-_and_right-hand_traffic",
+		"asOf": false,
+		"risk": "Botswana, Eswatini, Kenya, Lesotho, Malawi, Mauritius, Mozambique, Namibia, Seychelles, South Africa, Tanzania, Uganda, Zambia, Zimbabwe. Page confirms Sierra Leone is right-hand. Country list from memory."
+	},
+	{
+		"difficulty": 2,
+		"family": "4",
+		"topic": "Riyal and rial currencies",
+		"test": "The national currency is called the riyal or the rial",
+		"prompt": "Pick countries whose national currency is called the riyal or the rial",
+		"items": [
+			"riyal",
+			"rial"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Rial",
+		"asOf": true,
+		"risk": "Iran, Oman, Qatar, Saudi Arabia, Yemen. From memory. Cambodia's riel is a different word.",
+		"batch": 1
+	},
+	{
+		"difficulty": 2,
+		"family": "4",
+		"topic": "Shilling currencies",
+		"test": "The national currency is called the shilling",
+		"prompt": "Pick countries whose national currency is called the shilling",
+		"items": [
+			"shilling"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Shilling",
+		"asOf": true,
+		"risk": "Kenya, Somalia, Tanzania, Uganda. From memory.",
+		"batch": 1
+	},
+	{
+		"difficulty": 2,
+		"family": "4",
+		"topic": "Cyrillic as script of an official language",
+		"test": "An official language is written in Cyrillic",
+		"prompt": "Pick countries where an official language is written in the Cyrillic script",
+		"items": [
+			"Cyrillic"
+		],
+		"answersExpected": 12,
+		"source": "https://en.wikipedia.org/wiki/Cyrillic_script",
+		"asOf": true,
+		"risk": "Count checked on the Wikipedia page in this session. Page-based list: Russia, Belarus, Ukraine, Bulgaria, North Macedonia, Serbia, Montenegro, Kyrgyzstan, Tajikistan, Mongolia, Uzbekistan (both scripts), Kazakhstan (change to Latin planned). Bosnia and Herzegovina (Serbian Cyrillic) is an edge case. Moldova and Azerbaijan do not count."
+	},
+	{
+		"difficulty": 2,
+		"family": "4",
+		"topic": "Turkic official languages",
+		"test": "A Turkic language is an official language at national level",
+		"prompt": "Pick countries where a Turkic language is an official language",
+		"items": [
+			"Turkic languages"
+		],
+		"answersExpected": 7,
+		"source": "https://en.wikipedia.org/wiki/Turkic_languages",
+		"asOf": false,
+		"risk": "Azerbaijan, Kazakhstan, Kyrgyzstan, Turkey, Turkmenistan, Uzbekistan, Cyprus (Turkish). From memory. Cyprus is an edge case."
+	},
+	{
+		"difficulty": 2,
+		"family": "4",
+		"topic": "Indo-Aryan official languages",
+		"test": "An Indo-Aryan language is an official language at national level",
+		"prompt": "Pick countries where an Indo-Aryan language is an official language",
+		"items": [
+			"Indo-Aryan languages"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Indo-Aryan_languages",
+		"asOf": false,
+		"risk": "Bangladesh, India, Maldives, Nepal, Pakistan, Sri Lanka. From memory."
+	},
+	{
+		"difficulty": 2,
+		"family": "4",
+		"topic": "Arabic as official language in Africa",
+		"test": "Arabic is an official language at national level",
+		"prompt": "Pick African countries where Arabic is an official language",
+		"items": [
+			"Arabic"
+		],
+		"answersExpected": 12,
+		"source": "https://en.wikipedia.org/wiki/Arabic",
+		"asOf": false,
+		"risk": "Count checked on the Wikipedia page in this session. Page lists 12: Algeria, Chad, Comoros, Djibouti, Egypt, Libya, Mali, Mauritania, Morocco, Somalia, Sudan, Tunisia. Mali is an edge case. Eritrea is not on the page but is often counted (working language): settle in the note."
+	},
+	{
+		"difficulty": 2,
+		"family": "4",
+		"topic": "Arabic as official language in Asia",
+		"test": "Arabic is an official language at national level",
+		"prompt": "Pick Asian countries where Arabic is an official language",
+		"items": [
+			"Arabic"
+		],
+		"answersExpected": 12,
+		"source": "https://en.wikipedia.org/wiki/Arabic",
+		"asOf": false,
+		"risk": "Count checked on the Wikipedia page in this session. Page lists 12 including Palestine: Bahrain, Iraq, Jordan, Kuwait, Lebanon, Oman, Palestine, Qatar, Saudi Arabia, Syria, United Arab Emirates, Yemen. Israel has special status only. Decide Palestine in the note. The Africa and Asia Arabic topics are 2 splits of one trait."
+	},
+	{
+		"difficulty": 2,
+		"family": "4",
+		"topic": "English as official language in the Americas",
+		"test": "English is an official language at national level",
+		"prompt": "Pick countries in the Americas where English is an official language",
+		"items": [
+			"English"
+		],
+		"answersExpected": 12,
+		"source": "https://en.wikipedia.org/wiki/List_of_countries_and_territories_where_English_is_an_official_language",
+		"asOf": false,
+		"risk": "Count checked on the Wikipedia page in this session. 12 de jure: Canada, Belize, Guyana, Bahamas, Barbados, Dominica, Grenada, Jamaica, Saint Kitts and Nevis, Saint Lucia, Saint Vincent and the Grenadines, Trinidad and Tobago. Antigua and Barbuda and the United States are English-speaking without a de jure list entry: settle both in the note."
+	},
+	{
+		"difficulty": 2,
+		"family": "4",
+		"topic": "EU members outside the euro area",
+		"test": "The country is in the EU and does not use the euro",
+		"prompt": "Pick countries that are in the European Union but do not use the euro",
+		"items": [
+			"euro"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Eurozone",
+		"asOf": true,
+		"risk": "Count checked on the Wikipedia page in this session. Euro area has 21 members (Bulgaria joined in 2026). Outside: Czechia, Denmark, Hungary, Poland, Romania, Sweden."
+	},
+	{
+		"difficulty": 2,
+		"family": "4",
+		"topic": "Schengen members outside the EU",
+		"test": "The country is in the Schengen Area but not in the EU",
+		"prompt": "Pick countries that are in the Schengen Area but not in the European Union",
+		"items": [
+			"Schengen Area"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Schengen_Area",
+		"asOf": true,
+		"risk": "Iceland, Liechtenstein, Norway, Switzerland. From memory."
+	},
+	{
+		"difficulty": 2,
+		"family": "4",
+		"topic": "Capital city on the Baltic Sea",
+		"test": "The capital city lies on the Baltic Sea coast",
+		"prompt": "Pick countries whose capital city is on the Baltic Sea coast",
+		"items": [
+			"Baltic Sea"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Baltic_Sea",
+		"asOf": false,
+		"risk": "Estonia, Finland, Latvia, Sweden, Denmark (Copenhagen, edge case). From memory. Near the existing Baltic coast question, with a different test."
+	},
+	{
+		"difficulty": 2,
+		"family": "4",
+		"topic": "Capital city on the Persian Gulf",
+		"test": "The capital city lies on the coast of the Persian Gulf",
+		"prompt": "Pick countries whose capital city is on the coast of the Persian Gulf",
+		"items": [
+			"Persian Gulf"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Persian_Gulf",
+		"asOf": false,
+		"risk": "Bahrain, Kuwait, Qatar, United Arab Emirates (Abu Dhabi on an island). From memory."
+	},
+	{
+		"difficulty": 2,
+		"family": "4",
+		"topic": "Capital city on the Danube",
+		"test": "The capital city lies on the Danube",
+		"prompt": "Pick countries whose capital city is on the Danube",
+		"items": [
+			"Danube"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Danube",
+		"asOf": false,
+		"risk": "Austria, Hungary, Serbia, Slovakia. From memory. The Danube is in an existing Nature question with different answers. The coordinator asked for rivers other than the Danube: replace if the repeat is a problem."
+	},
+	{
+		"difficulty": 2,
+		"family": "4",
+		"topic": "Countries with more than one capital city",
+		"test": "The country has two or more capital or seat cities",
+		"prompt": "Pick countries that have more than one capital city",
+		"items": [
+			"capital cities"
+		],
+		"answersExpected": 13,
+		"source": "https://en.wikipedia.org/wiki/List_of_countries_with_multiple_capitals",
+		"asOf": true,
+		"risk": "Count checked on the Wikipedia page in this session. Page lists 13: Benin, Bolivia, Burundi, Eswatini, Honduras, Ivory Coast, Malaysia, Netherlands, Philippines, South Africa, South Korea, Sri Lanka, Yemen. Settle Yemen, the Philippines and South Korea in the note."
+	},
+	{
+		"difficulty": 2,
+		"family": "4",
+		"topic": "Lunar New Year public holiday",
+		"test": "Lunar New Year is a public holiday in the country",
+		"prompt": "Pick countries where Lunar New Year is a public holiday",
+		"items": [
+			"Lunar New Year"
+		],
+		"answersExpected": 12,
+		"source": "https://en.wikipedia.org/wiki/Chinese_New_Year",
+		"asOf": true,
+		"risk": "Count checked on the Wikipedia page in this session. Page table: Brunei, China, Indonesia, Malaysia, Myanmar, Philippines, Singapore, South Korea, Suriname, Taiwan, Thailand (some provinces only), Vietnam. Thailand is an edge case."
+	},
+	{
+		"difficulty": 2,
+		"family": "4",
+		"topic": "Diwali public holiday",
+		"test": "Diwali is an official holiday in the country",
+		"prompt": "Pick countries where Diwali is an official public holiday",
+		"items": [
+			"Diwali"
+		],
+		"answersExpected": 12,
+		"source": "https://en.wikipedia.org/wiki/Diwali",
+		"asOf": true,
+		"risk": "Count checked on the Wikipedia page in this session. 12: Fiji, Guyana, India, Malaysia, Mauritius, Myanmar, Nepal, Pakistan, Singapore, Sri Lanka, Suriname, Trinidad and Tobago."
+	},
+	{
+		"difficulty": 2,
+		"family": "4",
+		"topic": "Time zone UTC+7",
+		"test": "All or part of the country uses UTC+7",
+		"prompt": "Pick countries that use UTC+7 time in all or part of the country",
+		"items": [
+			"UTC+7"
+		],
+		"answersExpected": 7,
+		"source": "https://en.wikipedia.org/wiki/UTC%2B07:00",
+		"asOf": true,
+		"risk": "Count checked on the Wikipedia page in this session. Cambodia, Indonesia, Laos, Mongolia (west), Russia, Thailand, Vietnam. Mongolia and Russia are partial."
+	},
+	{
+		"difficulty": 2,
+		"family": "4",
+		"topic": "Capital not the largest city: Americas",
+		"test": "The capital is not the largest city of the country",
+		"prompt": "Pick countries in the Americas where the capital city is not the largest city",
+		"items": [
+			"capital cities"
+		],
+		"answersExpected": 7,
+		"source": "https://en.wikipedia.org/wiki/List_of_countries_whose_capital_is_not_their_largest_city",
+		"asOf": true,
+		"risk": "Count checked on the Wikipedia page in this session. Page lists for the Americas: Belize, Bolivia, Brazil, Canada, Ecuador, Trinidad and Tobago, United States. The Africa and Americas topics are 2 splits of one trait."
+	},
+	{
+		"difficulty": 2,
+		"family": "5",
+		"topic": "Home of famous painters (2)",
+		"test": "The Wikipedia article on each item names this country as its home",
+		"prompt": "Pick the home countries of Munch, Klimt, Hokusai, Turner and Magritte",
+		"items": [
+			"Edvard Munch",
+			"Gustav Klimt",
+			"Hokusai",
+			"J. M. W. Turner",
+			"René Magritte"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Edvard_Munch",
+		"asOf": false,
+		"risk": "Norway, Austria, Japan, United Kingdom (Turner is English), Belgium. Checked on Wikipedia."
+	},
+	{
+		"difficulty": 2,
+		"family": "5",
+		"topic": "Home of writers (2)",
+		"test": "The Wikipedia article on each item names this country as its home",
+		"prompt": "Pick the home countries of García Márquez, Borges, Murakami, Achebe, Ibsen and Hans Christian Andersen",
+		"items": [
+			"Gabriel García Márquez",
+			"Jorge Luis Borges",
+			"Haruki Murakami",
+			"Chinua Achebe",
+			"Henrik Ibsen",
+			"Hans Christian Andersen"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Gabriel_García_Márquez",
+		"asOf": false,
+		"risk": "Colombia, Argentina, Japan, Nigeria, Norway, Denmark. Checked on Wikipedia."
+	},
+	{
+		"difficulty": 2,
+		"family": "5",
+		"topic": "Home of writers (4)",
+		"test": "The Wikipedia article on each item names this country as its home",
+		"prompt": "Pick the home countries of Mark Twain, James Joyce, Mo Yan and Paulo Coelho",
+		"items": [
+			"Mark Twain",
+			"James Joyce",
+			"Mo Yan",
+			"Paulo Coelho"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Mark_Twain",
+		"asOf": false,
+		"risk": "United States, Ireland, China, Brazil. Twain, Joyce and Mo Yan checked on Wikipedia. Coelho checked on Wikipedia (Brazilian)."
+	},
+	{
+		"difficulty": 2,
+		"family": "5",
+		"topic": "Home of famous poets (1)",
+		"test": "The Wikipedia article on each item names this country as its home",
+		"prompt": "Pick the home countries of Neruda, Bashō, Pushkin, Walt Whitman and Homer",
+		"items": [
+			"Pablo Neruda",
+			"Matsuo Bashō",
+			"Alexander Pushkin",
+			"Walt Whitman",
+			"Homer"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Pablo_Neruda",
+		"asOf": false,
+		"risk": "Chile, Japan, Russia, United States, Greece. Checked on Wikipedia (Homer: ancient Greek)."
+	},
+	{
+		"difficulty": 2,
+		"family": "5",
+		"topic": "Home of famous philosophers (1)",
+		"test": "The Wikipedia article on each item names this country as its home",
+		"prompt": "Pick the home countries of Plato, Confucius, Descartes, Spinoza, Nietzsche and John Locke",
+		"items": [
+			"Plato",
+			"Confucius",
+			"René Descartes",
+			"Baruch Spinoza",
+			"Friedrich Nietzsche",
+			"John Locke"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Plato",
+		"asOf": false,
+		"risk": "Greece, China, France, Netherlands, Germany, United Kingdom (Locke is English). Checked on Wikipedia. Spinoza: born and lived in the Dutch Republic."
+	},
+	{
+		"difficulty": 2,
+		"family": "5",
+		"topic": "Home of famous architects (1)",
+		"test": "The Wikipedia article on each item names this country as its home",
+		"prompt": "Pick the home countries of Gaudí, Frank Lloyd Wright, Niemeyer, Aalto, Tadao Ando and Utzon",
+		"items": [
+			"Antoni Gaudí",
+			"Frank Lloyd Wright",
+			"Oscar Niemeyer",
+			"Alvar Aalto",
+			"Tadao Ando",
+			"Jørn Utzon"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Antoni_Gaudí",
+		"asOf": false,
+		"risk": "Spain, United States, Brazil, Finland, Japan, Denmark. Checked on Wikipedia (Wright: from memory)."
+	},
+	{
+		"difficulty": 2,
+		"family": "5",
+		"topic": "Home of famous children's authors",
+		"test": "The Wikipedia article on each item names this country as its home",
+		"prompt": "Pick the home countries of Astrid Lindgren, Collodi, Hergé, Saint-Exupéry, Roald Dahl and Tove Jansson",
+		"items": [
+			"Astrid Lindgren",
+			"Carlo Collodi",
+			"Hergé",
+			"Antoine de Saint-Exupéry",
+			"Roald Dahl",
+			"Tove Jansson"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Astrid_Lindgren",
+		"asOf": false,
+		"risk": "Sweden, Italy, Belgium, France, United Kingdom, Finland. Checked on Wikipedia. Jansson is Finland-Swedish (Finnish). Dahl is British (born in Wales)."
+	},
+	{
+		"difficulty": 2,
+		"family": "5",
+		"topic": "Home of art movements",
+		"test": "The Wikipedia article on each item names this country as its home",
+		"prompt": "Pick the home countries of Impressionism, Futurism, the Bauhaus, De Stijl and Dada",
+		"items": [
+			"Impressionism",
+			"Futurism",
+			"Bauhaus",
+			"De Stijl",
+			"Dada"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Impressionism",
+		"asOf": false,
+		"risk": "France (from memory), Italy, Germany, Netherlands, Switzerland (Zurich). Futurism, Bauhaus, De Stijl and Dada checked on Wikipedia. Bauhaus is a school, so the note must say so."
+	},
+	{
+		"difficulty": 2,
+		"family": "5",
+		"topic": "Home of festivals",
+		"test": "The Wikipedia article on each item names this country as its home",
+		"prompt": "Pick the home countries of La Tomatina, Oktoberfest, Songkran and Inti Raymi",
+		"items": [
+			"La Tomatina",
+			"Oktoberfest",
+			"Songkran (Thailand)",
+			"Inti Raymi"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/La_Tomatina",
+		"asOf": false,
+		"risk": "Spain, Germany, Thailand, Peru. Tomatina, Oktoberfest, Songkran checked on Wikipedia. Inti Raymi: Inca ceremony held in Cusco, Peru (settle in the note). Songkran is also kept in Laos and Cambodia under other names."
+	},
+	{
+		"difficulty": 2,
+		"family": "5",
+		"topic": "Home of comic series",
+		"test": "The Wikipedia article on each item names this country as its home",
+		"prompt": "Pick the home countries of Asterix, Mafalda, Doraemon, Peanuts and Lucky Luke",
+		"items": [
+			"Asterix",
+			"Mafalda",
+			"Doraemon",
+			"Peanuts",
+			"Lucky Luke"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Asterix",
+		"asOf": false,
+		"risk": "France, Argentina, Japan, United States, Belgium. Checked on Wikipedia first sentences (French, Argentine, Japanese, American, Belgian creator)."
+	},
+	{
+		"difficulty": 2,
+		"family": "5",
+		"topic": "Home of fashion designers",
+		"test": "The Wikipedia article on each item names this country as its home",
+		"prompt": "Pick the home countries of Coco Chanel, Armani, Issey Miyake, Balenciaga, Alexander McQueen and Ralph Lauren",
+		"items": [
+			"Coco Chanel",
+			"Giorgio Armani",
+			"Issey Miyake",
+			"Cristóbal Balenciaga",
+			"Alexander McQueen",
+			"Ralph Lauren"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Coco_Chanel",
+		"asOf": false,
+		"risk": "France, Italy, Japan, Spain, United Kingdom, United States. Checked on Wikipedia. These names are also brands: check that the Tech and industry category does not use them."
+	},
+	{
+		"difficulty": 3,
+		"family": "4",
+		"topic": "Capital not the largest city: Africa",
+		"test": "The capital is not the largest city of the country",
+		"prompt": "Pick African countries where the capital city is not the largest city",
+		"items": [
+			"capital cities"
+		],
+		"answersExpected": 10,
+		"source": "https://en.wikipedia.org/wiki/List_of_countries_whose_capital_is_not_their_largest_city",
+		"asOf": true,
+		"risk": "Count checked on the Wikipedia page in this session. 10: Benin, Burundi, Cameroon, Equatorial Guinea, Gambia, Ivory Coast, Morocco, Nigeria, South Africa, Tanzania. Page names Cotonou, Bujumbura and Malabo as the larger cities. Population data differ by source: settle the source in the note.",
+		"batch": 1
+	},
+	{
+		"difficulty": 3,
+		"family": "4",
+		"topic": "Franc currencies that are not CFA francs",
+		"test": "The national currency is a franc and not a CFA franc",
+		"prompt": "Pick countries whose national currency is a franc but not a CFA franc",
+		"items": [
+			"franc"
+		],
+		"answersExpected": 8,
+		"source": "https://en.wikipedia.org/wiki/Franc",
+		"asOf": true,
+		"risk": "Burundi, Comoros, DR Congo, Djibouti, Guinea, Rwanda, Switzerland, Liechtenstein. From memory. The CFA franc is in an existing question.",
+		"batch": 1
+	},
+	{
+		"difficulty": 3,
+		"family": "4",
+		"topic": "East Caribbean dollar",
+		"test": "The country uses the East Caribbean dollar",
+		"prompt": "Pick countries that use the East Caribbean dollar",
+		"items": [
+			"East Caribbean dollar"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/East_Caribbean_dollar",
+		"asOf": true,
+		"risk": "Antigua and Barbuda, Dominica, Grenada, Saint Kitts and Nevis, Saint Lucia, Saint Vincent and the Grenadines. From memory.",
+		"batch": 1
+	},
+	{
+		"difficulty": 3,
+		"family": "4",
+		"topic": "Australian dollar as legal tender",
+		"test": "The Australian dollar is legal tender in the country",
+		"prompt": "Pick countries where the Australian dollar is legal tender",
+		"items": [
+			"Australian dollar"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Australian_dollar",
+		"asOf": true,
+		"risk": "Australia, Kiribati, Nauru, Tuvalu. From memory.",
+		"batch": 1
+	},
+	{
+		"difficulty": 3,
+		"family": "4",
+		"topic": "US dollar as official currency",
+		"test": "The US dollar is the official or main currency",
+		"prompt": "Pick countries other than the United States that use the US dollar as their official currency",
+		"items": [
+			"US dollar"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Dollarization",
+		"asOf": true,
+		"risk": "Count checked on the Wikipedia page in this session. Ecuador, El Salvador, Panama, Marshall Islands, Micronesia, Palau. Timor-Leste is a partial case on the page. Zimbabwe, Cambodia and Liberia are partial cases and do not count. Decide Timor-Leste in the note.",
+		"batch": 1
+	},
+	{
+		"difficulty": 3,
+		"family": "4",
+		"topic": "Euro users outside the EU",
+		"test": "The country uses the euro and is not in the EU",
+		"prompt": "Pick countries that use the euro but are not in the European Union",
+		"items": [
+			"euro"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Euro",
+		"asOf": true,
+		"risk": "Andorra, Kosovo, Monaco, Montenegro, San Marino, Vatican City. From memory: the section was not read. Euro item shared with 2 other topics."
+	},
+	{
+		"difficulty": 3,
+		"family": "4",
+		"topic": "Rand and the Common Monetary Area",
+		"test": "The country is in the Common Monetary Area",
+		"prompt": "Pick countries in the Common Monetary Area that use the rand or a currency at par with it",
+		"items": [
+			"rand"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Common_Monetary_Area",
+		"asOf": true,
+		"risk": "Count checked on the Wikipedia page in this session. South Africa, Namibia, Lesotho, Eswatini. Botswana left the rand in 1976."
+	},
+	{
+		"difficulty": 3,
+		"family": "4",
+		"topic": "Time zone UTC+0 with no clock change",
+		"test": "The country uses UTC+0 all year",
+		"prompt": "Pick countries that use UTC+0 time all year",
+		"items": [
+			"UTC+0"
+		],
+		"answersExpected": 15,
+		"source": "https://en.wikipedia.org/wiki/UTC%C2%B100:00",
+		"asOf": true,
+		"risk": "Count checked on the Wikipedia page in this session. Page lists 15: Burkina Faso, Gambia, Ghana, Guinea, Guinea-Bissau, Iceland, Ivory Coast, Liberia, Mali, Mauritania, Morocco, Sao Tome and Principe, Senegal, Sierra Leone, Togo. Morocco is an edge case (UTC+1 except in Ramadan). UK, Ireland and Portugal change clocks, so they do not count."
+	},
+	{
+		"difficulty": 3,
+		"family": "4",
+		"topic": "Time zone UTC+1 in Africa",
+		"test": "The country uses UTC+1 all year",
+		"prompt": "Pick African countries that use UTC+1 time all year",
+		"items": [
+			"UTC+1"
+		],
+		"answersExpected": 12,
+		"source": "https://en.wikipedia.org/wiki/UTC%2B01:00",
+		"asOf": true,
+		"risk": "Count checked on the Wikipedia page in this session. Algeria, Angola, Benin, Cameroon, Central African Republic, Chad, Republic of the Congo, Equatorial Guinea, Gabon, Niger, Nigeria, Tunisia. DR Congo (west only) and Morocco are edge cases."
+	},
+	{
+		"difficulty": 3,
+		"family": "4",
+		"topic": "Time zone UTC+4",
+		"test": "All or part of the country uses UTC+4",
+		"prompt": "Pick countries that use UTC+4 time in all or part of the country",
+		"items": [
+			"UTC+4"
+		],
+		"answersExpected": 9,
+		"source": "https://en.wikipedia.org/wiki/UTC%2B04:00",
+		"asOf": true,
+		"risk": "Count checked on the Wikipedia page in this session. Armenia, Azerbaijan, Georgia, Mauritius, Oman, Seychelles, United Arab Emirates, Russia (Samara), France (Reunion and southern territories). France is an edge case."
+	},
+	{
+		"difficulty": 3,
+		"family": "4",
+		"topic": "Time zone UTC+5",
+		"test": "All or part of the country uses UTC+5",
+		"prompt": "Pick countries that use UTC+5 time in all or part of the country",
+		"items": [
+			"UTC+5"
+		],
+		"answersExpected": 7,
+		"source": "https://en.wikipedia.org/wiki/UTC%2B05:00",
+		"asOf": true,
+		"risk": "Count checked on the Wikipedia page in this session. Kazakhstan, Maldives, Pakistan, Russia, Tajikistan, Turkmenistan, Uzbekistan."
+	},
+	{
+		"difficulty": 3,
+		"family": "4",
+		"topic": "Time zone UTC+9",
+		"test": "All or part of the country uses UTC+9",
+		"prompt": "Pick countries that use UTC+9 time in all or part of the country",
+		"items": [
+			"UTC+9"
+		],
+		"answersExpected": 8,
+		"source": "https://en.wikipedia.org/wiki/UTC%2B09:00",
+		"asOf": true,
+		"risk": "Count checked on the Wikipedia page in this session. Australia (one station only), Timor-Leste, Indonesia, Japan, North Korea, Palau, Russia, South Korea. Australia is an edge case."
+	},
+	{
+		"difficulty": 3,
+		"family": "4",
+		"topic": "Time zones with a 30 or 45 minute offset",
+		"test": "The country has a time zone that is not a whole hour from UTC",
+		"prompt": "Pick countries that have a time zone with a 30 or 45 minute offset from UTC",
+		"items": [
+			"UTC offset"
+		],
+		"answersExpected": 10,
+		"source": "https://en.wikipedia.org/wiki/List_of_UTC_time_offsets",
+		"asOf": true,
+		"risk": "Page shows (the page text was cut off): Afghanistan, Australia, Canada, France (Marquesas), India, Iran, Myanmar, Nepal, Sri Lanka. New Zealand (Chatham Islands, UTC+12:45) is from memory. 10 answers. France and New Zealand count through territories."
+	},
+	{
+		"difficulty": 3,
+		"family": "4",
+		"topic": "Time zone UTC+8",
+		"test": "All or part of the country uses UTC+8",
+		"prompt": "Pick countries that use UTC+8 time in all or part of the country",
+		"items": [
+			"UTC+8"
+		],
+		"answersExpected": 10,
+		"source": "https://en.wikipedia.org/wiki/UTC%2B08:00",
+		"asOf": true,
+		"risk": "Count checked on the Wikipedia page in this session. Australia, Brunei, China, Indonesia, Malaysia, Mongolia, Philippines, Russia, Singapore, Taiwan."
+	},
+	{
+		"difficulty": 3,
+		"family": "4",
+		"topic": "Brahmic scripts",
+		"test": "An official language is written in a Brahmic script",
+		"prompt": "Pick countries where an official language is written in a Brahmic script",
+		"items": [
+			"Brahmic scripts"
+		],
+		"answersExpected": 10,
+		"source": "https://en.wikipedia.org/wiki/Brahmic_scripts",
+		"asOf": false,
+		"risk": "Bangladesh, Bhutan, Cambodia, India, Laos, Myanmar, Nepal, Singapore (Tamil), Sri Lanka, Thailand. From memory: the Wikipedia page does not list official languages, so choose a better source."
+	},
+	{
+		"difficulty": 3,
+		"family": "4",
+		"topic": "Switch from Cyrillic to Latin script",
+		"test": "The country replaced Cyrillic with Latin for its main national language",
+		"prompt": "Pick countries that replaced the Cyrillic script with the Latin script for their national language",
+		"items": [
+			"Cyrillic",
+			"Latin script"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Cyrillic_script",
+		"asOf": false,
+		"risk": "Count checked on the Wikipedia page in this session. Azerbaijan, Turkmenistan, Moldova (Transnistria excepted), Uzbekistan (both scripts, still in use). Kazakhstan has not finished. Cyrillic is also in the Cyrillic topic: 2 splits of one trait."
+	},
+	{
+		"difficulty": 3,
+		"family": "4",
+		"topic": "Creole as official language",
+		"test": "A creole language is an official language at national level",
+		"prompt": "Pick countries where a creole language is an official language",
+		"items": [
+			"creole languages"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Creole_language",
+		"asOf": false,
+		"risk": "Haiti, Papua New Guinea, Seychelles, Vanuatu. From memory. Cabo Verde is an edge case."
+	},
+	{
+		"difficulty": 3,
+		"family": "4",
+		"topic": "Malay as official language",
+		"test": "Malay or Indonesian is an official language at national level",
+		"prompt": "Pick countries where Malay or Indonesian is an official language",
+		"items": [
+			"Malay"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Malay_language",
+		"asOf": false,
+		"risk": "Brunei, Indonesia, Malaysia, Singapore. From memory."
+	},
+	{
+		"difficulty": 3,
+		"family": "4",
+		"topic": "Iranian languages as official language",
+		"test": "An Iranian language is an official language at national level",
+		"prompt": "Pick countries where an Iranian language is an official language",
+		"items": [
+			"Persian",
+			"Kurdish"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Iranian_languages",
+		"asOf": false,
+		"risk": "Afghanistan, Iran, Iraq (Kurdish), Tajikistan. From memory."
+	},
+	{
+		"difficulty": 3,
+		"family": "4",
+		"topic": "English as official language in Oceania",
+		"test": "English is an official language at national level",
+		"prompt": "Pick countries in Oceania where English is an official language",
+		"items": [
+			"English"
+		],
+		"answersExpected": 13,
+		"source": "https://en.wikipedia.org/wiki/List_of_countries_and_territories_where_English_is_an_official_language",
+		"asOf": false,
+		"risk": "Count checked on the Wikipedia page in this session. 13 de jure: Fiji, Kiribati, Marshall Islands, Micronesia, Nauru, New Zealand, Palau, Papua New Guinea, Samoa, Solomon Islands, Tonga, Tuvalu, Vanuatu. Australia is English-speaking without a law: settle in the note. 2 splits of one trait with the Americas topic."
+	},
+	{
+		"difficulty": 3,
+		"family": "4",
+		"topic": "Capital city on the Mediterranean coast",
+		"test": "The capital city lies on the Mediterranean coast",
+		"prompt": "Pick countries whose capital city is on the Mediterranean Sea coast",
+		"items": [
+			"Mediterranean Sea"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Mediterranean_Sea",
+		"asOf": false,
+		"risk": "Algeria, Lebanon, Libya, Malta, Monaco, Tunisia. From memory. Greece (Athens) is an edge case."
+	},
+	{
+		"difficulty": 3,
+		"family": "4",
+		"topic": "Capital city on the Indian Ocean coast",
+		"test": "The capital city lies on the Indian Ocean coast",
+		"prompt": "Pick countries whose capital city is on the Indian Ocean coast",
+		"items": [
+			"Indian Ocean"
+		],
+		"answersExpected": 7,
+		"source": "https://en.wikipedia.org/wiki/Indian_Ocean",
+		"asOf": false,
+		"risk": "Comoros, Maldives, Mauritius, Mozambique, Seychelles, Somalia, Sri Lanka (Colombo or Kotte edge case). From memory."
+	},
+	{
+		"difficulty": 3,
+		"family": "4",
+		"topic": "Telephone country code +1",
+		"test": "The telephone country code is +1",
+		"prompt": "Pick countries whose telephone country code is +1",
+		"items": [
+			"+1 code"
+		],
+		"answersExpected": 13,
+		"source": "https://en.wikipedia.org/wiki/North_American_Numbering_Plan",
+		"asOf": false,
+		"risk": "Count checked on the Wikipedia page in this session. 13 sovereign states: Antigua and Barbuda, Bahamas, Barbados, Canada, Dominica, Dominican Republic, Grenada, Jamaica, Saint Kitts and Nevis, Saint Lucia, Saint Vincent and the Grenadines, Trinidad and Tobago, United States."
+	},
+	{
+		"difficulty": 3,
+		"family": "4",
+		"topic": "Road speed limits in miles per hour",
+		"test": "Road speed limits use miles per hour",
+		"prompt": "Pick countries where road speed limits use miles per hour",
+		"items": [
+			"miles per hour"
+		],
+		"answersExpected": 14,
+		"source": "https://en.wikipedia.org/wiki/Miles_per_hour",
+		"asOf": true,
+		"risk": "Count checked on the Wikipedia page in this session. 14: Antigua and Barbuda, Bahamas, Belize, Dominica, Grenada, Liberia (occasional), Marshall Islands, Micronesia, Palau, Saint Kitts and Nevis, Saint Lucia, Saint Vincent and the Grenadines, United Kingdom, United States. Liberia is an edge case."
+	},
+	{
+		"difficulty": 3,
+		"family": "4",
+		"topic": "US Letter paper size",
+		"test": "The standard paper size is US Letter",
+		"prompt": "Pick countries where the standard paper size is US Letter",
+		"items": [
+			"US Letter"
+		],
+		"answersExpected": 13,
+		"source": "https://en.wikipedia.org/wiki/Letter_(paper_size)",
+		"asOf": true,
+		"risk": "Count checked on the Wikipedia page in this session. Page (Unicode CLDR footnote): Belize, Canada, Chile, Colombia, Costa Rica, El Salvador, Guatemala, Mexico, Nicaragua, Panama, Philippines, United States, Venezuela. Sources differ."
+	},
+	{
+		"difficulty": 3,
+		"family": "4",
+		"topic": "National anthem with no official words",
+		"test": "The national anthem has no official words",
+		"prompt": "Pick countries whose national anthem has no official words",
+		"items": [
+			"national anthem"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/List_of_national_anthems",
+		"asOf": true,
+		"risk": "Bosnia and Herzegovina (page), Kosovo, San Marino, Spain (from memory). Spain may add words."
+	},
+	{
+		"difficulty": 3,
+		"family": "4",
+		"topic": "National day on 28 November",
+		"test": "The independence or republic day is 28 November",
+		"prompt": "Pick countries that have a national day on 28 November",
+		"items": [
+			"28 November"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/List_of_national_independence_days",
+		"asOf": false,
+		"risk": "Count checked on the Wikipedia page in this session. Albania, Chad, Republic of the Congo, Mauritania, Panama, Timor-Leste. The page lists Chad and Congo for Republic Day."
+	},
+	{
+		"difficulty": 3,
+		"family": "4",
+		"topic": "National day on 15 September",
+		"test": "The independence day is 15 September",
+		"prompt": "Pick countries that mark independence on 15 September",
+		"items": [
+			"15 September"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/List_of_national_independence_days",
+		"asOf": false,
+		"risk": "Count checked on the Wikipedia page in this session. Costa Rica, El Salvador, Guatemala, Honduras, Nicaragua."
+	},
+	{
+		"difficulty": 3,
+		"family": "4",
+		"topic": "Thanksgiving public holiday",
+		"test": "A Thanksgiving holiday is a national holiday",
+		"prompt": "Pick countries where Thanksgiving is a national holiday",
+		"items": [
+			"Thanksgiving"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Thanksgiving",
+		"asOf": true,
+		"risk": "Count checked on the Wikipedia page in this session. Canada, Grenada, Liberia, Saint Lucia, United States. The Grenada holiday is unrelated to the North American one."
+	},
+	{
+		"difficulty": 3,
+		"family": "6",
+		"topic": "First Nobel Literature laureates",
+		"test": "A laureate from the country is among the first 20 winners of the Nobel Prize in Literature",
+		"prompt": "Pick countries with a winner among the first 20 winners of the Nobel Prize in Literature",
+		"items": [
+			"Nobel Prize in Literature"
+		],
+		"answersExpected": 12,
+		"source": "https://en.wikipedia.org/wiki/List_of_Nobel_laureates_in_Literature",
+		"asOf": false,
+		"risk": "Count checked on the Wikipedia page in this session. 20 winners (1901 to 1920), 12 countries: France, Germany, Norway, Spain, Poland, Italy, United Kingdom, Sweden, Belgium, India, Denmark, Switzerland. The page gives Tagore as India (British Raj). Fixed list, so no 2027 change."
+	},
+	{
+		"difficulty": 3,
+		"family": "5",
+		"topic": "Home of painters (3)",
+		"test": "The Wikipedia article on each item names this country as its home",
+		"prompt": "Pick the home countries of Botero, Tarsila do Amaral, Mucha, Gallen-Kallela, Guayasamín and af Klint",
+		"items": [
+			"Fernando Botero",
+			"Tarsila do Amaral",
+			"Alphonse Mucha",
+			"Akseli Gallen-Kallela",
+			"Oswaldo Guayasamín",
+			"Hilma af Klint"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Fernando_Botero",
+		"asOf": false,
+		"risk": "Colombia, Brazil, Czechia, Finland, Ecuador, Sweden. Checked on Wikipedia."
+	},
+	{
+		"difficulty": 3,
+		"family": "5",
+		"topic": "Home of writers (3)",
+		"test": "The Wikipedia article on each item names this country as its home",
+		"prompt": "Pick the home countries of Mahfouz, Pamuk, Kadare, Han Kang, Ngũgĩ wa Thiong'o and Saramago",
+		"items": [
+			"Naguib Mahfouz",
+			"Orhan Pamuk",
+			"Ismail Kadare",
+			"Han Kang",
+			"Ngũgĩ wa Thiong'o",
+			"José Saramago"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Naguib_Mahfouz",
+		"asOf": false,
+		"risk": "Egypt, Turkey, Albania, South Korea, Kenya, Portugal. Checked on Wikipedia. Mahfouz, Pamuk, Han Kang and Saramago won the Nobel Prize in Literature, so there is a link to the Nobel topic."
+	},
+	{
+		"difficulty": 3,
+		"family": "5",
+		"topic": "Home of poets (2)",
+		"test": "The Wikipedia article on each item names this country as its home",
+		"prompt": "Pick the home countries of Pessoa, Petőfi, Shevchenko, Rubén Darío and Léopold Senghor",
+		"items": [
+			"Fernando Pessoa",
+			"Sándor Petőfi",
+			"Taras Shevchenko",
+			"Rubén Darío",
+			"Léopold Sédar Senghor"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Fernando_Pessoa",
+		"asOf": false,
+		"risk": "Portugal, Hungary, Ukraine, Nicaragua, Senegal. Checked on Wikipedia."
+	},
+	{
+		"difficulty": 3,
+		"family": "5",
+		"topic": "Home of philosophers (2)",
+		"test": "The Wikipedia article on each item names this country as its home",
+		"prompt": "Pick the home countries of Kierkegaard, Ibn Khaldun, Thomas Aquinas, Cioran and Hegel",
+		"items": [
+			"Søren Kierkegaard",
+			"Ibn Khaldun",
+			"Thomas Aquinas",
+			"Emil Cioran",
+			"Georg Wilhelm Friedrich Hegel"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Søren_Kierkegaard",
+		"asOf": false,
+		"risk": "Denmark, Tunisia, Italy, Romania, Germany. Checked on Wikipedia."
+	},
+	{
+		"difficulty": 3,
+		"family": "5",
+		"topic": "Home of architects (2)",
+		"test": "The Wikipedia article on each item names this country as its home",
+		"prompt": "Pick the home countries of Barragán, Zumthor, Siza, Geoffrey Bawa, Hassan Fathy and Balkrishna Doshi",
+		"items": [
+			"Luis Barragán",
+			"Peter Zumthor",
+			"Álvaro Siza Vieira",
+			"Geoffrey Bawa",
+			"Hassan Fathy",
+			"Balkrishna Doshi"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Luis_Barragán",
+		"asOf": false,
+		"risk": "Mexico, Switzerland, Portugal, Sri Lanka, Egypt, India. Checked on Wikipedia."
+	},
+	{
+		"difficulty": 3,
+		"family": "5",
+		"topic": "Home of famous sculptors",
+		"test": "The Wikipedia article on each item names this country as its home",
+		"prompt": "Pick the home countries of Brâncuși, Giacometti, Rodin, Canova and Henry Moore",
+		"items": [
+			"Constantin Brâncuși",
+			"Alberto Giacometti",
+			"Auguste Rodin",
+			"Antonio Canova",
+			"Henry Moore"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Constantin_Brâncuși",
+		"asOf": false,
+		"risk": "Romania, Switzerland, France, Italy, United Kingdom (Moore is English). Checked on Wikipedia."
+	},
+	{
+		"difficulty": 3,
+		"family": "5",
+		"topic": "Home of folk dances",
+		"test": "The Wikipedia article on each item names this country as its home",
+		"prompt": "Pick the home countries of the polka, the hopak, the haka, the sirtaki and bharatanatyam",
+		"items": [
+			"Polka",
+			"Hopak",
+			"Haka",
+			"Sirtaki",
+			"Bharatanatyam"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Polka",
+		"asOf": false,
+		"risk": "Czechia (Bohemia), Ukraine, New Zealand, Greece, India. Checked on Wikipedia. Polka is also music: check the Music category does not use it."
+	},
+	{
+		"difficulty": 3,
+		"family": "5",
+		"topic": "Home of board games",
+		"test": "The Wikipedia article on each item names this country as its home",
+		"prompt": "Pick the home countries of chess, Go, shogi and senet",
+		"items": [
+			"Chess",
+			"Go (game)",
+			"Shogi",
+			"Senet"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Chess",
+		"asOf": false,
+		"risk": "India (chess, from memory: the first sentence checked does not name it), China, Japan, Egypt. Go, Shogi and Senet checked on Wikipedia. Chess home needs a check in the article text."
+	},
+	{
+		"difficulty": 3,
+		"family": "4",
+		"topic": "Time zone UTC+2 in Africa",
+		"test": "The country uses UTC+2 all year",
+		"prompt": "Pick African countries that use UTC+2 time all year",
+		"items": [
+			"UTC+2"
+		],
+		"answersExpected": 14,
+		"source": "https://en.wikipedia.org/wiki/UTC%2B02:00",
+		"asOf": true,
+		"risk": "Count checked on the Wikipedia page in this session. Botswana, Burundi, Eswatini, Lesotho, Libya, Malawi, Mozambique, Namibia, Rwanda, South Africa, South Sudan, Sudan, Zambia, Zimbabwe. DR Congo (east only) and Egypt (clock changes) do not count. Time offsets are 10 topics: drop some if the coordinator sees this as one trait."
+	},
+	{
+		"difficulty": 3,
+		"family": "4",
+		"topic": "Time zone UTC+3 in Africa",
+		"test": "The country uses UTC+3 all year",
+		"prompt": "Pick African countries that use UTC+3 time all year",
+		"items": [
+			"UTC+3"
+		],
+		"answersExpected": 9,
+		"source": "https://en.wikipedia.org/wiki/UTC%2B03:00",
+		"asOf": true,
+		"risk": "Count checked on the Wikipedia page in this session. Comoros, Djibouti, Eritrea, Ethiopia, Kenya, Madagascar, Somalia, Tanzania, Uganda. The page also lists South Africa by mistake (Prince Edward Islands only)."
+	},
+	{
+		"difficulty": 3,
+		"family": "5",
+		"topic": "Home of national scripts",
+		"test": "The Wikipedia article on each item names this country as its home",
+		"prompt": "Pick the home countries of the Armenian, Georgian, Khmer, Lao and Burmese scripts",
+		"items": [
+			"Armenian alphabet",
+			"Georgian scripts",
+			"Khmer script",
+			"Lao script",
+			"Burmese alphabet"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Armenian_alphabet",
+		"asOf": false,
+		"risk": "Armenia, Georgia, Cambodia, Laos, Myanmar. Each script is named for one national language on its Wikipedia page. Khmer script is also used for Pali in Thailand but the home is Cambodia. Hangul is not used because the home is both Koreas."
+	}
+]

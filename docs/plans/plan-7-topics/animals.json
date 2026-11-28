@@ -1,0 +1,1867 @@
+[
+	{
+		"difficulty": 1,
+		"family": "1",
+		"topic": "Where it lives: moose",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild moose are native.",
+		"items": [
+			"Alces alces",
+			"moose"
+		],
+		"answersExpected": 17,
+		"source": "https://www.iucnredlist.org/search?query=Alces%20alces&searchType=species",
+		"asOf": false,
+		"risk": "Introduced herds elsewhere, so the prompt says native. Check Czechia and Slovakia.",
+		"batch": 1
+	},
+	{
+		"difficulty": 1,
+		"family": "1",
+		"topic": "Where it lives: reindeer or caribou",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild reindeer or caribou are native.",
+		"items": [
+			"Rangifer tarandus",
+			"reindeer or caribou"
+		],
+		"answersExpected": 10,
+		"source": "https://www.iucnredlist.org/search?query=Rangifer%20tarandus&searchType=species",
+		"asOf": false,
+		"risk": "Introduced herds in Iceland and South Georgia do not count. Greenland counts as Denmark. Check Kazakhstan and Mongolia.",
+		"batch": 1
+	},
+	{
+		"difficulty": 1,
+		"family": "1",
+		"topic": "Where it lives: white rhinoceroses",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild white rhinoceroses are native.",
+		"items": [
+			"Ceratotherium simum",
+			"white rhinoceroses"
+		],
+		"answersExpected": 9,
+		"source": "https://www.iucnredlist.org/search?query=Ceratotherium%20simum&searchType=species",
+		"asOf": false,
+		"risk": "Many free reintroductions (Botswana, Zambia, Mozambique, Eswatini, Uganda). Settle each with a news source. Northern white rhino is extinct in the wild.",
+		"batch": 1
+	},
+	{
+		"difficulty": 1,
+		"family": "1",
+		"topic": "Where it lives: green anacondas",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild green anacondas live.",
+		"items": [
+			"Eunectes murinus",
+			"green anacondas"
+		],
+		"answersExpected": 9,
+		"source": "https://www.iucnredlist.org/search?query=Eunectes%20murinus&searchType=species",
+		"asOf": false,
+		"risk": "Trinidad counts if IUCN lists it.",
+		"batch": 1
+	},
+	{
+		"difficulty": 1,
+		"family": "1",
+		"topic": "Where it lives: king cobras",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild king cobras live.",
+		"items": [
+			"Ophiophagus hannah",
+			"king cobras"
+		],
+		"answersExpected": 14,
+		"source": "https://www.iucnredlist.org/search?query=Ophiophagus%20hannah&searchType=species",
+		"asOf": false,
+		"risk": "Check Singapore, Brunei and Bangladesh.",
+		"batch": 1
+	},
+	{
+		"difficulty": 1,
+		"family": "1",
+		"topic": "Where it lives: saltwater crocodiles",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild saltwater crocodiles live.",
+		"items": [
+			"Crocodylus porosus",
+			"saltwater crocodiles"
+		],
+		"answersExpected": 15,
+		"source": "https://www.iucnredlist.org/search?query=Crocodylus%20porosus&searchType=species",
+		"asOf": false,
+		"risk": "Vagrants at sea do not count. Check Singapore and Palau.",
+		"batch": 1
+	},
+	{
+		"difficulty": 1,
+		"family": "1",
+		"topic": "Where it lives: Indian peafowl",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild Indian peafowl are native.",
+		"items": [
+			"Pavo cristatus",
+			"Indian peafowl"
+		],
+		"answersExpected": 6,
+		"source": "https://www.iucnredlist.org/search?query=Pavo%20cristatus&searchType=species",
+		"asOf": false,
+		"risk": "Introduced flocks in many countries, so the prompt says native.",
+		"batch": 1
+	},
+	{
+		"difficulty": 1,
+		"family": "1",
+		"topic": "Where it lives: Atlantic puffins",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild Atlantic puffins live.",
+		"items": [
+			"Fratercula arctica",
+			"Atlantic puffins"
+		],
+		"answersExpected": 9,
+		"source": "https://www.iucnredlist.org/search?query=Fratercula%20arctica&searchType=species",
+		"asOf": false,
+		"risk": "Count breeding countries only. Greenland and the Faroe Islands count as Denmark.",
+		"batch": 1
+	},
+	{
+		"difficulty": 1,
+		"family": "1",
+		"topic": "Where it lives: Arctic foxes",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild Arctic foxes are native.",
+		"items": [
+			"Vulpes lagopus",
+			"Arctic foxes"
+		],
+		"answersExpected": 8,
+		"source": "https://www.iucnredlist.org/search?query=Vulpes%20lagopus&searchType=species",
+		"asOf": false,
+		"risk": "Introduced foxes on islands do not count. Greenland counts as Denmark."
+	},
+	{
+		"difficulty": 1,
+		"family": "1",
+		"topic": "Where it lives: walruses",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild walruses live.",
+		"items": [
+			"Odobenus rosmarus",
+			"walruses"
+		],
+		"answersExpected": 5,
+		"source": "https://www.iucnredlist.org/search?query=Odobenus%20rosmarus&searchType=species",
+		"asOf": false,
+		"risk": "Greenland counts as Denmark. Svalbard counts as Norway."
+	},
+	{
+		"difficulty": 1,
+		"family": "1",
+		"topic": "Where it lives: blue wildebeest",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild blue wildebeest are native.",
+		"items": [
+			"Connochaetes taurinus",
+			"blue wildebeest"
+		],
+		"answersExpected": 10,
+		"source": "https://www.iucnredlist.org/search?query=Connochaetes%20taurinus&searchType=species",
+		"asOf": false,
+		"risk": "Reintroductions and game-farm herds need care. Check Angola, Eswatini and Mozambique."
+	},
+	{
+		"difficulty": 1,
+		"family": "1",
+		"topic": "Where it lives: capybaras",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild capybaras live.",
+		"items": [
+			"Hydrochoerus hydrochaeris",
+			"capybaras"
+		],
+		"answersExpected": 13,
+		"source": "https://www.iucnredlist.org/search?query=Hydrochoerus%20hydrochaeris&searchType=species",
+		"asOf": false,
+		"risk": "Check Panama."
+	},
+	{
+		"difficulty": 1,
+		"family": "1",
+		"topic": "Where it lives: giant anteaters",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild giant anteaters live.",
+		"items": [
+			"Myrmecophaga tridactyla",
+			"giant anteaters"
+		],
+		"answersExpected": 17,
+		"source": "https://www.iucnredlist.org/search?query=Myrmecophaga%20tridactyla&searchType=species",
+		"asOf": false,
+		"risk": "Extinct in Uruguay and El Salvador. Check Belize, Guatemala and Costa Rica."
+	},
+	{
+		"difficulty": 1,
+		"family": "1",
+		"topic": "Where it lives: narwhals",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild narwhals live.",
+		"items": [
+			"Monodon monoceros",
+			"narwhals"
+		],
+		"answersExpected": 4,
+		"source": "https://www.iucnredlist.org/search?query=Monodon%20monoceros&searchType=species",
+		"asOf": false,
+		"risk": "Canada, Denmark (Greenland), Norway (Svalbard), Russia. US records are vagrants."
+	},
+	{
+		"difficulty": 1,
+		"family": "1",
+		"topic": "Where it lives: snowy owls",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild snowy owls live.",
+		"items": [
+			"Bubo scandiacus",
+			"snowy owls"
+		],
+		"answersExpected": 9,
+		"source": "https://www.iucnredlist.org/search?query=Bubo%20scandiacus&searchType=species",
+		"asOf": false,
+		"risk": "Hard: winter visitors versus breeding countries. Settle with the IUCN range map. Drop if unclear."
+	},
+	{
+		"difficulty": 1,
+		"family": "1",
+		"topic": "Where it lives: beluga whales",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild beluga whales live.",
+		"items": [
+			"Delphinapterus leucas",
+			"beluga whales"
+		],
+		"answersExpected": 5,
+		"source": "https://www.iucnredlist.org/search?query=Delphinapterus%20leucas&searchType=species",
+		"asOf": false,
+		"risk": "Check Norway (Svalbard) and Japan (vagrants)."
+	},
+	{
+		"difficulty": 1,
+		"family": "1",
+		"topic": "Where it lives: scarlet macaws",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild scarlet macaws are native.",
+		"items": [
+			"Ara macao",
+			"scarlet macaws"
+		],
+		"answersExpected": 15,
+		"source": "https://www.iucnredlist.org/search?query=Ara%20macao&searchType=species",
+		"asOf": false,
+		"risk": "Free reintroductions (Costa Rica, Mexico) are inside the old range. Check Belize and Honduras."
+	},
+	{
+		"difficulty": 1,
+		"family": "1",
+		"topic": "Where it lives: toco toucans",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild toco toucans live.",
+		"items": [
+			"Ramphastos toco",
+			"toco toucans"
+		],
+		"answersExpected": 8,
+		"source": "https://www.iucnredlist.org/search?query=Ramphastos%20toco&searchType=species",
+		"asOf": false,
+		"risk": "Check Uruguay and French Guiana."
+	},
+	{
+		"difficulty": 1,
+		"family": "1",
+		"topic": "Where it lives: sun bears",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild sun bears live.",
+		"items": [
+			"Helarctos malayanus",
+			"sun bears"
+		],
+		"answersExpected": 11,
+		"source": "https://www.iucnredlist.org/search?query=Helarctos%20malayanus&searchType=species",
+		"asOf": false,
+		"risk": "Check Bangladesh and Brunei."
+	},
+	{
+		"difficulty": 1,
+		"family": "1",
+		"topic": "Where it lives: black rhinoceroses",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild black rhinoceroses are native.",
+		"items": [
+			"Diceros bicornis",
+			"black rhinoceroses"
+		],
+		"answersExpected": 12,
+		"source": "https://www.iucnredlist.org/search?query=Diceros%20bicornis&searchType=species",
+		"asOf": false,
+		"risk": "Reintroductions (Rwanda, Malawi, Zambia, Botswana, Chad, Mozambique) need a news source each."
+	},
+	{
+		"difficulty": 1,
+		"family": "1",
+		"topic": "Where it lives: springboks",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild springboks are native.",
+		"items": [
+			"Antidorcas marsupialis",
+			"springboks"
+		],
+		"answersExpected": 4,
+		"source": "https://www.iucnredlist.org/search?query=Antidorcas%20marsupialis&searchType=species",
+		"asOf": false,
+		"risk": "Angola, Botswana, Namibia, South Africa. Introduced herds elsewhere."
+	},
+	{
+		"difficulty": 1,
+		"family": "1",
+		"topic": "Where it lives: wolverines",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild wolverines live.",
+		"items": [
+			"Gulo gulo",
+			"wolverines"
+		],
+		"answersExpected": 8,
+		"source": "https://www.iucnredlist.org/search?query=Gulo%20gulo&searchType=species",
+		"asOf": false,
+		"risk": "Check Estonia, Mongolia and China."
+	},
+	{
+		"difficulty": 1,
+		"family": "1",
+		"topic": "Where it lives: coyotes",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild coyotes are native.",
+		"items": [
+			"Canis latrans",
+			"coyotes"
+		],
+		"answersExpected": 10,
+		"source": "https://www.iucnredlist.org/search?query=Canis%20latrans&searchType=species",
+		"asOf": false,
+		"risk": "Natural spread south to Panama. Settle with the IUCN range."
+	},
+	{
+		"difficulty": 1,
+		"family": "1",
+		"topic": "Where it lives: giant otters",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild giant otters live.",
+		"items": [
+			"Pteronura brasiliensis",
+			"giant otters"
+		],
+		"answersExpected": 9,
+		"source": "https://www.iucnredlist.org/search?query=Pteronura%20brasiliensis&searchType=species",
+		"asOf": false,
+		"risk": "Extinct in Argentina and Uruguay. A 2018 reintroduction in Argentina needs a decision."
+	},
+	{
+		"difficulty": 1,
+		"family": "1",
+		"topic": "Where it lives: harpy eagles",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild harpy eagles live.",
+		"items": [
+			"Harpia harpyja",
+			"harpy eagles"
+		],
+		"answersExpected": 16,
+		"source": "https://www.iucnredlist.org/search?query=Harpia%20harpyja&searchType=species",
+		"asOf": false,
+		"risk": "Extinct in El Salvador. Check Belize and Mexico."
+	},
+	{
+		"difficulty": 1,
+		"family": "1",
+		"topic": "Where it lives: Amazon river dolphins",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild Amazon river dolphins live.",
+		"items": [
+			"Inia geoffrensis",
+			"Amazon river dolphins"
+		],
+		"answersExpected": 7,
+		"source": "https://www.iucnredlist.org/search?query=Inia%20geoffrensis&searchType=species",
+		"asOf": false,
+		"risk": "Check Guyana. Bolivian river dolphin is a separate species."
+	},
+	{
+		"difficulty": 1,
+		"family": "1",
+		"topic": "Where it lives: African wild dogs",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild African wild dogs live.",
+		"items": [
+			"Lycaon pictus",
+			"African wild dogs"
+		],
+		"answersExpected": 14,
+		"source": "https://www.iucnredlist.org/search?query=Lycaon%20pictus&searchType=species",
+		"asOf": false,
+		"risk": "Reintroductions (Mozambique, Malawi, Rwanda) need a news source each."
+	},
+	{
+		"difficulty": 1,
+		"family": "1",
+		"topic": "Where it lives: red-eyed tree frogs",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild red-eyed tree frogs live.",
+		"items": [
+			"Agalychnis callidryas",
+			"red-eyed tree frogs"
+		],
+		"answersExpected": 8,
+		"source": "https://www.iucnredlist.org/search?query=Agalychnis%20callidryas&searchType=species",
+		"asOf": false,
+		"risk": "An amphibian, so it is outside the requested mix. Replace if the owner wants only the listed groups."
+	},
+	{
+		"difficulty": 1,
+		"family": "1",
+		"topic": "Where it lives: ocellaris clownfish",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild ocellaris clownfish live.",
+		"items": [
+			"Amphiprion ocellaris",
+			"ocellaris clownfish"
+		],
+		"answersExpected": 10,
+		"source": "https://www.iucnredlist.org/search?query=Amphiprion%20ocellaris&searchType=species",
+		"asOf": false,
+		"risk": "Marine fish. Check the list of countries in the IUCN range."
+	},
+	{
+		"difficulty": 1,
+		"family": "1",
+		"topic": "Where it lives: guanacos",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild guanacos live.",
+		"items": [
+			"Lama guanicoe",
+			"guanacos"
+		],
+		"answersExpected": 5,
+		"source": "https://www.iucnredlist.org/search?query=Lama%20guanicoe&searchType=species",
+		"asOf": false,
+		"risk": "Argentina, Bolivia, Chile, Paraguay, Peru. Compare with the vicuña question."
+	},
+	{
+		"difficulty": 1,
+		"family": "1",
+		"topic": "Where it lives: spectacled bears",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild spectacled bears live.",
+		"items": [
+			"Tremarctos ornatus",
+			"spectacled bears"
+		],
+		"answersExpected": 6,
+		"source": "https://www.iucnredlist.org/search?query=Tremarctos%20ornatus&searchType=species",
+		"asOf": false,
+		"risk": "Check Argentina and Panama."
+	},
+	{
+		"difficulty": 1,
+		"family": "1",
+		"topic": "Where it lives: raccoons",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild raccoons are native.",
+		"items": [
+			"Procyon lotor",
+			"raccoons"
+		],
+		"answersExpected": 8,
+		"source": "https://www.iucnredlist.org/search?query=Procyon%20lotor&searchType=species",
+		"asOf": false,
+		"risk": "Introduced in Europe and Japan, so the prompt says native."
+	},
+	{
+		"difficulty": 1,
+		"family": "1",
+		"topic": "Where it lives: brown-throated sloths",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild brown-throated sloths live.",
+		"items": [
+			"Bradypus variegatus",
+			"brown-throated sloths"
+		],
+		"answersExpected": 13,
+		"source": "https://www.iucnredlist.org/search?query=Bradypus%20variegatus&searchType=species",
+		"asOf": false,
+		"risk": "Check Argentina and Paraguay."
+	},
+	{
+		"difficulty": 2,
+		"family": "1",
+		"topic": "Where it lives: harp seals",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild harp seals live.",
+		"items": [
+			"Pagophilus groenlandicus",
+			"harp seals"
+		],
+		"answersExpected": 4,
+		"source": "https://www.iucnredlist.org/search?query=Pagophilus%20groenlandicus&searchType=species",
+		"asOf": false,
+		"risk": "Canada, Denmark (Greenland), Norway, Russia. Check others.",
+		"batch": 1
+	},
+	{
+		"difficulty": 2,
+		"family": "1",
+		"topic": "Where it lives: Alpine ibex",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild Alpine ibex are native.",
+		"items": [
+			"Capra ibex",
+			"Alpine ibex"
+		],
+		"answersExpected": 6,
+		"source": "https://www.iucnredlist.org/search?query=Capra%20ibex&searchType=species",
+		"asOf": false,
+		"risk": "Reintroduced in Alps. Introduced herds in Bulgaria and Romania do not count.",
+		"batch": 1
+	},
+	{
+		"difficulty": 2,
+		"family": "1",
+		"topic": "Where it lives: European bison",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild European bison are native.",
+		"items": [
+			"Bison bonasus",
+			"European bison"
+		],
+		"answersExpected": 9,
+		"source": "https://www.iucnredlist.org/search?query=Bison%20bonasus&searchType=species",
+		"asOf": false,
+		"risk": "Free herds from reintroduction. Each country needs a source and a date.",
+		"batch": 1
+	},
+	{
+		"difficulty": 2,
+		"family": "1",
+		"topic": "Where it lives: rhesus macaques",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild rhesus macaques are native.",
+		"items": [
+			"Macaca mulatta",
+			"rhesus macaques"
+		],
+		"answersExpected": 12,
+		"source": "https://www.iucnredlist.org/search?query=Macaca%20mulatta&searchType=species",
+		"asOf": false,
+		"risk": "Introduced troops (US, Puerto Rico) do not count.",
+		"batch": 1
+	},
+	{
+		"difficulty": 2,
+		"family": "1",
+		"topic": "Where it lives: fennec foxes",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild fennec foxes live.",
+		"items": [
+			"Vulpes zerda",
+			"fennec foxes"
+		],
+		"answersExpected": 10,
+		"source": "https://www.iucnredlist.org/search?query=Vulpes%20zerda&searchType=species",
+		"asOf": false,
+		"risk": "Check Israel and Western Sahara."
+	},
+	{
+		"difficulty": 2,
+		"family": "1",
+		"topic": "Where it lives: maned wolves",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild maned wolves live.",
+		"items": [
+			"Chrysocyon brachyurus",
+			"maned wolves"
+		],
+		"answersExpected": 5,
+		"source": "https://www.iucnredlist.org/search?query=Chrysocyon%20brachyurus&searchType=species",
+		"asOf": false,
+		"risk": "Check Uruguay and Peru."
+	},
+	{
+		"difficulty": 2,
+		"family": "1",
+		"topic": "Where it lives: lowland tapirs",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild lowland tapirs live.",
+		"items": [
+			"Tapirus terrestris",
+			"lowland tapirs"
+		],
+		"answersExpected": 11,
+		"source": "https://www.iucnredlist.org/search?query=Tapirus%20terrestris&searchType=species",
+		"asOf": false,
+		"risk": "Close relatives: Malayan tapir (already used)."
+	},
+	{
+		"difficulty": 2,
+		"family": "1",
+		"topic": "Where it lives: chacma baboons",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild chacma baboons live.",
+		"items": [
+			"Papio ursinus",
+			"chacma baboons"
+		],
+		"answersExpected": 9,
+		"source": "https://www.iucnredlist.org/search?query=Papio%20ursinus&searchType=species",
+		"asOf": false,
+		"risk": "Check Lesotho and Eswatini."
+	},
+	{
+		"difficulty": 2,
+		"family": "1",
+		"topic": "Where it lives: greater kudus",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild greater kudus live.",
+		"items": [
+			"Tragelaphus strepsiceros",
+			"greater kudus"
+		],
+		"answersExpected": 15,
+		"source": "https://www.iucnredlist.org/search?query=Tragelaphus%20strepsiceros&searchType=species",
+		"asOf": false,
+		"risk": "Check Chad and Somalia."
+	},
+	{
+		"difficulty": 2,
+		"family": "1",
+		"topic": "Where it lives: sable antelopes",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild sable antelopes live.",
+		"items": [
+			"Hippotragus niger",
+			"sable antelopes"
+		],
+		"answersExpected": 12,
+		"source": "https://www.iucnredlist.org/search?query=Hippotragus%20niger&searchType=species",
+		"asOf": false,
+		"risk": "Check Eswatini."
+	},
+	{
+		"difficulty": 2,
+		"family": "1",
+		"topic": "Where it lives: Alpine marmots",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild Alpine marmots are native.",
+		"items": [
+			"Marmota marmota",
+			"Alpine marmots"
+		],
+		"answersExpected": 7,
+		"source": "https://www.iucnredlist.org/search?query=Marmota%20marmota&searchType=species",
+		"asOf": false,
+		"risk": "Introduced in the Pyrenees and Carpathians, so the prompt says native. Check Slovenia and Slovakia."
+	},
+	{
+		"difficulty": 2,
+		"family": "1",
+		"topic": "Where it lives: Andean condors",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild Andean condors live.",
+		"items": [
+			"Vultur gryphus",
+			"Andean condors"
+		],
+		"answersExpected": 8,
+		"source": "https://www.iucnredlist.org/search?query=Vultur%20gryphus&searchType=species",
+		"asOf": false,
+		"risk": "Check Uruguay (vagrants)."
+	},
+	{
+		"difficulty": 2,
+		"family": "1",
+		"topic": "Where it lives: resplendent quetzals",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild resplendent quetzals live.",
+		"items": [
+			"Pharomachrus mocinno",
+			"resplendent quetzals"
+		],
+		"answersExpected": 7,
+		"source": "https://www.iucnredlist.org/search?query=Pharomachrus%20mocinno&searchType=species",
+		"asOf": false,
+		"risk": "Mexico to Panama. Check El Salvador."
+	},
+	{
+		"difficulty": 2,
+		"family": "1",
+		"topic": "Where it lives: greater rheas",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild greater rheas live.",
+		"items": [
+			"Rhea americana",
+			"greater rheas"
+		],
+		"answersExpected": 5,
+		"source": "https://www.iucnredlist.org/search?query=Rhea%20americana&searchType=species",
+		"asOf": false,
+		"risk": "Argentina, Bolivia, Brazil, Paraguay, Uruguay."
+	},
+	{
+		"difficulty": 2,
+		"family": "1",
+		"topic": "Where it lives: sandhill cranes",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild sandhill cranes live.",
+		"items": [
+			"Antigone canadensis",
+			"sandhill cranes"
+		],
+		"answersExpected": 5,
+		"source": "https://www.iucnredlist.org/search?query=Antigone%20canadensis&searchType=species",
+		"asOf": false,
+		"risk": "Breeding and resident countries only. Settle with IUCN."
+	},
+	{
+		"difficulty": 2,
+		"family": "1",
+		"topic": "Where it lives: jabirus",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild jabirus live.",
+		"items": [
+			"Jabiru mycteria",
+			"jabirus"
+		],
+		"answersExpected": 17,
+		"source": "https://www.iucnredlist.org/search?query=Jabiru%20mycteria&searchType=species",
+		"asOf": false,
+		"risk": "Check Peru and Uruguay."
+	},
+	{
+		"difficulty": 2,
+		"family": "1",
+		"topic": "Where it lives: blue-and-yellow macaws",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild blue-and-yellow macaws live.",
+		"items": [
+			"Ara ararauna",
+			"blue-and-yellow macaws"
+		],
+		"answersExpected": 11,
+		"source": "https://www.iucnredlist.org/search?query=Ara%20ararauna&searchType=species",
+		"asOf": false,
+		"risk": "Check Trinidad (reintroduced)."
+	},
+	{
+		"difficulty": 2,
+		"family": "1",
+		"topic": "Where it lives: American crocodiles",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild American crocodiles live.",
+		"items": [
+			"Crocodylus acutus",
+			"American crocodiles"
+		],
+		"answersExpected": 15,
+		"source": "https://www.iucnredlist.org/search?query=Crocodylus%20acutus&searchType=species",
+		"asOf": false,
+		"risk": "Territories (Cayman Islands) count for the United Kingdom."
+	},
+	{
+		"difficulty": 2,
+		"family": "1",
+		"topic": "Where it lives: reticulated pythons",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild reticulated pythons live.",
+		"items": [
+			"Malayopython reticulatus",
+			"reticulated pythons"
+		],
+		"answersExpected": 12,
+		"source": "https://www.iucnredlist.org/search?query=Malayopython%20reticulatus&searchType=species",
+		"asOf": false,
+		"risk": "Check Bangladesh and India."
+	},
+	{
+		"difficulty": 2,
+		"family": "1",
+		"topic": "Where it lives: Indian cobras",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild Indian cobras live.",
+		"items": [
+			"Naja naja",
+			"Indian cobras"
+		],
+		"answersExpected": 6,
+		"source": "https://www.iucnredlist.org/search?query=Naja%20naja&searchType=species",
+		"asOf": false,
+		"risk": "Naja naja is now split. Settle with IUCN."
+	},
+	{
+		"difficulty": 2,
+		"family": "1",
+		"topic": "Where it lives: Burmese pythons",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild Burmese pythons are native.",
+		"items": [
+			"Python bivittatus",
+			"Burmese pythons"
+		],
+		"answersExpected": 10,
+		"source": "https://www.iucnredlist.org/search?query=Python%20bivittatus&searchType=species",
+		"asOf": false,
+		"risk": "Introduced in Florida, so the prompt says native."
+	},
+	{
+		"difficulty": 2,
+		"family": "1",
+		"topic": "Where it lives: arapaima",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild arapaima are native.",
+		"items": [
+			"Arapaima gigas",
+			"arapaima"
+		],
+		"answersExpected": 6,
+		"source": "https://www.iucnredlist.org/search?query=Arapaima%20gigas&searchType=species",
+		"asOf": false,
+		"risk": "Introduced in Asia and elsewhere. The genus has several species."
+	},
+	{
+		"difficulty": 2,
+		"family": "1",
+		"topic": "Where it lives: electric eels",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild electric eels live.",
+		"items": [
+			"Electrophorus electricus",
+			"electric eels"
+		],
+		"answersExpected": 8,
+		"source": "https://www.iucnredlist.org/search?query=Electrophorus%20electricus&searchType=species",
+		"asOf": false,
+		"risk": "Species split in 2019. Settle the range with the Red List."
+	},
+	{
+		"difficulty": 2,
+		"family": "1",
+		"topic": "Where it lives: red-bellied piranhas",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild red-bellied piranhas are native.",
+		"items": [
+			"Pygocentrus nattereri",
+			"red-bellied piranhas"
+		],
+		"answersExpected": 6,
+		"source": "https://www.iucnredlist.org/search?query=Pygocentrus%20nattereri&searchType=species",
+		"asOf": false,
+		"risk": "Introduced in some countries."
+	},
+	{
+		"difficulty": 2,
+		"family": "1",
+		"topic": "Where it lives: Mekong giant catfish",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild Mekong giant catfish live.",
+		"items": [
+			"Pangasianodon gigas",
+			"Mekong giant catfish"
+		],
+		"answersExpected": 4,
+		"source": "https://www.iucnredlist.org/search?query=Pangasianodon%20gigas&searchType=species",
+		"asOf": false,
+		"risk": "Thailand, Laos, Cambodia, Vietnam. Check if still present in each."
+	},
+	{
+		"difficulty": 2,
+		"family": "D",
+		"topic": "Plant range: cacao trees",
+		"test": "POWO lists the country in the native range of the plant",
+		"prompt": "Pick countries where cacao trees are native.",
+		"items": [
+			"Theobroma cacao",
+			"cacao trees"
+		],
+		"answersExpected": 16,
+		"source": "https://powo.science.kew.org/results?q=Theobroma%20cacao",
+		"asOf": false,
+		"risk": "POWO native range. Check each country.",
+		"batch": 1
+	},
+	{
+		"difficulty": 2,
+		"family": "D",
+		"topic": "Plant range: tea plants (Camellia sinensis)",
+		"test": "POWO lists the country in the native range of the plant",
+		"prompt": "Pick countries where tea plants (Camellia sinensis) are native.",
+		"items": [
+			"Camellia sinensis",
+			"tea plants (Camellia sinensis)"
+		],
+		"answersExpected": 8,
+		"source": "https://powo.science.kew.org/results?q=Camellia%20sinensis",
+		"asOf": false,
+		"risk": "Cultivated everywhere. Use POWO native range only.",
+		"batch": 1
+	},
+	{
+		"difficulty": 2,
+		"family": "D",
+		"topic": "Plant range: teak trees",
+		"test": "POWO lists the country in the native range of the plant",
+		"prompt": "Pick countries where teak trees are native.",
+		"items": [
+			"Tectona grandis",
+			"teak trees"
+		],
+		"answersExpected": 4,
+		"source": "https://powo.science.kew.org/results?q=Tectona%20grandis",
+		"asOf": false,
+		"risk": "India, Laos, Myanmar, Thailand. Plantations do not count.",
+		"batch": 1
+	},
+	{
+		"difficulty": 2,
+		"family": "D",
+		"topic": "Plant range: cedars of Lebanon",
+		"test": "POWO lists the country in the native range of the plant",
+		"prompt": "Pick countries where cedars of Lebanon are native.",
+		"items": [
+			"Cedrus libani",
+			"cedars of Lebanon"
+		],
+		"answersExpected": 4,
+		"source": "https://powo.science.kew.org/results?q=Cedrus%20libani",
+		"asOf": false,
+		"risk": "Cyprus, Lebanon, Syria, Turkey."
+	},
+	{
+		"difficulty": 2,
+		"family": "D",
+		"topic": "Plant range: cork oaks",
+		"test": "POWO lists the country in the native range of the plant",
+		"prompt": "Pick countries where cork oaks are native.",
+		"items": [
+			"Quercus suber",
+			"cork oaks"
+		],
+		"answersExpected": 7,
+		"source": "https://powo.science.kew.org/results?q=Quercus%20suber",
+		"asOf": false,
+		"risk": "Algeria, France, Italy, Morocco, Portugal, Spain, Tunisia."
+	},
+	{
+		"difficulty": 2,
+		"family": "D",
+		"topic": "Plant range: Brazil nut trees",
+		"test": "POWO lists the country in the native range of the plant",
+		"prompt": "Pick countries where Brazil nut trees are native.",
+		"items": [
+			"Bertholletia excelsa",
+			"Brazil nut trees"
+		],
+		"answersExpected": 9,
+		"source": "https://powo.science.kew.org/results?q=Bertholletia%20excelsa",
+		"asOf": false,
+		"risk": "Native to the Amazon basin."
+	},
+	{
+		"difficulty": 2,
+		"family": "D",
+		"topic": "Plant range: rubber trees",
+		"test": "POWO lists the country in the native range of the plant",
+		"prompt": "Pick countries where rubber trees are native.",
+		"items": [
+			"Hevea brasiliensis",
+			"rubber trees"
+		],
+		"answersExpected": 9,
+		"source": "https://powo.science.kew.org/results?q=Hevea%20brasiliensis",
+		"asOf": false,
+		"risk": "Plantations in Asia do not count."
+	},
+	{
+		"difficulty": 2,
+		"family": "D",
+		"topic": "Plant range: deodar cedars",
+		"test": "POWO lists the country in the native range of the plant",
+		"prompt": "Pick countries where deodar cedars are native.",
+		"items": [
+			"Cedrus deodara",
+			"deodar cedars"
+		],
+		"answersExpected": 5,
+		"source": "https://powo.science.kew.org/results?q=Cedrus%20deodara",
+		"asOf": false,
+		"risk": "Afghanistan, China, India, Nepal, Pakistan."
+	},
+	{
+		"difficulty": 2,
+		"family": "D",
+		"topic": "Plant range: big-leaf mahoganies",
+		"test": "POWO lists the country in the native range of the plant",
+		"prompt": "Pick countries where big-leaf mahoganies are native.",
+		"items": [
+			"Swietenia macrophylla",
+			"big-leaf mahoganies"
+		],
+		"answersExpected": 13,
+		"source": "https://powo.science.kew.org/results?q=Swietenia%20macrophylla",
+		"asOf": false,
+		"risk": "Check Venezuela and Guyana."
+	},
+	{
+		"difficulty": 2,
+		"family": "1",
+		"topic": "Where it lives: Baird's tapirs",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild Baird's tapirs live.",
+		"items": [
+			"Tapirus bairdii",
+			"Baird's tapirs"
+		],
+		"answersExpected": 9,
+		"source": "https://www.iucnredlist.org/search?query=Tapirus%20bairdii&searchType=species",
+		"asOf": false,
+		"risk": "Check El Salvador."
+	},
+	{
+		"difficulty": 2,
+		"family": "1",
+		"topic": "Where it lives: pygmy hippopotamuses",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild pygmy hippopotamuses live.",
+		"items": [
+			"Choeropsis liberiensis",
+			"pygmy hippopotamuses"
+		],
+		"answersExpected": 4,
+		"source": "https://www.iucnredlist.org/search?query=Choeropsis%20liberiensis&searchType=species",
+		"asOf": false,
+		"risk": "Nigeria is extinct. Check Guinea-Bissau."
+	},
+	{
+		"difficulty": 2,
+		"family": "1",
+		"topic": "Where it lives: sloth bears",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild sloth bears live.",
+		"items": [
+			"Melursus ursinus",
+			"sloth bears"
+		],
+		"answersExpected": 4,
+		"source": "https://www.iucnredlist.org/search?query=Melursus%20ursinus&searchType=species",
+		"asOf": false,
+		"risk": "Bangladesh is extinct."
+	},
+	{
+		"difficulty": 2,
+		"family": "1",
+		"topic": "Where it lives: giant armadillos",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild giant armadillos live.",
+		"items": [
+			"Priodontes maximus",
+			"giant armadillos"
+		],
+		"answersExpected": 11,
+		"source": "https://www.iucnredlist.org/search?query=Priodontes%20maximus&searchType=species",
+		"asOf": false,
+		"risk": "Check Argentina and Uruguay."
+	},
+	{
+		"difficulty": 2,
+		"family": "1",
+		"topic": "Where it lives: hamadryas baboons",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild hamadryas baboons live.",
+		"items": [
+			"Papio hamadryas",
+			"hamadryas baboons"
+		],
+		"answersExpected": 6,
+		"source": "https://www.iucnredlist.org/search?query=Papio%20hamadryas&searchType=species",
+		"asOf": false,
+		"risk": "Eritrea, Ethiopia, Djibouti, Somalia, Saudi Arabia, Yemen."
+	},
+	{
+		"difficulty": 2,
+		"family": "1",
+		"topic": "Where it lives: red-crowned cranes",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild red-crowned cranes live.",
+		"items": [
+			"Grus japonensis",
+			"red-crowned cranes"
+		],
+		"answersExpected": 6,
+		"source": "https://www.iucnredlist.org/search?query=Grus%20japonensis&searchType=species",
+		"asOf": false,
+		"risk": "Resident and breeding countries only."
+	},
+	{
+		"difficulty": 2,
+		"family": "1",
+		"topic": "Where it lives: scarlet ibises",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild scarlet ibises live.",
+		"items": [
+			"Eudocimus ruber",
+			"scarlet ibises"
+		],
+		"answersExpected": 8,
+		"source": "https://www.iucnredlist.org/search?query=Eudocimus%20ruber&searchType=species",
+		"asOf": false,
+		"risk": "Check Panama and Trinidad."
+	},
+	{
+		"difficulty": 2,
+		"family": "1",
+		"topic": "Where it lives: great hornbills",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild great hornbills live.",
+		"items": [
+			"Buceros bicornis",
+			"great hornbills"
+		],
+		"answersExpected": 11,
+		"source": "https://www.iucnredlist.org/search?query=Buceros%20bicornis&searchType=species",
+		"asOf": false,
+		"risk": "Check Bhutan and Cambodia."
+	},
+	{
+		"difficulty": 2,
+		"family": "1",
+		"topic": "Where it lives: black mambas",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild black mambas live.",
+		"items": [
+			"Dendroaspis polylepis",
+			"black mambas"
+		],
+		"answersExpected": 17,
+		"source": "https://www.iucnredlist.org/search?query=Dendroaspis%20polylepis&searchType=species",
+		"asOf": false,
+		"risk": "Check Chad and Ethiopia."
+	},
+	{
+		"difficulty": 2,
+		"family": "1",
+		"topic": "Where it lives: Siamese fighting fish",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild Siamese fighting fish are native.",
+		"items": [
+			"Betta splendens",
+			"Siamese fighting fish"
+		],
+		"answersExpected": 5,
+		"source": "https://www.iucnredlist.org/search?query=Betta%20splendens&searchType=species",
+		"asOf": false,
+		"risk": "Wild fish only. Domestic strains do not count."
+	},
+	{
+		"difficulty": 2,
+		"family": "1",
+		"topic": "Where it lives: coelacanths",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild coelacanths live.",
+		"items": [
+			"Latimeria chalumnae",
+			"coelacanths"
+		],
+		"answersExpected": 6,
+		"source": "https://www.iucnredlist.org/search?query=Latimeria%20chalumnae&searchType=species",
+		"asOf": false,
+		"risk": "West Indian Ocean species only. Indonesian coelacanth is another species."
+	},
+	{
+		"difficulty": 2,
+		"family": "D",
+		"topic": "Plant range: quinoa plants",
+		"test": "POWO lists the country in the native range of the plant",
+		"prompt": "Pick countries where quinoa plants are native.",
+		"items": [
+			"Chenopodium quinoa",
+			"quinoa plants"
+		],
+		"answersExpected": 6,
+		"source": "https://powo.science.kew.org/results?q=Chenopodium%20quinoa",
+		"asOf": false,
+		"risk": "Wild populations in the Andes. Check POWO."
+	},
+	{
+		"difficulty": 2,
+		"family": "1",
+		"topic": "Where it lives: Asian black bears",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild Asian black bears live.",
+		"items": [
+			"Ursus thibetanus",
+			"Asian black bears"
+		],
+		"answersExpected": 18,
+		"source": "https://www.iucnredlist.org/search?query=Ursus%20thibetanus&searchType=species",
+		"asOf": false,
+		"risk": "Check Pakistan and Afghanistan."
+	},
+	{
+		"difficulty": 2,
+		"family": "1",
+		"topic": "Where it lives: Steller sea lions",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild Steller sea lions live.",
+		"items": [
+			"Eumetopias jubatus",
+			"Steller sea lions"
+		],
+		"answersExpected": 4,
+		"source": "https://www.iucnredlist.org/search?query=Eumetopias%20jubatus&searchType=species",
+		"asOf": false,
+		"risk": "Canada, Japan, Russia, United States."
+	},
+	{
+		"difficulty": 2,
+		"family": "1",
+		"topic": "Where it lives: sarus cranes",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild sarus cranes live.",
+		"items": [
+			"Antigone antigone",
+			"sarus cranes"
+		],
+		"answersExpected": 6,
+		"source": "https://www.iucnredlist.org/search?query=Antigone%20antigone&searchType=species",
+		"asOf": false,
+		"risk": "Check Australia, Vietnam and Cambodia."
+	},
+	{
+		"difficulty": 3,
+		"family": "1",
+		"topic": "Where it lives: markhors",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild markhors live.",
+		"items": [
+			"Capra falconeri",
+			"markhors"
+		],
+		"answersExpected": 6,
+		"source": "https://www.iucnredlist.org/search?query=Capra%20falconeri&searchType=species",
+		"asOf": false,
+		"risk": "Check Turkmenistan and Uzbekistan.",
+		"batch": 1
+	},
+	{
+		"difficulty": 3,
+		"family": "1",
+		"topic": "Where it lives: saiga antelopes",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild saiga antelopes live.",
+		"items": [
+			"Saiga tatarica",
+			"saiga antelopes"
+		],
+		"answersExpected": 5,
+		"source": "https://www.iucnredlist.org/search?query=Saiga%20tatarica&searchType=species",
+		"asOf": false,
+		"risk": "Check Mongolia (separate subspecies) and Uzbekistan.",
+		"batch": 1
+	},
+	{
+		"difficulty": 3,
+		"family": "1",
+		"topic": "Where it lives: Asiatic wild asses",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild Asiatic wild asses live.",
+		"items": [
+			"Equus hemionus",
+			"Asiatic wild asses"
+		],
+		"answersExpected": 6,
+		"source": "https://www.iucnredlist.org/search?query=Equus%20hemionus&searchType=species",
+		"asOf": false,
+		"risk": "Includes the kulan. Check India and Mongolia.",
+		"batch": 1
+	},
+	{
+		"difficulty": 3,
+		"family": "1",
+		"topic": "Where it lives: dholes",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild dholes live.",
+		"items": [
+			"Cuon alpinus",
+			"dholes"
+		],
+		"answersExpected": 12,
+		"source": "https://www.iucnredlist.org/search?query=Cuon%20alpinus&searchType=species",
+		"asOf": false,
+		"risk": "Check Bhutan and Bangladesh."
+	},
+	{
+		"difficulty": 3,
+		"family": "1",
+		"topic": "Where it lives: sand cats",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild sand cats live.",
+		"items": [
+			"Felis margarita",
+			"sand cats"
+		],
+		"answersExpected": 14,
+		"source": "https://www.iucnredlist.org/search?query=Felis%20margarita&searchType=species",
+		"asOf": false,
+		"risk": "Check Tunisia and Niger."
+	},
+	{
+		"difficulty": 3,
+		"family": "1",
+		"topic": "Where it lives: Pallas's cats",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild Pallas's cats live.",
+		"items": [
+			"Otocolobus manul",
+			"Pallas's cats"
+		],
+		"answersExpected": 11,
+		"source": "https://www.iucnredlist.org/search?query=Otocolobus%20manul&searchType=species",
+		"asOf": false,
+		"risk": "Check Iran and Pakistan."
+	},
+	{
+		"difficulty": 3,
+		"family": "1",
+		"topic": "Where it lives: Mediterranean monk seals",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild Mediterranean monk seals live.",
+		"items": [
+			"Monachus monachus",
+			"Mediterranean monk seals"
+		],
+		"answersExpected": 8,
+		"source": "https://www.iucnredlist.org/search?query=Monachus%20monachus&searchType=species",
+		"asOf": false,
+		"risk": "Greece, Turkey, Cyprus, Mauritania, Morocco, Portugal, Spain, Western Sahara. Check each."
+	},
+	{
+		"difficulty": 3,
+		"family": "1",
+		"topic": "Where it lives: white-faced capuchins",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild white-faced capuchins live.",
+		"items": [
+			"Cebus imitator",
+			"white-faced capuchins"
+		],
+		"answersExpected": 6,
+		"source": "https://www.iucnredlist.org/search?query=Cebus%20imitator&searchType=species",
+		"asOf": false,
+		"risk": "Species split. Check Colombia and Ecuador."
+	},
+	{
+		"difficulty": 3,
+		"family": "1",
+		"topic": "Where it lives: axis deer",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild axis deer are native.",
+		"items": [
+			"Axis axis",
+			"axis deer"
+		],
+		"answersExpected": 5,
+		"source": "https://www.iucnredlist.org/search?query=Axis%20axis&searchType=species",
+		"asOf": false,
+		"risk": "Introduced herds in many countries."
+	},
+	{
+		"difficulty": 3,
+		"family": "1",
+		"topic": "Where it lives: wild water buffalo",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild wild water buffalo live.",
+		"items": [
+			"Bubalus arnee",
+			"wild water buffalo"
+		],
+		"answersExpected": 5,
+		"source": "https://www.iucnredlist.org/search?query=Bubalus%20arnee&searchType=species",
+		"asOf": false,
+		"risk": "Domestic buffalo does not count."
+	},
+	{
+		"difficulty": 3,
+		"family": "1",
+		"topic": "Where it lives: clouded leopards",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild clouded leopards live.",
+		"items": [
+			"Neofelis nebulosa",
+			"clouded leopards"
+		],
+		"answersExpected": 11,
+		"source": "https://www.iucnredlist.org/search?query=Neofelis%20nebulosa&searchType=species",
+		"asOf": false,
+		"risk": "Check Bangladesh and Vietnam."
+	},
+	{
+		"difficulty": 3,
+		"family": "1",
+		"topic": "Where it lives: brown hyenas",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild brown hyenas live.",
+		"items": [
+			"Parahyaena brunnea",
+			"brown hyenas"
+		],
+		"answersExpected": 6,
+		"source": "https://www.iucnredlist.org/search?query=Parahyaena%20brunnea&searchType=species",
+		"asOf": false,
+		"risk": "Check Zambia and Mozambique."
+	},
+	{
+		"difficulty": 3,
+		"family": "1",
+		"topic": "Where it lives: hoatzins",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild hoatzins live.",
+		"items": [
+			"Opisthocomus hoazin",
+			"hoatzins"
+		],
+		"answersExpected": 9,
+		"source": "https://www.iucnredlist.org/search?query=Opisthocomus%20hoazin&searchType=species",
+		"asOf": false,
+		"risk": "Check Trinidad."
+	},
+	{
+		"difficulty": 3,
+		"family": "1",
+		"topic": "Where it lives: blue-footed boobies",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild blue-footed boobies live.",
+		"items": [
+			"Sula nebouxii",
+			"blue-footed boobies"
+		],
+		"answersExpected": 9,
+		"source": "https://www.iucnredlist.org/search?query=Sula%20nebouxii&searchType=species",
+		"asOf": false,
+		"risk": "Breeding countries only."
+	},
+	{
+		"difficulty": 3,
+		"family": "1",
+		"topic": "Where it lives: black-necked swans",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild black-necked swans live.",
+		"items": [
+			"Cygnus melancoryphus",
+			"black-necked swans"
+		],
+		"answersExpected": 5,
+		"source": "https://www.iucnredlist.org/search?query=Cygnus%20melancoryphus&searchType=species",
+		"asOf": false,
+		"risk": "Falkland Islands count for the United Kingdom."
+	},
+	{
+		"difficulty": 3,
+		"family": "1",
+		"topic": "Where it lives: rockhopper penguins",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild rockhopper penguins live.",
+		"items": [
+			"Eudyptes chrysocome",
+			"rockhopper penguins"
+		],
+		"answersExpected": 5,
+		"source": "https://www.iucnredlist.org/search?query=Eudyptes%20chrysocome&searchType=species",
+		"asOf": false,
+		"risk": "Breeding countries. Territories count for their country."
+	},
+	{
+		"difficulty": 3,
+		"family": "1",
+		"topic": "Where it lives: king penguins",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild king penguins live.",
+		"items": [
+			"Aptenodytes patagonicus",
+			"king penguins"
+		],
+		"answersExpected": 5,
+		"source": "https://www.iucnredlist.org/search?query=Aptenodytes%20patagonicus&searchType=species",
+		"asOf": false,
+		"risk": "Breeding on sub-Antarctic islands. Territories count (Falklands, South Georgia, Crozet, Marion, Macquarie)."
+	},
+	{
+		"difficulty": 3,
+		"family": "1",
+		"topic": "Where it lives: shoebills",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild shoebills live.",
+		"items": [
+			"Balaeniceps rex",
+			"shoebills"
+		],
+		"answersExpected": 9,
+		"source": "https://www.iucnredlist.org/search?query=Balaeniceps%20rex&searchType=species",
+		"asOf": false,
+		"risk": "Check Kenya and Malawi."
+	},
+	{
+		"difficulty": 3,
+		"family": "1",
+		"topic": "Where it lives: black caimans",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild black caimans live.",
+		"items": [
+			"Melanosuchus niger",
+			"black caimans"
+		],
+		"answersExpected": 9,
+		"source": "https://www.iucnredlist.org/search?query=Melanosuchus%20niger&searchType=species",
+		"asOf": false,
+		"risk": "Check Brazil, Guyana, Suriname and French Guiana."
+	},
+	{
+		"difficulty": 3,
+		"family": "1",
+		"topic": "Where it lives: Hermann's tortoises",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild Hermann's tortoises live.",
+		"items": [
+			"Testudo hermanni",
+			"Hermann's tortoises"
+		],
+		"answersExpected": 10,
+		"source": "https://www.iucnredlist.org/search?query=Testudo%20hermanni&searchType=species",
+		"asOf": false,
+		"risk": "Check Serbia and Turkey."
+	},
+	{
+		"difficulty": 3,
+		"family": "1",
+		"topic": "Where it lives: emerald tree boas",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild emerald tree boas live.",
+		"items": [
+			"Corallus caninus",
+			"emerald tree boas"
+		],
+		"answersExpected": 9,
+		"source": "https://www.iucnredlist.org/search?query=Corallus%20caninus&searchType=species",
+		"asOf": false,
+		"risk": "Check Guyana and Suriname."
+	},
+	{
+		"difficulty": 3,
+		"family": "1",
+		"topic": "Where it lives: leopard geckos",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild leopard geckos live.",
+		"items": [
+			"Eublepharis macularius",
+			"leopard geckos"
+		],
+		"answersExpected": 4,
+		"source": "https://www.iucnredlist.org/search?query=Eublepharis%20macularius&searchType=species",
+		"asOf": false,
+		"risk": "Check Iran and Afghanistan."
+	},
+	{
+		"difficulty": 3,
+		"family": "1",
+		"topic": "Where it lives: beluga sturgeons",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild beluga sturgeons live.",
+		"items": [
+			"Huso huso",
+			"beluga sturgeons"
+		],
+		"answersExpected": 9,
+		"source": "https://www.iucnredlist.org/search?query=Huso%20huso&searchType=species",
+		"asOf": false,
+		"risk": "Caspian and Black Sea. Check Iran and Turkmenistan."
+	},
+	{
+		"difficulty": 3,
+		"family": "1",
+		"topic": "Where it lives: Asian arowanas",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild Asian arowanas live.",
+		"items": [
+			"Scleropages formosus",
+			"Asian arowanas"
+		],
+		"answersExpected": 6,
+		"source": "https://www.iucnredlist.org/search?query=Scleropages%20formosus&searchType=species",
+		"asOf": false,
+		"risk": "Check Laos and Vietnam."
+	},
+	{
+		"difficulty": 3,
+		"family": "1",
+		"topic": "Where it lives: zebra danios",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild zebra danios live.",
+		"items": [
+			"Danio rerio",
+			"zebra danios"
+		],
+		"answersExpected": 5,
+		"source": "https://www.iucnredlist.org/search?query=Danio%20rerio&searchType=species",
+		"asOf": false,
+		"risk": "Check Pakistan and Myanmar."
+	},
+	{
+		"difficulty": 3,
+		"family": "1",
+		"topic": "Where it lives: Atlas moths",
+		"test": "The Wikipedia article lists the country in the wild range",
+		"prompt": "Pick countries where wild Atlas moths live.",
+		"items": [
+			"Attacus atlas",
+			"Atlas moths"
+		],
+		"answersExpected": 10,
+		"source": "https://en.wikipedia.org/wiki/Attacus_atlas",
+		"asOf": false,
+		"risk": "Check Taiwan and the Philippines. IUCN has not listed it, so use Wikipedia."
+	},
+	{
+		"difficulty": 3,
+		"family": "1",
+		"topic": "Where it lives: blue morpho butterflies",
+		"test": "The Wikipedia article lists the country in the wild range",
+		"prompt": "Pick countries where wild blue morpho butterflies live.",
+		"items": [
+			"Morpho menelaus",
+			"blue morpho butterflies"
+		],
+		"answersExpected": 14,
+		"source": "https://en.wikipedia.org/wiki/Morpho_menelaus",
+		"asOf": false,
+		"risk": "Wikipedia range. Check Mexico."
+	},
+	{
+		"difficulty": 3,
+		"family": "1",
+		"topic": "Where it lives: Hercules beetles",
+		"test": "The Wikipedia article lists the country in the wild range",
+		"prompt": "Pick countries where wild Hercules beetles live.",
+		"items": [
+			"Dynastes hercules",
+			"Hercules beetles"
+		],
+		"answersExpected": 14,
+		"source": "https://en.wikipedia.org/wiki/Dynastes_hercules",
+		"asOf": false,
+		"risk": "Territories (Guadeloupe, Martinique) count for France. Check each."
+	},
+	{
+		"difficulty": 3,
+		"family": "1",
+		"topic": "Where it lives: Goliath beetles",
+		"test": "The Wikipedia article lists the country in the wild range",
+		"prompt": "Pick countries where wild Goliath beetles live.",
+		"items": [
+			"Goliathus goliatus",
+			"Goliath beetles"
+		],
+		"answersExpected": 10,
+		"source": "https://en.wikipedia.org/wiki/Goliathus_goliatus",
+		"asOf": false,
+		"risk": "Wikipedia range for the genus Goliathus."
+	},
+	{
+		"difficulty": 3,
+		"family": "1",
+		"topic": "Where it lives: giant honey bees",
+		"test": "The Wikipedia article lists the country in the wild range",
+		"prompt": "Pick countries where wild giant honey bees live.",
+		"items": [
+			"Apis dorsata",
+			"giant honey bees"
+		],
+		"answersExpected": 14,
+		"source": "https://en.wikipedia.org/wiki/Apis_dorsata",
+		"asOf": false,
+		"risk": "Check Papua New Guinea and the Philippines."
+	},
+	{
+		"difficulty": 3,
+		"family": "D",
+		"topic": "Plant range: Swiss stone pines",
+		"test": "POWO lists the country in the native range of the plant",
+		"prompt": "Pick countries where Swiss stone pines are native.",
+		"items": [
+			"Pinus cembra",
+			"Swiss stone pines"
+		],
+		"answersExpected": 8,
+		"source": "https://powo.science.kew.org/results?q=Pinus%20cembra",
+		"asOf": false,
+		"risk": "Alps and Carpathians.",
+		"batch": 1
+	},
+	{
+		"difficulty": 3,
+		"family": "D",
+		"topic": "Plant range: European larches",
+		"test": "POWO lists the country in the native range of the plant",
+		"prompt": "Pick countries where European larches are native.",
+		"items": [
+			"Larix decidua",
+			"European larches"
+		],
+		"answersExpected": 9,
+		"source": "https://powo.science.kew.org/results?q=Larix%20decidua",
+		"asOf": false,
+		"risk": "Alps and Carpathians. Check Ukraine.",
+		"batch": 1
+	},
+	{
+		"difficulty": 3,
+		"family": "D",
+		"topic": "Plant range: silver firs",
+		"test": "POWO lists the country in the native range of the plant",
+		"prompt": "Pick countries where silver firs are native.",
+		"items": [
+			"Abies alba",
+			"silver firs"
+		],
+		"answersExpected": 18,
+		"source": "https://powo.science.kew.org/results?q=Abies%20alba",
+		"asOf": false,
+		"risk": "Check each Balkan country."
+	},
+	{
+		"difficulty": 3,
+		"family": "D",
+		"topic": "Plant range: vanilla orchids (Vanilla planifolia)",
+		"test": "POWO lists the country in the native range of the plant",
+		"prompt": "Pick countries where vanilla orchids (Vanilla planifolia) are native.",
+		"items": [
+			"Vanilla planifolia",
+			"vanilla orchids (Vanilla planifolia)"
+		],
+		"answersExpected": 8,
+		"source": "https://powo.science.kew.org/results?q=Vanilla%20planifolia",
+		"asOf": false,
+		"risk": "Cultivated worldwide. Use POWO native range."
+	},
+	{
+		"difficulty": 3,
+		"family": "D",
+		"topic": "Plant range: sandalwood trees (Santalum album)",
+		"test": "POWO lists the country in the native range of the plant",
+		"prompt": "Pick countries where sandalwood trees (Santalum album) are native.",
+		"items": [
+			"Santalum album",
+			"sandalwood trees (Santalum album)"
+		],
+		"answersExpected": 4,
+		"source": "https://powo.science.kew.org/results?q=Santalum%20album",
+		"asOf": false,
+		"risk": "Check India, Indonesia, Timor-Leste and Australia."
+	},
+	{
+		"difficulty": 3,
+		"family": "D",
+		"topic": "Plant range: sal trees",
+		"test": "POWO lists the country in the native range of the plant",
+		"prompt": "Pick countries where sal trees are native.",
+		"items": [
+			"Shorea robusta",
+			"sal trees"
+		],
+		"answersExpected": 4,
+		"source": "https://powo.science.kew.org/results?q=Shorea%20robusta",
+		"asOf": false,
+		"risk": "Bangladesh, Bhutan, India, Nepal."
+	},
+	{
+		"difficulty": 3,
+		"family": "D",
+		"topic": "Plant range: tree rhododendrons (Rhododendron arboreum)",
+		"test": "POWO lists the country in the native range of the plant",
+		"prompt": "Pick countries where tree rhododendrons (Rhododendron arboreum) are native.",
+		"items": [
+			"Rhododendron arboreum",
+			"tree rhododendrons (Rhododendron arboreum)"
+		],
+		"answersExpected": 9,
+		"source": "https://powo.science.kew.org/results?q=Rhododendron%20arboreum",
+		"asOf": false,
+		"risk": "Check Pakistan and Sri Lanka."
+	},
+	{
+		"difficulty": 3,
+		"family": "D",
+		"topic": "Plant range: Himalayan blue poppies",
+		"test": "POWO lists the country in the native range of the plant",
+		"prompt": "Pick countries where Himalayan blue poppies are native.",
+		"items": [
+			"Meconopsis betonicifolia",
+			"Himalayan blue poppies"
+		],
+		"answersExpected": 4,
+		"source": "https://powo.science.kew.org/results?q=Meconopsis%20betonicifolia",
+		"asOf": false,
+		"risk": "Bhutan, China, India, Myanmar. Check Nepal."
+	},
+	{
+		"difficulty": 3,
+		"family": "D",
+		"topic": "Plant range: acai palms",
+		"test": "POWO lists the country in the native range of the plant",
+		"prompt": "Pick countries where acai palms are native.",
+		"items": [
+			"Euterpe oleracea",
+			"acai palms"
+		],
+		"answersExpected": 9,
+		"source": "https://powo.science.kew.org/results?q=Euterpe%20oleracea",
+		"asOf": false,
+		"risk": "Check Ecuador and Panama."
+	},
+	{
+		"difficulty": 3,
+		"family": "D",
+		"topic": "Plant range: giant water lilies (Victoria amazonica)",
+		"test": "POWO lists the country in the native range of the plant",
+		"prompt": "Pick countries where giant water lilies (Victoria amazonica) are native.",
+		"items": [
+			"Victoria amazonica",
+			"giant water lilies (Victoria amazonica)"
+		],
+		"answersExpected": 7,
+		"source": "https://powo.science.kew.org/results?q=Victoria%20amazonica",
+		"asOf": false,
+		"risk": "Check Colombia and Bolivia."
+	},
+	{
+		"difficulty": 3,
+		"family": "D",
+		"topic": "Plant range: edelweiss",
+		"test": "POWO lists the country in the native range of the plant",
+		"prompt": "Pick countries where edelweiss are native.",
+		"items": [
+			"Leontopodium nivale",
+			"edelweiss"
+		],
+		"answersExpected": 17,
+		"source": "https://powo.science.kew.org/results?q=Leontopodium%20nivale",
+		"asOf": false,
+		"risk": "POWO range lists many mountain countries. Check the subspecies alpinum."
+	}
+]

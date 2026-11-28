@@ -1,0 +1,75 @@
+# Plan 7: A year of questions
+
+**Goal:** approved questions for every puzzle day from 29 December 2026 to at least 28 December 2027.
+
+**Method:** a topic plan for the full year first, then batches of approximately 108 questions. Each batch goes through research, an Opus blind check and a Sonnet review, and then goes live.
+
+---
+
+## Decisions
+
+The owner made these decisions in chat on 28 November 2026.
+
+1. **New families.** K "More home of items" (Food and drink), I "More sports" (Sports) and D "Plant ranges" (Animals and plants). Their rules are in "Family rules for this plan". Samples go into the templates doc after batch 1. The owner can still reject a family.
+2. **New categories.** Flags, Music and film, and Tech and industry. The game then has 9 categories. Each day still uses 3 different categories.
+3. **Run mode.** Batches with no stops. A question that passes all checks goes live. Only a question with an open problem goes to the owner.
+4. **Moves.** The flag questions in Culture and language move to Flags. The Eurovision questions move to Music and film. Do this in the category change (task 1), not before.
+
+## Numbers
+
+- 365 days × 3 questions = 1,095 questions.
+- 8 approved questions wait for a day: 7 in Landmarks and history (2 at difficulty 1, 3 at difficulty 2, 2 at difficulty 3) and 1 in Nature and landscape (difficulty 2).
+- Target: 41 new questions for each category and difficulty. Landmarks and history needs 39, 38 and 39. Nature and landscape needs 40 at difficulty 2. The total is 1,099 new questions.
+- Batches 1 to 10 each give 4 questions for each category and difficulty: 9 × 3 × 4 = 108 questions, approximately 36 days. Batch 11 gives the rest and replaces rejected questions.
+- Batch 1 must be live before 29 December 2026.
+
+## Family rules for this plan
+
+All rules in the templates doc still apply, with rule 11 (ASD-STE100) for the prompt and the note.
+
+- **D. Plant ranges (Animals and plants, family 1).** One wild plant species. Its native range comes from one source, preferably Plants of the World Online (Kew). An introduced or cultivated range does not count.
+- **K. More home of items (Food and drink, family 5).** The family 5 rules, with drinks, breads, sweets, sauces and other foods. Each item has exactly one home country in its Wikipedia article. No item with a disputed home.
+- **I. More sports (Sports, family 6).** Winners, hosts or medal lists of one international competition, from one official or well-referenced list. The note gives the tie rule and says how former countries count (for example, West Germany counts as Germany when the official list says so). A list that changes has an `asOf` date.
+- **Flags (family 4, Shared trait).** A visible feature of the national flag in use today: a star, a crescent, a cross, a sun, an animal, a weapon, a colour, text or the Union Jack. The source is a list or the flag articles. The note settles each edge case, for example a sun that looks like a star.
+- **Music and film (families 5 and 6).** Home of items: the home country of a band, a singer, a film or a director. A band's home is the "Origin" in its Wikipedia infobox. Do not use a person whose birth country and nationality differ. Records: winners or hosts of one competition or award, for example Eurovision or the Academy Award for Best International Feature Film.
+- **Tech and industry (families 3, 5 and 6).** Home of items: the country where a company started, when its headquarters is still in that country. Do not use a company that moved its home. On a list and Records: a fixed list, for example the countries that launched a satellite on their own rocket. A list that changes has an `asOf` date.
+
+## Ownership of files
+
+The STE session ("Apply the STE rule to questions and game text") owns `content/questions/*.json`, `scripts/content/validate*.js` and `src/**` until it sends a message that it pushed. Until then, this plan writes only in its scratchpad, in this plan file and in `docs/plans/plan-7-topics/`.
+
+## Task 1: Add the 3 categories
+
+Start after the STE session pushes.
+
+1. Add `flags`, `music` and `tech` to `content/categories.json` with labels "Flags", "Music and film" and "Tech and industry" and short labels "Flags", "Music" and "Tech".
+2. Update `src/lib/game/categories.ts` (its comment says 6 categories) and `src/lib/game/categories.test.ts`.
+3. Move the flag questions to `flags` and the Eurovision questions to `music`. Move them to new files `content/questions/flags.json` and `content/questions/music.json`.
+4. Run `npm run check`, `npm test` and `npm run content:check`. Commit.
+
+## Task 2: The topic plan
+
+1. Start one Sonnet agent for each of the 9 categories. Each agent lists 41 topics for each difficulty (123 topics; Landmarks and history and Nature and landscape use the targets above). Each topic has: a family, the yes-or-no test, the expected answer count, a source link and the items it uses.
+2. The agents write `docs/plans/plan-7-topics/<category>.json`.
+3. A script finds topics that repeat an existing question or another topic. Replace each repeat.
+4. Commit the topic files.
+
+## Task 3: One batch (repeat for batches 1 to 11)
+
+1. **Draft.** 9 Sonnet agents, one for each category. Each writes 12 questions (4 for each difficulty) from the next unused topics in its topic file. Each question has `"status": "draft"`. The agents do web research and obey all question rules.
+2. **Check.** Run the validator on the drafts together with the existing questions. Fix duplicate ids and prompts.
+3. **Blind check.** 6 Opus agents, approximately 18 questions each. They get `id`, `prompt`, `note`, `source` and `asOf`, but not `answers`.
+4. **Compare.** A script lists each difference between the draft answers and the blind answers. Decide each difference with evidence. Apply the inclusive rule: an arguable country goes in the answers, and the note explains it.
+5. **Review.** 2 Sonnet agents of type `Plan` (they cannot edit files) check the prompt, the note, the source, the difficulty, the family rules and rule 11.
+6. **Approve.** A question with no open problem gets `"status": "approved"`. A question with an open problem stays a draft and goes to the owner on the review page.
+7. **Merge and schedule.** Add the questions to `content/questions/<category>.json`. Run `npm run content:schedule` and `npm run content:check`.
+8. **Ship.** Run `npm test`. Commit and push `main`. Watch CI with `gh run watch <id> --exit-status`. Upload with `env -u DATABASE_URL npm run content:upload`. Check the number of future days in the live database.
+9. **Record.** Update the progress table below and the Supply section of the templates doc.
+
+## Progress
+
+| Batch | Questions approved | Days live to | Status |
+|---|---|---|---|
+| Task 1 (categories) | – | – | waits for the STE session |
+| Task 2 (topics) | – | – | started |
+| 1 | | | |

@@ -1,0 +1,2260 @@
+[
+	{
+		"difficulty": 1,
+		"family": "5",
+		"topic": "Home of bands: ABBA, The Beatles, U2 and more",
+		"test": "The \"Origin\" in the Wikipedia infobox of the band names this country",
+		"prompt": "Pick the home countries of the bands ABBA, The Beatles, U2, AC/DC, Rammstein and BTS.",
+		"items": [
+			"ABBA",
+			"The Beatles",
+			"U2",
+			"AC/DC",
+			"Rammstein",
+			"BTS"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/ABBA",
+		"asOf": false,
+		"risk": "Check the \"Origin\" field of each band article. Members from other countries do not change the home. Source link is a search aid: check the article of the first item and then each other item.",
+		"batch": 1
+	},
+	{
+		"difficulty": 1,
+		"family": "5",
+		"topic": "Home of bands: Metallica, Scorpions, Roxette and more",
+		"test": "The \"Origin\" in the Wikipedia infobox of the band names this country",
+		"prompt": "Pick the home countries of the bands Metallica, Scorpions, Roxette, Nightwish, Sepultura and Queen.",
+		"items": [
+			"Metallica",
+			"Scorpions",
+			"Roxette",
+			"Nightwish",
+			"Sepultura",
+			"Queen"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Metallica",
+		"asOf": false,
+		"risk": "Check the \"Origin\" field of each band article. Members from other countries do not change the home. Source link is a search aid: check the article of the first item and then each other item.",
+		"batch": 1
+	},
+	{
+		"difficulty": 1,
+		"family": "5",
+		"topic": "Home of bands: Daft Punk, A-ha, Soda Stereo and more",
+		"test": "The \"Origin\" in the Wikipedia infobox of the band names this country",
+		"prompt": "Pick the home countries of the bands Daft Punk, A-ha, Soda Stereo, The Cranberries and Coldplay.",
+		"items": [
+			"Daft Punk",
+			"A-ha",
+			"Soda Stereo",
+			"The Cranberries",
+			"Coldplay"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Daft_Punk",
+		"asOf": false,
+		"risk": "Check the \"Origin\" field of each band article. Members from other countries do not change the home. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 1,
+		"family": "5",
+		"topic": "Home of bands: Nirvana, Maná, Blackpink and more",
+		"test": "The \"Origin\" in the Wikipedia infobox of the band names this country",
+		"prompt": "Pick the home countries of the bands Nirvana, Maná, Blackpink, Aqua, Kraftwerk and Pink Floyd.",
+		"items": [
+			"Nirvana",
+			"Maná",
+			"Blackpink",
+			"Aqua",
+			"Kraftwerk",
+			"Pink Floyd"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Nirvana",
+		"asOf": false,
+		"risk": "Check the \"Origin\" field of each band article. Members from other countries do not change the home. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 1,
+		"family": "5",
+		"topic": "Home of bands: Bon Jovi, Gipsy Kings, Ace of Base and more",
+		"test": "The \"Origin\" in the Wikipedia infobox of the band names this country",
+		"prompt": "Pick the home countries of the bands Bon Jovi, Gipsy Kings, Ace of Base, Tokio Hotel, Within Temptation and Oasis.",
+		"items": [
+			"Bon Jovi",
+			"Gipsy Kings",
+			"Ace of Base",
+			"Tokio Hotel",
+			"Within Temptation",
+			"Oasis"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Bon_Jovi",
+		"asOf": false,
+		"risk": "Check the \"Origin\" field of each band article. Members from other countries do not change the home. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 1,
+		"family": "5",
+		"topic": "Home of bands: Guns N' Roses, Mecano, Måneskin and more",
+		"test": "The \"Origin\" in the Wikipedia infobox of the band names this country",
+		"prompt": "Pick the home countries of the bands Guns N' Roses, Mecano, Måneskin, Lordi and Radiohead.",
+		"items": [
+			"Guns N' Roses",
+			"Mecano",
+			"Måneskin",
+			"Lordi",
+			"Radiohead"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Guns_N'_Roses",
+		"asOf": false,
+		"risk": "Check the \"Origin\" field of each band article. Members from other countries do not change the home. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 1,
+		"family": "5",
+		"topic": "Home of bands: Foo Fighters, Depeche Mode, Vengaboys and more",
+		"test": "The \"Origin\" in the Wikipedia infobox of the band names this country",
+		"prompt": "Pick the home countries of the bands Foo Fighters, Depeche Mode, Vengaboys, Savage Garden and Alphaville.",
+		"items": [
+			"Foo Fighters",
+			"Depeche Mode",
+			"Vengaboys",
+			"Savage Garden",
+			"Alphaville"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Foo_Fighters",
+		"asOf": false,
+		"risk": "Check the \"Origin\" field of each band article. Members from other countries do not change the home. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 1,
+		"family": "5",
+		"topic": "Home of bands: Black Sabbath, Kiss, Los del Río and more",
+		"test": "The \"Origin\" in the Wikipedia infobox of the band names this country",
+		"prompt": "Pick the home countries of the bands Black Sabbath, Kiss, Los del Río, Scooter and Rednex.",
+		"items": [
+			"Black Sabbath",
+			"Kiss",
+			"Los del Río",
+			"Scooter",
+			"Rednex"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Black_Sabbath",
+		"asOf": false,
+		"risk": "Check the \"Origin\" field of each band article. Members from other countries do not change the home. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 1,
+		"family": "5",
+		"topic": "Home of bands: Spice Girls, Backstreet Boys, Westlife and more",
+		"test": "The \"Origin\" in the Wikipedia infobox of the band names this country",
+		"prompt": "Pick the home countries of the bands Spice Girls, Backstreet Boys, Westlife, Girls' Generation and Ricchi e Poveri.",
+		"items": [
+			"Spice Girls",
+			"Backstreet Boys",
+			"Westlife",
+			"Girls' Generation",
+			"Ricchi e Poveri"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Spice_Girls",
+		"asOf": false,
+		"risk": "Check the \"Origin\" field of each band article. Members from other countries do not change the home. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 1,
+		"family": "5",
+		"topic": "Home of singers: Shakira, Rihanna, Celine Dion and more",
+		"test": "The Wikipedia article on the singer names this country as the singer's birth country and nationality",
+		"prompt": "Pick the home countries of the singers Shakira, Rihanna, Celine Dion, Adele, Björk and Bob Marley.",
+		"items": [
+			"Shakira",
+			"Rihanna",
+			"Celine Dion",
+			"Adele",
+			"Björk",
+			"Bob Marley"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Shakira",
+		"asOf": false,
+		"risk": "Check that birth country and nationality match for each singer. Source link is a search aid: check the article of the first item and then each other item.",
+		"batch": 1
+	},
+	{
+		"difficulty": 1,
+		"family": "5",
+		"topic": "Home of singers: Elvis Presley, Édith Piaf, Luciano Pavarotti and more",
+		"test": "The Wikipedia article on the singer names this country as the singer's birth country and nationality",
+		"prompt": "Pick the home countries of the singers Elvis Presley, Édith Piaf, Luciano Pavarotti, Julio Iglesias and Enya.",
+		"items": [
+			"Elvis Presley",
+			"Édith Piaf",
+			"Luciano Pavarotti",
+			"Julio Iglesias",
+			"Enya"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Elvis_Presley",
+		"asOf": false,
+		"risk": "Check that birth country and nationality match for each singer. Source link is a search aid: check the article of the first item and then each other item.",
+		"batch": 1
+	},
+	{
+		"difficulty": 1,
+		"family": "5",
+		"topic": "Home of singers: Kylie Minogue, Lorde, Psy and more",
+		"test": "The Wikipedia article on the singer names this country as the singer's birth country and nationality",
+		"prompt": "Pick the home countries of the singers Kylie Minogue, Lorde, Psy, Taylor Swift and Stromae.",
+		"items": [
+			"Kylie Minogue",
+			"Lorde",
+			"Psy",
+			"Taylor Swift",
+			"Stromae"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Kylie_Minogue",
+		"asOf": false,
+		"risk": "Check that birth country and nationality match for each singer. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 1,
+		"family": "5",
+		"topic": "Home of singers: Rosalía, Anitta, Tarkan and more",
+		"test": "The Wikipedia article on the singer names this country as the singer's birth country and nationality",
+		"prompt": "Pick the home countries of the singers Rosalía, Anitta, Tarkan, Nena and Drake.",
+		"items": [
+			"Rosalía",
+			"Anitta",
+			"Tarkan",
+			"Nena",
+			"Drake"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Rosal%C3%ADa",
+		"asOf": false,
+		"risk": "Check that birth country and nationality match for each singer. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 1,
+		"family": "5",
+		"topic": "Home of singers: Frank Sinatra, Johnny Hallyday, Falco and more",
+		"test": "The Wikipedia article on the singer names this country as the singer's birth country and nationality",
+		"prompt": "Pick the home countries of the singers Frank Sinatra, Johnny Hallyday, Falco, Nana Mouskouri and Sinéad O'Connor.",
+		"items": [
+			"Frank Sinatra",
+			"Johnny Hallyday",
+			"Falco",
+			"Nana Mouskouri",
+			"Sinéad O'Connor"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Frank_Sinatra",
+		"asOf": false,
+		"risk": "Check that birth country and nationality match for each singer. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 1,
+		"family": "5",
+		"topic": "Home of singers: Whitney Houston, Amy Winehouse, Sia and more",
+		"test": "The Wikipedia article on the singer names this country as the singer's birth country and nationality",
+		"prompt": "Pick the home countries of the singers Whitney Houston, Amy Winehouse, Sia, Vanessa Paradis and Khaled.",
+		"items": [
+			"Whitney Houston",
+			"Amy Winehouse",
+			"Sia",
+			"Vanessa Paradis",
+			"Khaled"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Whitney_Houston",
+		"asOf": false,
+		"risk": "Check that birth country and nationality match for each singer. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 1,
+		"family": "5",
+		"topic": "Home of singers: Madonna, Robbie Williams, Enrique Iglesias and more",
+		"test": "The Wikipedia article on the singer names this country as the singer's birth country and nationality",
+		"prompt": "Pick the home countries of the singers Madonna, Robbie Williams, Enrique Iglesias, Andrea Bocelli and Ayumi Hamasaki.",
+		"items": [
+			"Madonna",
+			"Robbie Williams",
+			"Enrique Iglesias",
+			"Andrea Bocelli",
+			"Ayumi Hamasaki"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Madonna",
+		"asOf": false,
+		"risk": "Check that birth country and nationality match for each singer. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 1,
+		"family": "5",
+		"topic": "Home of singers: Lady Gaga, Ed Sheeran, Justin Bieber and more",
+		"test": "The Wikipedia article on the singer names this country as the singer's birth country and nationality",
+		"prompt": "Pick the home countries of the singers Lady Gaga, Ed Sheeran, Justin Bieber and Jungkook.",
+		"items": [
+			"Lady Gaga",
+			"Ed Sheeran",
+			"Justin Bieber",
+			"Jungkook"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Lady_Gaga",
+		"asOf": false,
+		"risk": "Check that birth country and nationality match for each singer. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 1,
+		"family": "5",
+		"topic": "Home of films: Parasite, Spirited Away, Life Is Beautiful and more",
+		"test": "The \"Country\" field in the Wikipedia infobox of the film names only this country",
+		"prompt": "Pick the home countries of the films Parasite, Spirited Away, Life Is Beautiful, The Intouchables, Run Lola Run and Titanic.",
+		"items": [
+			"Parasite",
+			"Spirited Away",
+			"Life Is Beautiful",
+			"The Intouchables",
+			"Run Lola Run",
+			"Titanic"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Parasite",
+		"asOf": false,
+		"risk": "Check that the infobox lists one country only. Drop a film with a co-production. Source link is a search aid: check the article of the first item and then each other item.",
+		"batch": 1
+	},
+	{
+		"difficulty": 1,
+		"family": "5",
+		"topic": "Home of films: City of God, Roma, Lagaan and more",
+		"test": "The \"Country\" field in the Wikipedia infobox of the film names only this country",
+		"prompt": "Pick the home countries of the films City of God, Roma, Lagaan and Let the Right One In.",
+		"items": [
+			"City of God",
+			"Roma",
+			"Lagaan",
+			"Let the Right One In"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/City_of_God",
+		"asOf": false,
+		"risk": "Check that the infobox lists one country only. Drop a film with a co-production. Source link is a search aid: check the article of the first item and then each other item.",
+		"batch": 1
+	},
+	{
+		"difficulty": 1,
+		"family": "5",
+		"topic": "Home of films: Das Boot, Bicycle Thieves, La Haine and more",
+		"test": "The \"Country\" field in the Wikipedia infobox of the film names only this country",
+		"prompt": "Pick the home countries of the films Das Boot, Bicycle Thieves, La Haine, Mad Max, Seven Samurai and Citizen Kane.",
+		"items": [
+			"Das Boot",
+			"Bicycle Thieves",
+			"La Haine",
+			"Mad Max",
+			"Seven Samurai",
+			"Citizen Kane"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Das_Boot",
+		"asOf": false,
+		"risk": "Check that the infobox lists one country only. Drop a film with a co-production. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 1,
+		"family": "5",
+		"topic": "Home of films: Ne Zha, Pather Panchali, Your Name and more",
+		"test": "The \"Country\" field in the Wikipedia infobox of the film names only this country",
+		"prompt": "Pick the home countries of the films Ne Zha, Pather Panchali, Your Name, Life of Brian and Troll.",
+		"items": [
+			"Ne Zha",
+			"Pather Panchali",
+			"Your Name",
+			"Life of Brian",
+			"Troll"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Ne_Zha",
+		"asOf": false,
+		"risk": "Check that the infobox lists one country only. Drop a film with a co-production. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 1,
+		"family": "5",
+		"topic": "Home of films: Train to Busan, Crocodile Dundee, The Hunt and more",
+		"test": "The \"Country\" field in the Wikipedia infobox of the film names only this country",
+		"prompt": "Pick the home countries of the films Train to Busan, Crocodile Dundee, The Hunt, Ong-Bak and Metropolis.",
+		"items": [
+			"Train to Busan",
+			"Crocodile Dundee",
+			"The Hunt",
+			"Ong-Bak",
+			"Metropolis"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Train_to_Busan",
+		"asOf": false,
+		"risk": "Check that the infobox lists one country only. Drop a film with a co-production. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 1,
+		"family": "5",
+		"topic": "Home of films: Casablanca, The Seventh Seal, 3 Idiots and more",
+		"test": "The \"Country\" field in the Wikipedia infobox of the film names only this country",
+		"prompt": "Pick the home countries of the films Casablanca, The Seventh Seal, 3 Idiots, A Separation and Capernaum.",
+		"items": [
+			"Casablanca",
+			"The Seventh Seal",
+			"3 Idiots",
+			"A Separation",
+			"Capernaum"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Casablanca",
+		"asOf": false,
+		"risk": "Check that the infobox lists one country only. Drop a film with a co-production. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 1,
+		"family": "5",
+		"topic": "Home of films: Godzilla, Amores Perros, Wolf Warrior 2 and more",
+		"test": "The \"Country\" field in the Wikipedia infobox of the film names only this country",
+		"prompt": "Pick the home countries of the films Godzilla, Amores Perros, Wolf Warrior 2, Once and The Lives of Others.",
+		"items": [
+			"Godzilla",
+			"Amores Perros",
+			"Wolf Warrior 2",
+			"Once",
+			"The Lives of Others"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Godzilla",
+		"asOf": false,
+		"risk": "Check that the infobox lists one country only. Drop a film with a co-production. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 1,
+		"family": "5",
+		"topic": "Home of directors: Akira Kurosawa, Federico Fellini, Ingmar Bergman and more",
+		"test": "The Wikipedia article on the director names this country as the director's birth country and nationality",
+		"prompt": "Pick the home countries of the directors Akira Kurosawa, Federico Fellini, Ingmar Bergman, Pedro Almodóvar, Bong Joon-ho and Alfred Hitchcock.",
+		"items": [
+			"Akira Kurosawa",
+			"Federico Fellini",
+			"Ingmar Bergman",
+			"Pedro Almodóvar",
+			"Bong Joon-ho",
+			"Alfred Hitchcock"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Akira_Kurosawa",
+		"asOf": false,
+		"risk": "Check that birth country and nationality match for each director. Source link is a search aid: check the article of the first item and then each other item.",
+		"batch": 1
+	},
+	{
+		"difficulty": 1,
+		"family": "5",
+		"topic": "Home of directors: Steven Spielberg, Guillermo del Toro, Hayao Miyazaki and more",
+		"test": "The Wikipedia article on the director names this country as the director's birth country and nationality",
+		"prompt": "Pick the home countries of the directors Steven Spielberg, Guillermo del Toro, Hayao Miyazaki, Denis Villeneuve and Werner Herzog.",
+		"items": [
+			"Steven Spielberg",
+			"Guillermo del Toro",
+			"Hayao Miyazaki",
+			"Denis Villeneuve",
+			"Werner Herzog"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Steven_Spielberg",
+		"asOf": false,
+		"risk": "Check that birth country and nationality match for each director. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 1,
+		"family": "5",
+		"topic": "Home of directors: Peter Jackson, Baz Luhrmann, Lars von Trier and more",
+		"test": "The Wikipedia article on the director names this country as the director's birth country and nationality",
+		"prompt": "Pick the home countries of the directors Peter Jackson, Baz Luhrmann, Lars von Trier, Sergio Leone and Ang Lee.",
+		"items": [
+			"Peter Jackson",
+			"Baz Luhrmann",
+			"Lars von Trier",
+			"Sergio Leone",
+			"Ang Lee"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Peter_Jackson",
+		"asOf": false,
+		"risk": "Check that birth country and nationality match for each director. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 1,
+		"family": "5",
+		"topic": "Home of directors: Wes Anderson, Park Chan-wook, Andrei Tarkovsky and more",
+		"test": "The Wikipedia article on the director names this country as the director's birth country and nationality",
+		"prompt": "Pick the home countries of the directors Wes Anderson, Park Chan-wook, Andrei Tarkovsky, Luc Besson, Walter Salles and Satyajit Ray.",
+		"items": [
+			"Wes Anderson",
+			"Park Chan-wook",
+			"Andrei Tarkovsky",
+			"Luc Besson",
+			"Walter Salles",
+			"Satyajit Ray"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Wes_Anderson",
+		"asOf": false,
+		"risk": "Check that birth country and nationality match for each director. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 1,
+		"family": "5",
+		"topic": "Home of directors: Stanley Kubrick, Ridley Scott, Wim Wenders and more",
+		"test": "The Wikipedia article on the director names this country as the director's birth country and nationality",
+		"prompt": "Pick the home countries of the directors Stanley Kubrick, Ridley Scott, Wim Wenders, Zhang Yimou, Paul Verhoeven and Roberto Rossellini.",
+		"items": [
+			"Stanley Kubrick",
+			"Ridley Scott",
+			"Wim Wenders",
+			"Zhang Yimou",
+			"Paul Verhoeven",
+			"Roberto Rossellini"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Stanley_Kubrick",
+		"asOf": false,
+		"risk": "Check that birth country and nationality match for each director. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 1,
+		"family": "5",
+		"topic": "Home of composers: Mozart, Beethoven, Tchaikovsky and more",
+		"test": "The Wikipedia article on the composer names this country as the birthplace and nationality",
+		"prompt": "Pick the home countries of the composers Mozart, Beethoven, Tchaikovsky, Chopin, Vivaldi and Debussy.",
+		"items": [
+			"Mozart",
+			"Beethoven",
+			"Tchaikovsky",
+			"Chopin",
+			"Vivaldi",
+			"Debussy"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Mozart",
+		"asOf": false,
+		"risk": "Check that the birthplace is in this country today. Source link is a search aid: check the article of the first item and then each other item.",
+		"batch": 1
+	},
+	{
+		"difficulty": 1,
+		"family": "5",
+		"topic": "Home of composers: Johann Sebastian Bach, Giuseppe Verdi, Antonín Dvořák and more",
+		"test": "The Wikipedia article on the composer names this country as the birthplace and nationality",
+		"prompt": "Pick the home countries of the composers Johann Sebastian Bach, Giuseppe Verdi, Antonín Dvořák, Edvard Grieg and Edward Elgar.",
+		"items": [
+			"Johann Sebastian Bach",
+			"Giuseppe Verdi",
+			"Antonín Dvořák",
+			"Edvard Grieg",
+			"Edward Elgar"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Johann_Sebastian_Bach",
+		"asOf": false,
+		"risk": "Check that the birthplace is in this country today. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 1,
+		"family": "5",
+		"topic": "Home of composers: Joseph Haydn, Gioachino Rossini, Maurice Ravel and more",
+		"test": "The Wikipedia article on the composer names this country as the birthplace and nationality",
+		"prompt": "Pick the home countries of the composers Joseph Haydn, Gioachino Rossini, Maurice Ravel, Sergei Rachmaninoff, Bedřich Smetana and George Gershwin.",
+		"items": [
+			"Joseph Haydn",
+			"Gioachino Rossini",
+			"Maurice Ravel",
+			"Sergei Rachmaninoff",
+			"Bedřich Smetana",
+			"George Gershwin"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Joseph_Haydn",
+		"asOf": false,
+		"risk": "Check that the birthplace is in this country today. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 1,
+		"family": "5",
+		"topic": "Home of composers: Richard Wagner, Niccolò Paganini, Igor Stravinsky and more",
+		"test": "The Wikipedia article on the composer names this country as the birthplace and nationality",
+		"prompt": "Pick the home countries of the composers Richard Wagner, Niccolò Paganini, Igor Stravinsky, Isaac Albéniz, Heitor Villa-Lobos and Aaron Copland.",
+		"items": [
+			"Richard Wagner",
+			"Niccolò Paganini",
+			"Igor Stravinsky",
+			"Isaac Albéniz",
+			"Heitor Villa-Lobos",
+			"Aaron Copland"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Richard_Wagner",
+		"asOf": false,
+		"risk": "Check that the birthplace is in this country today. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 1,
+		"family": "5",
+		"topic": "Home of composers: Hans Zimmer, John Williams, Ennio Morricone and more",
+		"test": "The Wikipedia article on the composer names this country as the birthplace and nationality",
+		"prompt": "Pick the home countries of the composers Hans Zimmer, John Williams, Ennio Morricone, Joe Hisaishi, Vangelis and Howard Shore.",
+		"items": [
+			"Hans Zimmer",
+			"John Williams",
+			"Ennio Morricone",
+			"Joe Hisaishi",
+			"Vangelis",
+			"Howard Shore"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Hans_Zimmer",
+		"asOf": false,
+		"risk": "Check that the birthplace is in this country today. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 1,
+		"family": "5",
+		"topic": "Home of composers: Dmitri Shostakovich, Hector Berlioz, Henry Purcell and more",
+		"test": "The Wikipedia article on the composer names this country as the birthplace and nationality",
+		"prompt": "Pick the home countries of the composers Dmitri Shostakovich, Hector Berlioz, Henry Purcell, Astor Piazzolla, Carl Nielsen and Felix Mendelssohn.",
+		"items": [
+			"Dmitri Shostakovich",
+			"Hector Berlioz",
+			"Henry Purcell",
+			"Astor Piazzolla",
+			"Carl Nielsen",
+			"Felix Mendelssohn"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Dmitri_Shostakovich",
+		"asOf": false,
+		"risk": "Check that the birthplace is in this country today. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 1,
+		"family": "5",
+		"topic": "Home of composers: Johann Strauss II, Ottorino Respighi, Alexander Borodin and more",
+		"test": "The Wikipedia article on the composer names this country as the birthplace and nationality",
+		"prompt": "Pick the home countries of the composers Johann Strauss II, Ottorino Respighi, Alexander Borodin, Leonard Bernstein and Enrique Granados.",
+		"items": [
+			"Johann Strauss II",
+			"Ottorino Respighi",
+			"Alexander Borodin",
+			"Leonard Bernstein",
+			"Enrique Granados"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Johann_Strauss_II",
+		"asOf": false,
+		"risk": "Check that the birthplace is in this country today. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 1,
+		"family": "5",
+		"topic": "Home of instruments: sitar, didgeridoo, balalaika and more",
+		"test": "The Wikipedia article on the instrument names this country as its home",
+		"prompt": "Pick the home countries of the instruments sitar, didgeridoo, balalaika, bouzouki and koto.",
+		"items": [
+			"sitar",
+			"didgeridoo",
+			"balalaika",
+			"bouzouki",
+			"koto"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/sitar",
+		"asOf": false,
+		"risk": "Check that the article gives one home country. Drop an instrument with a disputed home. Source link is a search aid: check the article of the first item and then each other item.",
+		"batch": 1
+	},
+	{
+		"difficulty": 1,
+		"family": "5",
+		"topic": "Home of instruments: steelpan, taiko, erhu and more",
+		"test": "The Wikipedia article on the instrument names this country as its home",
+		"prompt": "Pick the home countries of the instruments steelpan, taiko, erhu, gamelan, morin khuur and berimbau.",
+		"items": [
+			"steelpan",
+			"taiko",
+			"erhu",
+			"gamelan",
+			"morin khuur",
+			"berimbau"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/steelpan",
+		"asOf": false,
+		"risk": "Check that the article gives one home country. Drop an instrument with a disputed home. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 1,
+		"family": "5",
+		"topic": "Home of instruments: piano, harmonica, saxophone and more",
+		"test": "The Wikipedia article on the instrument names this country as its home",
+		"prompt": "Pick the home countries of the instruments piano, harmonica, saxophone and kazoo.",
+		"items": [
+			"piano",
+			"harmonica",
+			"saxophone",
+			"kazoo"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/piano",
+		"asOf": false,
+		"risk": "Check that the article gives one home country. Drop an instrument with a disputed home. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 1,
+		"family": "5",
+		"topic": "Home of dances: flamenco, samba, haka and more",
+		"test": "The Wikipedia article on the dance names this country as its home",
+		"prompt": "Pick the home countries of the dances flamenco, samba, haka, polka, hula and can-can.",
+		"items": [
+			"flamenco",
+			"samba",
+			"haka",
+			"polka",
+			"hula",
+			"can-can"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/flamenco",
+		"asOf": false,
+		"risk": "Check that the article gives one home country. Drop a dance with a disputed home. Source link is a search aid: check the article of the first item and then each other item.",
+		"batch": 1
+	},
+	{
+		"difficulty": 1,
+		"family": "5",
+		"topic": "Home of dances: kathak, tarantella, polonaise and more",
+		"test": "The Wikipedia article on the dance names this country as its home",
+		"prompt": "Pick the home countries of the dances kathak, tarantella, polonaise, rumba, sirtaki and capoeira.",
+		"items": [
+			"kathak",
+			"tarantella",
+			"polonaise",
+			"rumba",
+			"sirtaki",
+			"capoeira"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/kathak",
+		"asOf": false,
+		"risk": "Check that the article gives one home country. Drop a dance with a disputed home. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 2,
+		"family": "5",
+		"topic": "Home of bands: Sigur Rós, Epica, Los Bunkers and more",
+		"test": "The \"Origin\" in the Wikipedia infobox of the band names this country",
+		"prompt": "Pick the home countries of the bands Sigur Rós, Epica, Los Bunkers, Volbeat and Ladysmith Black Mambazo.",
+		"items": [
+			"Sigur Rós",
+			"Epica",
+			"Los Bunkers",
+			"Volbeat",
+			"Ladysmith Black Mambazo"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Sigur_R%C3%B3s",
+		"asOf": false,
+		"risk": "Check the \"Origin\" field of each band article. Members from other countries do not change the home. Source link is a search aid: check the article of the first item and then each other item.",
+		"batch": 1
+	},
+	{
+		"difficulty": 2,
+		"family": "5",
+		"topic": "Home of bands: Led Zeppelin, Linkin Park, Sabaton and more",
+		"test": "The \"Origin\" in the Wikipedia infobox of the band names this country",
+		"prompt": "Pick the home countries of the bands Led Zeppelin, Linkin Park, Sabaton, Gojira and Helloween.",
+		"items": [
+			"Led Zeppelin",
+			"Linkin Park",
+			"Sabaton",
+			"Gojira",
+			"Helloween"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Led_Zeppelin",
+		"asOf": false,
+		"risk": "Check the \"Origin\" field of each band article. Members from other countries do not change the home. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 2,
+		"family": "5",
+		"topic": "Home of bands: Café Tacvba, Los Fabulosos Cadillacs, Aterciopelados and more",
+		"test": "The \"Origin\" in the Wikipedia infobox of the band names this country",
+		"prompt": "Pick the home countries of the bands Café Tacvba, Los Fabulosos Cadillacs, Aterciopelados, Los Prisioneros and Legião Urbana.",
+		"items": [
+			"Café Tacvba",
+			"Los Fabulosos Cadillacs",
+			"Aterciopelados",
+			"Los Prisioneros",
+			"Legião Urbana"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Caf%C3%A9_Tacvba",
+		"asOf": false,
+		"risk": "Check the \"Origin\" field of each band article. Members from other countries do not change the home. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 2,
+		"family": "5",
+		"topic": "Home of bands: Röyksopp, Mew, Mando Diao and more",
+		"test": "The \"Origin\" in the Wikipedia infobox of the band names this country",
+		"prompt": "Pick the home countries of the bands Röyksopp, Mew, Mando Diao, HIM and GusGus.",
+		"items": [
+			"Röyksopp",
+			"Mew",
+			"Mando Diao",
+			"HIM",
+			"GusGus"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/R%C3%B6yksopp",
+		"asOf": false,
+		"risk": "Check the \"Origin\" field of each band article. Members from other countries do not change the home. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 2,
+		"family": "5",
+		"topic": "Home of bands: Bijelo Dugme, Riblja Čorba, Parni Valjak and more",
+		"test": "The \"Origin\" in the Wikipedia infobox of the band names this country",
+		"prompt": "Pick the home countries of the bands Bijelo Dugme, Riblja Čorba, Parni Valjak, Laibach and Zdob și Zdub.",
+		"items": [
+			"Bijelo Dugme",
+			"Riblja Čorba",
+			"Parni Valjak",
+			"Laibach",
+			"Zdob și Zdub"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Bijelo_Dugme",
+		"asOf": false,
+		"risk": "Check the \"Origin\" field of each band article. Members from other countries do not change the home. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 2,
+		"family": "5",
+		"topic": "Home of bands: Behemoth, Omega, Kabát and more",
+		"test": "The \"Origin\" in the Wikipedia infobox of the band names this country",
+		"prompt": "Pick the home countries of the bands Behemoth, Omega, Kabát, Elán and Holograf.",
+		"items": [
+			"Behemoth",
+			"Omega",
+			"Kabát",
+			"Elán",
+			"Holograf"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Behemoth",
+		"asOf": false,
+		"risk": "Check the \"Origin\" field of each band article. Members from other countries do not change the home. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 2,
+		"family": "5",
+		"topic": "Home of bands: Technotronic, Yello, Opus and more",
+		"test": "The \"Origin\" in the Wikipedia infobox of the band names this country",
+		"prompt": "Pick the home countries of the bands Technotronic, Yello, Opus, Madredeus and Héroes del Silencio.",
+		"items": [
+			"Technotronic",
+			"Yello",
+			"Opus",
+			"Madredeus",
+			"Héroes del Silencio"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Technotronic",
+		"asOf": false,
+		"risk": "Check the \"Origin\" field of each band article. Members from other countries do not change the home. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 2,
+		"family": "5",
+		"topic": "Home of bands: X Japan, The Hu, Mayday and more",
+		"test": "The \"Origin\" in the Wikipedia infobox of the band names this country",
+		"prompt": "Pick the home countries of the bands X Japan, The Hu, Mayday, Eraserheads, Junoon and Dewa 19.",
+		"items": [
+			"X Japan",
+			"The Hu",
+			"Mayday",
+			"Eraserheads",
+			"Junoon",
+			"Dewa 19"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/X_Japan",
+		"asOf": false,
+		"risk": "Check the \"Origin\" field of each band article. Members from other countries do not change the home. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 2,
+		"family": "5",
+		"topic": "Home of bands: Tinariwen, Sauti Sol, Orchestra Baobab and more",
+		"test": "The \"Origin\" in the Wikipedia infobox of the band names this country",
+		"prompt": "Pick the home countries of the bands Tinariwen, Sauti Sol, Orchestra Baobab, TP OK Jazz and Buena Vista Social Club.",
+		"items": [
+			"Tinariwen",
+			"Sauti Sol",
+			"Orchestra Baobab",
+			"TP OK Jazz",
+			"Buena Vista Social Club"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Tinariwen",
+		"asOf": false,
+		"risk": "Check the \"Origin\" field of each band article. Members from other countries do not change the home. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 2,
+		"family": "5",
+		"topic": "Home of bands: Eiffel 65, Krokus, Europe and more",
+		"test": "The \"Origin\" in the Wikipedia infobox of the band names this country",
+		"prompt": "Pick the home countries of the bands Eiffel 65, Krokus, Europe, Alphabeat and Hanoi Rocks.",
+		"items": [
+			"Eiffel 65",
+			"Krokus",
+			"Europe",
+			"Alphabeat",
+			"Hanoi Rocks"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Eiffel_65",
+		"asOf": false,
+		"risk": "Check the \"Origin\" field of each band article. Members from other countries do not change the home. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 2,
+		"family": "5",
+		"topic": "Home of singers: Sigrid, Zara Larsson, MØ and more",
+		"test": "The Wikipedia article on the singer names this country as the singer's birth country and nationality",
+		"prompt": "Pick the home countries of the singers Sigrid, Zara Larsson, MØ, Juan Luis Guerra and Shania Twain.",
+		"items": [
+			"Sigrid",
+			"Zara Larsson",
+			"MØ",
+			"Juan Luis Guerra",
+			"Shania Twain"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Sigrid",
+		"asOf": false,
+		"risk": "Check that birth country and nationality match for each singer. Source link is a search aid: check the article of the first item and then each other item.",
+		"batch": 1
+	},
+	{
+		"difficulty": 2,
+		"family": "5",
+		"topic": "Home of singers: Fela Kuti, Miriam Makeba, Youssou N'Dour and more",
+		"test": "The Wikipedia article on the singer names this country as the singer's birth country and nationality",
+		"prompt": "Pick the home countries of the singers Fela Kuti, Miriam Makeba, Youssou N'Dour, Cesária Évora and Amr Diab.",
+		"items": [
+			"Fela Kuti",
+			"Miriam Makeba",
+			"Youssou N'Dour",
+			"Cesária Évora",
+			"Amr Diab"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Fela_Kuti",
+		"asOf": false,
+		"risk": "Check that birth country and nationality match for each singer. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 2,
+		"family": "5",
+		"topic": "Home of singers: Gustavo Cerati, Violeta Parra, Juanes and more",
+		"test": "The Wikipedia article on the singer names this country as the singer's birth country and nationality",
+		"prompt": "Pick the home countries of the singers Gustavo Cerati, Violeta Parra, Juanes, Caetano Veloso and Natalia Lafourcade.",
+		"items": [
+			"Gustavo Cerati",
+			"Violeta Parra",
+			"Juanes",
+			"Caetano Veloso",
+			"Natalia Lafourcade"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Gustavo_Cerati",
+		"asOf": false,
+		"risk": "Check that birth country and nationality match for each singer. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 2,
+		"family": "5",
+		"topic": "Home of singers: Tarja Turunen, Jacques Brel, Sezen Aksu and more",
+		"test": "The Wikipedia article on the singer names this country as the singer's birth country and nationality",
+		"prompt": "Pick the home countries of the singers Tarja Turunen, Jacques Brel, Sezen Aksu, Ofra Haza and Fairuz.",
+		"items": [
+			"Tarja Turunen",
+			"Jacques Brel",
+			"Sezen Aksu",
+			"Ofra Haza",
+			"Fairuz"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Tarja_Turunen",
+		"asOf": false,
+		"risk": "Check that birth country and nationality match for each singer. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 2,
+		"family": "5",
+		"topic": "Home of singers: Arijit Singh, Atif Aslam, IU and more",
+		"test": "The Wikipedia article on the singer names this country as the singer's birth country and nationality",
+		"prompt": "Pick the home countries of the singers Arijit Singh, Atif Aslam, IU, Jay Chou, Dimash Kudaibergen and Lea Salonga.",
+		"items": [
+			"Arijit Singh",
+			"Atif Aslam",
+			"IU",
+			"Jay Chou",
+			"Dimash Kudaibergen",
+			"Lea Salonga"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Arijit_Singh",
+		"asOf": false,
+		"risk": "Check that birth country and nationality match for each singer. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 2,
+		"family": "5",
+		"topic": "Home of singers: Karel Gott, Edyta Górniak, Inna and more",
+		"test": "The Wikipedia article on the singer names this country as the singer's birth country and nationality",
+		"prompt": "Pick the home countries of the singers Karel Gott, Edyta Górniak, Inna, Oliver Dragojević, Ruslana and Toše Proeski.",
+		"items": [
+			"Karel Gott",
+			"Edyta Górniak",
+			"Inna",
+			"Oliver Dragojević",
+			"Ruslana",
+			"Toše Proeski"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Karel_Gott",
+		"asOf": false,
+		"risk": "Check that birth country and nationality match for each singer. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 2,
+		"family": "5",
+		"topic": "Home of singers: Nick Cave, Leonard Cohen, Kiri Te Kanawa and more",
+		"test": "The Wikipedia article on the singer names this country as the singer's birth country and nationality",
+		"prompt": "Pick the home countries of the singers Nick Cave, Leonard Cohen, Kiri Te Kanawa, Johnny Cash and Van Morrison.",
+		"items": [
+			"Nick Cave",
+			"Leonard Cohen",
+			"Kiri Te Kanawa",
+			"Johnny Cash",
+			"Van Morrison"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Nick_Cave",
+		"asOf": false,
+		"risk": "Check that birth country and nationality match for each singer. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 2,
+		"family": "5",
+		"topic": "Home of singers: Serge Gainsbourg, Herbert Grönemeyer, Amália Rodrigues and more",
+		"test": "The Wikipedia article on the singer names this country as the singer's birth country and nationality",
+		"prompt": "Pick the home countries of the singers Serge Gainsbourg, Herbert Grönemeyer, Amália Rodrigues, Paco de Lucía and Lucio Dalla.",
+		"items": [
+			"Serge Gainsbourg",
+			"Herbert Grönemeyer",
+			"Amália Rodrigues",
+			"Paco de Lucía",
+			"Lucio Dalla"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Serge_Gainsbourg",
+		"asOf": false,
+		"risk": "Check that birth country and nationality match for each singer. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 2,
+		"family": "5",
+		"topic": "Home of singers: Ricardo Arjona, Rubén Blades, Gilberto Gil and more",
+		"test": "The Wikipedia article on the singer names this country as the singer's birth country and nationality",
+		"prompt": "Pick the home countries of the singers Ricardo Arjona, Rubén Blades, Gilberto Gil, Mercedes Sosa, Carlos Vives and Juan Gabriel.",
+		"items": [
+			"Ricardo Arjona",
+			"Rubén Blades",
+			"Gilberto Gil",
+			"Mercedes Sosa",
+			"Carlos Vives",
+			"Juan Gabriel"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Ricardo_Arjona",
+		"asOf": false,
+		"risk": "Check that birth country and nationality match for each singer. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 2,
+		"family": "5",
+		"topic": "Home of films: Tsotsi, Son of Saul, Nine Queens and more",
+		"test": "The \"Country\" field in the Wikipedia infobox of the film names only this country",
+		"prompt": "Pick the home countries of the films Tsotsi, Son of Saul, Nine Queens, The Raid and Mommy.",
+		"items": [
+			"Tsotsi",
+			"Son of Saul",
+			"Nine Queens",
+			"The Raid",
+			"Mommy"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Tsotsi",
+		"asOf": false,
+		"risk": "Check that the infobox lists one country only. Drop a film with a co-production. Source link is a search aid: check the article of the first item and then each other item.",
+		"batch": 1
+	},
+	{
+		"difficulty": 2,
+		"family": "5",
+		"topic": "Home of films: Boy, Black Girl, Winter Sleep and more",
+		"test": "The \"Country\" field in the Wikipedia infobox of the film names only this country",
+		"prompt": "Pick the home countries of the films Boy, Black Girl, Winter Sleep, The Death of Mr Lazarescu and Lucía.",
+		"items": [
+			"Boy",
+			"Black Girl",
+			"Winter Sleep",
+			"The Death of Mr Lazarescu",
+			"Lucía"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Boy",
+		"asOf": false,
+		"risk": "Check that the infobox lists one country only. Drop a film with a co-production. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 2,
+		"family": "5",
+		"topic": "Home of films: Rashomon, Dogtooth, Children of Heaven and more",
+		"test": "The \"Country\" field in the Wikipedia infobox of the film names only this country",
+		"prompt": "Pick the home countries of the films Rashomon, Dogtooth, Children of Heaven, Rare Exports and Babette's Feast.",
+		"items": [
+			"Rashomon",
+			"Dogtooth",
+			"Children of Heaven",
+			"Rare Exports",
+			"Babette's Feast"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Rashomon",
+		"asOf": false,
+		"risk": "Check that the infobox lists one country only. Drop a film with a co-production. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 2,
+		"family": "5",
+		"topic": "Home of films: Gallipoli, Wild Strawberries, Memories of Murder and more",
+		"test": "The \"Country\" field in the Wikipedia infobox of the film names only this country",
+		"prompt": "Pick the home countries of the films Gallipoli, Wild Strawberries, Memories of Murder, Tropa de Elite and Tokyo Story.",
+		"items": [
+			"Gallipoli",
+			"Wild Strawberries",
+			"Memories of Murder",
+			"Tropa de Elite",
+			"Tokyo Story"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Gallipoli",
+		"asOf": false,
+		"risk": "Check that the infobox lists one country only. Drop a film with a co-production. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 2,
+		"family": "5",
+		"topic": "Home of films: Leviathan, Kes, Hunt for the Wilderpeople and more",
+		"test": "The \"Country\" field in the Wikipedia infobox of the film names only this country",
+		"prompt": "Pick the home countries of the films Leviathan, Kes, Hunt for the Wilderpeople and Cairo Station.",
+		"items": [
+			"Leviathan",
+			"Kes",
+			"Hunt for the Wilderpeople",
+			"Cairo Station"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Leviathan",
+		"asOf": false,
+		"risk": "Check that the infobox lists one country only. Drop a film with a co-production. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 2,
+		"family": "5",
+		"topic": "Home of films: The Quiet Girl, Dangal, A Man Called Ove and more",
+		"test": "The \"Country\" field in the Wikipedia infobox of the film names only this country",
+		"prompt": "Pick the home countries of the films The Quiet Girl, Dangal, A Man Called Ove and The Official Story.",
+		"items": [
+			"The Quiet Girl",
+			"Dangal",
+			"A Man Called Ove",
+			"The Official Story"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/The_Quiet_Girl",
+		"asOf": false,
+		"risk": "Check that the infobox lists one country only. Drop a film with a co-production. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 2,
+		"family": "5",
+		"topic": "Home of films: Good Bye Lenin!, Les Visiteurs, Gomorrah and more",
+		"test": "The \"Country\" field in the Wikipedia infobox of the film names only this country",
+		"prompt": "Pick the home countries of the films Good Bye Lenin!, Les Visiteurs, Gomorrah, Princess Mononoke and Shutter.",
+		"items": [
+			"Good Bye Lenin!",
+			"Les Visiteurs",
+			"Gomorrah",
+			"Princess Mononoke",
+			"Shutter"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Good_Bye_Lenin!",
+		"asOf": false,
+		"risk": "Check that the infobox lists one country only. Drop a film with a co-production. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 2,
+		"family": "5",
+		"topic": "Home of directors: Martin Scorsese, Hirokazu Kore-eda, Yorgos Lanthimos and more",
+		"test": "The Wikipedia article on the director names this country as the director's birth country and nationality",
+		"prompt": "Pick the home countries of the directors Martin Scorsese, Hirokazu Kore-eda, Yorgos Lanthimos, Asghar Farhadi, Ruben Östlund and Paolo Sorrentino.",
+		"items": [
+			"Martin Scorsese",
+			"Hirokazu Kore-eda",
+			"Yorgos Lanthimos",
+			"Asghar Farhadi",
+			"Ruben Östlund",
+			"Paolo Sorrentino"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Martin_Scorsese",
+		"asOf": false,
+		"risk": "Check that birth country and nationality match for each director. Source link is a search aid: check the article of the first item and then each other item.",
+		"batch": 1
+	},
+	{
+		"difficulty": 2,
+		"family": "5",
+		"topic": "Home of directors: Pablo Larraín, Lucrecia Martel, Alfonso Cuarón and more",
+		"test": "The Wikipedia article on the director names this country as the director's birth country and nationality",
+		"prompt": "Pick the home countries of the directors Pablo Larraín, Lucrecia Martel, Alfonso Cuarón, Fernando Meirelles, Claudia Llosa and Ciro Guerra.",
+		"items": [
+			"Pablo Larraín",
+			"Lucrecia Martel",
+			"Alfonso Cuarón",
+			"Fernando Meirelles",
+			"Claudia Llosa",
+			"Ciro Guerra"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Pablo_Larra%C3%ADn",
+		"asOf": false,
+		"risk": "Check that birth country and nationality match for each director. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 2,
+		"family": "5",
+		"topic": "Home of directors: Aki Kaurismäki, Thomas Vinterberg, Joachim Trier and more",
+		"test": "The Wikipedia article on the director names this country as the director's birth country and nationality",
+		"prompt": "Pick the home countries of the directors Aki Kaurismäki, Thomas Vinterberg, Joachim Trier, Baltasar Kormákur and Jim Sheridan.",
+		"items": [
+			"Aki Kaurismäki",
+			"Thomas Vinterberg",
+			"Joachim Trier",
+			"Baltasar Kormákur",
+			"Jim Sheridan"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Aki_Kaurism%C3%A4ki",
+		"asOf": false,
+		"risk": "Check that birth country and nationality match for each director. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 2,
+		"family": "5",
+		"topic": "Home of directors: Krzysztof Kieślowski, Béla Tarr, Cristian Mungiu and more",
+		"test": "The Wikipedia article on the director names this country as the director's birth country and nationality",
+		"prompt": "Pick the home countries of the directors Krzysztof Kieślowski, Béla Tarr, Cristian Mungiu, Jan Švankmajer and Andrei Zvyagintsev.",
+		"items": [
+			"Krzysztof Kieślowski",
+			"Béla Tarr",
+			"Cristian Mungiu",
+			"Jan Švankmajer",
+			"Andrei Zvyagintsev"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Krzysztof_Kie%C5%9Blowski",
+		"asOf": false,
+		"risk": "Check that birth country and nationality match for each director. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 2,
+		"family": "5",
+		"topic": "Home of directors: Nuri Bilge Ceylan, Abbas Kiarostami, Youssef Chahine and more",
+		"test": "The Wikipedia article on the director names this country as the director's birth country and nationality",
+		"prompt": "Pick the home countries of the directors Nuri Bilge Ceylan, Abbas Kiarostami, Youssef Chahine, Nadine Labaki and Ousmane Sembène.",
+		"items": [
+			"Nuri Bilge Ceylan",
+			"Abbas Kiarostami",
+			"Youssef Chahine",
+			"Nadine Labaki",
+			"Ousmane Sembène"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Nuri_Bilge_Ceylan",
+		"asOf": false,
+		"risk": "Check that birth country and nationality match for each director. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 2,
+		"family": "5",
+		"topic": "Home of directors: Apichatpong Weerasethakul, Lav Diaz, Jia Zhangke and more",
+		"test": "The Wikipedia article on the director names this country as the director's birth country and nationality",
+		"prompt": "Pick the home countries of the directors Apichatpong Weerasethakul, Lav Diaz, Jia Zhangke, Guru Dutt, Kim Ki-duk and Garin Nugroho.",
+		"items": [
+			"Apichatpong Weerasethakul",
+			"Lav Diaz",
+			"Jia Zhangke",
+			"Guru Dutt",
+			"Kim Ki-duk",
+			"Garin Nugroho"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Apichatpong_Weerasethakul",
+		"asOf": false,
+		"risk": "Check that birth country and nationality match for each director. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 2,
+		"family": "5",
+		"topic": "Home of composers: Robert Schumann, Camille Saint-Saëns, Nikolai Rimsky-Korsakov and more",
+		"test": "The Wikipedia article on the composer names this country as the birthplace and nationality",
+		"prompt": "Pick the home countries of the composers Robert Schumann, Camille Saint-Saëns, Nikolai Rimsky-Korsakov, Leoš Janáček, Ernesto Lecuona and Alberto Ginastera.",
+		"items": [
+			"Robert Schumann",
+			"Camille Saint-Saëns",
+			"Nikolai Rimsky-Korsakov",
+			"Leoš Janáček",
+			"Ernesto Lecuona",
+			"Alberto Ginastera"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Robert_Schumann",
+		"asOf": false,
+		"risk": "Check that the birthplace is in this country today. Source link is a search aid: check the article of the first item and then each other item.",
+		"batch": 1
+	},
+	{
+		"difficulty": 2,
+		"family": "5",
+		"topic": "Home of composers: Eugène Ysaÿe, Jan Pieterszoon Sweelinck, Hugo Alfvén and more",
+		"test": "The Wikipedia article on the composer names this country as the birthplace and nationality",
+		"prompt": "Pick the home countries of the composers Eugène Ysaÿe, Jan Pieterszoon Sweelinck, Hugo Alfvén, Niels Gade and Einojuhani Rautavaara.",
+		"items": [
+			"Eugène Ysaÿe",
+			"Jan Pieterszoon Sweelinck",
+			"Hugo Alfvén",
+			"Niels Gade",
+			"Einojuhani Rautavaara"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Eug%C3%A8ne_Ysa%C3%BFe",
+		"asOf": false,
+		"risk": "Check that the birthplace is in this country today. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 2,
+		"family": "5",
+		"topic": "Home of composers: Arvo Pärt, Krzysztof Penderecki, Ólafur Arnalds and more",
+		"test": "The Wikipedia article on the composer names this country as the birthplace and nationality",
+		"prompt": "Pick the home countries of the composers Arvo Pärt, Krzysztof Penderecki, Ólafur Arnalds, Ludovico Einaudi, Kaija Saariaho and Michael Nyman.",
+		"items": [
+			"Arvo Pärt",
+			"Krzysztof Penderecki",
+			"Ólafur Arnalds",
+			"Ludovico Einaudi",
+			"Kaija Saariaho",
+			"Michael Nyman"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Arvo_P%C3%A4rt",
+		"asOf": false,
+		"risk": "Check that the birthplace is in this country today. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 2,
+		"family": "5",
+		"topic": "Home of composers: Toru Takemitsu, Tan Dun, Yiruma and more",
+		"test": "The Wikipedia article on the composer names this country as the birthplace and nationality",
+		"prompt": "Pick the home countries of the composers Toru Takemitsu, Tan Dun, Yiruma and A. R. Rahman.",
+		"items": [
+			"Toru Takemitsu",
+			"Tan Dun",
+			"Yiruma",
+			"A. R. Rahman"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Toru_Takemitsu",
+		"asOf": false,
+		"risk": "Check that the birthplace is in this country today. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 2,
+		"family": "5",
+		"topic": "Home of composers: Antonio Lauro, Agustín Barrios, Carlos Chávez and more",
+		"test": "The Wikipedia article on the composer names this country as the birthplace and nationality",
+		"prompt": "Pick the home countries of the composers Antonio Lauro, Agustín Barrios, Carlos Chávez and Carlos Gomes.",
+		"items": [
+			"Antonio Lauro",
+			"Agustín Barrios",
+			"Carlos Chávez",
+			"Carlos Gomes"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Antonio_Lauro",
+		"asOf": false,
+		"risk": "Check that the birthplace is in this country today. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 2,
+		"family": "5",
+		"topic": "Home of instruments: Hardanger fiddle, kantele, nyckelharpa and more",
+		"test": "The Wikipedia article on the instrument names this country as its home",
+		"prompt": "Pick the home countries of the instruments Hardanger fiddle, kantele, nyckelharpa, bandura, cimbalom and kokle.",
+		"items": [
+			"Hardanger fiddle",
+			"kantele",
+			"nyckelharpa",
+			"bandura",
+			"cimbalom",
+			"kokle"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Hardanger_fiddle",
+		"asOf": false,
+		"risk": "Check that the article gives one home country. Drop an instrument with a disputed home. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 2,
+		"family": "5",
+		"topic": "Home of instruments: cajón, mbira, gayageum and more",
+		"test": "The Wikipedia article on the instrument names this country as its home",
+		"prompt": "Pick the home countries of the instruments cajón, mbira, gayageum, uilleann pipes and hang.",
+		"items": [
+			"cajón",
+			"mbira",
+			"gayageum",
+			"uilleann pipes",
+			"hang"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/caj%C3%B3n",
+		"asOf": false,
+		"risk": "Check that the article gives one home country. Drop an instrument with a disputed home. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 2,
+		"family": "5",
+		"topic": "Home of dances: breakdance, merengue, Irish step dance and more",
+		"test": "The Wikipedia article on the dance names this country as its home",
+		"prompt": "Pick the home countries of the dances breakdance, merengue, Irish step dance, tinikling, gumboot dance and forró.",
+		"items": [
+			"breakdance",
+			"merengue",
+			"Irish step dance",
+			"tinikling",
+			"gumboot dance",
+			"forró"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/breakdance",
+		"asOf": false,
+		"risk": "Check that the article gives one home country. Drop a dance with a disputed home. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 2,
+		"family": "5",
+		"topic": "Home of dances: zamba, mambo, quadrille and more",
+		"test": "The Wikipedia article on the dance names this country as its home",
+		"prompt": "Pick the home countries of the dances zamba, mambo, quadrille, foxtrot and mazurka.",
+		"items": [
+			"zamba",
+			"mambo",
+			"quadrille",
+			"foxtrot",
+			"mazurka"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/zamba",
+		"asOf": false,
+		"risk": "Check that the article gives one home country. Drop a dance with a disputed home. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 3,
+		"family": "5",
+		"topic": "Home of bands: Lacuna Coil, Sonata Arctica, Mägo de Oz and more",
+		"test": "The \"Origin\" in the Wikipedia infobox of the band names this country",
+		"prompt": "Pick the home countries of the bands Lacuna Coil, Sonata Arctica, Mägo de Oz, Blind Guardian, Dragonforce and Hammerfall.",
+		"items": [
+			"Lacuna Coil",
+			"Sonata Arctica",
+			"Mägo de Oz",
+			"Blind Guardian",
+			"Dragonforce",
+			"Hammerfall"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Lacuna_Coil",
+		"asOf": false,
+		"risk": "Check the \"Origin\" field of each band article. Members from other countries do not change the home. Source link is a search aid: check the article of the first item and then each other item.",
+		"batch": 1
+	},
+	{
+		"difficulty": 3,
+		"family": "5",
+		"topic": "Home of bands: Mor ve Ötesi, Mashina, Mashrou' Leila and more",
+		"test": "The \"Origin\" in the Wikipedia infobox of the band names this country",
+		"prompt": "Pick the home countries of the bands Mor ve Ötesi, Mashina, Mashrou' Leila, Nass El Ghiwane and Kalush Orchestra.",
+		"items": [
+			"Mor ve Ötesi",
+			"Mashina",
+			"Mashrou' Leila",
+			"Nass El Ghiwane",
+			"Kalush Orchestra"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Mor_ve_%C3%96tesi",
+		"asOf": false,
+		"risk": "Check the \"Origin\" field of each band article. Members from other countries do not change the home. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 3,
+		"family": "5",
+		"topic": "Home of bands: Six60, Hilltop Hoods, Arcade Fire and more",
+		"test": "The \"Origin\" in the Wikipedia infobox of the band names this country",
+		"prompt": "Pick the home countries of the bands Six60, Hilltop Hoods, Arcade Fire and Kaleo.",
+		"items": [
+			"Six60",
+			"Hilltop Hoods",
+			"Arcade Fire",
+			"Kaleo"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Six60",
+		"asOf": false,
+		"risk": "Check the \"Origin\" field of each band article. Members from other countries do not change the home. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 3,
+		"family": "5",
+		"topic": "Home of bands: Los Van Van, Os Mutantes, Los Mirlos and more",
+		"test": "The \"Origin\" in the Wikipedia infobox of the band names this country",
+		"prompt": "Pick the home countries of the bands Los Van Van, Os Mutantes, Los Mirlos, Los Shakers and Los Kjarkas.",
+		"items": [
+			"Los Van Van",
+			"Os Mutantes",
+			"Los Mirlos",
+			"Los Shakers",
+			"Los Kjarkas"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Los_Van_Van",
+		"asOf": false,
+		"risk": "Check the \"Origin\" field of each band article. Members from other countries do not change the home. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 3,
+		"family": "5",
+		"topic": "Home of bands: Kino, Okean Elzy, Brainstorm and more",
+		"test": "The \"Origin\" in the Wikipedia infobox of the band names this country",
+		"prompt": "Pick the home countries of the bands Kino, Okean Elzy, Brainstorm, Lyapis Trubetskoy and Metsatöll.",
+		"items": [
+			"Kino",
+			"Okean Elzy",
+			"Brainstorm",
+			"Lyapis Trubetskoy",
+			"Metsatöll"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Kino",
+		"asOf": false,
+		"risk": "Check the \"Origin\" field of each band article. Members from other countries do not change the home. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 3,
+		"family": "5",
+		"topic": "Home of bands: Korpiklaani, Eluveitie, Wardruna and more",
+		"test": "The \"Origin\" in the Wikipedia infobox of the band names this country",
+		"prompt": "Pick the home countries of the bands Korpiklaani, Eluveitie, Wardruna, Skálmöld, Alestorm and Amon Amarth.",
+		"items": [
+			"Korpiklaani",
+			"Eluveitie",
+			"Wardruna",
+			"Skálmöld",
+			"Alestorm",
+			"Amon Amarth"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Korpiklaani",
+		"asOf": false,
+		"risk": "Check the \"Origin\" field of each band article. Members from other countries do not change the home. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 3,
+		"family": "5",
+		"topic": "Home of bands: Miles, Nepathya, Carabao and more",
+		"test": "The \"Origin\" in the Wikipedia infobox of the band names this country",
+		"prompt": "Pick the home countries of the bands Miles, Nepathya, Carabao and Search.",
+		"items": [
+			"Miles",
+			"Nepathya",
+			"Carabao",
+			"Search"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Miles",
+		"asOf": false,
+		"risk": "Check the \"Origin\" field of each band article. Members from other countries do not change the home. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 3,
+		"family": "5",
+		"topic": "Home of bands: Bhundu Boys, Freshlyground, Super Rail Band and more",
+		"test": "The \"Origin\" in the Wikipedia infobox of the band names this country",
+		"prompt": "Pick the home countries of the bands Bhundu Boys, Freshlyground, Super Rail Band, Les Têtes Brulées and Staff Benda Bilili.",
+		"items": [
+			"Bhundu Boys",
+			"Freshlyground",
+			"Super Rail Band",
+			"Les Têtes Brulées",
+			"Staff Benda Bilili"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Bhundu_Boys",
+		"asOf": false,
+		"risk": "Check the \"Origin\" field of each band article. Members from other countries do not change the home. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 3,
+		"family": "5",
+		"topic": "Home of singers: Ali Farka Touré, Angélique Kidjo, Manu Dibango and more",
+		"test": "The Wikipedia article on the singer names this country as the singer's birth country and nationality",
+		"prompt": "Pick the home countries of the singers Ali Farka Touré, Angélique Kidjo, Manu Dibango, Thomas Mapfumo and Hugh Masekela.",
+		"items": [
+			"Ali Farka Touré",
+			"Angélique Kidjo",
+			"Manu Dibango",
+			"Thomas Mapfumo",
+			"Hugh Masekela"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Ali_Farka_Tour%C3%A9",
+		"asOf": false,
+		"risk": "Check that birth country and nationality match for each singer. Source link is a search aid: check the article of the first item and then each other item.",
+		"batch": 1
+	},
+	{
+		"difficulty": 3,
+		"family": "5",
+		"topic": "Home of singers: Googoosh, Kadim Al Sahir, Mohammed Abdu and more",
+		"test": "The Wikipedia article on the singer names this country as the singer's birth country and nationality",
+		"prompt": "Pick the home countries of the singers Googoosh, Kadim Al Sahir, Mohammed Abdu, Noor Jehan and Lata Mangeshkar.",
+		"items": [
+			"Googoosh",
+			"Kadim Al Sahir",
+			"Mohammed Abdu",
+			"Noor Jehan",
+			"Lata Mangeshkar"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Googoosh",
+		"asOf": false,
+		"risk": "Check that birth country and nationality match for each singer. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 3,
+		"family": "5",
+		"topic": "Home of singers: Teresa Teng, Siti Nurhaliza, Rich Brian and more",
+		"test": "The Wikipedia article on the singer names this country as the singer's birth country and nationality",
+		"prompt": "Pick the home countries of the singers Teresa Teng, Siti Nurhaliza, Rich Brian, Son Tung M-TP and Kyu Sakamoto.",
+		"items": [
+			"Teresa Teng",
+			"Siti Nurhaliza",
+			"Rich Brian",
+			"Son Tung M-TP",
+			"Kyu Sakamoto"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Teresa_Teng",
+		"asOf": false,
+		"risk": "Check that birth country and nationality match for each singer. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 3,
+		"family": "5",
+		"topic": "Home of singers: Lili Ivanova, Ceca, Severina and more",
+		"test": "The Wikipedia article on the singer names this country as the singer's birth country and nationality",
+		"prompt": "Pick the home countries of the singers Lili Ivanova, Ceca, Severina, Zdravko Čolić and Elena Risteska.",
+		"items": [
+			"Lili Ivanova",
+			"Ceca",
+			"Severina",
+			"Zdravko Čolić",
+			"Elena Risteska"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Lili_Ivanova",
+		"asOf": false,
+		"risk": "Check that birth country and nationality match for each singer. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 3,
+		"family": "5",
+		"topic": "Home of singers: Silvio Rodríguez, Simón Díaz, Yma Sumac and more",
+		"test": "The Wikipedia article on the singer names this country as the singer's birth country and nationality",
+		"prompt": "Pick the home countries of the singers Silvio Rodríguez, Simón Díaz, Yma Sumac, Julio Jaramillo, Jorge Drexler and Machel Montano.",
+		"items": [
+			"Silvio Rodríguez",
+			"Simón Díaz",
+			"Yma Sumac",
+			"Julio Jaramillo",
+			"Jorge Drexler",
+			"Machel Montano"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Silvio_Rodr%C3%ADguez",
+		"asOf": false,
+		"risk": "Check that birth country and nationality match for each singer. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 3,
+		"family": "5",
+		"topic": "Home of singers: Lykke Li, Aurora, Jónsi and more",
+		"test": "The Wikipedia article on the singer names this country as the singer's birth country and nationality",
+		"prompt": "Pick the home countries of the singers Lykke Li, Aurora, Jónsi, Agnes Obel and Anouk.",
+		"items": [
+			"Lykke Li",
+			"Aurora",
+			"Jónsi",
+			"Agnes Obel",
+			"Anouk"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Lykke_Li",
+		"asOf": false,
+		"risk": "Check that birth country and nationality match for each singer. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 3,
+		"family": "5",
+		"topic": "Home of singers: Sevara Nazarkhan, Nino Katamadze, Sirusho and more",
+		"test": "The Wikipedia article on the singer names this country as the singer's birth country and nationality",
+		"prompt": "Pick the home countries of the singers Sevara Nazarkhan, Nino Katamadze, Sirusho, Alim Qasimov and Shabnam Surayo.",
+		"items": [
+			"Sevara Nazarkhan",
+			"Nino Katamadze",
+			"Sirusho",
+			"Alim Qasimov",
+			"Shabnam Surayo"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Sevara_Nazarkhan",
+		"asOf": false,
+		"risk": "Check that birth country and nationality match for each singer. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 3,
+		"family": "5",
+		"topic": "Home of singers: Diamond Platnumz, Burna Boy, Sarkodie and more",
+		"test": "The Wikipedia article on the singer names this country as the singer's birth country and nationality",
+		"prompt": "Pick the home countries of the singers Diamond Platnumz, Burna Boy, Sarkodie, Oumou Sangaré and Teddy Afro.",
+		"items": [
+			"Diamond Platnumz",
+			"Burna Boy",
+			"Sarkodie",
+			"Oumou Sangaré",
+			"Teddy Afro"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Diamond_Platnumz",
+		"asOf": false,
+		"risk": "Check that birth country and nationality match for each singer. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 3,
+		"family": "5",
+		"topic": "Home of films: Touki Bouki, Yeelen, Yaaba and more",
+		"test": "The \"Country\" field in the Wikipedia infobox of the film names only this country",
+		"prompt": "Pick the home countries of the films Touki Bouki, Yeelen, Yaaba, The Figurine and Nairobi Half Life.",
+		"items": [
+			"Touki Bouki",
+			"Yeelen",
+			"Yaaba",
+			"The Figurine",
+			"Nairobi Half Life"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Touki_Bouki",
+		"asOf": false,
+		"risk": "Check that the infobox lists one country only. Drop a film with a co-production. Source link is a search aid: check the article of the first item and then each other item.",
+		"batch": 1
+	},
+	{
+		"difficulty": 3,
+		"family": "5",
+		"topic": "Home of films: Honeyland, Man of Marble, Autumn Ball and more",
+		"test": "The \"Country\" field in the Wikipedia infobox of the film names only this country",
+		"prompt": "Pick the home countries of the films Honeyland, Man of Marble, Autumn Ball, Eastern Plays and Hukkle.",
+		"items": [
+			"Honeyland",
+			"Man of Marble",
+			"Autumn Ball",
+			"Eastern Plays",
+			"Hukkle"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Honeyland",
+		"asOf": false,
+		"risk": "Check that the infobox lists one country only. Drop a film with a co-production. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 3,
+		"family": "5",
+		"topic": "Home of films: Insiang, Bol, Sepet and more",
+		"test": "The \"Country\" field in the Wikipedia infobox of the film names only this country",
+		"prompt": "Pick the home countries of the films Insiang, Bol, Sepet and A City of Sadness.",
+		"items": [
+			"Insiang",
+			"Bol",
+			"Sepet",
+			"A City of Sadness"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Insiang",
+		"asOf": false,
+		"risk": "Check that the infobox lists one country only. Drop a film with a co-production. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 3,
+		"family": "5",
+		"topic": "Home of films: Memories of Underdevelopment, Pixote, Los Olvidados and more",
+		"test": "The \"Country\" field in the Wikipedia infobox of the film names only this country",
+		"prompt": "Pick the home countries of the films Memories of Underdevelopment, Pixote, Los Olvidados and La Vendedora de Rosas.",
+		"items": [
+			"Memories of Underdevelopment",
+			"Pixote",
+			"Los Olvidados",
+			"La Vendedora de Rosas"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Memories_of_Underdevelopment",
+		"asOf": false,
+		"risk": "Check that the infobox lists one country only. Drop a film with a co-production. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 3,
+		"family": "5",
+		"topic": "Home of directors: Souleymane Cissé, Idrissa Ouedraogo, Djibril Diop Mambéty and more",
+		"test": "The Wikipedia article on the director names this country as the director's birth country and nationality",
+		"prompt": "Pick the home countries of the directors Souleymane Cissé, Idrissa Ouedraogo, Djibril Diop Mambéty, Haile Gerima and Tunde Kelani.",
+		"items": [
+			"Souleymane Cissé",
+			"Idrissa Ouedraogo",
+			"Djibril Diop Mambéty",
+			"Haile Gerima",
+			"Tunde Kelani"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Souleymane_Ciss%C3%A9",
+		"asOf": false,
+		"risk": "Check that birth country and nationality match for each director. Source link is a search aid: check the article of the first item and then each other item.",
+		"batch": 1
+	},
+	{
+		"difficulty": 3,
+		"family": "5",
+		"topic": "Home of directors: Tengiz Abuladze, Darezhan Omirbayev, Aktan Abdykalykov and more",
+		"test": "The Wikipedia article on the director names this country as the director's birth country and nationality",
+		"prompt": "Pick the home countries of the directors Tengiz Abuladze, Darezhan Omirbayev, Aktan Abdykalykov and Khyentse Norbu.",
+		"items": [
+			"Tengiz Abuladze",
+			"Darezhan Omirbayev",
+			"Aktan Abdykalykov",
+			"Khyentse Norbu"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Tengiz_Abuladze",
+		"asOf": false,
+		"risk": "Check that birth country and nationality match for each director. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 3,
+		"family": "5",
+		"topic": "Home of directors: Šarūnas Bartas, Gints Zilbalodis, Veiko Õunpuu and more",
+		"test": "The Wikipedia article on the director names this country as the director's birth country and nationality",
+		"prompt": "Pick the home countries of the directors Šarūnas Bartas, Gints Zilbalodis, Veiko Õunpuu, Danis Tanović, Milcho Manchevski and Dalibor Matanić.",
+		"items": [
+			"Šarūnas Bartas",
+			"Gints Zilbalodis",
+			"Veiko Õunpuu",
+			"Danis Tanović",
+			"Milcho Manchevski",
+			"Dalibor Matanić"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/%C5%A0ar%C5%ABnas_Bartas",
+		"asOf": false,
+		"risk": "Check that birth country and nationality match for each director. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 3,
+		"family": "5",
+		"topic": "Home of directors: Jorge Sanjinés, Tomás Gutiérrez Alea, Glauber Rocha and more",
+		"test": "The Wikipedia article on the director names this country as the director's birth country and nationality",
+		"prompt": "Pick the home countries of the directors Jorge Sanjinés, Tomás Gutiérrez Alea, Glauber Rocha, Patricio Guzmán and Paz Encina.",
+		"items": [
+			"Jorge Sanjinés",
+			"Tomás Gutiérrez Alea",
+			"Glauber Rocha",
+			"Patricio Guzmán",
+			"Paz Encina"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Jorge_Sanjin%C3%A9s",
+		"asOf": false,
+		"risk": "Check that birth country and nationality match for each director. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 3,
+		"family": "5",
+		"topic": "Home of directors: Pen-Ek Ratanaruang, Joko Anwar, Tareque Masud and more",
+		"test": "The Wikipedia article on the director names this country as the director's birth country and nationality",
+		"prompt": "Pick the home countries of the directors Pen-Ek Ratanaruang, Joko Anwar, Tareque Masud, Lester James Peries and Kenji Mizoguchi.",
+		"items": [
+			"Pen-Ek Ratanaruang",
+			"Joko Anwar",
+			"Tareque Masud",
+			"Lester James Peries",
+			"Kenji Mizoguchi"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Pen-Ek_Ratanaruang",
+		"asOf": false,
+		"risk": "Check that birth country and nationality match for each director. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 3,
+		"family": "5",
+		"topic": "Home of directors: Manoel de Oliveira, Lenny Abrahamson, Susanne Bier and more",
+		"test": "The Wikipedia article on the director names this country as the director's birth country and nationality",
+		"prompt": "Pick the home countries of the directors Manoel de Oliveira, Lenny Abrahamson, Susanne Bier, Roy Andersson and Ulrich Seidl.",
+		"items": [
+			"Manoel de Oliveira",
+			"Lenny Abrahamson",
+			"Susanne Bier",
+			"Roy Andersson",
+			"Ulrich Seidl"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Manoel_de_Oliveira",
+		"asOf": false,
+		"risk": "Check that birth country and nationality match for each director. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 3,
+		"family": "5",
+		"topic": "Home of directors: Nouri Bouzid, Faouzi Bensaïdi, Merzak Allouache and more",
+		"test": "The Wikipedia article on the director names this country as the director's birth country and nationality",
+		"prompt": "Pick the home countries of the directors Nouri Bouzid, Faouzi Bensaïdi, Merzak Allouache, Mohamed Al-Daradji, Amos Gitai and Jafar Panahi.",
+		"items": [
+			"Nouri Bouzid",
+			"Faouzi Bensaïdi",
+			"Merzak Allouache",
+			"Mohamed Al-Daradji",
+			"Amos Gitai",
+			"Jafar Panahi"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Nouri_Bouzid",
+		"asOf": false,
+		"risk": "Check that birth country and nationality match for each director. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 3,
+		"family": "5",
+		"topic": "Home of directors: László Nemes, Věra Chytilová, Andrzej Wajda and more",
+		"test": "The Wikipedia article on the director names this country as the director's birth country and nationality",
+		"prompt": "Pick the home countries of the directors László Nemes, Věra Chytilová, Andrzej Wajda, Theo Angelopoulos, Radu Jude and Taika Waititi.",
+		"items": [
+			"László Nemes",
+			"Věra Chytilová",
+			"Andrzej Wajda",
+			"Theo Angelopoulos",
+			"Radu Jude",
+			"Taika Waititi"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/L%C3%A1szl%C3%B3_Nemes",
+		"asOf": false,
+		"risk": "Check that birth country and nationality match for each director. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 3,
+		"family": "5",
+		"topic": "Home of composers: Zoltán Kodály, Karol Szymanowski, Bohuslav Martinů and more",
+		"test": "The Wikipedia article on the composer names this country as the birthplace and nationality",
+		"prompt": "Pick the home countries of the composers Zoltán Kodály, Karol Szymanowski, Bohuslav Martinů, George Enescu, Mikalojus Čiurlionis and Pēteris Vasks.",
+		"items": [
+			"Zoltán Kodály",
+			"Karol Szymanowski",
+			"Bohuslav Martinů",
+			"George Enescu",
+			"Mikalojus Čiurlionis",
+			"Pēteris Vasks"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Zolt%C3%A1n_Kod%C3%A1ly",
+		"asOf": false,
+		"risk": "Check that the birthplace is in this country today. Source link is a search aid: check the article of the first item and then each other item.",
+		"batch": 1
+	},
+	{
+		"difficulty": 3,
+		"family": "5",
+		"topic": "Home of composers: Alberto Nepomuceno, Leo Brouwer, Eduardo Fabini and more",
+		"test": "The Wikipedia article on the composer names this country as the birthplace and nationality",
+		"prompt": "Pick the home countries of the composers Alberto Nepomuceno, Leo Brouwer, Eduardo Fabini, Teresa Carreño and Julián Carrillo.",
+		"items": [
+			"Alberto Nepomuceno",
+			"Leo Brouwer",
+			"Eduardo Fabini",
+			"Teresa Carreño",
+			"Julián Carrillo"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Alberto_Nepomuceno",
+		"asOf": false,
+		"risk": "Check that the birthplace is in this country today. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 3,
+		"family": "5",
+		"topic": "Home of composers: Xian Xinghai, Nicanor Abelardo, Ismail Marzuki and more",
+		"test": "The Wikipedia article on the composer names this country as the birthplace and nationality",
+		"prompt": "Pick the home countries of the composers Xian Xinghai, Nicanor Abelardo, Ismail Marzuki, Fazıl Say, Uzeyir Hajibeyov and Rentarō Taki.",
+		"items": [
+			"Xian Xinghai",
+			"Nicanor Abelardo",
+			"Ismail Marzuki",
+			"Fazıl Say",
+			"Uzeyir Hajibeyov",
+			"Rentarō Taki"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Xian_Xinghai",
+		"asOf": false,
+		"risk": "Check that the birthplace is in this country today. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 3,
+		"family": "5",
+		"topic": "Home of composers: Arcangelo Corelli, Johann Pachelbel, Tomás Luis de Victoria and more",
+		"test": "The Wikipedia article on the composer names this country as the birthplace and nationality",
+		"prompt": "Pick the home countries of the composers Arcangelo Corelli, Johann Pachelbel, Tomás Luis de Victoria, Thomas Tallis and Jean-Philippe Rameau.",
+		"items": [
+			"Arcangelo Corelli",
+			"Johann Pachelbel",
+			"Tomás Luis de Victoria",
+			"Thomas Tallis",
+			"Jean-Philippe Rameau"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Arcangelo_Corelli",
+		"asOf": false,
+		"risk": "Check that the birthplace is in this country today. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 3,
+		"family": "5",
+		"topic": "Home of composers: Koji Kondo, Jóhann Jóhannsson, Alberto Iglesias and more",
+		"test": "The Wikipedia article on the composer names this country as the birthplace and nationality",
+		"prompt": "Pick the home countries of the composers Koji Kondo, Jóhann Jóhannsson, Alberto Iglesias, Gustavo Santaolalla, Dario Marianelli and Mychael Danna.",
+		"items": [
+			"Koji Kondo",
+			"Jóhann Jóhannsson",
+			"Alberto Iglesias",
+			"Gustavo Santaolalla",
+			"Dario Marianelli",
+			"Mychael Danna"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Koji_Kondo",
+		"asOf": false,
+		"risk": "Check that the birthplace is in this country today. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 3,
+		"family": "5",
+		"topic": "Home of composers: Sofia Gubaidulina, Valentin Silvestrov, Giya Kancheli and more",
+		"test": "The Wikipedia article on the composer names this country as the birthplace and nationality",
+		"prompt": "Pick the home countries of the composers Sofia Gubaidulina, Valentin Silvestrov, Giya Kancheli and Vagif Mustafazadeh.",
+		"items": [
+			"Sofia Gubaidulina",
+			"Valentin Silvestrov",
+			"Giya Kancheli",
+			"Vagif Mustafazadeh"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Sofia_Gubaidulina",
+		"asOf": false,
+		"risk": "Check that the birthplace is in this country today. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 3,
+		"family": "5",
+		"topic": "Home of instruments: shamisen, shehnai, pipa and more",
+		"test": "The Wikipedia article on the instrument names this country as its home",
+		"prompt": "Pick the home countries of the instruments shamisen, shehnai, pipa and cavaquinho.",
+		"items": [
+			"shamisen",
+			"shehnai",
+			"pipa",
+			"cavaquinho"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/shamisen",
+		"asOf": false,
+		"risk": "Check that the article gives one home country. Drop an instrument with a disputed home. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 3,
+		"family": "5",
+		"topic": "Home of instruments: Ondes Martenot, Moog synthesizer, Mellotron and more",
+		"test": "The Wikipedia article on the instrument names this country as its home",
+		"prompt": "Pick the home countries of the instruments Ondes Martenot, Moog synthesizer, Mellotron, theremin and Roland TB-303.",
+		"items": [
+			"Ondes Martenot",
+			"Moog synthesizer",
+			"Mellotron",
+			"theremin",
+			"Roland TB-303"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Ondes_Martenot",
+		"asOf": false,
+		"risk": "Check that the article gives one home country. Drop an instrument with a disputed home. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 3,
+		"family": "5",
+		"topic": "Home of instruments: bodhrán, bombo legüero, shakuhachi and more",
+		"test": "The Wikipedia article on the instrument names this country as its home",
+		"prompt": "Pick the home countries of the instruments bodhrán, bombo legüero, shakuhachi, gusli and tabla.",
+		"items": [
+			"bodhrán",
+			"bombo legüero",
+			"shakuhachi",
+			"gusli",
+			"tabla"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/bodhr%C3%A1n",
+		"asOf": false,
+		"risk": "Check that the article gives one home country. Drop an instrument with a disputed home. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 3,
+		"family": "5",
+		"topic": "Home of instruments: bongo, vuvuzela, ocarina and more",
+		"test": "The Wikipedia article on the instrument names this country as its home",
+		"prompt": "Pick the home countries of the instruments bongo, vuvuzela, ocarina, gadulka and cuíca.",
+		"items": [
+			"bongo",
+			"vuvuzela",
+			"ocarina",
+			"gadulka",
+			"cuíca"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/bongo",
+		"asOf": false,
+		"risk": "Check that the article gives one home country. Drop an instrument with a disputed home. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 3,
+		"family": "5",
+		"topic": "Home of dances: apsara dance, hopak, csárdás and more",
+		"test": "The Wikipedia article on the dance names this country as its home",
+		"prompt": "Pick the home countries of the dances apsara dance, hopak, csárdás, jarabe tapatío and marinera.",
+		"items": [
+			"apsara dance",
+			"hopak",
+			"csárdás",
+			"jarabe tapatío",
+			"marinera"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/apsara_dance",
+		"asOf": false,
+		"risk": "Check that the article gives one home country. Drop a dance with a disputed home. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 3,
+		"family": "5",
+		"topic": "Home of dances: kuduro, coupé-décalé, azonto and more",
+		"test": "The Wikipedia article on the dance names this country as its home",
+		"prompt": "Pick the home countries of the dances kuduro, coupé-décalé, azonto, soca and pantsula.",
+		"items": [
+			"kuduro",
+			"coupé-décalé",
+			"azonto",
+			"soca",
+			"pantsula"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/kuduro",
+		"asOf": false,
+		"risk": "Check that the article gives one home country. Drop a dance with a disputed home. Source link is a search aid: check the article of the first item and then each other item."
+	},
+	{
+		"difficulty": 3,
+		"family": "5",
+		"topic": "Home of dances: bon odori, bharatanatyam, siva and more",
+		"test": "The Wikipedia article on the dance names this country as its home",
+		"prompt": "Pick the home countries of the dances bon odori, bharatanatyam, siva, zeybek and morris dance.",
+		"items": [
+			"bon odori",
+			"bharatanatyam",
+			"siva",
+			"zeybek",
+			"morris dance"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/bon_odori",
+		"asOf": false,
+		"risk": "Check that the article gives one home country. Drop a dance with a disputed home. Source link is a search aid: check the article of the first item and then each other item."
+	}
+]
