@@ -58,11 +58,13 @@
 		text-overflow: ellipsis;
 	}
 
+	/* A new pick is wet ink for a moment: the slot slides in red, then dries. */
 	.filled {
 		border: 2px solid var(--text);
 		background: var(--surface);
 		color: var(--text);
 		cursor: pointer;
+		animation: ink 0.5s ease-out;
 	}
 
 	.empty {
@@ -73,6 +75,32 @@
 	.fourth {
 		border-color: var(--accent);
 		color: var(--accent);
+	}
+
+	/* The 4th row comes when slots 1 to 3 are full. The row stays while its pick changes, so the fade plays only once. */
+	li:nth-child(4) {
+		animation: show 0.3s ease-out;
+	}
+
+	/* The slide ends at 30%. The red stays a moment, then dries. */
+	@keyframes ink {
+		from {
+			border-color: var(--blood);
+			background: var(--oxblood);
+			transform: translateX(-6px);
+			animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+		}
+		30% {
+			border-color: var(--blood);
+			background: var(--oxblood);
+			transform: none;
+		}
+	}
+
+	@keyframes show {
+		from {
+			opacity: 0;
+		}
 	}
 
 	.n {

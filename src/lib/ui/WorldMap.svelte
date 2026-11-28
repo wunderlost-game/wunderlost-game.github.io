@@ -30,7 +30,11 @@
 		type ZoomBehavior,
 		type ZoomTransform
 	} from 'd3-zoom';
+	import { cubicOut } from 'svelte/easing';
+	import { prefersReducedMotion } from 'svelte/motion';
 	import { pinPoints, screenView, shapeLabel } from '#lib/game/map';
+	import { revealAt } from '#lib/game/sound';
+	import SoundToggle from './SoundToggle.svelte';
 
 	/** Map units around the map. More than the largest dot radius (roadmap Plan 4, note 10). */
 	const MARGIN = 16;
@@ -117,6 +121,14 @@
 	const pins = $derived(world ? pinPoints(world.shapes) : new Map<string, [number, number]>());
 	const answerSet = $derived(new Set(answers ?? []));
 	const pickedSet = $derived(new Set(picked));
+	/** The pins in pick order. The order is the step of each pick on the reveal. */
+	const pinList = $derived(
+		picked.flatMap((code, step) => {
+			const point = pins.get(code);
+			return point ? [{ code, step, x: point[0], y: point[1] }] : [];
+		})
+	);
+	const order = $derived(new Map(picked.map((code, step) => [code, step])));
 	/** On the reveal, the land of each wrong pick gets a dotted outline. */
 	const wrongLand = $derived(
 		answers ? land.filter(({ shape }) => shape.code && pickedSet.has(shape.code) && !answerSet.has(shape.code)) : []
@@ -127,8 +139,21 @@
 	/** The colour class of a shape. */
 	function kind(code: string | null): string {
 		if (!code) return 'none';
-		if (answers) return answerSet.has(code) ? 'answer' : pickedSet.has(code) ? 'wrong' : '';
+		if (answers) return answerSet.has(code) ? (pickedSet.has(code) ? 'answer' : 'answer missed') : pickedSet.has(code) ? 'wrong' : '';
 		return pickedSet.has(code) ? 'picked' : '';
+	}
+
+	/** On the reveal: when a shape changes colour. A wrong pick changes with its pin. The missed answers change after the last pin. */
+	function at(code: string | null): string | undefined {
+		if (!answers || !code) return undefined;
+		const step = order.get(code) ?? (answerSet.has(code) ? picked.length : undefined);
+		return step === undefined ? undefined : `${revealAt(step)}ms`;
+	}
+
+	/** A pin lifts out of the map when the player removes it. Most of the lift comes first, so it starts with the tap. */
+	function lift(_pin: Element) {
+		const duration = prefersReducedMotion.current ? 0 : 180;
+		return { duration, easing: cubicOut, css: (t: number, u: number) => `transform: translateY(${-12 * u}px); opacity: ${t}` };
 	}
 
 	function shapeAt(target: EventTarget | null): MapShape | undefined {
@@ -222,38 +247,47 @@
 				<g clip-path="url(#{uid}-land)">
 					<g transform="translate({-SHADE_PX[0] / scale} {-SHADE_PX[1] / scale})">
 						{#each land as { shape, i } (i)}
-							<path class="land {kind(shape.code)}" data-i={i} d={shape.d} />
+							<path class="land {kind(shape.code)}" data-i={i} d={shape.d} style:--at={at(shape.code)} />
 						{/each}
 					</g>
 				</g>
 				<use class="coast" href="#{uid}-coasts" stroke-width={LINE_PX / scale} stroke-dasharray={dashes} />
 				{#each wrongLand as { shape, i } (i)}
-					<path class="scar" d={shape.d} stroke-width={1.2 / scale} stroke-dasharray="{2.5 / scale} {2 / scale}" />
+					<path
+						class="scar"
+						d={shape.d}
+						stroke-width={1.2 / scale}
+						stroke-dasharray="{2.5 / scale} {2 / scale}"
+						style:--at={at(shape.code)}
+					/>
 				{/each}
 				{#each dots as dot (dot.i)}
-					<circle class="dot {kind(dot.code)}" data-i={dot.i} cx={dot.x} cy={dot.y} r={DOT_PX / scale} />
+					<circle
+						class="dot {kind(dot.code)}"
+						data-i={dot.i}
+						cx={dot.x}
+						cy={dot.y}
+						r={DOT_PX / scale}
+						style:--at={at(dot.code)}
+					/>
 				{/each}
-				{#each picked as code (code)}
-					{@const point = pins.get(code)}
-					{@const state = answers ? (answerSet.has(code) ? 'ok' : 'bad') : ''}
-					{#if point}
-						<g transform="translate({point[0]} {point[1]}) scale({1 / scale})">
-							<g class="pin {state}">
-								<path class="rim" d={PIN} transform="translate(-2.2 -1.6)" />
-								<path class="body" d={PIN} />
-								{#if state === 'bad'}
-									<path class="x" d="M-4-22l8 8M4-22l-8 8" />
-								{:else}
-									<circle cy="-18" r="3.4" />
-								{/if}
-							</g>
+				<!-- No block between the each and the pin, so the pin can lift out when the player removes it. -->
+				{#each pinList as pin (pin.code)}
+					{@const state = answers ? (answerSet.has(pin.code) ? 'ok' : 'bad') : ''}
+					<g transform="translate({pin.x} {pin.y}) scale({1 / scale})">
+						<g class="pin {state}" style:--at={answers ? `${revealAt(pin.step)}ms` : undefined} out:lift>
+							<path class="rim" d={PIN} transform="translate(-2.2 -1.6)" />
+							<path class="body" d={PIN} />
+							<circle cy="-18" r="3.4" />
+							{#if state === 'bad'}<path class="x" d="M-4-22l8 8M4-22l-8 8" />{/if}
 						</g>
-					{/if}
+					</g>
 				{/each}
 			</g>
 		</svg>
 		<div class="vignette"></div>
 		<div class="zoom" bind:offsetHeight={zoomHeight}>
+			<SoundToggle />
 			<button class="button" onclick={() => zoomBy(1.6)} aria-label="Zoom in">+</button>
 			<button class="button" onclick={() => zoomBy(1 / 1.6)} aria-label="Zoom out">−</button>
 			<button class="button" onclick={reset}>Reset</button>
@@ -347,6 +381,7 @@
 	.land {
 		fill: var(--bone);
 		cursor: pointer;
+		transition: fill 0.18s ease-out;
 	}
 
 	.land.none {
@@ -368,6 +403,7 @@
 		stroke-width: 1px;
 		vector-effect: non-scaling-stroke;
 		cursor: pointer;
+		transition: fill 0.18s ease-out;
 	}
 
 	.land.picked,
@@ -392,7 +428,18 @@
 		fill: none;
 		stroke: var(--bone);
 		pointer-events: none;
-		pointer-events: none;
+		animation: show 0.3s ease-out var(--at) both;
+	}
+
+	/* The reveal: each wrong pick turns black when its pin changes. Then the missed answers fill with blood. */
+	.land.wrong,
+	.dot.wrong {
+		animation: char 0.4s ease-out var(--at) both;
+	}
+
+	.land.missed,
+	.dot.missed {
+		animation: bleed 0.6s ease-out var(--at) both;
 	}
 
 	.tap {
@@ -400,10 +447,18 @@
 		cursor: pointer;
 	}
 
-	/* A pin drops when the player adds a pick (spec section 9.4, item 1). */
+	/* A pin drops when the player adds a pick, and the tip hits the map at 140 ms (PIN_HIT in sound.ts) (spec section 9.4, item 1). */
 	.pin {
 		pointer-events: none;
-		animation: drop 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+		transform-box: fill-box;
+		transform-origin: 50% 100%;
+		animation: drop 0.28s ease-in;
+	}
+
+	/* On the reveal, the pins do not drop again. Each pin stamps when its pick gets its points. */
+	.pin.ok,
+	.pin.bad {
+		animation: stamp 0.4s cubic-bezier(0.16, 1, 0.3, 1) var(--at) both;
 	}
 
 	.pin .body {
@@ -414,6 +469,11 @@
 		fill: var(--bone);
 	}
 
+	/* A wrong pick: the pin looks the same until its turn on the reveal. Then the centre goes and an X shows. */
+	.pin.bad circle {
+		animation: hide 0.25s ease-out var(--at) both;
+	}
+
 	.pin .rim {
 		fill: var(--acid);
 		opacity: 0;
@@ -422,13 +482,14 @@
 	/* A right pick: the acid rim flares once when the answers show. */
 	.pin.ok .rim {
 		opacity: 1;
-		animation: flare 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+		animation: flare 1.1s cubic-bezier(0.16, 1, 0.3, 1) var(--at) both;
 	}
 
 	.pin.bad .body {
 		fill: var(--bone);
 		stroke: var(--abyss);
 		stroke-width: 1.8;
+		animation: turn 0.3s ease-out var(--at) both;
 	}
 
 	.pin .x {
@@ -436,6 +497,7 @@
 		stroke: var(--blood);
 		stroke-width: 2.6;
 		stroke-linecap: round;
+		animation: show 0.25s ease-out var(--at) both;
 	}
 
 	.zoom {
@@ -451,7 +513,7 @@
 		position: absolute;
 		bottom: 8px;
 		left: 8px;
-		max-width: calc(100% - 13rem);
+		max-width: calc(100% - 16.5rem);
 		margin: 0;
 		padding: 0.3rem 0.7rem;
 		overflow: hidden;
@@ -467,8 +529,53 @@
 	}
 
 	@keyframes drop {
+		0% {
+			transform: translateY(-16px);
+			opacity: 0;
+		}
+		50% {
+			transform: none;
+			opacity: 1;
+			animation-timing-function: ease-out;
+		}
+		70% {
+			transform: scale(1.12, 0.86);
+			animation-timing-function: ease-out;
+		}
+	}
+
+	@keyframes stamp {
+		25% {
+			transform: scale(1.3);
+		}
+	}
+
+	@keyframes turn {
 		from {
-			transform: translateY(-14px);
+			fill: var(--abyss);
+		}
+	}
+
+	@keyframes char {
+		from {
+			fill: var(--blood);
+		}
+	}
+
+	@keyframes bleed {
+		from {
+			fill: var(--bone);
+		}
+	}
+
+	@keyframes show {
+		from {
+			opacity: 0;
+		}
+	}
+
+	@keyframes hide {
+		to {
 			opacity: 0;
 		}
 	}

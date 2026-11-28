@@ -124,7 +124,26 @@ h1:focus {
 	text-transform: uppercase;
 	text-decoration: none;
 	cursor: pointer;
-	transition: background-color 0.15s ease-out;
+	transition:
+		background-color 0.15s ease-out,
+		opacity 0.15s ease-out,
+		transform 0.1s ease-out;
+}
+
+/* A press pushes the button in a little. */
+.button:active:not(:disabled) {
+	transform: translateY(1px) scale(0.98);
+}
+
+/* The game waits for the server. */
+.button[aria-busy='true'] {
+	animation: wait 0.7s ease-in-out infinite alternate;
+}
+
+@keyframes wait {
+	to {
+		opacity: 0.8;
+	}
 }
 
 .button:hover:not(:disabled) {

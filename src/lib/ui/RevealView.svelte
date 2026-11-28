@@ -6,6 +6,7 @@
 	import { category } from '#lib/game/categories';
 	import { countries } from '#lib/game/countries';
 	import { bonusLine, formatScore, pickPoints, signed } from '#lib/game/score';
+	import { SCORE_MS, play, revealAt, revealCues } from '#lib/game/sound';
 	import { formatDate } from '#lib/game/time';
 	import Prompt from './Prompt.svelte';
 	import WorldMap from './WorldMap.svelte';
@@ -19,7 +20,12 @@
 
 	let heading = $state<HTMLHeadingElement>();
 	// A new screen moves focus here, so a screen reader reads the new reveal.
-	onMount(() => heading?.focus());
+	onMount(() => {
+		heading?.focus();
+		// Each cue plays when its pin changes on the map.
+		const timers = revealCues(reveal).map(({ cue, at, step }) => setTimeout(() => play(cue, step), at));
+		return () => timers.forEach(clearTimeout);
+	});
 
 	const names = new Map(countries.map((c) => [c.code, c.name]));
 	const nameOf = (code: string) => names.get(code) ?? code;
@@ -32,8 +38,10 @@
 	);
 	const source = $derived(/^https:\/\//.test(reveal.source) ? new URL(reveal.source) : null);
 
-	/** The question score counts up (spec section 9.4, item 3). */
-	const shown = new Tween(prefersReducedMotion.current ? untrack(() => reveal.score) : 0, { duration: prefersReducedMotion.current ? 0 : 700 });
+	/** The question score counts up after the picks (spec section 9.4, item 3). */
+	const still = prefersReducedMotion.current;
+	const after = untrack(() => revealAt(reveal.picks.length));
+	const shown = new Tween(still ? untrack(() => reveal.score) : 0, { duration: still ? 0 : SCORE_MS, delay: still ? 0 : after });
 	$effect(() => {
 		shown.target = reveal.score;
 	});
@@ -51,7 +59,7 @@
 	{#snippet body()}
 		<ul class="picks">
 			{#each reveal.picks as pick, i (pick.code)}
-				<li class={pick.correct ? 'ok' : 'bad'}>
+				<li class={pick.correct ? 'ok' : 'bad'} style:--at="{revealAt(i)}ms">
 					<span aria-hidden="true">{pick.correct ? '✓' : '✗'}</span>
 					<span class="sr-only">{pick.correct ? 'Correct:' : 'Wrong:'}</span>
 					{nameOf(pick.code)}
@@ -64,7 +72,7 @@
 			<span class="sr-only">{formatScore(reveal.score)}</span>
 			<span class="muted">points</span>
 		</p>
-		{#if bonus}<p class="bonus">{bonus}</p>{/if}
+		{#if bonus}<p class="bonus" style:--at="{after + SCORE_MS}ms">{bonus}</p>{/if}
 		<button class="button primary" onclick={onnext}>{nextLabel}</button>
 		<!-- The answers, the note and the source can be long. They open below the column, so the map does not move. -->
 		<details>
@@ -112,9 +120,22 @@
 		font-size: 1.2rem;
 	}
 
+	/* Each pick shows when its pin changes on the map. */
 	.picks li {
 		display: flex;
 		gap: 0.4rem;
+		animation: rise 0.35s cubic-bezier(0.16, 1, 0.3, 1) var(--at) both;
+	}
+
+	.bonus {
+		animation: rise 0.45s cubic-bezier(0.16, 1, 0.3, 1) var(--at) both;
+	}
+
+	@keyframes rise {
+		from {
+			opacity: 0;
+			transform: translateY(6px);
+		}
 	}
 
 	.points {

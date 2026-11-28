@@ -5,6 +5,7 @@
 	import { category } from '#lib/game/categories';
 	import { addPick, canLockIn, removePick, togglePick } from '#lib/game/picks';
 	import { scoreHint } from '#lib/game/score';
+	import { PIN_HIT, pickCue, play } from '#lib/game/sound';
 	import CountrySearch from './CountrySearch.svelte';
 	import PickSlots from './PickSlots.svelte';
 	import Prompt from './Prompt.svelte';
@@ -33,9 +34,21 @@
 	let heading = $state<HTMLHeadingElement>();
 	// A new screen moves focus here, so a screen reader reads the new question.
 	onMount(() => heading?.focus());
+
+	function change(next: string[]) {
+		const cue = pickCue(picks, next);
+		// A new pin knocks when it hits the map. A removed pin sounds at once.
+		if (cue) play(cue, 0, cue === 'place' ? PIN_HIT : 0);
+		onchange(next);
+	}
+
+	function lockIn() {
+		play('lock');
+		onlockin();
+	}
 </script>
 
-<WorldMap picked={picks} onpick={(code) => onchange(togglePick(picks, code))}>
+<WorldMap picked={picks} onpick={(code) => change(togglePick(picks, code))}>
 	{#snippet head()}
 		<header>
 			<a class="home display" href={resolve('/')}>Wunderlost</a>
@@ -45,8 +58,8 @@
 		<Prompt text={question.prompt} terms={question.terms} bind:heading />
 	{/snippet}
 	{#snippet body()}
-		<CountrySearch {picks} onpick={(code) => onchange(addPick(picks, code))} />
-		<PickSlots {picks} onremove={(code) => onchange(removePick(picks, code))} />
+		<CountrySearch {picks} onpick={(code) => change(addPick(picks, code))} />
+		<PickSlots {picks} onremove={(code) => change(removePick(picks, code))} />
 		<p class="muted hint">{scoreHint(picks.length)}</p>
 		{#if message}
 			<div class="message" role="alert">
@@ -56,7 +69,7 @@
 				{/if}
 			</div>
 		{/if}
-		<button class="button primary" onclick={onlockin} disabled={busy || !canLockIn(picks)}>
+		<button class="button primary" onclick={lockIn} disabled={busy || !canLockIn(picks)} aria-busy={busy}>
 			{busy ? 'Lock in…' : 'Lock in'}
 		</button>
 	{/snippet}
