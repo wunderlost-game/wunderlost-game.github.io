@@ -157,7 +157,7 @@
 		"note": "The list follows the IUCN Red List range for tigers (countries where tigers are native and live now), plus Kazakhstan. In Kazakhstan, a reintroduction project released 2 tigers into the wild in the Ile-Balkhash reserve, on 31 July and 31 October 2026 (Astana Times, 2 November 2026). So wild tigers live there now, although the IUCN assessment from 2021 still lists Kazakhstan as extinct. Cambodia, Laos, Viet Nam and North Korea do not count: IUCN lists tigers there as extinct, and no tigers have been released there yet. China has tigers in the north-east and in Tibet (Xizang). Indonesia has them only on Sumatra.",
 		"source": "https://www.iucnredlist.org/species/15955/214862019",
 		"asOf": "2026-11-28",
-		"status": "draft"
+		"status": "approved"
 	},
 	{
 		"id": "animals-penguin-breeding",
@@ -196,7 +196,7 @@
 		"note": "The list follows the IUCN native range of the vicuña: the high Andes of four countries. Ecuador does not count. Its free-living vicuñas come from animals that people brought from Peru, Chile and Bolivia to Chimborazo from 1988, and IUCN lists them as introduced. The guanaco and the llama are other species.",
 		"source": "https://www.iucnredlist.org/species/22956/145360542",
 		"asOf": "2026-11-28",
-		"status": "draft"
+		"status": "approved"
 	},
 	{
 		"id": "animals-meerkat-range",
@@ -212,6 +212,6 @@
 		"note": "The list follows the IUCN native range of the meerkat in southern Africa. Angola counts, but its range is small and only in the far south-west. Lesotho does not count: an old study said meerkats may live in its lowlands, but there are no records. Kenya and Tanzania do not count, although films often show meerkats in East Africa. Zambia, Zimbabwe and Mozambique are not in the IUCN range either. The yellow mongoose and the slender mongoose are other species.",
 		"source": "https://www.iucnredlist.org/species/41624/45209377",
 		"asOf": "2026-11-28",
-		"status": "draft"
+		"status": "approved"
 	}
 ]

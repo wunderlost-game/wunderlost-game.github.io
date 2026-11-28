@@ -151,5 +151,77 @@
 			"nature-eight-thousanders",
 			"sports-womens-world-cup-hosts"
 		]
+	},
+	{
+		"date": "2026-12-15",
+		"number": 18,
+		"questions": [
+			"animals-tiger-range",
+			"culture-capital-above-2000m",
+			"landmarks-roman-frontiers-heritage"
+		]
+	},
+	{
+		"date": "2026-12-16",
+		"number": 19,
+		"questions": [
+			"food-dish-homes-more",
+			"sports-rugby-world-cup-hosts",
+			"nature-carpathians-countries"
+		]
+	},
+	{
+		"date": "2026-12-17",
+		"number": 20,
+		"questions": [
+			"culture-krona-krone-currencies",
+			"landmarks-ancient-wonder-sites",
+			"animals-meerkat-range"
+		]
+	},
+	{
+		"date": "2026-12-18",
+		"number": 21,
+		"questions": [
+			"sports-euro-winners",
+			"food-arabic-coffee-unesco",
+			"nature-ten-largest-islands"
+		]
+	},
+	{
+		"date": "2026-12-19",
+		"number": 22,
+		"questions": [
+			"landmarks-austria-hungary-lands",
+			"culture-crescent-moon-flags",
+			"animals-vicuna-range"
+		]
+	},
+	{
+		"date": "2026-12-20",
+		"number": 23,
+		"questions": [
+			"sports-grand-slam-hosts",
+			"nature-mekong-countries",
+			"food-dish-homes-lesser-known"
+		]
+	},
+	{
+		"date": "2026-12-21",
+		"number": 24,
+		"questions": [
+			"nature-arctic-circle-land",
+			"culture-dinar-currencies",
+			"landmarks-universal-theme-parks"
+		]
+	},
+	{
+		"date": "2026-12-22",
+		"number": 25,
+		"questions": [
+			"nature-black-sea-coast",
+			"food-best-restaurant-winners",
+			"sports-asian-cup-winners"
+		]
 	}
 ]
