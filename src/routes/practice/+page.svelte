@@ -1,0 +1,164 @@
+<script lang="ts">
+	import { onMount } from 'svelte';
+	import { resolve } from '$app/paths';
+	import { practice } from '#lib/api/client';
+	import type { PracticeApi } from '#lib/api/game';
+	import type { PracticeStats } from '#lib/api/types';
+	import { TESTER_KEY } from '#lib/game/debug';
+	import { load, loading, lockIn, next, type Play } from '#lib/game/play';
+	import { formatScore } from '#lib/game/score';
+	import { resultLines, totalScore } from '#lib/game/share';
+	import QuestionView from '#lib/ui/QuestionView.svelte';
+	import RevealView from '#lib/ui/RevealView.svelte';
+
+	let play = $state<Play>(loading);
+	let busy = $state(false);
+	let code = $state<string | null>(null);
+	let missing = $state(false);
+	let stats = $state<PracticeStats | null>(null);
+	let day: PracticeApi | undefined;
+
+	async function run(step: () => Promise<Play>) {
+		if (busy) return;
+		busy = true;
+		try {
+			play = await step();
+			if (play.phase.kind === 'done' && day) {
+				try {
+					stats = await day.getMyPracticeStats();
+				} catch (error) {
+					console.error(error); // The results show with no stats line.
+				}
+			}
+		} finally {
+			busy = false;
+		}
+	}
+
+	const start = () => run(() => load(day!));
+	const submit = () => run(() => lockIn(day!, $state.snapshot(play)));
+	const retry = () => (play.retry === 'lockIn' ? submit() : start());
+
+	function again() {
+		if (code === null) return;
+		day = practice(code);
+		stats = null;
+		play = loading;
+		void start();
+	}
+
+	const show = (value: number | null) => (value === null ? '–' : value);
+
+	onMount(() => {
+		try {
+			code = localStorage.getItem(TESTER_KEY);
+		} catch {
+			code = null;
+		}
+		if (code === null) {
+			missing = true;
+			return;
+		}
+		day = practice(code);
+		void start();
+	});
+</script>
+
+<svelte:head><title>Practice · Wunderlost</title></svelte:head>
+
+<h1>Practice day</h1>
+<p class="muted">Practice scores do not count for your streak or stats.</p>
+
+{#if missing}
+	<p class="message">Practice needs a tester link.</p>
+	<p><a class="button" href={resolve('/')}>Home</a></p>
+{:else if play.phase.kind === 'loading'}
+	<p class="muted">Loading your practice day…</p>
+{:else if play.phase.kind === 'failed'}
+	<p class="message" role="alert">{play.message}</p>
+	{#if play.retry}<p><button class="button" onclick={retry} disabled={busy}>Retry</button></p>{/if}
+	<p><a class="button" href={resolve('/')}>Home</a></p>
+{:else if play.phase.kind === 'empty'}
+	<p class="message">There are not enough approved questions for a practice day.</p>
+	<p><a class="button" href={resolve('/')}>Home</a></p>
+{:else if play.puzzle && play.phase.kind === 'question'}
+	{#key play.phase.index}
+		<QuestionView
+			question={play.puzzle.questions[play.phase.index]}
+			picks={play.picks}
+			{busy}
+			message={play.message}
+			canRetry={play.retry === 'lockIn'}
+			onchange={(picks) => (play.picks = picks)}
+			onlockin={submit}
+			onretry={retry}
+		/>
+	{/key}
+{:else if play.puzzle && play.phase.kind === 'reveal'}
+	{@const question = play.puzzle.questions[play.phase.index]}
+	{#if question.reveal}
+		{#key play.phase.index}
+			<RevealView
+				{question}
+				reveal={question.reveal}
+				nextLabel={play.puzzle.questions.some((q) => !q.reveal) ? 'Next question' : 'See results'}
+				onnext={() => (play = next($state.snapshot(play)))}
+			/>
+		{/key}
+	{/if}
+{:else if play.puzzle && play.phase.kind === 'done'}
+	<section class="results">
+		<p class="total hand">{formatScore(totalScore(play.puzzle))} <span class="muted">points</span></p>
+		<table>
+			<tbody>
+				{#each resultLines(play.puzzle) as line, i (i)}
+					<tr>
+						<th scope="row">{line.label}</th>
+						<td>
+							{#each [...line.marks] as mark, j (j)}<span class={mark === '✓' ? 'ok' : 'bad'}
+									>{mark}</span
+								>{/each}
+						</td>
+						<td>{line.multiplier}</td>
+						<td class="num">{formatScore(line.score)}</td>
+					</tr>
+				{/each}
+			</tbody>
+		</table>
+		{#if stats}
+			<p>
+				Practice days: {stats.finished} · Average: {show(stats.average)} · Best: {show(stats.best)}
+			</p>
+		{/if}
+		<p>
+			<button class="button primary" onclick={again} disabled={busy}>Practice again</button>
+			<a class="button" href={resolve('/')}>Home</a>
+		</p>
+	</section>
+{/if}
+
+<style>
+	.results p {
+		margin: 0.3rem 0;
+	}
+
+	.total {
+		font-size: 3rem;
+	}
+
+	table {
+		border-collapse: collapse;
+		font-size: 1.2rem;
+	}
+
+	th,
+	td {
+		padding: 0.2rem 0.8rem 0.2rem 0;
+		text-align: left;
+	}
+
+	.num {
+		text-align: right;
+		font-variant-numeric: tabular-nums;
+	}
+</style>
