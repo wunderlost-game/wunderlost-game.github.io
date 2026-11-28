@@ -268,5 +268,14 @@
 			"landmarks-silk-roads-corridors",
 			"animals-malayan-tapir-range"
 		]
+	},
+	{
+		"date": "2026-12-28",
+		"number": 31,
+		"questions": [
+			"landmarks-napoleon-battles",
+			"food-dish-cheese-homes-less-known",
+			"sports-afcon-winners"
+		]
 	}
 ]

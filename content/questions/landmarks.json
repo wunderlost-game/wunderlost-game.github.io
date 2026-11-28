@@ -321,5 +321,144 @@
 		"source": "https://en.wikipedia.org/wiki/Ste%C4%87ci",
 		"asOf": "",
 		"status": "approved"
+	},
+	{
+		"id": "landmarks-north-african-campaign",
+		"category": "landmarks",
+		"difficulty": 1,
+		"prompt": "Pick countries with land battles of the North African campaign of the Second World War",
+		"answers": [
+			"DZA",
+			"EGY",
+			"LBY",
+			"MAR",
+			"TUN"
+		],
+		"note": "The campaign had three parts. The first was the Western Desert campaign in Egypt and Libya. The second was the Allied landings in Morocco and Algeria (Operation Torch). The third was the Tunisian campaign. Chad does not count. Troops from Chad fought in Libya, and the only attack in Chad was an air raid on Fort Lamy. The battles in Sudan, Eritrea and Ethiopia belong to the East African campaign. The Battle of Dakar in Senegal belongs to the West African campaign. Malta does not count, because its siege was by air and sea.",
+		"source": "https://en.wikipedia.org/wiki/North_African_campaign",
+		"asOf": "",
+		"status": "approved"
+	},
+	{
+		"id": "landmarks-hannibal-battles",
+		"category": "landmarks",
+		"difficulty": 2,
+		"prompt": "Pick countries where Hannibal of Carthage fought a battle on land",
+		"answers": [
+			"ESP",
+			"FRA",
+			"ITA",
+			"TUN",
+			"TUR"
+		],
+		"note": "Hannibal fought in Spain before his march to Italy, and he fought his way across the Rhône in France. His most famous battles were in Italy: the Trebia, Lake Trasimene and Cannae. He also fought at Zama in Tunisia. Later he served King Prusias I of Bithynia. The Roman writer Cornelius Nepos says that he led land battles against Pergamon there, in today's Turkey. His fight at Side was at sea, so it does not count. Nobody knows the exact sites of Zama and of the Rhône crossing, but the likely sites are in Tunisia and France.",
+		"source": "https://en.wikipedia.org/wiki/Hannibal",
+		"asOf": "",
+		"status": "approved"
+	},
+	{
+		"id": "landmarks-korean-war-combat-troops",
+		"category": "landmarks",
+		"difficulty": 2,
+		"prompt": "Pick countries that sent combat forces to fight for South Korea in the Korean War",
+		"answers": [
+			"AUS",
+			"BEL",
+			"CAN",
+			"COL",
+			"ETH",
+			"FRA",
+			"GBR",
+			"GRC",
+			"LUX",
+			"NLD",
+			"NZL",
+			"PHL",
+			"THA",
+			"TUR",
+			"USA",
+			"ZAF"
+		],
+		"note": "16 countries sent combat units to the United Nations Command. Luxembourg's soldiers served in the Belgian battalion. South Africa sent an air force squadron. Denmark, India, Italy, Norway and Sweden sent only medical units, so they do not count. Germany sent a hospital after the fighting stopped. South Korea does not count, because the other countries came to help it.",
+		"source": "https://en.wikipedia.org/wiki/United_Nations_Command",
+		"asOf": "",
+		"status": "approved"
+	},
+	{
+		"id": "landmarks-napoleon-battles",
+		"category": "landmarks",
+		"difficulty": 1,
+		"prompt": "Pick European countries where Napoleon Bonaparte commanded in a battle",
+		"answers": [
+			"FRA",
+			"ITA",
+			"AUT",
+			"DEU",
+			"CZE",
+			"POL",
+			"ESP",
+			"BEL",
+			"RUS",
+			"BLR"
+		],
+		"note": "Napoleon commanded in person in all these countries. France: his 1814 battles, such as Montmirail. Italy: Marengo and Rivoli. Austria: Wagram. Germany: Jena and Leipzig. Czech Republic: Austerlitz. Poland: the 1813 fight at Löwenberg, now Lwówek Śląski. Spain: Somosierra. Belgium: Ligny and Waterloo. Russia: Borodino, and Eylau and Friedland, which are now in the Kaliningrad region. Belarus: the Berezina. Near misses: at Toulon he led only the artillery. France counts for other battles. In Poland, Pułtusk was fought by one of his marshals, but Poland counts for Löwenberg. Malta does not count. His generals led the landings in 1798, and he came ashore only after the surrender. He fought no battle in Lithuania, Slovakia or Hungary. Raab in Hungary was led by his stepson Eugène. His battles in Egypt and Israel do not count, because those countries are not in Europe.",
+		"source": "https://en.wikipedia.org/wiki/Military_career_of_Napoleon_Bonaparte",
+		"asOf": "",
+		"status": "approved"
+	},
+	{
+		"id": "landmarks-ww2-western-front",
+		"category": "landmarks",
+		"difficulty": 1,
+		"prompt": "Pick countries with land battles of the Western Front of the Second World War",
+		"answers": [
+			"AUT",
+			"BEL",
+			"CZE",
+			"DNK",
+			"FRA",
+			"DEU",
+			"LUX",
+			"NLD",
+			"NOR"
+		],
+		"note": "The main Wikipedia article on the Western Front lists 8 countries: Denmark, Norway, Luxembourg, Belgium, the Netherlands, the United Kingdom, France and Germany. The United Kingdom does not count, because the Battle of Britain was fought in the air. The Germans took the Channel Islands without a fight. Denmark counts for the short fighting on 9 April 1940. Germany counts for the French Saar Offensive in 1939 and for the Allied invasion in 1945. Austria counts for the US fighting at Castle Itter in May 1945. Czechia counts for the US fighting at Cheb in April 1945. The article on the Western Allied invasion of Germany includes both countries. Italy does not count. The article calls the Italian front a separate theatre, and the Alpine battle sites of 1940 and 1945 are in France.",
+		"source": "https://en.wikipedia.org/wiki/Western_Front_(World_War_II)",
+		"asOf": "",
+		"status": "approved"
+	},
+	{
+		"id": "landmarks-east-african-campaign",
+		"category": "landmarks",
+		"difficulty": 2,
+		"prompt": "Pick countries with land battles of the East African campaign of the Second World War",
+		"answers": [
+			"DJI",
+			"ERI",
+			"ETH",
+			"KEN",
+			"SOM",
+			"SDN"
+		],
+		"note": "The campaign was fought between Italian forces and the British Empire, with some Free French troops. Eritrea: Keren. Ethiopia: Amba Alagi and Gondar. Sudan: Kassala and Gallabat. Kenya: the Italians took Moyale and went as far as Buna in 1940. Somalia counts for the fighting in Italian Somaliland alone, such as Afmadu and the Jubba River. The battle of Tug Argan was in British Somaliland, whose status is disputed, so no answer depends on it. Djibouti, then French Somaliland, counts for small clashes with the Italians at Ali-Sabieh and on the Hanlé plain in 1940. The Wikipedia article French Somaliland in World War II describes them. Egypt does not count. The Western Desert campaign there belongs to the North African campaign.",
+		"source": "https://en.wikipedia.org/wiki/East_African_campaign_(World_War_II)",
+		"asOf": "",
+		"status": "approved"
+	},
+	{
+		"id": "landmarks-garibaldi-battles",
+		"category": "landmarks",
+		"difficulty": 3,
+		"prompt": "Pick countries where Giuseppe Garibaldi fought a battle on land",
+		"answers": [
+			"BRA",
+			"FRA",
+			"ITA",
+			"URY"
+		],
+		"note": "In Brazil he fought for the Ragamuffin (Farroupilha) rebels, for example at Santa Vitória and Curitibanos. In Uruguay he fought at Cerro and San Antonio del Salto, and he led the defence of Montevideo. In Italy he fought many battles, from Calatafimi to Bezzecca in Trentino. In France he commanded the Army of the Vosges and fought at Dijon in January 1871. Argentina does not count. The fight at Costa Brava was on a river, and his landings at Gualeguaychú and on Martín García island were raids, not battles. He fought no battle in Switzerland, Austria or San Marino. He only fled to San Marino in 1849.",
+		"source": "https://en.wikipedia.org/wiki/Giuseppe_Garibaldi",
+		"asOf": "",
+		"status": "approved"
 	}
 ]
