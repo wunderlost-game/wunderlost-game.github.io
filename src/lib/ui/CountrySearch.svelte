@@ -76,8 +76,6 @@
 <style>
 	.search {
 		position: relative;
-		flex: 1;
-		min-width: 0;
 	}
 
 	input {
@@ -96,16 +94,15 @@
 		opacity: 1;
 	}
 
-	/* The box is at the bottom of the screen, so the list opens upward. */
 	ul {
 		position: absolute;
+		top: 100%;
 		right: 0;
-		bottom: 100%;
 		left: 0;
 		z-index: 2;
 		max-height: 50dvh;
 		overflow-y: auto;
-		margin: 0 0 0.2rem;
+		margin: 0.2rem 0 0;
 		padding: 0.2rem;
 		list-style: none;
 		border: 1.5px solid var(--ink);

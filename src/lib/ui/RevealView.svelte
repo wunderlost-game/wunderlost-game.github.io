@@ -39,7 +39,7 @@
 </script>
 
 <WorldMap {picked} answers={reveal.answers}>
-	{#snippet top()}
+	{#snippet head()}
 		<header>
 			<a class="home hand" href={resolve('/')}>Wunderlost</a>
 			<span class="chip">{category(question.category).label}</span>
@@ -47,8 +47,25 @@
 		</header>
 		<h1 tabindex="-1" bind:this={heading}>{question.prompt}</h1>
 	{/snippet}
-	{#snippet bottom()}
-		<!-- The answers, the note and the source can be long. They open over the map, so the map does not move. -->
+	{#snippet body()}
+		<ul class="picks">
+			{#each reveal.picks as pick, i (pick.code)}
+				<li class={pick.correct ? 'ok' : 'bad'}>
+					<span aria-hidden="true">{pick.correct ? '✓' : '✗'}</span>
+					<span class="sr-only">{pick.correct ? 'Correct:' : 'Wrong:'}</span>
+					{nameOf(pick.code)}
+					<span class="points">{signed(points[i])}</span>
+				</li>
+			{/each}
+		</ul>
+		<p class="score hand">
+			<span aria-hidden="true">{formatScore(Math.round(shown.current))}</span>
+			<span class="sr-only">{formatScore(reveal.score)}</span>
+			<span class="muted">points</span>
+		</p>
+		{#if bonus}<p class="bonus">{bonus}</p>{/if}
+		<button class="button primary" onclick={onnext}>{nextLabel}</button>
+		<!-- The answers, the note and the source can be long. They open below the column, so the map does not move. -->
 		<details>
 			<summary>All {answers.length} answers</summary>
 			<div class="more">
@@ -66,25 +83,6 @@
 				</p>
 			</div>
 		</details>
-		<ul class="picks">
-			{#each reveal.picks as pick, i (pick.code)}
-				<li class={pick.correct ? 'ok' : 'bad'}>
-					<span aria-hidden="true">{pick.correct ? '✓' : '✗'}</span>
-					<span class="sr-only">{pick.correct ? 'Correct:' : 'Wrong:'}</span>
-					{nameOf(pick.code)}
-					<span class="points">{signed(points[i])}</span>
-				</li>
-			{/each}
-		</ul>
-		<div class="row">
-			<p class="score hand">
-				<span aria-hidden="true">{formatScore(Math.round(shown.current))}</span>
-				<span class="sr-only">{formatScore(reveal.score)}</span>
-				<span class="muted">points</span>
-			</p>
-			{#if bonus}<p class="bonus">{bonus}</p>{/if}
-			<button class="button primary" onclick={onnext}>{nextLabel}</button>
-		</div>
 	{/snippet}
 </WorldMap>
 
@@ -105,13 +103,12 @@
 	}
 
 	h1 {
-		font-size: 1.8rem;
+		font-size: 1.6rem;
 	}
 
 	.picks {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.1rem 1.2rem;
+		display: grid;
+		gap: 0.1rem;
 		margin: 0;
 		padding: 0;
 		list-style: none;
@@ -124,18 +121,8 @@
 	}
 
 	.points {
-		font-variant-numeric: tabular-nums;
-	}
-
-	.row {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: 0.3rem 1rem;
-	}
-
-	.row .button {
 		margin-left: auto;
+		font-variant-numeric: tabular-nums;
 	}
 
 	.bonus,
@@ -153,18 +140,25 @@
 		cursor: pointer;
 	}
 
+	/* Below the column, down to the zoom buttons (--below comes from WorldMap). */
 	.more {
 		position: absolute;
+		top: 100%;
 		right: 0;
-		bottom: 100%;
 		left: 0;
-		max-height: 50dvh;
+		max-height: max(8rem, var(--below, 50dvh));
 		overflow-y: auto;
-		margin-bottom: 0.2rem;
+		margin-top: 0.5rem;
 		padding: 0.5rem 0.8rem;
 		border: 1.5px solid var(--ink);
 		border-radius: var(--rough-alt);
 		background: var(--paper);
+	}
+
+	/* When the column scrolls, the list opens inside it, under its button. */
+	:global(.tight) .more {
+		position: static;
+		max-height: none;
 	}
 
 	.more p {

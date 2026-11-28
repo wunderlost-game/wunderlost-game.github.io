@@ -35,7 +35,7 @@
 </script>
 
 <WorldMap picked={picks} onpick={(code) => onchange(togglePick(picks, code))}>
-	{#snippet top()}
+	{#snippet head()}
 		<header>
 			<a class="home hand" href={resolve('/')}>Wunderlost</a>
 			<span class="chip">{category(question.category).label}</span>
@@ -43,13 +43,8 @@
 		</header>
 		<h1 tabindex="-1" bind:this={heading}>{question.prompt}</h1>
 	{/snippet}
-	{#snippet bottom()}
-		<div class="row">
-			<CountrySearch {picks} onpick={(code) => onchange(addPick(picks, code))} />
-			<button class="button primary" onclick={onlockin} disabled={busy || !canLockIn(picks)}>
-				{busy ? 'Locking in…' : 'Lock in'}
-			</button>
-		</div>
+	{#snippet body()}
+		<CountrySearch {picks} onpick={(code) => onchange(addPick(picks, code))} />
 		<PickSlots {picks} onremove={(code) => onchange(removePick(picks, code))} />
 		<p class="muted hint">{scoreHint(picks.length)}</p>
 		{#if message}
@@ -60,6 +55,9 @@
 				{/if}
 			</div>
 		{/if}
+		<button class="button primary" onclick={onlockin} disabled={busy || !canLockIn(picks)}>
+			{busy ? 'Locking in…' : 'Lock in'}
+		</button>
 	{/snippet}
 </WorldMap>
 
@@ -80,25 +78,14 @@
 	}
 
 	h1 {
-		font-size: 1.8rem;
+		font-size: 1.6rem;
 	}
 
-	.row {
-		display: flex;
-		align-items: end;
-		gap: 0.5rem;
-	}
-
+	/* A hint can take 2 lines. The space stays the same, so the map does not move. */
 	.hint {
+		min-height: 2lh;
 		margin: 0;
 		font-size: 1rem;
-	}
-
-	/* On a narrow screen a hint can take 2 lines. The space stays the same, so the map does not move. */
-	@media (max-width: 40rem) {
-		.hint {
-			min-height: 2lh;
-		}
 	}
 
 	.message p {

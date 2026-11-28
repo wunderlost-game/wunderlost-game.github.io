@@ -29,10 +29,10 @@
 </ol>
 
 <style>
-	/* Fixed columns: the 4th slot does not change the height, so the map does not move. */
+	/* One slot for each row. The 4th row is there before the 4th slot, so the map does not move. */
 	.slots {
 		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
+		grid-template-rows: repeat(4, minmax(44px, auto));
 		gap: 0.5rem;
 		margin: 0;
 		padding: 0;
@@ -57,12 +57,6 @@
 		min-width: 0;
 		overflow: hidden;
 		text-overflow: ellipsis;
-	}
-
-	@media (min-width: 40rem) {
-		.slots {
-			grid-template-columns: repeat(4, minmax(0, 1fr));
-		}
 	}
 
 	.filled {

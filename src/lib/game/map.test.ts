@@ -74,22 +74,30 @@ describe('pinPoints', () => {
 
 describe('screenView', () => {
 	const map = { x: 0, y: 0, w: 100, h: 50 };
+	const all = (width: number, height: number) => ({ x: 0, y: 0, w: width, h: height });
 
 	it('is the map box when the screen has the same shape and no overlays', () => {
-		expect(screenView(map, 200, 100, 0, 0)).toEqual(map);
+		expect(screenView(map, 200, 100, [all(200, 100)])).toEqual(map);
 	});
 
 	it('fills a wide screen and puts the map in the middle', () => {
-		expect(screenView(map, 400, 100, 0, 0)).toEqual({ x: -50, y: 0, w: 200, h: 50 });
+		expect(screenView(map, 400, 100, [all(400, 100)])).toEqual({ x: -50, y: 0, w: 200, h: 50 });
 	});
 
-	it('puts the map in the middle of the free part between the overlays', () => {
+	it('puts the map in the middle of the free part', () => {
 		// 2 px for each map unit. The free part is 200 px high: map units -25 to 75.
-		expect(screenView(map, 200, 400, 100, 100)).toEqual({ x: 0, y: -75, w: 100, h: 200 });
+		const free = { x: 0, y: 100, w: 200, h: 200 };
+		expect(screenView(map, 200, 400, [free])).toEqual({ x: 0, y: -75, w: 100, h: 200 });
+	});
+
+	it('uses the free part that shows the map largest', () => {
+		const left = { x: 0, y: 0, w: 200, h: 300 }; // 2 px for each map unit
+		const below = { x: 0, y: 250, w: 400, h: 50 }; // 1 px for each map unit
+		expect(screenView(map, 400, 300, [below, left])).toEqual({ x: 0, y: -50, w: 200, h: 150 });
 	});
 
 	it('still gives a view when the overlays fill the screen', () => {
-		const view = screenView(map, 200, 100, 80, 80);
+		const view = screenView(map, 200, 100, [{ x: 0, y: 0, w: -20, h: -60 }]);
 		expect([view.w, view.h].every((n) => Number.isFinite(n) && n > 0)).toBe(true);
 	});
 });

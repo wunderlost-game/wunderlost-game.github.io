@@ -90,11 +90,16 @@ export type Box = { x: number; y: number; w: number; h: number };
 
 /**
  * The SVG viewBox for a map that fills a screen of width × height pixels.
- * At the start zoom, the whole map box is in the middle of the free part between the top and bottom overlays.
+ * `free` lists the parts of the screen (in pixels) that no overlay covers.
+ * At the start zoom, the whole map box is in the middle of the free part that shows it largest.
  */
-export function screenView(map: Box, width: number, height: number, top: number, bottom: number): Box {
-	const free = Math.max(1, height - top - bottom);
-	const s = Math.min(width / map.w, free / map.h); // Screen pixels for one map unit.
-	const [w, h] = [width / s, height / s];
-	return { x: map.x - (w - map.w) / 2, y: map.y - top / s - (free / s - map.h) / 2, w, h };
+export function screenView(map: Box, width: number, height: number, free: [Box, ...Box[]]): Box {
+	// Screen pixels for one map unit in a free part.
+	const fit = (f: Box) => Math.min(Math.max(1, f.w) / map.w, Math.max(1, f.h) / map.h);
+	const best = free.reduce((a, b) => (fit(b) > fit(a) ? b : a));
+	const s = fit(best);
+	// The centre of the map box goes to the centre of the free part.
+	const x = map.x + map.w / 2 - (best.x + best.w / 2) / s;
+	const y = map.y + map.h / 2 - (best.y + best.h / 2) / s;
+	return { x, y, w: width / s, h: height / s };
 }
