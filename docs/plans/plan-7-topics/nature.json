@@ -116,7 +116,8 @@
   "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/List_of_island_countries",
   "asOf": false,
-  "risk": "Draft: Iceland, Ireland, Malta, United Kingdom, Cyprus. Cyprus is in Asia by the UN scheme but is an EU member: inclusive rule, the note explains it."
+  "risk": "Draft: Iceland, Ireland, Malta, United Kingdom, Cyprus. Cyprus is in Asia by the UN scheme but is an EU member: inclusive rule, the note explains it.",
+  "skip": "The map shows island countries (decision 6)."
  },
  {
   "difficulty": 1,
@@ -236,7 +237,8 @@
   "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/Niger_River",
   "asOf": false,
-  "risk": "Draft: Benin, Guinea, Mali, Niger, Nigeria. Benin counts for the border with Niger. Near misses: Cameroon and Chad (Benue and basin only)."
+  "risk": "Draft: Benin, Guinea, Mali, Niger, Nigeria. Benin counts for the border with Niger. Near misses: Cameroon and Chad (Benue and basin only).",
+  "skip": "The name gives away Niger and Nigeria."
  },
  {
   "difficulty": 2,
@@ -250,7 +252,8 @@
   "answersExpected": 6,
   "source": "https://en.wikipedia.org/wiki/Zambezi",
   "asOf": false,
-  "risk": "Draft: Angola, Botswana, Mozambique, Namibia, Zambia, Zimbabwe. Botswana and Namibia count for short border stretches. Near misses: Malawi and Tanzania (basin only)."
+  "risk": "Draft: Angola, Botswana, Mozambique, Namibia, Zambia, Zimbabwe. Botswana and Namibia count for short border stretches. Near misses: Malawi and Tanzania (basin only).",
+  "batch": 3
  },
  {
   "difficulty": 2,
@@ -264,7 +267,8 @@
   "answersExpected": 4,
   "source": "https://en.wikipedia.org/wiki/Senegal_River",
   "asOf": false,
-  "risk": "Draft: Guinea, Mali, Mauritania, Senegal. The river itself touches 3 countries, so the question uses the basin. The prompt says basin."
+  "risk": "Draft: Guinea, Mali, Mauritania, Senegal. The river itself touches 3 countries, so the question uses the basin. The prompt says basin.",
+  "skip": "The name gives away Senegal."
  },
  {
   "difficulty": 2,
@@ -278,7 +282,8 @@
   "answersExpected": 6,
   "source": "https://en.wikipedia.org/wiki/Adriatic_Sea",
   "asOf": false,
-  "risk": "Draft: Albania, Bosnia and Herzegovina, Croatia, Italy, Montenegro, Slovenia. Bosnia counts for the Neum coast. Near misses: Greece, Serbia, North Macedonia."
+  "risk": "Draft: Albania, Bosnia and Herzegovina, Croatia, Italy, Montenegro, Slovenia. Bosnia counts for the Neum coast. Near misses: Greece, Serbia, North Macedonia.",
+  "batch": 3
  },
  {
   "difficulty": 2,
@@ -295,7 +300,7 @@
   "risk": "Draft: Angola, Benin, Cameroon, Democratic Republic of the Congo, Equatorial Guinea, Gabon, Ghana, Ivory Coast, Liberia, Nigeria, Republic of the Congo, Sao Tome and Principe, Togo. The ends of the coast (Liberia, Angola) are arguable: inclusive rule, note explains. Check the infobox again."
  },
  {
-  "difficulty": 2,
+  "difficulty": 1,
   "family": "2",
   "topic": "Caribbean Sea coast on the mainland",
   "test": "The country is on the mainland of the Americas and has a coast on the Caribbean Sea",
@@ -306,7 +311,8 @@
   "answersExpected": 9,
   "source": "https://en.wikipedia.org/wiki/Caribbean_Sea",
   "asOf": false,
-  "risk": "Draft: Belize, Colombia, Costa Rica, Guatemala, Honduras, Mexico, Nicaragua, Panama, Venezuela. Island countries do not count. Near miss: Guyana (Atlantic coast). Same sea as the Caribbean island topic, but a different test."
+  "risk": "Draft: Belize, Colombia, Costa Rica, Guatemala, Honduras, Mexico, Nicaragua, Panama, Venezuela. Island countries do not count. Near miss: Guyana (Atlantic coast). Same sea as the Caribbean island topic, but a different test.",
+  "batch": 3
  },
  {
   "difficulty": 2,
@@ -334,7 +340,8 @@
   "answersExpected": 4,
   "source": "https://en.wikipedia.org/wiki/Caucasus_Mountains",
   "asOf": false,
-  "risk": "Draft: Armenia, Azerbaijan, Georgia, Russia. The Lesser Caucasus edges reach Turkey and Iran: arguable. Check the article before use."
+  "risk": "Draft: Armenia, Azerbaijan, Georgia, Russia. The Lesser Caucasus edges reach Turkey and Iran: arguable. Check the article before use.",
+  "batch": 3
  },
  {
   "difficulty": 2,
@@ -362,7 +369,8 @@
   "answersExpected": 4,
   "source": "https://en.wikipedia.org/wiki/Horn_of_Africa",
   "asOf": false,
-  "risk": "Draft: Djibouti, Eritrea, Ethiopia, Somalia. Some sources add Kenya, Sudan and others. Settle in the note."
+  "risk": "Draft: Djibouti, Eritrea, Ethiopia, Somalia. Some sources add Kenya, Sudan and others. Settle in the note.",
+  "batch": 3
  },
  {
   "difficulty": 2,
@@ -376,7 +384,8 @@
   "answersExpected": 6,
   "source": "https://en.wikipedia.org/wiki/List_of_island_countries",
   "asOf": false,
-  "risk": "Draft: Cape Verde, Comoros, Madagascar, Mauritius, Sao Tome and Principe, Seychelles. Zanzibar is part of Tanzania and adds no country."
+  "risk": "Draft: Cape Verde, Comoros, Madagascar, Mauritius, Sao Tome and Principe, Seychelles. Zanzibar is part of Tanzania and adds no country.",
+  "skip": "The map shows island countries (decision 6)."
  },
  {
   "difficulty": 2,
@@ -390,7 +399,8 @@
   "answersExpected": 14,
   "source": "https://en.wikipedia.org/wiki/List_of_island_countries",
   "asOf": false,
-  "risk": "Draft: Australia, Fiji, Kiribati, Marshall Islands, Micronesia, Nauru, New Zealand, Palau, Papua New Guinea, Samoa, Solomon Islands, Tonga, Tuvalu, Vanuatu. Australia is arguable (a continent): inclusive rule. Papua New Guinea shares its island."
+  "risk": "Draft: Australia, Fiji, Kiribati, Marshall Islands, Micronesia, Nauru, New Zealand, Palau, Papua New Guinea, Samoa, Solomon Islands, Tonga, Tuvalu, Vanuatu. Australia is arguable (a continent): inclusive rule. Papua New Guinea shares its island.",
+  "skip": "The map shows island countries (decision 6)."
  },
  {
   "difficulty": 2,
@@ -404,7 +414,8 @@
   "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/La_Plata_Basin",
   "asOf": false,
-  "risk": "Draft: Argentina, Bolivia, Brazil, Paraguay, Uruguay. The prompt says basin."
+  "risk": "Draft: Argentina, Bolivia, Brazil, Paraguay, Uruguay. The prompt says basin.",
+  "batch": 3
  },
  {
   "difficulty": 2,
@@ -433,10 +444,11 @@
   "answersExpected": 17,
   "source": "https://en.wikipedia.org/wiki/Megadiverse_countries",
   "asOf": false,
-  "risk": "Draft: Australia, Brazil, China, Colombia, Democratic Republic of the Congo, Ecuador, India, Indonesia, Madagascar, Malaysia, Mexico, Papua New Guinea, Peru, Philippines, South Africa, United States, Venezuela. The list is about species, so it may fit Animals and plants better. The 1998 list is fixed."
+  "risk": "Draft: Australia, Brazil, China, Colombia, Democratic Republic of the Congo, Ecuador, India, Indonesia, Madagascar, Malaysia, Mexico, Papua New Guinea, Peru, Philippines, South Africa, United States, Venezuela. The list is about species, so it may fit Animals and plants better. The 1998 list is fixed.",
+  "batch": 3
  },
  {
-  "difficulty": 2,
+  "difficulty": 1,
   "family": "3",
   "topic": "Seven Summits",
   "test": "The country has the highest mountain of a continent on a Seven Summits list",
@@ -452,7 +464,8 @@
   "answersExpected": 10,
   "source": "https://en.wikipedia.org/wiki/Seven_Summits",
   "asOf": false,
-  "risk": "Draft: Argentina, Australia, China, France, Indonesia, Italy, Nepal, Russia, Tanzania, United States. The lists differ: Elbrus or Mont Blanc (France, Italy), Puncak Jaya or Kosciuszko (Indonesia, Australia). Everest counts for Nepal and China. Antarctica has no country. Inclusive rule."
+  "risk": "Draft: Argentina, Australia, China, France, Indonesia, Italy, Nepal, Russia, Tanzania, United States. The lists differ: Elbrus or Mont Blanc (France, Italy), Puncak Jaya or Kosciuszko (Indonesia, Australia). Everest counts for Nepal and China. Antarctica has no country. Inclusive rule.",
+  "batch": 3
  },
  {
   "difficulty": 2,
@@ -466,7 +479,8 @@
   "answersExpected": 6,
   "source": "https://en.wikipedia.org/wiki/Mainland_Southeast_Asia",
   "asOf": false,
-  "risk": "Draft: Cambodia, Laos, Malaysia, Myanmar, Thailand, Vietnam. Malaysia counts for Peninsular Malaysia: arguable. Singapore is an island. Check the exact article title."
+  "risk": "Draft: Cambodia, Laos, Malaysia, Myanmar, Thailand, Vietnam. Malaysia counts for Peninsular Malaysia: arguable. Singapore is an island. Check the exact article title.",
+  "skip": "0.71 overlap with nature-mekong-countries."
  },
  {
   "difficulty": 3,
@@ -762,7 +776,8 @@
   "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/Tian_Shan",
   "asOf": false,
-  "risk": "Draft: China, Kazakhstan, Kyrgyzstan, Tajikistan, Uzbekistan (Wikipedia infobox). Tajikistan is a small edge."
+  "risk": "Draft: China, Kazakhstan, Kyrgyzstan, Tajikistan, Uzbekistan (Wikipedia infobox). Tajikistan is a small edge.",
+  "batch": 3
  },
  {
   "difficulty": 3,
@@ -818,7 +833,8 @@
   "answersExpected": 4,
   "source": "https://en.wikipedia.org/wiki/Gran_Chaco",
   "asOf": false,
-  "risk": "Draft: Argentina, Bolivia, Brazil, Paraguay."
+  "risk": "Draft: Argentina, Bolivia, Brazil, Paraguay.",
+  "skip": "0.8 overlap with the Rio de la Plata basin topic (batch 3)."
  },
  {
   "difficulty": 3,
@@ -1014,7 +1030,8 @@
   "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/Kavango–Zambezi_Transfrontier_Conservation_Area",
   "asOf": false,
-  "risk": "Draft: Angola, Botswana, Namibia, Zambia, Zimbabwe."
+  "risk": "Draft: Angola, Botswana, Namibia, Zambia, Zimbabwe.",
+  "skip": "0.83 overlap with the Zambezi topic (batch 3)."
  },
  {
   "difficulty": 3,
@@ -1028,7 +1045,8 @@
   "answersExpected": 6,
   "source": "https://en.wikipedia.org/wiki/Coral_Triangle",
   "asOf": false,
-  "risk": "Draft: Indonesia, Malaysia, Papua New Guinea, Philippines, Solomon Islands, Timor-Leste."
+  "risk": "Draft: Indonesia, Malaysia, Papua New Guinea, Philippines, Solomon Islands, Timor-Leste.",
+  "batch": 3
  },
  {
   "difficulty": 3,
@@ -1042,7 +1060,8 @@
   "answersExpected": 4,
   "source": "https://en.wikipedia.org/wiki/Mesoamerican_Barrier_Reef",
   "asOf": false,
-  "risk": "Draft: Belize, Guatemala, Honduras, Mexico."
+  "risk": "Draft: Belize, Guatemala, Honduras, Mexico.",
+  "skip": "0.8 overlap with landmarks-maya-civilization."
  },
  {
   "difficulty": 3,
@@ -1056,6 +1075,82 @@
   "answersExpected": 13,
   "source": "https://en.wikipedia.org/wiki/Decade_Volcanoes",
   "asOf": false,
-  "risk": "Draft: Colombia, DR Congo, Greece, Guatemala, Indonesia, Italy, Japan, Mexico, Papua New Guinea, Philippines, Russia, Spain, United States. The IAVCEI list is fixed. Spain counts for Teide on the Canary Islands."
+  "risk": "Draft: Colombia, DR Congo, Greece, Guatemala, Indonesia, Italy, Japan, Mexico, Papua New Guinea, Philippines, Russia, Spain, United States. The IAVCEI list is fixed. Spain counts for Teide on the Canary Islands.",
+  "batch": 3
+ },
+ {
+  "asOf": false,
+  "items": [
+   "Mediterranean Sea"
+  ],
+  "risk": "Turkey and Cyprus are transcontinental: inclusive rule. United Kingdom for Gibraltar and Akrotiri. Bosnia and Herzegovina for Neum. Monaco.",
+  "difficulty": 1,
+  "family": "2",
+  "topic": "Mediterranean coast in Europe",
+  "test": "The European country has a coast on the Mediterranean Sea or one of its parts (Adriatic, Aegean, Ionian, Tyrrhenian)",
+  "prompt": "Pick European countries that have a coast on the Mediterranean Sea",
+  "answersExpected": 13,
+  "source": "https://en.wikipedia.org/wiki/Mediterranean_Sea",
+  "batch": 3
+ },
+ {
+  "asOf": false,
+  "items": [
+   "Mediterranean Sea"
+  ],
+  "risk": "Palestine for the Gaza Strip coast. Cyprus is in Asia in the UN scheme. Turkey.",
+  "difficulty": 1,
+  "family": "2",
+  "topic": "Mediterranean coast in Asia",
+  "test": "The Asian country has a coast on the Mediterranean Sea",
+  "prompt": "Pick Asian countries that have a coast on the Mediterranean Sea",
+  "answersExpected": 6,
+  "source": "https://en.wikipedia.org/wiki/Mediterranean_Sea",
+  "batch": 3
+ },
+ {
+  "asOf": false,
+  "items": [
+   "Balkan Peninsula"
+  ],
+  "risk": "Definitions differ. Kosovo counts like other places. Edges: Romania, Slovenia, Croatia, Turkey (East Thrace), Italy. Inclusive rule.",
+  "difficulty": 1,
+  "family": "2",
+  "topic": "Balkan Peninsula",
+  "test": "The country has land on the Balkan Peninsula, by the main reference article",
+  "prompt": "Pick countries that have land on the Balkan Peninsula",
+  "answersExpected": 12,
+  "source": "https://en.wikipedia.org/wiki/Balkans",
+  "batch": 3
+ },
+ {
+  "asOf": false,
+  "items": [
+   "Iberian Peninsula"
+  ],
+  "risk": "Spain, Portugal, Andorra, United Kingdom (Gibraltar), France (a small part, French Cerdagne). Check the article.",
+  "difficulty": 1,
+  "family": "2",
+  "topic": "Iberian Peninsula",
+  "test": "The country has land on the Iberian Peninsula",
+  "prompt": "Pick countries that have land on the Iberian Peninsula",
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Iberian_Peninsula",
+  "batch": 3
+ },
+ {
+  "asOf": false,
+  "items": [
+   "Atlantic Ocean"
+  ],
+  "risk": "France for French Guiana. Venezuela for the coast east of Trinidad (check). Colombia has only a Caribbean coast. Use the IHO limits of the Caribbean Sea.",
+  "difficulty": 1,
+  "family": "2",
+  "topic": "Atlantic coast of South America",
+  "test": "The country has a coast on the Atlantic Ocean in South America (the Caribbean Sea does not count)",
+  "prompt": "Pick countries with a coast on the Atlantic Ocean in South America",
+  "answersExpected": 7,
+  "source": "https://en.wikipedia.org/wiki/Atlantic_Ocean",
+  "batch": 3
  }
 ]

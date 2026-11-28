@@ -77,17 +77,18 @@
 	},
 	{
 		"difficulty": 1,
-		"family": "3",
+		"family": "O",
 		"topic": "Marshall Plan recipients",
 		"test": "The country is a row of the Marshall Plan aid table",
-		"prompt": "Pick countries that received money from the Marshall Plan",
+		"prompt": "Pick countries that received aid from the Marshall Plan",
 		"items": [
 			"Marshall Plan recipients"
 		],
 		"answersExpected": 16,
 		"source": "https://en.wikipedia.org/wiki/Marshall_Plan",
 		"asOf": false,
-		"risk": "Wikipedia aid table: 15 rows, Belgium+Luxembourg and Italy+Trieste joined, so 16 countries. Switzerland joined talks but is not in the table. Politics-light history."
+		"risk": "Wikipedia aid table: 15 rows, Belgium+Luxembourg and Italy+Trieste joined, so 16 countries. Switzerland joined talks but is not in the table. Politics-light history.",
+		"batch": 3
 	},
 	{
 		"difficulty": 1,
@@ -121,7 +122,7 @@
 	},
 	{
 		"difficulty": 1,
-		"family": "3",
+		"family": "O",
 		"topic": "European Coal and Steel Community founders",
 		"test": "The country signed the Treaty of Paris of 1951 as a founder",
 		"prompt": "Pick countries that founded the European Coal and Steel Community",
@@ -131,21 +132,23 @@
 		"answersExpected": 6,
 		"source": "https://en.wikipedia.org/wiki/European_Coal_and_Steel_Community",
 		"asOf": false,
-		"risk": "Inner six, West Germany counts as Germany. Fixed history. Might feel like politics to the owner."
+		"risk": "Inner six, West Germany counts as Germany. Fixed history. Might feel like politics to the owner.",
+		"batch": 3
 	},
 	{
 		"difficulty": 1,
-		"family": "3",
+		"family": "O",
 		"topic": "Antarctic Treaty original signers",
 		"test": "The country is one of the 12 first signers",
-		"prompt": "Pick the 12 countries that first signed the Antarctic Treaty",
+		"prompt": "Pick countries that first signed the Antarctic Treaty",
 		"items": [
 			"Antarctic Treaty original signers"
 		],
 		"answersExpected": 12,
 		"source": "https://en.wikipedia.org/wiki/Antarctic_Treaty_System",
 		"asOf": false,
-		"risk": "Russia signed as the Soviet Union (parties table shows Russia, signed 1 Dec 1959). Weak fit for landmarks and history, but fixed and well known."
+		"risk": "Russia signed as the Soviet Union (parties table shows Russia, signed 1 Dec 1959). Weak fit for landmarks and history, but fixed and well known.",
+		"batch": 3
 	},
 	{
 		"difficulty": 2,
@@ -278,7 +281,8 @@
 		"answersExpected": 8,
 		"source": "https://en.wikipedia.org/wiki/French_West_Africa",
 		"asOf": false,
-		"risk": "Checked: Benin, Burkina Faso, Guinea, Ivory Coast, Mali, Mauritania, Niger, Senegal. Togo was a mandate and does not count."
+		"risk": "Checked: Benin, Burkina Faso, Guinea, Ivory Coast, Mali, Mauritania, Niger, Senegal. Togo was a mandate and does not count.",
+		"batch": 3
 	},
 	{
 		"difficulty": 2,
@@ -306,7 +310,8 @@
 		"answersExpected": 7,
 		"source": "https://en.wikipedia.org/wiki/List_of_national_independence_days",
 		"asOf": false,
-		"risk": "Angola, Brazil, Cape Verde, Guinea-Bissau, Mozambique, Sao Tome and Principe, Timor-Leste. Goa and Macau went to India and China, so they do not count. Timor-Leste later took independence from Indonesia; settle in the note."
+		"risk": "Angola, Brazil, Cape Verde, Guinea-Bissau, Mozambique, Sao Tome and Principe, Timor-Leste. Goa and Macau went to India and China, so they do not count. Timor-Leste later took independence from Indonesia; settle in the note.",
+		"skip": "0.78 overlap with culture-portuguese-official."
 	},
 	{
 		"difficulty": 2,
@@ -320,7 +325,8 @@
 		"answersExpected": 6,
 		"source": "https://en.wikipedia.org/wiki/Khmer_Empire",
 		"asOf": false,
-		"risk": "Infobox: Cambodia, Laos, Thailand, Vietnam, Myanmar, China. Myanmar and China are hard edges."
+		"risk": "Infobox: Cambodia, Laos, Thailand, Vietnam, Myanmar, China. Myanmar and China are hard edges.",
+		"batch": 3
 	},
 	{
 		"difficulty": 2,
@@ -348,7 +354,8 @@
 		"answersExpected": 4,
 		"source": "https://en.wikipedia.org/wiki/Gallic_Wars",
 		"asOf": false,
-		"risk": "Page: France, Belgium, Switzerland (Octodurus), United Kingdom (Britain). Germany and Luxembourg only appear in region text; settle in the note."
+		"risk": "Page: France, Belgium, Switzerland (Octodurus), United Kingdom (Britain). Germany and Luxembourg only appear in region text; settle in the note.",
+		"skip": "Merged into \"Battles of Julius Caesar\" (batch 3)."
 	},
 	{
 		"difficulty": 2,
@@ -390,7 +397,8 @@
 		"answersExpected": 10,
 		"source": "https://en.wikipedia.org/wiki/Mali_Empire",
 		"asOf": false,
-		"risk": "Text: Senegal, Mauritania, Mali, Burkina Faso, Niger, Gambia, Guinea-Bissau, Guinea, Ivory Coast, Ghana. No infobox list."
+		"risk": "Text: Senegal, Mauritania, Mali, Burkina Faso, Niger, Gambia, Guinea-Bissau, Guinea, Ivory Coast, Ghana. No infobox list.",
+		"skip": "0.64 overlap with French West Africa (batch 3)."
 	},
 	{
 		"difficulty": 2,
@@ -432,7 +440,8 @@
 		"answersExpected": 10,
 		"source": "https://en.wikipedia.org/wiki/Caesar%27s_Civil_War",
 		"asOf": false,
-		"risk": "Checked: Italy, France, Spain, Albania, Greece, Croatia, Egypt, Turkey, Tunisia, Algeria (Hippo Regius). Libya had no battle."
+		"risk": "Checked: Italy, France, Spain, Albania, Greece, Croatia, Egypt, Turkey, Tunisia, Algeria (Hippo Regius). Libya had no battle.",
+		"skip": "Merged into \"Battles of Julius Caesar\" (batch 3)."
 	},
 	{
 		"difficulty": 2,
@@ -446,7 +455,8 @@
 		"answersExpected": 11,
 		"source": "https://en.wikipedia.org/wiki/Mongol_invasion_of_Europe",
 		"asOf": false,
-		"risk": "Checked: Ukraine, Russia, Poland, Hungary, Romania, Croatia, Czechia, Austria, Slovakia, Bulgaria, Germany. Crimea is disputed land and does not count."
+		"risk": "Checked: Ukraine, Russia, Poland, Hungary, Romania, Croatia, Czechia, Austria, Slovakia, Bulgaria, Germany. Crimea is disputed land and does not count.",
+		"batch": 3
 	},
 	{
 		"difficulty": 2,
@@ -460,7 +470,8 @@
 		"answersExpected": 7,
 		"source": "https://en.wikipedia.org/wiki/Arthur_Wellesley,_1st_Duke_of_Wellington",
 		"asOf": false,
-		"risk": "Checked: India, Netherlands (Boxtel), Denmark, Belgium, Spain, Portugal; France (Toulouse, Orthez) from my own knowledge."
+		"risk": "Checked: India, Netherlands (Boxtel), Denmark, Belgium, Spain, Portugal; France (Toulouse, Orthez) from my own knowledge.",
+		"batch": 3
 	},
 	{
 		"difficulty": 2,
@@ -474,7 +485,8 @@
 		"answersExpected": 10,
 		"source": "https://en.wikipedia.org/wiki/Thirty_Years%27_War",
 		"asOf": false,
-		"risk": "Checked in the page campaign box: Austria, Belgium, Czechia, Denmark, France, Germany, Italy, Netherlands, Poland, Spain."
+		"risk": "Checked in the page campaign box: Austria, Belgium, Czechia, Denmark, France, Germany, Italy, Netherlands, Poland, Spain.",
+		"batch": 3
 	},
 	{
 		"difficulty": 2,
@@ -488,7 +500,8 @@
 		"answersExpected": 11,
 		"source": "https://en.wikipedia.org/wiki/Eastern_Front_(World_War_I)",
 		"asOf": false,
-		"risk": "Checked: Poland, Russia, Lithuania, Latvia, Estonia, Belarus, Ukraine, Romania, Moldova, Slovakia, Hungary. Crimea is disputed land and does not count."
+		"risk": "Checked: Poland, Russia, Lithuania, Latvia, Estonia, Belarus, Ukraine, Romania, Moldova, Slovakia, Hungary. Crimea is disputed land and does not count.",
+		"batch": 3
 	},
 	{
 		"difficulty": 2,
@@ -635,7 +648,8 @@
 		"answersExpected": 4,
 		"source": "https://en.wikipedia.org/wiki/Via_Egnatia",
 		"asOf": false,
-		"risk": "Checked: Albania, North Macedonia, Greece, Turkey."
+		"risk": "Checked: Albania, North Macedonia, Greece, Turkey.",
+		"batch": 3
 	},
 	{
 		"difficulty": 3,
@@ -649,7 +663,8 @@
 		"answersExpected": 4,
 		"source": "https://en.wikipedia.org/wiki/French_Equatorial_Africa",
 		"asOf": false,
-		"risk": "Checked: Central African Republic, Chad, Gabon, Republic of the Congo."
+		"risk": "Checked: Central African Republic, Chad, Gabon, Republic of the Congo.",
+		"batch": 3
 	},
 	{
 		"difficulty": 3,
@@ -691,7 +706,8 @@
 		"answersExpected": 6,
 		"source": "https://en.wikipedia.org/wiki/Kingdom_of_Aksum",
 		"asOf": false,
-		"risk": "Infobox: Eritrea, Ethiopia, Sudan, Djibouti, Yemen, Saudi Arabia."
+		"risk": "Infobox: Eritrea, Ethiopia, Sudan, Djibouti, Yemen, Saudi Arabia.",
+		"batch": 3
 	},
 	{
 		"difficulty": 3,
@@ -1112,5 +1128,155 @@
 		"source": "https://en.wikipedia.org/wiki/Great_Northern_War",
 		"asOf": false,
 		"risk": "Checked: Denmark, Germany, Sweden, Norway, Finland, Estonia, Latvia, Lithuania, Belarus, Poland, Russia, Ukraine, Romania. Bender (Transnistria) is disputed land, so Moldova is not an answer."
+	},
+	{
+		"asOf": false,
+		"items": [
+			"NATO"
+		],
+		"risk": "Fixed history. 12 founders.",
+		"difficulty": 1,
+		"family": "O",
+		"topic": "NATO founders",
+		"test": "The country signed the North Atlantic Treaty in April 1949 as a founding member",
+		"prompt": "Pick countries that founded NATO",
+		"answersExpected": 12,
+		"source": "https://www.nato.int/cps/en/natohq/topics_52044.htm",
+		"batch": 3
+	},
+	{
+		"asOf": false,
+		"items": [
+			"euro area"
+		],
+		"risk": "Greece joined in 2001. Monaco, San Marino and Vatican City use the euro by agreement but are not euro area members. Replaces the culture topic \"First members of the euro area\".",
+		"difficulty": 1,
+		"family": "O",
+		"topic": "Euro area founders",
+		"test": "The country was one of the euro area members on the first day of the euro (1 January 1999)",
+		"prompt": "Pick countries that founded the euro area",
+		"answersExpected": 11,
+		"source": "https://en.wikipedia.org/wiki/Eurozone",
+		"batch": 3
+	},
+	{
+		"asOf": false,
+		"items": [
+			"Arab League"
+		],
+		"risk": "Six signed in March 1945. North Yemen joined in May 1945; settle Yemen in the note. Transjordan counts as Jordan.",
+		"difficulty": 1,
+		"family": "O",
+		"topic": "Arab League founders",
+		"test": "The country is a founding member of the Arab League",
+		"prompt": "Pick countries that founded the Arab League",
+		"answersExpected": 7,
+		"source": "https://en.wikipedia.org/wiki/Arab_League",
+		"batch": 3
+	},
+	{
+		"asOf": false,
+		"items": [
+			"European Union"
+		],
+		"risk": "The prompt must not name the year.",
+		"difficulty": 1,
+		"family": "O",
+		"topic": "Largest EU enlargement",
+		"test": "The country joined the European Union in the 2004 enlargement",
+		"prompt": "Pick countries that joined the European Union in its largest enlargement",
+		"answersExpected": 10,
+		"source": "https://en.wikipedia.org/wiki/2004_enlargement_of_the_European_Union",
+		"batch": 3
+	},
+	{
+		"asOf": false,
+		"items": [
+			"D-Day"
+		],
+		"risk": "Free France counts as France. Czechoslovakia (air units) counts for Czechia and Slovakia by the inclusive rule. Use one list, for example the infobox.",
+		"difficulty": 1,
+		"family": "7",
+		"topic": "D-Day landings forces",
+		"test": "The country is on the list of states whose combat forces (land, sea or air) took part in the Normandy landings",
+		"prompt": "Pick countries that sent combat forces to the D-Day landings in Normandy",
+		"answersExpected": 12,
+		"source": "https://en.wikipedia.org/wiki/Normandy_landings",
+		"batch": 3
+	},
+	{
+		"asOf": false,
+		"items": [
+			"Julius Caesar"
+		],
+		"risk": "Gallic Wars (France, Belgium, Switzerland, United Kingdom) and the civil war (Italy, Spain, Albania, Greece, Egypt, Turkey, Tunisia). Check Germany, Netherlands and Luxembourg. Only battles where Caesar himself commanded.",
+		"difficulty": 1,
+		"family": "7",
+		"topic": "Battles of Julius Caesar",
+		"test": "Julius Caesar commanded in a land battle or siege on land that is in the country today",
+		"prompt": "Pick countries where Julius Caesar fought a battle on land",
+		"answersExpected": 11,
+		"source": "https://en.wikipedia.org/wiki/Military_campaigns_of_Julius_Caesar",
+		"batch": 3
+	},
+	{
+		"asOf": false,
+		"items": [
+			"Spanish American wars of independence"
+		],
+		"risk": "Check Panama (Portobelo), Paraguay (1811), Uruguay, the Central American countries and Cuba. Use the war article and its list of battles.",
+		"difficulty": 1,
+		"family": "7",
+		"topic": "Spanish American wars of independence",
+		"test": "A land battle of the Spanish American wars of independence took place in the country",
+		"prompt": "Pick countries with land battles of the Spanish American wars of independence",
+		"answersExpected": 11,
+		"source": "https://en.wikipedia.org/wiki/Spanish_American_wars_of_independence",
+		"batch": 3
+	},
+	{
+		"asOf": false,
+		"items": [
+			"European Free Trade Association"
+		],
+		"risk": "Fixed history: the \"Outer Seven\".",
+		"difficulty": 2,
+		"family": "O",
+		"topic": "EFTA founders",
+		"test": "The country signed the Stockholm Convention as a founding member of EFTA",
+		"prompt": "Pick countries that founded the European Free Trade Association",
+		"answersExpected": 7,
+		"source": "https://www.efta.int/about-efta/history",
+		"batch": 3
+	},
+	{
+		"difficulty": 1,
+		"family": "O",
+		"topic": "ASEAN founders",
+		"test": "The country signed the ASEAN Declaration of 1967 as a founder",
+		"prompt": "Pick countries that founded ASEAN",
+		"items": [
+			"ASEAN"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/ASEAN",
+		"asOf": false,
+		"risk": "Fixed history. Current ASEAN list is in culture-asean-members (0.45), so near but under the limit. Difficulty 1 is a judgement: the 5 are the best-known SE Asian states.",
+		"batch": 3
+	},
+	{
+		"difficulty": 1,
+		"family": "O",
+		"topic": "OPEC founders",
+		"test": "The country was one of the 5 states at the Baghdad conference that founded OPEC",
+		"prompt": "Pick countries that founded OPEC",
+		"items": [
+			"OPEC"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/OPEC",
+		"asOf": false,
+		"risk": "Fixed history. Later members (Qatar, Libya, Indonesia and others) do not count. Overlap with culture-opec-members is 0.45.",
+		"batch": 3
 	}
 ]

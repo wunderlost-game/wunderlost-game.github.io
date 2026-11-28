@@ -626,5 +626,295 @@
 			}
 		],
 		"status": "approved"
+	},
+	{
+		"id": "nature-mediterranean-coast-europe",
+		"category": "nature",
+		"difficulty": 1,
+		"prompt": "Pick European countries that have a coast on the Mediterranean Sea",
+		"answers": [
+			"ALB",
+			"BIH",
+			"HRV",
+			"CYP",
+			"FRA",
+			"GRC",
+			"ITA",
+			"MLT",
+			"MCO",
+			"MNE",
+			"SVN",
+			"ESP",
+			"TUR",
+			"GBR"
+		],
+		"note": "The article lists the Adriatic and the Aegean as parts of the Mediterranean. Albania, Bosnia and Herzegovina, Croatia, Montenegro and Slovenia count for their Adriatic coasts. Bosnia and Herzegovina has a short coast at Neum. The United Kingdom counts for Gibraltar. Cyprus and Turkey are in Asia in the UN geoscheme, but both are arguable, so they count. East Thrace of Turkey is in Europe. Portugal and Bulgaria are near misses. Their coasts are on the Atlantic Ocean and the Black Sea.",
+		"source": "https://en.wikipedia.org/wiki/Mediterranean_Sea",
+		"asOf": "",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "nature-mediterranean-coast-asia",
+		"category": "nature",
+		"difficulty": 1,
+		"prompt": "Pick Asian countries that have a coast on the Mediterranean Sea",
+		"answers": [
+			"CYP",
+			"ISR",
+			"LBN",
+			"PSE",
+			"SYR",
+			"TUR",
+			"EGY"
+		],
+		"note": "Palestine counts for the coast of the Gaza Strip. Cyprus and Turkey are in Asia in the UN geoscheme, so they count. Egypt is arguable. The UN geoscheme puts it in Africa, but its Sinai Peninsula is in Asia and has a Mediterranean coast. So Egypt counts.",
+		"source": "https://en.wikipedia.org/wiki/Mediterranean_Sea",
+		"asOf": "",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "nature-balkan-peninsula",
+		"category": "nature",
+		"difficulty": 1,
+		"prompt": "Pick countries that have land on the Balkan Peninsula",
+		"answers": [
+			"ALB",
+			"BIH",
+			"BGR",
+			"HRV",
+			"GRC",
+			"XKX",
+			"MNE",
+			"MKD",
+			"ROU",
+			"SRB",
+			"SVN",
+			"TUR",
+			"ITA"
+		],
+		"note": "The article says the definitions differ. Albania, Bosnia and Herzegovina, Bulgaria, Kosovo, Montenegro, North Macedonia and mainland Greece are always in. Croatia counts for the area south of the Sava and Kupa rivers. Romania counts for Northern Dobruja. Serbia counts for the area south of the Danube. Turkey counts for East Thrace. Slovenia is in some broader definitions, so it counts. Italy counts because some older definitions place the Province of Trieste on the peninsula. Moldova and Hungary are near misses.",
+		"source": "https://en.wikipedia.org/wiki/Balkans",
+		"asOf": "",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "nature-iberian-peninsula",
+		"category": "nature",
+		"difficulty": 2,
+		"prompt": "Pick countries that have land on the Iberian Peninsula",
+		"answers": [
+			"ESP",
+			"PRT",
+			"AND",
+			"GBR",
+			"FRA"
+		],
+		"note": "Spain and Portugal cover almost all of the peninsula. Andorra is in the Pyrenees. The United Kingdom counts for Gibraltar. The article says a small part of metropolitan France is on the peninsula, so France counts. Morocco is a near miss. It is in Africa, across the Strait of Gibraltar.",
+		"source": "https://en.wikipedia.org/wiki/Iberian_Peninsula",
+		"asOf": "",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "nature-caribbean-coast-mainland",
+		"category": "nature",
+		"difficulty": 1,
+		"prompt": "Pick countries with a mainland coast on the Caribbean Sea",
+		"answers": [
+			"BLZ",
+			"COL",
+			"CRI",
+			"GTM",
+			"HND",
+			"MEX",
+			"NIC",
+			"PAN",
+			"VEN"
+		],
+		"note": "Only coasts on the mainland of the Americas count. Island countries such as Cuba and Jamaica do not count. Island territories such as Puerto Rico and Martinique do not add the United States or France. Guyana is a near miss. Its coast is on the Atlantic Ocean.",
+		"source": "https://en.wikipedia.org/wiki/Caribbean_Sea",
+		"asOf": "",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "nature-seven-summits",
+		"category": "nature",
+		"difficulty": 1,
+		"prompt": "Pick countries with a mountain on a Seven Summits list",
+		"answers": [
+			"ARG",
+			"AUS",
+			"CHN",
+			"FRA",
+			"IDN",
+			"ITA",
+			"NPL",
+			"RUS",
+			"TZA",
+			"USA",
+			"PNG"
+		],
+		"note": "Several versions of the list exist, and all count. Everest is on the border of China and Nepal. The other mountains are Aconcagua in Argentina, Denali in the United States, Kilimanjaro in Tanzania and Elbrus in Russia. Some lists use Mont Blanc, on the border of France and Italy. For Oceania, lists use Kosciuszko in Australia, Puncak Jaya in Indonesia or Mount Wilhelm in Papua New Guinea. Vinson is in Antarctica, which is not a country.",
+		"source": "https://en.wikipedia.org/wiki/Seven_Summits",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Seven Summits",
+				"definition": "A list of the highest mountain on each continent. Some climbers try to reach the top of all of them."
+			}
+		]
+	},
+	{
+		"id": "nature-zambezi-river",
+		"category": "nature",
+		"difficulty": 2,
+		"prompt": "Pick countries that the Zambezi River flows through or borders",
+		"answers": [
+			"AGO",
+			"BWA",
+			"MOZ",
+			"NAM",
+			"ZMB",
+			"ZWE"
+		],
+		"note": "The Zambezi flows along the northern border of Botswana and the north-eastern border of Namibia. Both count, although the stretches are short. Malawi and Tanzania are in the basin only, so they do not count.",
+		"source": "https://en.wikipedia.org/wiki/Zambezi",
+		"asOf": "",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "nature-adriatic-sea-coast",
+		"category": "nature",
+		"difficulty": 2,
+		"prompt": "Pick countries that have a coast on the Adriatic Sea",
+		"answers": [
+			"ALB",
+			"BIH",
+			"HRV",
+			"ITA",
+			"MNE",
+			"SVN",
+			"GRC"
+		],
+		"note": "Bosnia and Herzegovina counts for its short coast near Neum. Greece is arguable. The IHO puts the north shore of the island of Corfu in the Adriatic, so Greece counts. Serbia has no coast.",
+		"source": "https://en.wikipedia.org/wiki/Adriatic_Sea",
+		"asOf": "",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "nature-caucasus-mountains",
+		"category": "nature",
+		"difficulty": 2,
+		"prompt": "Pick countries that the Caucasus Mountains run through",
+		"answers": [
+			"ARM",
+			"AZE",
+			"GEO",
+			"RUS",
+			"TUR",
+			"IRN"
+		],
+		"note": "The Caucasus Mountains article lists Armenia, Azerbaijan, Georgia and Russia. The Lesser Caucasus article also places parts of the range in Turkey and Iran. Turkey and Iran are arguable, so they count.",
+		"source": "https://en.wikipedia.org/wiki/Caucasus_Mountains",
+		"asOf": "",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "nature-megadiverse-countries",
+		"category": "nature",
+		"difficulty": 2,
+		"prompt": "Pick countries on the list of 17 megadiverse countries",
+		"answers": [
+			"AUS",
+			"BRA",
+			"CHN",
+			"COL",
+			"COD",
+			"ECU",
+			"IND",
+			"IDN",
+			"MDG",
+			"MYS",
+			"MEX",
+			"PNG",
+			"PER",
+			"PHL",
+			"ZAF",
+			"USA",
+			"VEN"
+		],
+		"note": "Conservation International made this list in 1998. The list is fixed and did not change. Countries with many species, such as Bolivia and Thailand, are not on it.",
+		"source": "https://en.wikipedia.org/wiki/Megadiverse_countries",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "megadiverse",
+				"definition": "Describes a country with a very large number of species that live nowhere else."
+			}
+		]
+	},
+	{
+		"id": "nature-coral-triangle",
+		"category": "nature",
+		"difficulty": 3,
+		"prompt": "Pick countries in the Coral Triangle",
+		"answers": [
+			"IDN",
+			"MYS",
+			"PNG",
+			"PHL",
+			"SLB",
+			"TLS"
+		],
+		"note": "The Coral Triangle covers the seas of these six countries. They are the members of the Coral Triangle Initiative. Malaysia counts for the waters of Sabah.",
+		"source": "https://en.wikipedia.org/wiki/Coral_Triangle",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Coral Triangle",
+				"definition": "A sea area with a very high number of coral and fish species."
+			}
+		]
+	},
+	{
+		"id": "nature-decade-volcanoes",
+		"category": "nature",
+		"difficulty": 3,
+		"prompt": "Pick countries with one of the 16 Decade Volcanoes",
+		"answers": [
+			"COL",
+			"COD",
+			"GRC",
+			"GTM",
+			"IDN",
+			"ITA",
+			"JPN",
+			"MEX",
+			"PNG",
+			"PHL",
+			"RUS",
+			"ESP",
+			"USA"
+		],
+		"note": "The volcano group IAVCEI chose the 16 volcanoes in the 1990s. Wikipedia calls them the current Decade Volcanoes. Spain counts for Teide on the Canary Islands. Italy, Japan and the United States have two each.",
+		"source": "https://en.wikipedia.org/wiki/Decade_Volcanoes",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Decade Volcanoes",
+				"definition": "A group of 16 volcanoes that scientists chose for special study. They are near large towns."
+			}
+		]
 	}
 ]

@@ -122,3 +122,18 @@ Batch 3 for these 3 categories (2026-11-28):
 - Tech rule: a move inside one country, or two head offices in one country, does not change the home. Items that failed: Rolex, ABB, Lenovo, Dr. Martens, Chanel, Spotify, Klarna, Orange, General Electric, Iberdrola, TK Elevator, Hyundai Elevator, Rockstar and Dacia.
 - Sports rule: a former country counts for no country if the organizer gives it to none. So Kodeš (Czechoslovakia) at Wimbledon and the Soviet, Yugoslav, East German and Czechoslovak Olympic football golds add no answer. Each note says so.
 - Difficulty 1 topics are short in all 3 categories. New topic agents found 5 for animals, 6 for sports and 5 for tech. Batch 4 takes these, and more difficulty 2 and 3 topics.
+
+### Notes: landmarks, nature and culture
+
+A separate session writes the rest of plan 7 for Landmarks and history, Nature and landscape, and Culture and language. Its batch folder has `decisions.md` with every drop and change.
+
+Batch 3 (2026-11-28):
+
+- 71 drafts: 67 from the topic lists and 4 in a second round for difficulty 1. 9 were dropped. 62 questions are approved: 32, 24 and 6 (difficulty 1, 2, 3). Landmarks has 7/10/3, Nature 5/5/2 and Culture 20/9/1.
+- Most difficulty 1 topics are new. They come from family O (founders in Landmarks, current members in Culture), family 7 (D-Day, Julius Caesar, the Spanish American wars of independence) and family 4 (languages and currencies).
+- The overlap script dropped 6 drafts before the blind check. It drops a draft with a Jaccard overlap of 0.6 or more with a question of the same kind.
+- The reviews moved 7 drafts from difficulty 1 to difficulty 2. Founders of ASEAN, OPEC and the Antarctic Treaty are difficulty 2, because players pick later members by mistake.
+- The blind check and the reviews dropped 3 more drafts: the Atlantic coast of South America, the Mongol invasion battles and Spanish in North America.
+- The inclusive rule added 25 arguable answers. Examples are Belgium for D-Day, Egypt for the Sinai Peninsula and the 4 small states in the Schengen Area de facto.
+- The web fact check found 3 defects in 59 questions. All 3 are fixed.
+- The 3 topic lists have no free difficulty 1 topics after batch 3. Batch 4 needs new difficulty 1 topics first, mainly for Nature and landscape.

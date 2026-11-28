@@ -614,5 +614,791 @@
 		"asOf": "2026-11-28",
 		"status": "approved",
 		"terms": []
+	},
+	{
+		"id": "culture-unsc-permanent-seat",
+		"category": "culture",
+		"difficulty": 1,
+		"prompt": "Pick countries with a permanent seat on the UN Security Council in November 2026",
+		"answers": [
+			"CHN",
+			"FRA",
+			"RUS",
+			"GBR",
+			"USA"
+		],
+		"note": "Russia holds the seat of the former Soviet Union. China holds the seat since 1971. The other 10 seats are not permanent.",
+		"source": "https://www.un.org/securitycouncil/content/current-members",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "UN Security Council",
+				"definition": "A body of the United Nations with 15 members. It works for international peace and safety."
+			},
+			{
+				"term": "permanent seat",
+				"definition": "A seat that a country keeps for all time. The country does not need an election."
+			}
+		]
+	},
+	{
+		"id": "culture-g7-members",
+		"category": "culture",
+		"difficulty": 1,
+		"prompt": "Pick countries in the G7 in November 2026",
+		"answers": [
+			"CAN",
+			"FRA",
+			"DEU",
+			"ITA",
+			"JPN",
+			"GBR",
+			"USA"
+		],
+		"note": "The European Union takes part in the meetings but is not a country. It is not an answer.",
+		"source": "https://en.wikipedia.org/wiki/G7",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "G7",
+				"definition": "A group of seven rich economies. Their leaders meet each year."
+			}
+		]
+	},
+	{
+		"id": "culture-g20-members",
+		"category": "culture",
+		"difficulty": 1,
+		"prompt": "Pick countries that are members of the G20 in November 2026",
+		"answers": [
+			"ARG",
+			"AUS",
+			"BRA",
+			"CAN",
+			"CHN",
+			"FRA",
+			"DEU",
+			"IND",
+			"IDN",
+			"ITA",
+			"JPN",
+			"MEX",
+			"RUS",
+			"SAU",
+			"ZAF",
+			"KOR",
+			"TUR",
+			"GBR",
+			"USA"
+		],
+		"note": "The European Union and the African Union are members but are not countries. South Africa is still a member, but it did not take part in the 2026 meetings. It counts. Guest countries do not count.",
+		"source": "https://en.wikipedia.org/wiki/G20",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "G20",
+				"definition": "A group of 19 countries and 2 unions. They talk about the world economy."
+			}
+		]
+	},
+	{
+		"id": "culture-brics-full-members",
+		"category": "culture",
+		"difficulty": 1,
+		"prompt": "Pick countries that are full members of BRICS in November 2026",
+		"answers": [
+			"BRA",
+			"RUS",
+			"IND",
+			"CHN",
+			"ZAF",
+			"EGY",
+			"ETH",
+			"IRN",
+			"ARE",
+			"IDN",
+			"SAU"
+		],
+		"note": "Indonesia joined in January 2025. Saudi Arabia was invited in 2023 but did not confirm. BRICS sources still list it, so it counts. Partner countries do not count.",
+		"source": "https://en.wikipedia.org/wiki/BRICS",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "BRICS",
+				"definition": "A group of large economies that grow fast. Its members meet each year."
+			}
+		]
+	},
+	{
+		"id": "culture-opec-members",
+		"category": "culture",
+		"difficulty": 1,
+		"prompt": "Pick countries that are members of OPEC in November 2026",
+		"answers": [
+			"DZA",
+			"GNQ",
+			"GAB",
+			"IRN",
+			"IRQ",
+			"KWT",
+			"LBY",
+			"NGA",
+			"COG",
+			"SAU",
+			"VEN"
+		],
+		"note": "The United Arab Emirates left on 1 May 2026. Angola left in 2024. Congo here is the Republic of the Congo, not DR Congo. Countries that only join OPEC+ do not count.",
+		"source": "https://www.opec.org/member-countries.html",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "OPEC",
+				"definition": "A group of countries that sell oil. The members agree on oil production together."
+			}
+		]
+	},
+	{
+		"id": "culture-asean-members",
+		"category": "culture",
+		"difficulty": 1,
+		"prompt": "Pick countries that are members of ASEAN in November 2026",
+		"answers": [
+			"IDN",
+			"MYS",
+			"PHL",
+			"SGP",
+			"THA",
+			"BRN",
+			"VNM",
+			"LAO",
+			"MMR",
+			"KHM",
+			"TLS"
+		],
+		"note": "Timor-Leste joined on 26 October 2025 as the 11th member. Countries with observer or partner status do not count.",
+		"source": "https://asean.org/member-states/",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "ASEAN",
+				"definition": "A group of countries that work together on trade, politics and culture."
+			}
+		]
+	},
+	{
+		"id": "culture-mercosur-full-members",
+		"category": "culture",
+		"difficulty": 2,
+		"prompt": "Pick countries that are full members of Mercosur in November 2026",
+		"answers": [
+			"ARG",
+			"BOL",
+			"BRA",
+			"PRY",
+			"URY",
+			"VEN"
+		],
+		"note": "Bolivia became a full member in 2024. Mercosur suspended Venezuela in 2016, but Venezuela is still a full member, so it counts. Associate members do not count.",
+		"source": "https://en.wikipedia.org/wiki/Mercosur",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Mercosur",
+				"definition": "A trade bloc of countries that share a customs area."
+			}
+		]
+	},
+	{
+		"id": "culture-commonwealth-asia",
+		"category": "culture",
+		"difficulty": 1,
+		"prompt": "Pick Asian countries in the Commonwealth of Nations in November 2026",
+		"answers": [
+			"BGD",
+			"BRN",
+			"IND",
+			"MYS",
+			"MDV",
+			"PAK",
+			"SGP",
+			"LKA",
+			"CYP"
+		],
+		"note": "The Commonwealth lists Cyprus under Europe. The UN geoscheme puts Cyprus in Western Asia, so it is arguable and counts.",
+		"source": "https://thecommonwealth.org/our-member-countries",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Commonwealth of Nations",
+				"definition": "A group of 56 states. Most of them were once part of one empire."
+			}
+		]
+	},
+	{
+		"id": "culture-commonwealth-oceania",
+		"category": "culture",
+		"difficulty": 1,
+		"prompt": "Pick countries in Oceania that are in the Commonwealth in November 2026",
+		"answers": [
+			"AUS",
+			"FJI",
+			"KIR",
+			"NRU",
+			"NZL",
+			"PNG",
+			"WSM",
+			"SLB",
+			"TON",
+			"TUV",
+			"VUT"
+		],
+		"note": "The Commonwealth page lists these 11 countries under Pacific. All 11 are in Oceania in the UN geoscheme. The UN geoscheme gives the region of each country, so the Pitcairn Islands do not add the United Kingdom.",
+		"source": "https://thecommonwealth.org/our-member-countries",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Commonwealth",
+				"definition": "A group of 56 states. Most of them were once part of one empire."
+			}
+		]
+	},
+	{
+		"id": "culture-nato-not-eu",
+		"category": "culture",
+		"difficulty": 1,
+		"prompt": "Pick countries in NATO but not in the European Union in November 2026",
+		"answers": [
+			"ALB",
+			"CAN",
+			"ISL",
+			"MNE",
+			"MKD",
+			"NOR",
+			"TUR",
+			"GBR",
+			"USA"
+		],
+		"note": "NATO has 32 members. Nine of them are not in the European Union.",
+		"source": "https://www.nato.int/cps/en/natohq/topics_52044.htm",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "NATO",
+				"definition": "A military alliance of states. Its members promise to help each other if an attack happens."
+			}
+		]
+	},
+	{
+		"id": "culture-eu-not-euro",
+		"category": "culture",
+		"difficulty": 1,
+		"prompt": "Pick countries in the European Union that do not use the euro in November 2026",
+		"answers": [
+			"CZE",
+			"DNK",
+			"HUN",
+			"POL",
+			"ROU",
+			"SWE"
+		],
+		"note": "The euro area has 21 members. Bulgaria joined it on 1 January 2026. Denmark has a legal opt-out. The other five must adopt the euro later.",
+		"source": "https://en.wikipedia.org/wiki/Eurozone",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "culture-schengen-not-eu",
+		"category": "culture",
+		"difficulty": 1,
+		"prompt": "Pick countries in the Schengen Area but not in the European Union in November 2026",
+		"answers": [
+			"ISL",
+			"LIE",
+			"NOR",
+			"CHE",
+			"AND",
+			"MCO",
+			"SMR",
+			"VAT"
+		],
+		"note": "Iceland, Liechtenstein, Norway and Switzerland are members of the Schengen Area. Andorra, Monaco, San Marino and Vatican City are not members, but they are in the area de facto. All eight count. Cyprus is in the European Union but not in the Schengen Area.",
+		"source": "https://en.wikipedia.org/wiki/Schengen_Area",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Schengen Area",
+				"definition": "A group of states with no passport checks at the borders between them."
+			}
+		]
+	},
+	{
+		"id": "culture-eac-members",
+		"category": "culture",
+		"difficulty": 2,
+		"prompt": "Pick countries that are members of the East African Community in November 2026",
+		"answers": [
+			"BDI",
+			"COD",
+			"KEN",
+			"RWA",
+			"SOM",
+			"SSD",
+			"UGA",
+			"TZA"
+		],
+		"note": "The EAC site lists eight partner states. Somalia joined in 2024. No member left.",
+		"source": "https://www.eac.int/eac-partner-states",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "East African Community",
+				"definition": "A group of states that works together on trade and shared projects."
+			}
+		]
+	},
+	{
+		"id": "culture-ecowas-members",
+		"category": "culture",
+		"difficulty": 1,
+		"prompt": "Pick countries that are members of ECOWAS in November 2026",
+		"answers": [
+			"BEN",
+			"CPV",
+			"CIV",
+			"GHA",
+			"GIN",
+			"GNB",
+			"LBR",
+			"NGA",
+			"SEN",
+			"SLE",
+			"GMB",
+			"TGO"
+		],
+		"note": "Mali, Burkina Faso and Niger left in January 2025. They do not count. ECOWAS suspended Guinea-Bissau in November 2025, but it is still a member, so it counts.",
+		"source": "https://ecowas.int/member-states/",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "ECOWAS",
+				"definition": "A group of states that works together on trade and peace."
+			}
+		]
+	},
+	{
+		"id": "culture-sco-members",
+		"category": "culture",
+		"difficulty": 2,
+		"prompt": "Pick countries that are members of the Shanghai Cooperation Organisation in November 2026",
+		"answers": [
+			"CHN",
+			"KAZ",
+			"KGZ",
+			"RUS",
+			"TJK",
+			"UZB",
+			"IND",
+			"PAK",
+			"IRN",
+			"BLR"
+		],
+		"note": "Iran joined in 2023 and Belarus in 2024. Observers and partners do not count. Laos is a partner, not a member.",
+		"source": "https://en.wikipedia.org/wiki/Shanghai_Cooperation_Organisation",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Shanghai Cooperation Organisation",
+				"definition": "A group of states that works together on security, trade and politics."
+			}
+		]
+	},
+	{
+		"id": "culture-eu-not-nato",
+		"category": "culture",
+		"difficulty": 2,
+		"prompt": "Pick countries in the European Union but not in NATO in November 2026",
+		"answers": [
+			"AUT",
+			"CYP",
+			"IRL",
+			"MLT"
+		],
+		"note": "These four EU members are not on the NATO member list. NATO has 32 members.",
+		"source": "https://www.nato.int/cps/en/natohq/topics_52044.htm",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "culture-arabic-official-africa",
+		"category": "culture",
+		"difficulty": 1,
+		"prompt": "Pick African countries where Arabic is an official language in November 2026",
+		"answers": [
+			"DZA",
+			"TCD",
+			"COM",
+			"DJI",
+			"EGY",
+			"ERI",
+			"LBY",
+			"MLI",
+			"MRT",
+			"MAR",
+			"SOM",
+			"SDN",
+			"TUN"
+		],
+		"note": "Mali is arguable. Its 2023 constitution makes all national languages official, and Hassaniya Arabic is one of them. Eritrea is arguable. Its constitution names no official language, but the state uses Arabic for its work. Somalia is arguable. Its constitution calls Arabic the second language. All three count. South Sudan dropped Arabic in 2011. Tanzania does not count. Arabic has no official status there.",
+		"source": "https://en.wikipedia.org/wiki/Arabic",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "culture-arabic-official-asia",
+		"category": "culture",
+		"difficulty": 1,
+		"prompt": "Pick Asian countries where Arabic is an official language in November 2026",
+		"answers": [
+			"BHR",
+			"IRQ",
+			"JOR",
+			"KWT",
+			"LBN",
+			"OMN",
+			"PSE",
+			"QAT",
+			"SAU",
+			"SYR",
+			"ARE",
+			"YEM",
+			"ISR",
+			"EGY"
+		],
+		"note": "Palestine counts, because Arabic is its official language. Israel is arguable. Its Basic Law of 2018 gives Arabic a \"special status\", so it counts. Egypt is arguable. The UN geoscheme puts it in Africa, but its Sinai Peninsula is in Asia. So Egypt counts.",
+		"source": "https://en.wikipedia.org/wiki/Arabic",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "culture-english-official-americas",
+		"category": "culture",
+		"difficulty": 1,
+		"prompt": "Pick countries in the Americas where English is an official language in November 2026",
+		"answers": [
+			"CAN",
+			"BLZ",
+			"GUY",
+			"BHS",
+			"BRB",
+			"DMA",
+			"GRD",
+			"JAM",
+			"KNA",
+			"LCA",
+			"VCT",
+			"TTO",
+			"USA",
+			"ATG"
+		],
+		"note": "The United States is arguable. No federal law names English. An executive order of March 2025 says English is the official language of the United States. Antigua and Barbuda is arguable. No law names an official language, but English is the language of state work. Territories do not count.",
+		"source": "https://en.wikipedia.org/wiki/List_of_countries_and_territories_where_English_is_an_official_language",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "culture-english-official-asia",
+		"category": "culture",
+		"difficulty": 2,
+		"prompt": "Pick Asian countries where English is an official language in November 2026",
+		"answers": [
+			"IND",
+			"PAK",
+			"PHL",
+			"SGP",
+			"LKA",
+			"BRN",
+			"TLS"
+		],
+		"note": "Sri Lanka is arguable. English is its link language, so it counts. Brunei is arguable. Its constitution allows English for all official purposes, so it counts. Timor-Leste is arguable. Its constitution lets the civil service use English, so it counts. Malaysia and Bangladesh do not count. Hong Kong does not add China.",
+		"source": "https://en.wikipedia.org/wiki/List_of_countries_and_territories_where_English_is_an_official_language",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "culture-romance-official-europe",
+		"category": "culture",
+		"difficulty": 1,
+		"prompt": "Pick European countries where a Romance language is an official language in November 2026",
+		"answers": [
+			"FRA",
+			"ITA",
+			"ESP",
+			"PRT",
+			"ROU",
+			"MDA",
+			"AND",
+			"MCO",
+			"SMR",
+			"VAT",
+			"BEL",
+			"CHE",
+			"LUX"
+		],
+		"note": "Vatican City and San Marino count for Italian. Moldova counts for Romanian. Andorra counts for Catalan. Switzerland counts for French, Italian and Romansh. Belgium, Luxembourg and Monaco count for French. Regional status does not count, so Serbia, Slovenia and Croatia are not answers.",
+		"source": "https://en.wikipedia.org/wiki/Romance_languages",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Romance language",
+				"definition": "A language in a large group of related languages. All of them developed from one old language of a past empire."
+			}
+		]
+	},
+	{
+		"id": "culture-slavic-official",
+		"category": "culture",
+		"difficulty": 1,
+		"prompt": "Pick countries where a Slavic language is an official language in November 2026",
+		"answers": [
+			"RUS",
+			"BLR",
+			"UKR",
+			"POL",
+			"CZE",
+			"SVK",
+			"SVN",
+			"HRV",
+			"SRB",
+			"BIH",
+			"MNE",
+			"MKD",
+			"BGR",
+			"XKX",
+			"KAZ",
+			"KGZ",
+			"TJK"
+		],
+		"note": "Russian is official in Belarus and Kyrgyzstan. Kazakhstan is arguable. Its 2026 constitution gives Russian official use next to Kazakh, so it counts. Tajikistan is arguable. Its constitution calls Russian the language of communication between nations, so it counts. Kosovo counts for Serbian. Bosnia and Herzegovina is arguable. Its languages have de facto status only, so it counts. Regional status does not count, so Moldova, Austria and Germany are not answers.",
+		"source": "https://en.wikipedia.org/wiki/List_of_official_languages_by_country_and_territory",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Slavic language",
+				"definition": "A language in a large group of related languages. They share many words and grammar rules."
+			}
+		]
+	},
+	{
+		"id": "culture-malay-official",
+		"category": "culture",
+		"difficulty": 2,
+		"prompt": "Pick countries where Malay or Indonesian is an official language in November 2026",
+		"answers": [
+			"BRN",
+			"IDN",
+			"MYS",
+			"SGP",
+			"TLS"
+		],
+		"note": "Indonesia counts for Indonesian, which its constitution names as the national language. Brunei, Malaysia and Singapore count for Malay. Timor-Leste is arguable. Its constitution lets the civil service use Indonesian, so it counts.",
+		"source": "https://en.wikipedia.org/wiki/Malay_language",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "culture-dollar-asia-oceania",
+		"category": "culture",
+		"difficulty": 1,
+		"prompt": "Pick countries in Asia or Oceania that use a dollar as currency in November 2026",
+		"answers": [
+			"AUS",
+			"NZL",
+			"FJI",
+			"SLB",
+			"KIR",
+			"NRU",
+			"TUV",
+			"BRN",
+			"SGP",
+			"TWN",
+			"CHN",
+			"MHL",
+			"FSM",
+			"PLW",
+			"TLS"
+		],
+		"note": "China counts because Hong Kong uses the Hong Kong dollar. Taiwan uses the New Taiwan dollar. Marshall Islands, Micronesia, Palau and Timor-Leste use the US dollar. Nauru uses the Australian dollar. Kiribati and Tuvalu use the Australian dollar and have a dollar of their own. The United States and the United Kingdom are not in Asia or Oceania, so Guam and the Pitcairn Islands do not add them.",
+		"source": "https://en.wikipedia.org/wiki/Dollar",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "culture-us-dollar-outside-us",
+		"category": "culture",
+		"difficulty": 3,
+		"prompt": "Pick countries other than the US where the US dollar is legal tender in November 2026",
+		"answers": [
+			"ECU",
+			"SLV",
+			"PAN",
+			"TLS",
+			"MHL",
+			"FSM",
+			"PLW",
+			"ZWE",
+			"NLD",
+			"GBR",
+			"LBR"
+		],
+		"note": "Panama, Zimbabwe and Liberia use the US dollar next to their own currency. The US dollar is legal tender there. The Netherlands counts for Bonaire, Sint Eustatius and Saba. The United Kingdom counts for the British Virgin Islands and Turks and Caicos. Cambodia uses US dollars widely, but they are not legal tender there.",
+		"source": "https://en.wikipedia.org/wiki/International_use_of_the_U.S._dollar",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "legal tender",
+				"definition": "Money that the law says people must accept as payment."
+			}
+		]
+	},
+	{
+		"id": "culture-capital-baltic-sea",
+		"category": "culture",
+		"difficulty": 2,
+		"prompt": "Pick countries whose capital city is on the Baltic Sea coast",
+		"answers": [
+			"DNK",
+			"SWE",
+			"FIN",
+			"EST",
+			"LVA"
+		],
+		"note": "The Baltic Sea article lists these five capital cities. Copenhagen lies on the Øresund. The IHO puts the Øresund outside the Baltic Sea, so Denmark is arguable and counts. Berlin, Warsaw, Vilnius and Moscow are inland.",
+		"source": "https://en.wikipedia.org/wiki/Baltic_Sea",
+		"asOf": "",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "culture-capital-persian-gulf",
+		"category": "culture",
+		"difficulty": 2,
+		"prompt": "Pick countries whose capital city is on the coast of the Persian Gulf",
+		"answers": [
+			"BHR",
+			"KWT",
+			"QAT",
+			"ARE"
+		],
+		"note": "Abu Dhabi lies on an island in the Persian Gulf. The Gulf is also called the Arabian Gulf. Tehran, Riyadh and Baghdad are inland. Muscat is on the Gulf of Oman.",
+		"source": "https://en.wikipedia.org/wiki/Persian_Gulf",
+		"asOf": "",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "culture-capital-on-danube",
+		"category": "culture",
+		"difficulty": 2,
+		"prompt": "Pick countries whose capital city is on the Danube",
+		"answers": [
+			"AUT",
+			"SVK",
+			"HUN",
+			"SRB"
+		],
+		"note": "The Wikipedia article on the Danube names four national capitals on the river: Vienna, Bratislava, Budapest and Belgrade. The river flows through other countries, but their capitals are not on it.",
+		"source": "https://en.wikipedia.org/wiki/Danube",
+		"asOf": "",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "culture-world-expo-hosts",
+		"category": "culture",
+		"difficulty": 1,
+		"prompt": "Pick countries that hosted a World Expo up to 2025",
+		"answers": [
+			"GBR",
+			"FRA",
+			"AUT",
+			"USA",
+			"AUS",
+			"ESP",
+			"BEL",
+			"ITA",
+			"HTI",
+			"CAN",
+			"JPN",
+			"DEU",
+			"CHN",
+			"ARE"
+		],
+		"note": "The list follows the World Expos of the Bureau International des Expositions (BIE). The BIE also counts Expos before it started in 1928. Specialised and Horticultural Expos do not count. Port-au-Prince 1949 counts for Haiti. Melbourne 1880 counts for Australia. Vienna 1873 counts for Austria. Riyadh will host in 2030, so Saudi Arabia does not count.",
+		"source": "https://en.wikipedia.org/wiki/List_of_world_expositions",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "World Expo",
+				"definition": "A very large exhibition for many countries. It lasts several months."
+			}
+		]
+	},
+	{
+		"id": "culture-germanic-official",
+		"category": "culture",
+		"difficulty": 1,
+		"prompt": "Pick countries where a Germanic language other than English is official in November 2026",
+		"answers": [
+			"AUT",
+			"BEL",
+			"DNK",
+			"FIN",
+			"DEU",
+			"ISL",
+			"LIE",
+			"LUX",
+			"NLD",
+			"NOR",
+			"SUR",
+			"SWE",
+			"CHE",
+			"ZAF"
+		],
+		"note": "German counts in Austria, Germany, Liechtenstein, Luxembourg and Switzerland. Dutch counts in Belgium, the Netherlands and Suriname. Swedish counts in Sweden and Finland. Afrikaans counts in South Africa. Danish, Icelandic and Norwegian count in their countries. English is the only official language of Namibia, so it does not count. German is a minority or regional language in Italy and Poland, so they do not count. Tok Pisin and Bislama are creoles with English roots, so Papua New Guinea and Vanuatu do not count.",
+		"source": "https://en.wikipedia.org/wiki/List_of_official_languages_by_country_and_territory",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Germanic language",
+				"definition": "A language from one large family of related languages. These languages share an old common ancestor."
+			}
+		]
 	}
 ]

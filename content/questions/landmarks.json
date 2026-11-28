@@ -773,5 +773,552 @@
 				"definition": "A list of seven natural sites that people chose in a public vote."
 			}
 		]
+	},
+	{
+		"id": "landmarks-nato-founders",
+		"category": "landmarks",
+		"difficulty": 1,
+		"prompt": "Pick countries that founded NATO",
+		"answers": [
+			"BEL",
+			"CAN",
+			"DNK",
+			"FRA",
+			"ISL",
+			"ITA",
+			"LUX",
+			"NLD",
+			"NOR",
+			"PRT",
+			"GBR",
+			"USA"
+		],
+		"note": "Twelve countries signed the North Atlantic Treaty in Washington, D.C. Greece and Turkey joined in 1952, and West Germany in 1955.",
+		"source": "https://www.nato.int/cps/en/natohq/topics_52044.htm",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "NATO",
+				"definition": "A military alliance of countries. Its members promise to help each other if an enemy attacks."
+			}
+		]
+	},
+	{
+		"id": "landmarks-marshall-plan-recipients",
+		"category": "landmarks",
+		"difficulty": 2,
+		"prompt": "Pick countries that received aid from the Marshall Plan",
+		"answers": [
+			"AUT",
+			"BEL",
+			"LUX",
+			"DNK",
+			"FRA",
+			"DEU",
+			"GRC",
+			"ISL",
+			"IRL",
+			"ITA",
+			"NLD",
+			"NOR",
+			"PRT",
+			"SWE",
+			"TUR",
+			"GBR",
+			"IDN"
+		],
+		"note": "The aid table has 15 rows. Belgium and Luxembourg share a row, so 16 countries count. Italy's row includes Trieste. West Germany counts as Germany. The Netherlands East Indies, now Indonesia, had its own aid allotment, so Indonesia is arguable and counts. Switzerland is not in the aid table. Spain was not invited, and Finland declined.",
+		"source": "https://en.wikipedia.org/wiki/Marshall_Plan",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Marshall Plan",
+				"definition": "A large aid plan after a world war. It gave money and goods to rebuild economies."
+			}
+		]
+	},
+	{
+		"id": "landmarks-ecsc-founders",
+		"category": "landmarks",
+		"difficulty": 1,
+		"prompt": "Pick countries that founded the European Coal and Steel Community",
+		"answers": [
+			"BEL",
+			"FRA",
+			"DEU",
+			"ITA",
+			"LUX",
+			"NLD"
+		],
+		"note": "Six countries signed the Treaty of Paris in 1951. They were the \"inner six\". West Germany counts as Germany.",
+		"source": "https://en.wikipedia.org/wiki/European_Coal_and_Steel_Community",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "European Coal and Steel Community",
+				"definition": "A group of states that shared control of coal and steel. It was the first step to a larger union."
+			}
+		]
+	},
+	{
+		"id": "landmarks-euro-area-founders",
+		"category": "landmarks",
+		"difficulty": 1,
+		"prompt": "Pick countries that founded the euro area",
+		"answers": [
+			"AUT",
+			"BEL",
+			"FIN",
+			"FRA",
+			"DEU",
+			"IRL",
+			"ITA",
+			"LUX",
+			"NLD",
+			"PRT",
+			"ESP"
+		],
+		"note": "Eleven countries adopted the euro on 1 January 1999. Greece joined in 2001, so it does not count. Andorra, Monaco, San Marino and Vatican City use the euro by agreement but are not members.",
+		"source": "https://www.ecb.europa.eu/euro/intro/html/index.en.html",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "euro area",
+				"definition": "A group of countries that use the euro as their money."
+			}
+		]
+	},
+	{
+		"id": "landmarks-antarctic-treaty-first-signers",
+		"category": "landmarks",
+		"difficulty": 2,
+		"prompt": "Pick countries that were original signers of the Antarctic Treaty",
+		"answers": [
+			"ARG",
+			"AUS",
+			"BEL",
+			"CHL",
+			"FRA",
+			"JPN",
+			"NZL",
+			"NOR",
+			"ZAF",
+			"RUS",
+			"GBR",
+			"USA"
+		],
+		"note": "Twelve countries signed on 1 December 1959. Russia signed as the Soviet Union, and Wikipedia shows Russia as its successor.",
+		"source": "https://en.wikipedia.org/wiki/Antarctic_Treaty_System",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Antarctic Treaty",
+				"definition": "An agreement that keeps a polar region for peace and science. It bans military use there."
+			}
+		]
+	},
+	{
+		"id": "landmarks-arab-league-founders",
+		"category": "landmarks",
+		"difficulty": 1,
+		"prompt": "Pick countries that founded the Arab League",
+		"answers": [
+			"EGY",
+			"IRQ",
+			"JOR",
+			"LBN",
+			"SAU",
+			"SYR",
+			"YEM",
+			"PSE"
+		],
+		"note": "Seven states joined in 1945. Transjordan counts as Jordan. North Yemen was the Kingdom of Yemen, and it counts as Yemen. Palestine did not sign the Pact, but an annex of the Pact gave a Palestinian delegate a part in the work. Palestine is arguable, so it counts.",
+		"source": "https://en.wikipedia.org/wiki/Arab_League",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Arab League",
+				"definition": "A group of states that work together on politics, trade and culture."
+			}
+		]
+	},
+	{
+		"id": "landmarks-eu-largest-enlargement",
+		"category": "landmarks",
+		"difficulty": 2,
+		"prompt": "Pick countries that joined the European Union in its largest enlargement",
+		"answers": [
+			"CYP",
+			"CZE",
+			"EST",
+			"HUN",
+			"LVA",
+			"LTU",
+			"MLT",
+			"POL",
+			"SVK",
+			"SVN"
+		],
+		"note": "Ten countries joined on 1 May 2004. It was the largest enlargement by the number of new members. Bulgaria and Romania joined in 2007, and Croatia in 2013.",
+		"source": "https://en.wikipedia.org/wiki/2004_enlargement_of_the_European_Union",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "European Union",
+				"definition": "A group of states with shared markets and laws."
+			}
+		]
+	},
+	{
+		"id": "landmarks-efta-founders",
+		"category": "landmarks",
+		"difficulty": 2,
+		"prompt": "Pick countries that founded the European Free Trade Association",
+		"answers": [
+			"AUT",
+			"DNK",
+			"NOR",
+			"PRT",
+			"SWE",
+			"CHE",
+			"GBR"
+		],
+		"note": "Seven countries founded EFTA in 1960. They were the \"Outer Seven\". Iceland joined in 1970, and Liechtenstein in 1991.",
+		"source": "https://www.efta.int/about-efta/history",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "European Free Trade Association",
+				"definition": "A group of states that trade freely with each other. It is not a union with shared laws."
+			}
+		]
+	},
+	{
+		"id": "landmarks-dday-forces",
+		"difficulty": 1,
+		"prompt": "Pick countries that sent combat forces to the D-Day landings",
+		"answers": [
+			"GBR",
+			"USA",
+			"CAN",
+			"FRA",
+			"AUS",
+			"CZE",
+			"SVK",
+			"POL",
+			"NLD",
+			"NOR",
+			"NZL",
+			"GRC",
+			"ZAF",
+			"ZWE",
+			"BEL"
+		],
+		"note": "The list is the Allied list in the infobox of the Wikipedia article. Free France counts as France. Southern Rhodesia counts as Zimbabwe. Czechoslovakia counts as Czechia and Slovakia. Belgium is not on the list, but Belgian crews sailed two escort ships that day. Belgium is arguable, so it counts. Denmark is not on the list.",
+		"source": "https://en.wikipedia.org/wiki/Normandy_landings",
+		"asOf": "",
+		"terms": [
+			{
+				"term": "D-Day",
+				"definition": "The first day of a very large Allied attack from the sea. It started a long land campaign."
+			}
+		],
+		"category": "landmarks",
+		"status": "approved"
+	},
+	{
+		"id": "landmarks-caesar-battles",
+		"difficulty": 1,
+		"prompt": "Pick countries where Julius Caesar fought a battle on land",
+		"answers": [
+			"FRA",
+			"GBR",
+			"BEL",
+			"NLD",
+			"DEU",
+			"ESP",
+			"ITA",
+			"ALB",
+			"GRC",
+			"EGY",
+			"TUR",
+			"TUN",
+			"PRT"
+		],
+		"note": "Gaul is France today. Belgium counts for the war against the Belgae and the siege of the Atuatuci. Sources place the fight with the Usipetes and Tencteri in the Netherlands or in Germany, so both count. Portugal is arguable. In 61 BC he fought the people of Mons Herminius, now in Portugal, so it counts. Albania counts for Dyrrhachium, now Durrës. A clash at Geneva was not a battle, so Switzerland does not count. Battles of his legates do not count.",
+		"source": "https://en.wikipedia.org/wiki/Military_campaigns_of_Julius_Caesar",
+		"asOf": "",
+		"terms": [
+			{
+				"term": "Julius Caesar",
+				"definition": "A famous general and ruler of ancient times. He led armies in many wars."
+			}
+		],
+		"category": "landmarks",
+		"status": "approved"
+	},
+	{
+		"id": "landmarks-spanish-american-independence-battles",
+		"difficulty": 1,
+		"prompt": "Pick countries with land battles of the Spanish American wars of independence",
+		"answers": [
+			"ARG",
+			"BOL",
+			"CHL",
+			"COL",
+			"ECU",
+			"MEX",
+			"PRY",
+			"PER",
+			"URY",
+			"VEN",
+			"USA",
+			"PAN",
+			"PHL"
+		],
+		"note": "The United States counts for the Battle of Medina, which took place in Texas. Panama counts for Portobelo. Gregor MacGregor took the town in April 1819, and Spanish troops took it back. The article names the Novales revolt of 1823 in Manila. The Philippines is arguable, so it counts. Sea battles do not count. The article lists no land battle in Cuba or in Central America north of Panama.",
+		"source": "https://en.wikipedia.org/wiki/Spanish_American_wars_of_independence",
+		"asOf": "",
+		"terms": [
+			{
+				"term": "wars of independence",
+				"definition": "Wars in which colonies fight to become free states."
+			}
+		],
+		"category": "landmarks",
+		"status": "approved"
+	},
+	{
+		"id": "landmarks-thirty-years-war-battles",
+		"difficulty": 2,
+		"prompt": "Pick countries where battles of the Thirty Years' War were fought",
+		"answers": [
+			"AUT",
+			"BEL",
+			"CZE",
+			"DNK",
+			"FRA",
+			"DEU",
+			"ITA",
+			"NLD",
+			"POL",
+			"ESP",
+			"CHE",
+			"HUN",
+			"SVK"
+		],
+		"note": "The list uses the campaign box of the article and its battles in Eastern Europe. Examples are Breda in the Netherlands, Leuven in Belgium, Rheinfelden in Switzerland, Kolding in Denmark and Schweidnitz in Poland. Hungary and Slovakia count for the campaigns of Transylvania, for example Humenné in Slovakia. Battles of the Polish-Swedish war do not count.",
+		"source": "https://en.wikipedia.org/wiki/Thirty_Years%27_War",
+		"asOf": "",
+		"terms": [
+			{
+				"term": "Thirty Years' War",
+				"definition": "A very long war of the 1600s. Many states and armies fought in it."
+			}
+		],
+		"category": "landmarks",
+		"status": "approved"
+	},
+	{
+		"id": "landmarks-ww1-eastern-front-battles",
+		"difficulty": 2,
+		"prompt": "Pick countries where battles of the Eastern Front of the First World War were fought",
+		"answers": [
+			"POL",
+			"RUS",
+			"LTU",
+			"LVA",
+			"EST",
+			"BLR",
+			"UKR",
+			"ROU",
+			"MDA",
+			"SVK",
+			"BGR",
+			"FIN"
+		],
+		"note": "The list uses the campaign box of the article. Russia counts for East Prussia, now the Kaliningrad region, and for Pskov. Bulgaria counts for Turtucaia in the Romanian campaign. Moldova counts for fights at Chisinau in 1918. Finland is arguable. German troops fought in the Finnish Civil War of 1918, and the campaign box lists it. Slovakia counts for the Carpathian passes.",
+		"source": "https://en.wikipedia.org/wiki/Eastern_Front_(World_War_I)",
+		"asOf": "",
+		"terms": [],
+		"category": "landmarks",
+		"status": "approved"
+	},
+	{
+		"id": "landmarks-wellington-battles",
+		"difficulty": 2,
+		"prompt": "Pick countries where the Duke of Wellington fought a battle on land",
+		"answers": [
+			"IND",
+			"NLD",
+			"DNK",
+			"BEL",
+			"ESP",
+			"PRT",
+			"FRA"
+		],
+		"note": "Examples are Assaye in India, Boxtel in the Netherlands, Køge in Denmark, Waterloo in Belgium, Salamanca in Spain, Oporto in Portugal and Toulouse in France.",
+		"source": "https://en.wikipedia.org/wiki/Arthur_Wellesley,_1st_Duke_of_Wellington",
+		"asOf": "",
+		"terms": [
+			{
+				"term": "Duke of Wellington",
+				"definition": "A senior army officer of the early 1800s. He later led the government."
+			}
+		],
+		"category": "landmarks",
+		"status": "approved"
+	},
+	{
+		"id": "landmarks-french-west-africa",
+		"category": "landmarks",
+		"difficulty": 2,
+		"prompt": "Pick countries that were part of French West Africa",
+		"answers": [
+			"BEN",
+			"BFA",
+			"GIN",
+			"CIV",
+			"MLI",
+			"MRT",
+			"NER",
+			"SEN",
+			"TGO",
+			"NGA"
+		],
+		"note": "The federation had 8 colonies: Mauritania, Senegal, French Sudan (Mali), French Guinea, Ivory Coast, Upper Volta (Burkina Faso), Dahomey (Benin) and Niger. Togo was a League of Nations mandate, but France ran it through the federation. Togo counts. The article also lists two small French enclaves in Nigeria, so Nigeria is arguable and counts. Gambia and Cameroon were not part.",
+		"source": "https://en.wikipedia.org/wiki/French_West_Africa",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "French West Africa",
+				"definition": "A group of colonies that one state ruled together as one federation."
+			}
+		]
+	},
+	{
+		"id": "landmarks-via-egnatia",
+		"category": "landmarks",
+		"difficulty": 3,
+		"prompt": "Pick countries that the Roman road Via Egnatia ran through",
+		"answers": [
+			"ALB",
+			"MKD",
+			"GRC",
+			"TUR"
+		],
+		"note": "The road started at Dyrrachium (Durrës) in Albania. It crossed North Macedonia and Greece. It ended at Byzantium (Istanbul) in Turkey. Bulgaria does not count, because no station of the road was there. The Via Appia led from Rome, but it was a different road, so Italy does not count.",
+		"source": "https://en.wikipedia.org/wiki/Via_Egnatia",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Via Egnatia",
+				"definition": "A long paved road of ancient times. Armies and traders used it."
+			}
+		]
+	},
+	{
+		"id": "landmarks-french-equatorial-africa",
+		"category": "landmarks",
+		"difficulty": 3,
+		"prompt": "Pick countries that were part of French Equatorial Africa",
+		"answers": [
+			"CAF",
+			"TCD",
+			"GAB",
+			"COG",
+			"CMR"
+		],
+		"note": "The federation had 4 territories: Gabon, French Congo (Republic of the Congo), Ubangi-Shari (Central African Republic) and Chad. French Cameroon was a mandate that the federation did not include. But the article lists most of Cameroon in its area, so Cameroon is arguable and counts. Equatorial Guinea does not count.",
+		"source": "https://en.wikipedia.org/wiki/French_Equatorial_Africa",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "French Equatorial Africa",
+				"definition": "A group of colonies that one state ruled together as one federation."
+			}
+		]
+	},
+	{
+		"id": "landmarks-kingdom-of-aksum",
+		"category": "landmarks",
+		"difficulty": 3,
+		"prompt": "Pick countries with land that was part of the Kingdom of Aksum",
+		"answers": [
+			"ERI",
+			"ETH",
+			"SDN",
+			"DJI",
+			"YEM",
+			"SAU",
+			"SOM"
+		],
+		"note": "Wikipedia lists Eritrea, Ethiopia, Sudan, Djibouti, Yemen and Saudi Arabia as the present-day lands of the kingdom. Aksum held part of Yemen in the 6th century. It also took land in present-day Sudan. Saudi Arabia is arguable, because only the Wikipedia infobox lists it. Somalia is arguable, because National Geographic places the coast of Aksum there. Both count. Egypt does not count.",
+		"source": "https://en.wikipedia.org/wiki/Kingdom_of_Aksum",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Kingdom of Aksum",
+				"definition": "An ancient state that was a great trade power. It ruled in ancient times."
+			}
+		]
+	},
+	{
+		"id": "landmarks-asean-founders",
+		"category": "landmarks",
+		"difficulty": 2,
+		"prompt": "Pick countries that founded ASEAN",
+		"answers": [
+			"IDN",
+			"MYS",
+			"PHL",
+			"SGP",
+			"THA"
+		],
+		"note": "Five countries signed the ASEAN Declaration in Bangkok on 8 August 1967. Brunei joined in 1984. Vietnam, Laos, Myanmar, Cambodia and Timor-Leste joined later, so they do not count.",
+		"source": "https://en.wikipedia.org/wiki/ASEAN",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "ASEAN",
+				"definition": "An organization of countries that work together on trade, politics and security."
+			}
+		]
+	},
+	{
+		"id": "landmarks-opec-founders",
+		"category": "landmarks",
+		"difficulty": 2,
+		"prompt": "Pick countries that founded OPEC",
+		"answers": [
+			"IRN",
+			"IRQ",
+			"KWT",
+			"SAU",
+			"VEN"
+		],
+		"note": "These five countries founded OPEC at the Baghdad Conference in September 1960. Qatar, Libya, Indonesia, the United Arab Emirates and other countries joined later, so they do not count.",
+		"source": "https://en.wikipedia.org/wiki/OPEC",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "OPEC",
+				"definition": "An organization of countries that sell oil. Its members agree on how much oil to produce."
+			}
+		]
 	}
 ]

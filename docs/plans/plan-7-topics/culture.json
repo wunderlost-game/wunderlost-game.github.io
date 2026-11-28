@@ -31,17 +31,18 @@
 	},
 	{
 		"difficulty": 1,
-		"family": "4",
+		"family": "O",
 		"topic": "Nordic Council members",
 		"test": "The country is a member of the Nordic Council",
-		"prompt": "Pick the countries that are members of the Nordic Council",
+		"prompt": "Pick countries that are members of the Nordic Council in November 2026",
 		"items": [
 			"Nordic Council"
 		],
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Nordic_Council",
 		"asOf": true,
-		"risk": "From memory. Faroe Islands, Greenland and Aland have seats but count for Denmark and Finland."
+		"risk": "From memory. Faroe Islands, Greenland and Aland have seats but count for Denmark and Finland.",
+		"batch": 3
 	},
 	{
 		"difficulty": 1,
@@ -55,7 +56,8 @@
 		"answersExpected": 12,
 		"source": "https://en.wikipedia.org/wiki/Eurozone",
 		"asOf": false,
-		"risk": "Eurozone page: 12 founding members introduced euro notes and coins in 2002 (Austria, Belgium, Finland, France, Germany, Greece, Ireland, Italy, Luxembourg, Netherlands, Portugal, Spain). Greece joined in 2001 and the page counts it. The current euro area has 21 members, so a topic for all members is not possible. Euro item shared with 2 other topics."
+		"risk": "Eurozone page: 12 founding members introduced euro notes and coins in 2002 (Austria, Belgium, Finland, France, Germany, Greece, Ireland, Italy, Luxembourg, Netherlands, Portugal, Spain). Greece joined in 2001 and the page counts it. The current euro area has 21 members, so a topic for all members is not possible. Euro item shared with 2 other topics.",
+		"skip": "A historical list: moved to landmarks as \"Euro area founders\" (family O)."
 	},
 	{
 		"difficulty": 1,
@@ -278,7 +280,7 @@
 		"batch": 2
 	},
 	{
-		"difficulty": 2,
+		"difficulty": 1,
 		"family": "4",
 		"topic": "Arabic as official language in Africa",
 		"test": "Arabic is an official language at national level",
@@ -289,10 +291,11 @@
 		"answersExpected": 12,
 		"source": "https://en.wikipedia.org/wiki/Arabic",
 		"asOf": false,
-		"risk": "Count checked on the Wikipedia page in this session. Page lists 12: Algeria, Chad, Comoros, Djibouti, Egypt, Libya, Mali, Mauritania, Morocco, Somalia, Sudan, Tunisia. Mali is an edge case. Eritrea is not on the page but is often counted (working language): settle in the note."
+		"risk": "Count checked on the Wikipedia page in this session. Page lists 12: Algeria, Chad, Comoros, Djibouti, Egypt, Libya, Mali, Mauritania, Morocco, Somalia, Sudan, Tunisia. Mali is an edge case. Eritrea is not on the page but is often counted (working language): settle in the note.",
+		"batch": 3
 	},
 	{
-		"difficulty": 2,
+		"difficulty": 1,
 		"family": "4",
 		"topic": "Arabic as official language in Asia",
 		"test": "Arabic is an official language at national level",
@@ -303,10 +306,11 @@
 		"answersExpected": 12,
 		"source": "https://en.wikipedia.org/wiki/Arabic",
 		"asOf": false,
-		"risk": "Count checked on the Wikipedia page in this session. Page lists 12 including Palestine: Bahrain, Iraq, Jordan, Kuwait, Lebanon, Oman, Palestine, Qatar, Saudi Arabia, Syria, United Arab Emirates, Yemen. Israel has special status only. Decide Palestine in the note. The Africa and Asia Arabic topics are 2 splits of one trait."
+		"risk": "Count checked on the Wikipedia page in this session. Page lists 12 including Palestine: Bahrain, Iraq, Jordan, Kuwait, Lebanon, Oman, Palestine, Qatar, Saudi Arabia, Syria, United Arab Emirates, Yemen. Israel has special status only. Decide Palestine in the note. The Africa and Asia Arabic topics are 2 splits of one trait.",
+		"batch": 3
 	},
 	{
-		"difficulty": 2,
+		"difficulty": 1,
 		"family": "4",
 		"topic": "English as official language in the Americas",
 		"test": "English is an official language at national level",
@@ -317,38 +321,41 @@
 		"answersExpected": 12,
 		"source": "https://en.wikipedia.org/wiki/List_of_countries_and_territories_where_English_is_an_official_language",
 		"asOf": false,
-		"risk": "Count checked on the Wikipedia page in this session. 12 de jure: Canada, Belize, Guyana, Bahamas, Barbados, Dominica, Grenada, Jamaica, Saint Kitts and Nevis, Saint Lucia, Saint Vincent and the Grenadines, Trinidad and Tobago. Antigua and Barbuda and the United States are English-speaking without a de jure list entry: settle both in the note."
+		"risk": "Count checked on the Wikipedia page in this session. 12 de jure: Canada, Belize, Guyana, Bahamas, Barbados, Dominica, Grenada, Jamaica, Saint Kitts and Nevis, Saint Lucia, Saint Vincent and the Grenadines, Trinidad and Tobago. Antigua and Barbuda and the United States are English-speaking without a de jure list entry: settle both in the note.",
+		"batch": 3
 	},
 	{
-		"difficulty": 2,
-		"family": "4",
+		"difficulty": 1,
+		"family": "O",
 		"topic": "EU members outside the euro area",
 		"test": "The country is in the EU and does not use the euro",
-		"prompt": "Pick countries that are in the European Union but do not use the euro",
+		"prompt": "Pick countries in the European Union that do not use the euro in November 2026",
 		"items": [
 			"euro"
 		],
 		"answersExpected": 6,
 		"source": "https://en.wikipedia.org/wiki/Eurozone",
 		"asOf": true,
-		"risk": "Count checked on the Wikipedia page in this session. Euro area has 21 members (Bulgaria joined in 2026). Outside: Czechia, Denmark, Hungary, Poland, Romania, Sweden."
+		"risk": "Count checked on the Wikipedia page in this session. Euro area has 21 members (Bulgaria joined in 2026). Outside: Czechia, Denmark, Hungary, Poland, Romania, Sweden.",
+		"batch": 3
 	},
 	{
-		"difficulty": 2,
-		"family": "4",
+		"difficulty": 1,
+		"family": "O",
 		"topic": "Schengen members outside the EU",
 		"test": "The country is in the Schengen Area but not in the EU",
-		"prompt": "Pick countries that are in the Schengen Area but not in the European Union",
+		"prompt": "Pick countries in the Schengen Area but not in the European Union in November 2026",
 		"items": [
 			"Schengen Area"
 		],
 		"answersExpected": 4,
 		"source": "https://en.wikipedia.org/wiki/Schengen_Area",
 		"asOf": true,
-		"risk": "Iceland, Liechtenstein, Norway, Switzerland. From memory."
+		"risk": "Iceland, Liechtenstein, Norway, Switzerland. From memory.",
+		"batch": 3
 	},
 	{
-		"difficulty": 2,
+		"difficulty": 1,
 		"family": "4",
 		"topic": "Capital city on the Baltic Sea",
 		"test": "The capital city lies on the Baltic Sea coast",
@@ -359,7 +366,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Baltic_Sea",
 		"asOf": false,
-		"risk": "Estonia, Finland, Latvia, Sweden, Denmark (Copenhagen, edge case). From memory. Near the existing Baltic coast question, with a different test."
+		"risk": "Estonia, Finland, Latvia, Sweden, Denmark (Copenhagen, edge case). From memory. Near the existing Baltic coast question, with a different test.",
+		"batch": 3
 	},
 	{
 		"difficulty": 2,
@@ -373,7 +381,8 @@
 		"answersExpected": 4,
 		"source": "https://en.wikipedia.org/wiki/Persian_Gulf",
 		"asOf": false,
-		"risk": "Bahrain, Kuwait, Qatar, United Arab Emirates (Abu Dhabi on an island). From memory."
+		"risk": "Bahrain, Kuwait, Qatar, United Arab Emirates (Abu Dhabi on an island). From memory.",
+		"batch": 3
 	},
 	{
 		"difficulty": 2,
@@ -387,7 +396,8 @@
 		"answersExpected": 4,
 		"source": "https://en.wikipedia.org/wiki/Danube",
 		"asOf": false,
-		"risk": "Austria, Hungary, Serbia, Slovakia. From memory. The Danube is in an existing Nature question with different answers. The coordinator asked for rivers other than the Danube: replace if the repeat is a problem."
+		"risk": "Austria, Hungary, Serbia, Slovakia. From memory. The Danube is in an existing Nature question with different answers. The coordinator asked for rivers other than the Danube: replace if the repeat is a problem.",
+		"batch": 3
 	},
 	{
 		"difficulty": 2,
@@ -401,7 +411,8 @@
 		"answersExpected": 13,
 		"source": "https://en.wikipedia.org/wiki/List_of_countries_with_multiple_capitals",
 		"asOf": true,
-		"risk": "Count checked on the Wikipedia page in this session. Page lists 13: Benin, Bolivia, Burundi, Eswatini, Honduras, Ivory Coast, Malaysia, Netherlands, Philippines, South Africa, South Korea, Sri Lanka, Yemen. Settle Yemen, the Philippines and South Korea in the note."
+		"risk": "Count checked on the Wikipedia page in this session. Page lists 13: Benin, Bolivia, Burundi, Eswatini, Honduras, Ivory Coast, Malaysia, Netherlands, Philippines, South Africa, South Korea, Sri Lanka, Yemen. Settle Yemen, the Philippines and South Korea in the note.",
+		"batch": 3
 	},
 	{
 		"difficulty": 2,
@@ -917,7 +928,8 @@
 		"answersExpected": 4,
 		"source": "https://en.wikipedia.org/wiki/Malay_language",
 		"asOf": false,
-		"risk": "Brunei, Indonesia, Malaysia, Singapore. From memory."
+		"risk": "Brunei, Indonesia, Malaysia, Singapore. From memory.",
+		"batch": 3
 	},
 	{
 		"difficulty": 3,
@@ -1279,5 +1291,333 @@
 		"source": "https://en.wikipedia.org/wiki/Armenian_alphabet",
 		"asOf": false,
 		"risk": "Armenia, Georgia, Cambodia, Laos, Myanmar. Each script is named for one national language on its Wikipedia page. Khmer script is also used for Pali in Thailand but the home is Cambodia. Hangul is not used because the home is both Koreas."
+	},
+	{
+		"asOf": true,
+		"items": [
+			"UN Security Council"
+		],
+		"risk": "Russia holds the former Soviet seat. China holds the seat of the People's Republic since 1971.",
+		"difficulty": 1,
+		"family": "O",
+		"topic": "UN Security Council permanent members",
+		"test": "The country is a member on the date of the check (UN Security Council)",
+		"prompt": "Pick countries with a permanent seat on the UN Security Council in November 2026",
+		"answersExpected": 5,
+		"source": "https://www.un.org/securitycouncil/content/current-members",
+		"batch": 3
+	},
+	{
+		"asOf": true,
+		"items": [
+			"G7"
+		],
+		"risk": "The EU takes part but is not a country.",
+		"difficulty": 1,
+		"family": "O",
+		"topic": "G7 members",
+		"test": "The country is a member on the date of the check (G7)",
+		"prompt": "Pick countries in the G7 in November 2026",
+		"answersExpected": 7,
+		"source": "https://en.wikipedia.org/wiki/G7",
+		"batch": 3
+	},
+	{
+		"asOf": true,
+		"items": [
+			"G20"
+		],
+		"risk": "The EU and the African Union are not countries. Check the status of South Africa for 2026; inclusive rule.",
+		"difficulty": 1,
+		"family": "O",
+		"topic": "G20 members",
+		"test": "The country is a member on the date of the check (G20)",
+		"prompt": "Pick countries that are members of the G20 in November 2026",
+		"answersExpected": 19,
+		"source": "https://en.wikipedia.org/wiki/G20",
+		"batch": 3
+	},
+	{
+		"asOf": true,
+		"items": [
+			"BRICS"
+		],
+		"risk": "Saudi Arabia: invited, status unclear (inclusive rule, note). Partner countries do not count.",
+		"difficulty": 1,
+		"family": "O",
+		"topic": "BRICS members",
+		"test": "The country is a member on the date of the check (BRICS)",
+		"prompt": "Pick countries that are full members of BRICS in November 2026",
+		"answersExpected": 10,
+		"source": "https://en.wikipedia.org/wiki/BRICS",
+		"batch": 3
+	},
+	{
+		"asOf": true,
+		"items": [
+			"OPEC"
+		],
+		"risk": "Angola left in 2024. Check for changes in 2025 and 2026. OPEC+ partners do not count.",
+		"difficulty": 1,
+		"family": "O",
+		"topic": "OPEC members",
+		"test": "The country is a member on the date of the check (OPEC)",
+		"prompt": "Pick countries that are members of OPEC in November 2026",
+		"answersExpected": 12,
+		"source": "https://www.opec.org/member-countries.html",
+		"batch": 3
+	},
+	{
+		"asOf": true,
+		"items": [
+			"ASEAN"
+		],
+		"risk": "Timor-Leste joined in October 2025. Check.",
+		"difficulty": 1,
+		"family": "O",
+		"topic": "ASEAN members",
+		"test": "The country is a member on the date of the check (ASEAN)",
+		"prompt": "Pick countries that are members of ASEAN in November 2026",
+		"answersExpected": 11,
+		"source": "https://asean.org/member-states/",
+		"batch": 3
+	},
+	{
+		"asOf": true,
+		"items": [
+			"Mercosur"
+		],
+		"risk": "Bolivia full member since 2024. Venezuela is suspended: inclusive rule, note.",
+		"difficulty": 1,
+		"family": "O",
+		"topic": "Mercosur full members",
+		"test": "The country is a member on the date of the check (Mercosur)",
+		"prompt": "Pick countries that are full members of Mercosur in November 2026",
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Mercosur",
+		"batch": 3
+	},
+	{
+		"asOf": true,
+		"items": [
+			"Commonwealth of Nations"
+		],
+		"risk": "Cyprus is in Asia in the UN scheme: inclusive rule.",
+		"difficulty": 1,
+		"family": "O",
+		"topic": "Commonwealth members in Asia",
+		"test": "The country is a member on the date of the check (Commonwealth of Nations)",
+		"prompt": "Pick Asian countries in the Commonwealth of Nations in November 2026",
+		"answersExpected": 9,
+		"source": "https://thecommonwealth.org/our-member-countries",
+		"batch": 3
+	},
+	{
+		"asOf": true,
+		"items": [
+			"Commonwealth of Nations"
+		],
+		"risk": "",
+		"difficulty": 1,
+		"family": "O",
+		"topic": "Commonwealth members in Oceania",
+		"test": "The country is a member on the date of the check (Commonwealth of Nations)",
+		"prompt": "Pick countries in Oceania that are in the Commonwealth in November 2026",
+		"answersExpected": 11,
+		"source": "https://thecommonwealth.org/our-member-countries",
+		"batch": 3
+	},
+	{
+		"asOf": true,
+		"items": [
+			"NATO",
+			"European Union"
+		],
+		"risk": "Turkey, Albania, Montenegro, North Macedonia, Iceland, Norway, United Kingdom, Canada, United States.",
+		"difficulty": 1,
+		"family": "O",
+		"topic": "NATO members outside the EU",
+		"test": "The country is a member on the date of the check (NATO)",
+		"prompt": "Pick countries in NATO but not in the European Union in November 2026",
+		"answersExpected": 9,
+		"source": "https://www.nato.int/cps/en/natohq/topics_52044.htm",
+		"batch": 3
+	},
+	{
+		"asOf": true,
+		"items": [
+			"East African Community"
+		],
+		"risk": "Somalia joined in 2024, DR Congo in 2022.",
+		"difficulty": 1,
+		"family": "O",
+		"topic": "East African Community members",
+		"test": "The country is a member on the date of the check (East African Community)",
+		"prompt": "Pick countries that are members of the East African Community in November 2026",
+		"answersExpected": 8,
+		"source": "https://www.eac.int/eac-partner-states",
+		"batch": 3
+	},
+	{
+		"asOf": true,
+		"items": [
+			"ECOWAS"
+		],
+		"risk": "Mali, Burkina Faso and Niger left in January 2025. Check.",
+		"difficulty": 1,
+		"family": "O",
+		"topic": "ECOWAS members",
+		"test": "The country is a member on the date of the check (ECOWAS)",
+		"prompt": "Pick countries that are members of ECOWAS in November 2026",
+		"answersExpected": 12,
+		"source": "https://ecowas.int/member-states/",
+		"batch": 3
+	},
+	{
+		"asOf": true,
+		"items": [
+			"Shanghai Cooperation Organisation"
+		],
+		"risk": "Belarus joined in 2024. Observers and partners do not count.",
+		"difficulty": 2,
+		"family": "O",
+		"topic": "Shanghai Cooperation Organisation members",
+		"test": "The country is a member on the date of the check (Shanghai Cooperation Organisation)",
+		"prompt": "Pick countries that are members of the Shanghai Cooperation Organisation in November 2026",
+		"answersExpected": 10,
+		"source": "https://en.wikipedia.org/wiki/Shanghai_Cooperation_Organisation",
+		"batch": 3
+	},
+	{
+		"asOf": true,
+		"items": [
+			"European Union",
+			"NATO"
+		],
+		"risk": "Austria, Ireland, Malta, Cyprus.",
+		"difficulty": 2,
+		"family": "O",
+		"topic": "EU members outside NATO",
+		"test": "The country is a member on the date of the check (European Union)",
+		"prompt": "Pick countries in the European Union but not in NATO in November 2026",
+		"answersExpected": 4,
+		"source": "https://www.nato.int/cps/en/natohq/topics_52044.htm",
+		"batch": 3
+	},
+	{
+		"asOf": false,
+		"items": [
+			"Romance languages"
+		],
+		"risk": "Vatican City (Italian, Latin), Moldova (Romanian), Belgium, Switzerland, Luxembourg, Monaco, Andorra, San Marino. Catalan in Andorra.",
+		"difficulty": 1,
+		"family": "4",
+		"topic": "Romance languages in Europe",
+		"test": "A Romance language is an official language of the European country (law, constitution, or language of the government and courts)",
+		"prompt": "Pick European countries where a Romance language is an official language",
+		"answersExpected": 13,
+		"source": "https://en.wikipedia.org/wiki/Romance_languages",
+		"batch": 3
+	},
+	{
+		"asOf": false,
+		"items": [
+			"Slavic language"
+		],
+		"risk": "Russian in Kazakhstan and Kyrgyzstan (official), Tajikistan (check). Serbian in Kosovo. Term definition must not name a language.",
+		"difficulty": 1,
+		"family": "4",
+		"topic": "Slavic languages",
+		"test": "A Slavic language is an official language of the country",
+		"prompt": "Pick countries where a Slavic language is an official language",
+		"answersExpected": 16,
+		"source": "https://en.wikipedia.org/wiki/Slavic_languages",
+		"batch": 3
+	},
+	{
+		"asOf": false,
+		"items": [
+			"dollar"
+		],
+		"risk": "Kiribati, Tuvalu, Nauru use the Australian dollar. Marshall Islands, Micronesia, Palau, Timor-Leste use the US dollar. Taiwan (New Taiwan dollar). China counts for the Hong Kong dollar by the territory rule (currency).",
+		"difficulty": 1,
+		"family": "4",
+		"topic": "Dollar currencies in Asia and Oceania",
+		"test": "The national currency in use is called a dollar",
+		"prompt": "Pick countries in Asia or Oceania whose national currency is called the dollar",
+		"answersExpected": 14,
+		"source": "https://en.wikipedia.org/wiki/Dollar",
+		"batch": 3
+	},
+	{
+		"asOf": false,
+		"items": [
+			"English"
+		],
+		"risk": "India, Pakistan, Philippines, Singapore. Sri Lanka (link language) and others need the note. Hong Kong does not add China (language rule).",
+		"difficulty": 2,
+		"family": "4",
+		"topic": "English as official language in Asia",
+		"test": "English is an official language of the Asian country",
+		"prompt": "Pick Asian countries where English is an official language",
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/List_of_countries_and_territories_where_English_is_an_official_language",
+		"batch": 3
+	},
+	{
+		"asOf": false,
+		"items": [
+			"US dollar"
+		],
+		"risk": "Ecuador, El Salvador, Panama, Timor-Leste, Marshall Islands, Micronesia, Palau, Zimbabwe (check). Territory rule: Netherlands (Caribbean Netherlands), United Kingdom (British Virgin Islands, Turks and Caicos).",
+		"difficulty": 3,
+		"family": "4",
+		"topic": "US dollar outside the United States",
+		"test": "The country uses the US dollar as its official currency",
+		"prompt": "Pick countries other than the United States that use the US dollar as official currency",
+		"answersExpected": 8,
+		"source": "https://en.wikipedia.org/wiki/International_use_of_the_U.S._dollar",
+		"batch": 3
+	},
+	{
+		"asOf": true,
+		"items": [
+			"World Expo"
+		],
+		"risk": "Use only the BIE list of World Expos (not Specialised or Horticultural Expos). Expo 2030 is in the future.",
+		"difficulty": 1,
+		"family": "6",
+		"topic": "World Expo hosts",
+		"test": "The country hosted a World Expo that the Bureau International des Expositions lists, up to 2025",
+		"prompt": "Pick countries that hosted a World Expo up to 2025",
+		"answersExpected": 13,
+		"source": "https://www.bie-paris.org/site/en/all-world-expos",
+		"batch": 3
+	},
+	{
+		"difficulty": 1,
+		"family": "4",
+		"topic": "Germanic languages other than English",
+		"test": "An official language of the country at national level is a Germanic language other than English (German, Dutch, Swedish, Danish, Norwegian, Icelandic, Luxembourgish, Afrikaans).",
+		"prompt": "Pick countries where a Germanic language other than English is official in November 2026.",
+		"items": [],
+		"answersExpected": 14,
+		"source": "https://en.wikipedia.org/wiki/List_of_official_languages_by_country_and_territory",
+		"asOf": true,
+		"risk": "Finland counts for Swedish, South Africa for Afrikaans, Suriname for Dutch. Namibia does not count (English only since 1990). Regional status (Faroese, Frisian, South Tyrol German) adds no country. Not fully read in the source: Norway, Suriname, South Africa rows (page was cut); known from constitutions.",
+		"batch": 3
+	},
+	{
+		"difficulty": 1,
+		"family": "4",
+		"topic": "Spanish in North America",
+		"test": "Spanish is the main official language (same test as culture-spanish-main-official) and the country is in North America (Mexico, Central America, Caribbean).",
+		"prompt": "Pick North American countries where Spanish is the main official language.",
+		"items": [],
+		"answersExpected": 9,
+		"source": "https://en.wikipedia.org/wiki/List_of_countries_and_territories_where_Spanish_is_an_official_language",
+		"asOf": false,
+		"risk": "Mexico has no federal law naming Spanish; the existing Spanish question counts it, so keep the same rule. Continent set follows the UN: Central America and the Caribbean belong to North America. Puerto Rico counts for the US, not an answer. Belize is English. Risk: the player can think of South America (no answer).",
+		"batch": 3
 	}
 ]
