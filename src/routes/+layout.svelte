@@ -4,13 +4,15 @@
 	import '../app.css';
 	import favicon from '#lib/assets/favicon.svg';
 	import { resolve } from '$app/paths';
-	import { onMount } from 'svelte';
-	import { DEBUG_KEY, readDebug } from '#lib/game/debug';
+	import { replaceState } from '$app/navigation';
+	import { onMount, tick } from 'svelte';
+	import { DEBUG_KEY, TESTER_KEY, readDebug, readTester } from '#lib/game/debug';
 	import DebugBar from '#lib/ui/DebugBar.svelte';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
 	let debug = $state(false);
+	let tester = $state<string | null>(null);
 
 	// Debug mode stays on for the browser tab. If storage fails, only the address counts.
 	onMount(() => {
@@ -20,7 +22,28 @@
 		} catch {
 			debug = readDebug(location.search, false);
 		}
+		try {
+			tester = readTester(location.search, localStorage.getItem(TESTER_KEY));
+			if (tester === null) localStorage.removeItem(TESTER_KEY);
+			else localStorage.setItem(TESTER_KEY, tester);
+		} catch {
+			tester = readTester(location.search, null);
+		}
+		hideTester();
 	});
+
+	// The tester code must not stay in the address bar.
+	async function hideTester() {
+		const url = new URL(location.href);
+		if (!url.searchParams.has('tester')) return;
+		url.searchParams.delete('tester');
+		try {
+			replaceState(url, {});
+		} catch {
+			await tick(); // The router is not ready yet.
+			replaceState(url, {});
+		}
+	}
 </script>
 
 <svelte:head>
@@ -33,7 +56,7 @@
 	<footer class="muted">
 		<a href={resolve('/how-to-play')}>How to play</a> · <a href={resolve('/privacy')}>Privacy</a>
 	</footer>
-	{#if debug}<DebugBar />{/if}
+	{#if debug}<DebugBar tester={tester !== null} />{/if}
 </div>
 
 <style>
