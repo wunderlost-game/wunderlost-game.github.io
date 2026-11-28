@@ -25,8 +25,8 @@
 		"map:build": "node scripts/map/build-map.js"
 	},
 	"devDependencies": {
-		"@fontsource/caveat": "5.3.0",
-		"@fontsource/patrick-hand": "5.3.0",
+		"@fontsource/alegreya-sans": "5.3.0",
+		"@fontsource/cinzel": "5.3.0",
 		"@supabase/supabase-js": "2.119.0",
 		"@sveltejs/adapter-static": "^4.0.1",
 		"@sveltejs/kit": "^3.2.0",

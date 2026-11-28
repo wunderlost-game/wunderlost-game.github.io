@@ -1,4 +1,6 @@
 /** The JSON shapes of the game functions (Plan 2, "Decisions in this plan", item 3). */
+import type { Term } from '#lib/game/terms';
+
 export type PickResult = { code: string; correct: boolean };
 
 export type Reveal = {
@@ -18,6 +20,8 @@ export type PuzzleQuestion = {
 	category: string;
 	difficulty: number;
 	prompt: string;
+	/** Words in the prompt with a short definition. Older data has none. */
+	terms?: Term[];
 	/** Null until the player submits this question. */
 	reveal: Reveal | null;
 };

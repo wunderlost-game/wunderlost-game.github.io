@@ -61,8 +61,13 @@ describe('uploadContent', () => {
 				{ code: 'DEU', name: 'Germany' },
 				{ code: 'FRA', name: 'France' }
 			]);
-			expect([...(await tx`select answers, note, as_of from private.questions where id = 'q1'`)]).toEqual([
-				{ answers: ['FRA', 'DEU', 'ITA', 'ESP'], note: '', as_of: null }
+			expect([...(await tx`select answers, note, as_of, terms from private.questions where id = 'q1'`)]).toEqual([
+				{ answers: ['FRA', 'DEU', 'ITA', 'ESP'], note: '', as_of: null, terms: [] }
+			]);
+			const withTerms = questions.map((q) => (q.id === 'q2' ? { ...q, terms: [{ term: 'q2', definition: 'A test.' }] } : q));
+			await uploadContent(tx, { countries, questions: withTerms, schedule });
+			expect([...(await tx`select terms from private.questions where id = 'q2'`)]).toEqual([
+				{ terms: [{ term: 'q2', definition: 'A test.' }] }
 			]);
 			expect([...(await tx`select date::text, number, question_ids from private.puzzles order by date`)]).toEqual([
 				{ date: '2026-12-01', number: 1, question_ids: ['q1', 'q2', 'q3'] },

@@ -67,8 +67,8 @@ describe('validateQuestions', () => {
 	});
 
 	it('rejects a category or a difficulty that is not valid', () => {
-		expect(validateQuestions([question({ category: 'music' })], codes)).toEqual([
-			'food-test: category music is not valid'
+		expect(validateQuestions([question({ category: 'space' })], codes)).toEqual([
+			'food-test: category space is not valid'
 		]);
 		expect(validateQuestions([question({ difficulty: 4 })], codes)).toEqual([
 			'food-test: difficulty must be 1, 2 or 3'
@@ -131,6 +131,53 @@ describe('validateQuestions', () => {
 		expect(check({ note: 'UNESCO lists "Flatbread making and sharing culture" and “Arabic coffee, a symbol of giving”.' })).toEqual([]);
 		// Drafts are not checked yet.
 		expect(validateQuestions([question({ prompt: `Pick countries ${words(19)}`, note: 'A listing.' })], codes)).toEqual([]);
+	});
+});
+
+describe('validateQuestions terms', () => {
+	const names = ['France', 'Germany', 'Holland'];
+	const check = (terms) => validateQuestions([question({ prompt: 'Pick countries with a sun bear or a quokka', terms })], codes, names);
+
+	it('accepts no terms, or terms in the prompt with a short definition', () => {
+		expect(validateQuestions([question()], codes, names)).toEqual([]);
+		expect(check([{ term: 'sun bear', definition: 'A small bear with a pale mark on its chest. It lives in tropical forests.' }])).toEqual([]);
+	});
+
+	it('rejects terms that are not valid', () => {
+		expect(check('sun bear')).toEqual(['food-test: terms must be a list']);
+		expect(check([null, 'quokka'])).toEqual([
+			'food-test: each term must be an object with a term and a definition',
+			'food-test: each term must be an object with a term and a definition'
+		]);
+		expect(check([{ term: 'Quokka', definition: 'A small animal.' }])).toEqual(['food-test: term "Quokka" is not in the prompt']);
+		expect(check([{ term: 'quokka', definition: '' }])).toEqual(['food-test: term "quokka" needs a definition']);
+		expect(check(Array.from({ length: 5 }, () => ({ term: 'quokka', definition: 'A small animal.' })))).toEqual([
+			'food-test: a question has at most 4 terms'
+		]);
+		expect(check([{ term: 'quokka', definition: 'One. Two. Three.' }])).toEqual([
+			'food-test: the definition of "quokka" has more than 2 sentences'
+		]);
+		const long = Array.from({ length: 26 }, () => 'word').join(' ');
+		expect(check([{ term: 'quokka', definition: `${long}.` }])).toEqual([
+			'food-test: the definition of "quokka" has a sentence of more than 25 words'
+		]);
+	});
+
+	it('rejects a definition that names a country, because it can give an answer away', () => {
+		expect(check([{ term: 'quokka', definition: 'A small animal that people in holland like.' }])).toEqual([
+			'food-test: the definition of "quokka" names a country (Holland), so it can give an answer away'
+		]);
+		// A country name inside a longer word is not a country.
+		expect(check([{ term: 'quokka', definition: 'A small animal of the Francesca river.' }])).toEqual([]);
+	});
+
+	it('matches an alias in capitals only in capitals, so "car" is not CAR', () => {
+		const withCar = (definition) =>
+			validateQuestions([question({ prompt: 'Pick countries with a quokka', terms: [{ term: 'quokka', definition }] })], codes, ['CAR']);
+		expect(withCar('An animal as small as a car.')).toEqual([]);
+		expect(withCar('An animal of CAR.')).toEqual([
+			'food-test: the definition of "quokka" names a country (CAR), so it can give an answer away'
+		]);
 	});
 });
 

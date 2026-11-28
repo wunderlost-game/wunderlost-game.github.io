@@ -114,7 +114,7 @@
 	{/if}
 {:else if play.puzzle && play.phase.kind === 'done'}
 	<section class="results">
-		<p class="total hand">{formatScore(totalScore(play.puzzle))} <span class="muted">points</span></p>
+		<p class="total display">{formatScore(totalScore(play.puzzle))} <span class="muted">points</span></p>
 		<table>
 			<tbody>
 				{#each resultLines(play.puzzle) as line, i (i)}

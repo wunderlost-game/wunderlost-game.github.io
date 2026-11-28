@@ -14,6 +14,7 @@ insert into private.questions (id, category, difficulty, prompt, answers, note, 
 	('q1', 'food', 1, 'Pick q1', array['FRA', 'DEU', 'ITA', 'ESP'], 'Note 1', 'https://example.org/1', '2026-11-27', 'approved'),
 	('q2', 'animals', 2, 'Pick q2', array['FRA', 'DEU', 'ITA', 'ESP'], '', 'https://example.org/2', null, 'approved'),
 	('q3', 'sports', 3, 'Pick q3', array['FRA', 'DEU', 'ITA', 'ESP'], '', 'https://example.org/3', null, 'approved');
+update private.questions set terms = '[{"term": "q1", "definition": "A test term."}]' where id = 'q1';
 insert into private.puzzles (date, number, question_ids)
 values ((now() at time zone 'utc')::date, 5, array['q1', 'q2', 'q3']);
 insert into auth.users (id) values
@@ -39,8 +40,9 @@ select is(
 );
 select is(
 	(public.get_puzzle() -> 'questions' -> 0) - 'reveal',
-	'{"question": 1, "category": "food", "difficulty": 1, "prompt": "Pick q1"}'::jsonb,
-	'each question has its number, category, difficulty and prompt'
+	'{"question": 1, "category": "food", "difficulty": 1, "prompt": "Pick q1",
+		"terms": [{"term": "q1", "definition": "A test term."}]}'::jsonb,
+	'each question has its number, category, difficulty, prompt and terms'
 );
 select ok(not jsonb_path_exists(public.get_puzzle(), '$.**.answers'), 'no answers before a submission');
 

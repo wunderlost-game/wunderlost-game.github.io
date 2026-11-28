@@ -1,7 +1,7 @@
 -- Practice days: the tester code, the question choice, the access rules and the separate stats.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(36);
+select plan(37);
 
 -- Fixture: empty tables, then 5 questions. Only q1, q2 and q3 make a valid triple.
 delete from private.practice_plays;
@@ -82,6 +82,10 @@ select is(
 	array['Pick q1', 'Pick q2', 'Pick q3'], 'get_practice_day gives 3 questions in order'
 );
 select is((public.get_practice_day((select day from ctx))->>'number')::integer, 0, 'the number is 0');
+select is(
+	public.get_practice_day((select day from ctx)) -> 'questions' -> 0 -> 'terms', '[]'::jsonb,
+	'each question has its terms, an empty list when it has none'
+);
 select is(
 	(select count(*)::integer
 		from jsonb_array_elements(public.get_practice_day((select day from ctx))->'questions') x

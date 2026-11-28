@@ -41,8 +41,7 @@
 		padding: 0.5rem 0.7rem;
 		resize: none;
 		border: 1.5px dashed var(--line);
-		border-radius: var(--rough-alt);
-		color: var(--ink);
+		color: var(--text);
 		font: 0.95rem/1.4 ui-monospace, 'Cascadia Mono', Menlo, monospace;
 	}
 

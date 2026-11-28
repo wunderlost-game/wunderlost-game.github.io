@@ -58,7 +58,7 @@
 
 	{#if home.stats}
 		<section class="results">
-			<p class="total hand">{formatScore(totalScore(puzzle))} <span class="muted">points</span></p>
+			<p class="total display">{formatScore(totalScore(puzzle))} <span class="muted">points</span></p>
 			<table>
 				<tbody>
 					{#each resultLines(puzzle) as line, i (i)}

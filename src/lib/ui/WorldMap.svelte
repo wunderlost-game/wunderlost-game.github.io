@@ -41,6 +41,12 @@
 	const MAX_ZOOM = 40;
 	/** Screen pixels between the screen edge, the overlays and the map at the start zoom. The CSS uses 8px too. */
 	const GAP_PX = 8;
+	/** The ink line and its gaps, in screen pixels, the same at every zoom (Lampblack Atlas). */
+	const LINE_PX = 1.4;
+	const DASH_PX = [22, 1.8, 34, 1.4, 14, 2.2];
+	/** The shadow crescent on the lower right of each coast, in screen pixels. */
+	const SHADE_PX = [2.4, 1.8];
+	const PIN = 'M0 0C-6-9-9-13-9-18a9 9 0 1 1 18 0c0 5-3 9-9 18z';
 
 	let {
 		picked = [],
@@ -111,9 +117,12 @@
 	const pins = $derived(world ? pinPoints(world.shapes) : new Map<string, [number, number]>());
 	const answerSet = $derived(new Set(answers ?? []));
 	const pickedSet = $derived(new Set(picked));
-	const outlined = $derived(
-		answers ? land.filter(({ shape }) => shape.code && answerSet.has(shape.code)) : []
+	/** On the reveal, the land of each wrong pick gets a dotted outline. */
+	const wrongLand = $derived(
+		answers ? land.filter(({ shape }) => shape.code && pickedSet.has(shape.code) && !answerSet.has(shape.code)) : []
 	);
+	const dashes = $derived(DASH_PX.map((n) => n / scale).join(' '));
+	const uid = $props.id();
 
 	/** The colour class of a shape. */
 	function kind(code: string | null): string {
@@ -183,8 +192,8 @@
 		style:--below="{Math.max(0, below)}px"
 	>
 		<div class="cards" bind:offsetHeight={contentHeight}>
-			<div class="card">{@render head()}</div>
-			<div class="card">{@render body()}</div>
+			<div class="card plate">{@render head()}</div>
+			<div class="card plate">{@render body()}</div>
 		</div>
 	</div>
 	{#if failed}
@@ -198,36 +207,52 @@
 				? 'World map with the correct countries'
 				: 'World map. Tap a country to pick it, or use the search box.'}
 		>
+			<defs>
+				<g id="{uid}-coasts">{#each land as { shape, i } (i)}<path d={shape.d} />{/each}</g>
+				<clipPath id="{uid}-land">{#each land as { shape, i } (i)}<path d={shape.d} />{/each}</clipPath>
+			</defs>
 			<g transform={transform.toString()}>
-				<g class="shadow" transform="translate(1.2 0.9)">
-					{#each land as { shape, i } (i)}<path d={shape.d} />{/each}
-				</g>
 				<!-- Tap areas go under the land: a tap on a neighbour's land picks the neighbour. -->
 				{#each dots as dot (dot.i)}
 					<circle class="tap" data-i={dot.i} cx={dot.x} cy={dot.y} r={TAP_PX / scale} />
 				{/each}
-				{#each land as { shape, i } (i)}
-					<path class="land {kind(shape.code)}" data-i={i} d={shape.d} />
-				{/each}
-				{#each outlined as { shape, i } (i)}
-					<path class="ink" d={shape.d} pathLength="1" stroke-width={1.5 / scale} />
+				<!-- The land is black under its colours, and the colours move up and left a little.
+				     The black that stays is a crescent of shadow on the lower right of each coast. -->
+				<use class="shade" href="#{uid}-coasts" />
+				<g clip-path="url(#{uid}-land)">
+					<g transform="translate({-SHADE_PX[0] / scale} {-SHADE_PX[1] / scale})">
+						{#each land as { shape, i } (i)}
+							<path class="land {kind(shape.code)}" data-i={i} d={shape.d} />
+						{/each}
+					</g>
+				</g>
+				<use class="coast" href="#{uid}-coasts" stroke-width={LINE_PX / scale} stroke-dasharray={dashes} />
+				{#each wrongLand as { shape, i } (i)}
+					<path class="scar" d={shape.d} stroke-width={1.2 / scale} stroke-dasharray="{2.5 / scale} {2 / scale}" />
 				{/each}
 				{#each dots as dot (dot.i)}
 					<circle class="dot {kind(dot.code)}" data-i={dot.i} cx={dot.x} cy={dot.y} r={DOT_PX / scale} />
 				{/each}
 				{#each picked as code (code)}
 					{@const point = pins.get(code)}
+					{@const state = answers ? (answerSet.has(code) ? 'ok' : 'bad') : ''}
 					{#if point}
 						<g transform="translate({point[0]} {point[1]}) scale({1 / scale})">
-							<g class="pin {answers ? (answerSet.has(code) ? 'ok' : 'bad') : ''}">
-								<path d="M0 0C-6-9-9-13-9-18a9 9 0 1 1 18 0c0 5-3 9-9 18z" />
-								<circle cy="-18" r="3.2" />
+							<g class="pin {state}">
+								<path class="rim" d={PIN} transform="translate(-2.2 -1.6)" />
+								<path class="body" d={PIN} />
+								{#if state === 'bad'}
+									<path class="x" d="M-4-22l8 8M4-22l-8 8" />
+								{:else}
+									<circle cy="-18" r="3.4" />
+								{/if}
 							</g>
 						</g>
 					{/if}
 				{/each}
 			</g>
 		</svg>
+		<div class="vignette"></div>
 		<div class="zoom" bind:offsetHeight={zoomHeight}>
 			<button class="button" onclick={() => zoomBy(1.6)} aria-label="Zoom in">+</button>
 			<button class="button" onclick={() => zoomBy(1 / 1.6)} aria-label="Zoom out">−</button>
@@ -240,13 +265,30 @@
 </div>
 
 <style>
-	/* The map fills the window. The question and the controls are on top of it. */
+	/* The map fills the window. The question and the controls are on top of it.
+	   The sea is oxblood, with small sparks. The sparks stay still when the map moves. */
 	.stage {
 		position: fixed;
 		inset: 0;
 		z-index: 1;
 		overflow: hidden;
-		background: var(--paper);
+		/* Tiles of different prime sizes, so the sparks do not make a grid. */
+		background:
+			radial-gradient(circle at 37px 61px, var(--ember) 0.9px, transparent 1.5px) 0 0 / 149px 113px,
+			radial-gradient(circle at 101px 23px, var(--blood) 0.9px, transparent 1.5px) 0 0 / 173px 131px,
+			radial-gradient(circle at 13px 89px, #ffb347 0.7px, transparent 1.3px) 0 0 / 211px 157px,
+			radial-gradient(circle at 71px 140px, var(--ember) 0.6px, transparent 1.2px) 0 0 / 239px 181px,
+			radial-gradient(circle at 160px 40px, #ffb347 0.6px, transparent 1.2px) 0 0 / 197px 223px,
+			radial-gradient(circle at 20px 20px, var(--ember) 0.7px, transparent 1.3px) 0 0 / 263px 107px,
+			radial-gradient(ellipse at 40% 55%, var(--oxblood), #220d0f 55%, #070405);
+	}
+
+	/* The screen edges fall to black. */
+	.vignette {
+		position: absolute;
+		inset: 0;
+		background: radial-gradient(ellipse at 40% 55%, transparent 50%, rgb(5 3 4 / 0.9));
+		pointer-events: none;
 	}
 
 	/* The question, the picks and the result are in a column at the top right. */
@@ -271,12 +313,15 @@
 	}
 
 	.card {
+		position: relative;
 		display: grid;
 		gap: 0.5rem;
-		padding: 0.5rem 0.8rem;
-		border: 1.5px solid var(--line);
-		border-radius: var(--rough-alt);
-		background: var(--paper);
+		padding: 0.6rem 0.9rem 0.7rem;
+	}
+
+	/* The question card is on top, so a definition under the prompt covers the card below. */
+	.card:first-child {
+		z-index: 1;
 	}
 
 	/* Bottom left: no column covers it at any screen size. */
@@ -294,50 +339,60 @@
 		cursor: grab;
 	}
 
-	.shadow path {
-		fill: var(--wash-shadow);
-		opacity: 0.55;
+	.shade {
+		fill: var(--abyss);
 		pointer-events: none;
 	}
 
 	.land {
-		fill: var(--wash-land);
-		fill-opacity: 0.8;
-		stroke: var(--ink);
-		stroke-width: 0.6px;
-		vector-effect: non-scaling-stroke;
+		fill: var(--bone);
 		cursor: pointer;
 	}
 
 	.land.none {
-		fill-opacity: 0.35;
+		fill: var(--quiet);
 		cursor: default;
 	}
 
+	/* One line weight of black ink, with small gaps. */
+	.coast {
+		fill: none;
+		stroke: var(--abyss);
+		stroke-linejoin: round;
+		pointer-events: none;
+	}
+
 	.dot {
-		fill: var(--wash-land);
-		cursor: pointer;
-		stroke: var(--ink);
-		stroke-width: 0.8px;
+		fill: var(--bone);
+		stroke: var(--abyss);
+		stroke-width: 1px;
 		vector-effect: non-scaling-stroke;
+		cursor: pointer;
 	}
 
 	.land.picked,
-	.dot.picked {
-		fill: var(--pick);
-		fill-opacity: 1;
-	}
-
+	.dot.picked,
 	.land.answer,
 	.dot.answer {
-		fill: var(--ok);
-		fill-opacity: 0.55;
+		fill: var(--blood);
 	}
 
+	/* A wrong pick turns black, with a dotted outline. */
 	.land.wrong,
 	.dot.wrong {
-		fill: var(--bad);
-		fill-opacity: 0.6;
+		fill: var(--abyss);
+	}
+
+	.dot.wrong {
+		stroke: var(--bone);
+		stroke-dasharray: 2 1.5;
+	}
+
+	.scar {
+		fill: none;
+		stroke: var(--bone);
+		pointer-events: none;
+		pointer-events: none;
 	}
 
 	.tap {
@@ -345,38 +400,42 @@
 		cursor: pointer;
 	}
 
-	/* On the reveal, an ink line draws around each correct country (spec section 9.4, item 2). */
-	.ink {
-		fill: none;
-		stroke: var(--ink);
-		stroke-dasharray: 1;
-		stroke-dashoffset: 0;
-		animation: draw 1.4s ease-out forwards;
-		pointer-events: none;
-	}
-
 	/* A pin drops when the player adds a pick (spec section 9.4, item 1). */
 	.pin {
 		pointer-events: none;
-		animation: drop 0.35s ease-out;
+		animation: drop 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 	}
 
-	.pin path {
-		fill: var(--accent);
-		stroke: var(--paper);
-		stroke-width: 1.5;
+	.pin .body {
+		fill: var(--abyss);
 	}
 
 	.pin circle {
-		fill: var(--paper);
+		fill: var(--bone);
 	}
 
-	.pin.ok path {
-		fill: var(--ok);
+	.pin .rim {
+		fill: var(--acid);
+		opacity: 0;
 	}
 
-	.pin.bad path {
-		fill: var(--bad);
+	/* A right pick: the acid rim flares once when the answers show. */
+	.pin.ok .rim {
+		opacity: 1;
+		animation: flare 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+	}
+
+	.pin.bad .body {
+		fill: var(--bone);
+		stroke: var(--abyss);
+		stroke-width: 1.8;
+	}
+
+	.pin .x {
+		fill: none;
+		stroke: var(--blood);
+		stroke-width: 2.6;
+		stroke-linecap: round;
 	}
 
 	.zoom {
@@ -396,9 +455,8 @@
 		margin: 0;
 		padding: 0.3rem 0.7rem;
 		overflow: hidden;
-		border: 1.5px solid var(--line);
-		border-radius: var(--rough);
-		background: var(--paper);
+		border: 1px solid var(--line);
+		background: var(--surface);
 		white-space: nowrap;
 		text-overflow: ellipsis;
 		pointer-events: none;
@@ -408,16 +466,20 @@
 		visibility: hidden;
 	}
 
-	@keyframes draw {
-		from {
-			stroke-dashoffset: 1;
-		}
-	}
-
 	@keyframes drop {
 		from {
 			transform: translateY(-14px);
 			opacity: 0;
+		}
+	}
+
+	@keyframes flare {
+		0% {
+			opacity: 0;
+		}
+		30% {
+			opacity: 1;
+			filter: drop-shadow(0 0 6px var(--acid));
 		}
 	}
 </style>

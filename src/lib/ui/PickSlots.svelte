@@ -46,7 +46,6 @@
 		width: 100%;
 		min-height: 44px;
 		padding: 0.2rem 0.7rem;
-		border-radius: var(--rough);
 		font: inherit;
 		text-align: left;
 		white-space: nowrap;
@@ -60,15 +59,15 @@
 	}
 
 	.filled {
-		border: 2px solid var(--ink);
-		background: var(--paper);
-		color: var(--ink);
+		border: 2px solid var(--text);
+		background: var(--surface);
+		color: var(--text);
 		cursor: pointer;
 	}
 
 	.empty {
 		border: 2px dashed var(--line);
-		color: var(--ink-muted);
+		color: var(--quiet);
 	}
 
 	.fourth {
@@ -77,7 +76,7 @@
 	}
 
 	.n {
-		font-family: var(--font-hand);
+		font-family: var(--font-display);
 		font-size: 1.4rem;
 	}
 </style>

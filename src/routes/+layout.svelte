@@ -1,6 +1,7 @@
 <script lang="ts">
-	import '@fontsource/caveat/700.css';
-	import '@fontsource/patrick-hand/400.css';
+	import '@fontsource/cinzel/700.css';
+	import '@fontsource/alegreya-sans/400.css';
+	import '@fontsource/alegreya-sans/700.css';
 	import '../app.css';
 	import favicon from '#lib/assets/favicon.svg';
 	import { asset, resolve } from '$app/paths';
@@ -53,7 +54,7 @@
 </svelte:head>
 
 <div class="page">
-	<header><a class="logo hand" href={resolve('/')}>Wunderlost</a></header>
+	<header><a class="logo display" href={resolve('/')}>Wunderlost</a></header>
 	<main>{@render children()}</main>
 	<footer class="muted">
 		<a href={resolve('/how-to-play')}>How to play</a> · <a href={resolve('/privacy')}>Privacy</a>
@@ -76,7 +77,7 @@
 	.logo {
 		display: inline-block;
 		padding: 0.3rem 0;
-		color: var(--ink);
+		color: var(--text);
 		font-size: 2rem;
 		text-decoration: none;
 	}

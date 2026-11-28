@@ -7,6 +7,7 @@
 	import { countries } from '#lib/game/countries';
 	import { bonusLine, formatScore, pickPoints, signed } from '#lib/game/score';
 	import { formatDate } from '#lib/game/time';
+	import Prompt from './Prompt.svelte';
 	import WorldMap from './WorldMap.svelte';
 
 	let {
@@ -16,9 +17,9 @@
 		onnext
 	}: { question: PuzzleQuestion; reveal: Reveal; nextLabel: string; onnext: () => void } = $props();
 
-	let heading: HTMLHeadingElement;
+	let heading = $state<HTMLHeadingElement>();
 	// A new screen moves focus here, so a screen reader reads the new reveal.
-	onMount(() => heading.focus());
+	onMount(() => heading?.focus());
 
 	const names = new Map(countries.map((c) => [c.code, c.name]));
 	const nameOf = (code: string) => names.get(code) ?? code;
@@ -41,11 +42,11 @@
 <WorldMap {picked} answers={reveal.answers}>
 	{#snippet head()}
 		<header>
-			<a class="home hand" href={resolve('/')}>Wunderlost</a>
+			<a class="home display" href={resolve('/')}>Wunderlost</a>
 			<span class="chip">{category(question.category).label}</span>
 			<span class="muted">Question {question.question} of 3</span>
 		</header>
-		<h1 tabindex="-1" bind:this={heading}>{question.prompt}</h1>
+		<Prompt text={question.prompt} terms={question.terms} bind:heading />
 	{/snippet}
 	{#snippet body()}
 		<ul class="picks">
@@ -58,7 +59,7 @@
 				</li>
 			{/each}
 		</ul>
-		<p class="score hand">
+		<p class="score display">
 			<span aria-hidden="true">{formatScore(Math.round(shown.current))}</span>
 			<span class="sr-only">{formatScore(reveal.score)}</span>
 			<span class="muted">points</span>
@@ -68,7 +69,7 @@
 		<!-- The answers, the note and the source can be long. They open below the column, so the map does not move. -->
 		<details>
 			<summary>All {answers.length} answers</summary>
-			<div class="more">
+			<div class="more plate">
 				<p>
 					{#each answers as code, i (code)}<span class:found={picked.includes(code)}
 							>{nameOf(code)}</span
@@ -97,13 +98,9 @@
 	.home {
 		display: inline-block;
 		padding: 0.6rem 0;
-		color: var(--ink);
+		color: var(--text);
 		font-size: 1.6rem;
 		text-decoration: none;
-	}
-
-	h1 {
-		font-size: 1.6rem;
 	}
 
 	.picks {
@@ -150,14 +147,12 @@
 		overflow-y: auto;
 		margin-top: 0.5rem;
 		padding: 0.5rem 0.8rem;
-		border: 1.5px solid var(--ink);
-		border-radius: var(--rough-alt);
-		background: var(--paper);
 	}
 
 	/* When the column scrolls, the list opens inside it, under its button. */
 	:global(.tight) .more {
-		position: static;
+		position: relative;
+		inset: auto;
 		max-height: none;
 	}
 

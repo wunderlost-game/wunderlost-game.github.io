@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 /**
  * @typedef {{ id: string, category: string, difficulty: number, prompt: string, answers: string[],
- *   note: string, source: string, asOf: string, status: string }} Question
+ *   note: string, source: string, asOf: string, status: string, terms?: { term: string, definition: string }[] }} Question
  */
 
 /** The category ids, from content/categories.json. The app reads the same file. */
@@ -15,7 +15,7 @@ export const CATEGORIES = JSON.parse(
  * @param {Set<string>} countryCodes
  * @returns {string[]} One message for each problem. Empty when all questions pass.
  */
-export function validateQuestions(questions, countryCodes) {
+export function validateQuestions(questions, countryCodes, countryNames = []) {
 	/** @type {string[]} */
 	const errors = [];
 	const ids = new Set();
@@ -37,6 +37,7 @@ export function validateQuestions(questions, countryCodes) {
 		if (q.status === 'approved' && /\bnames?\b.*\b(?:ends?|starts?|begins?|contains?)\b|\bletters?\b|\bspel(?:led|t|ling)\b/.test(prompt))
 			fail('the map and the search box show country names, so the question gives its answers');
 		if (q.status === 'approved') for (const problem of steProblems(q)) fail(problem);
+		for (const problem of termProblems(q, countryNames)) fail(problem);
 		if (!/^https?:\/\/\S+$/.test(q.source ?? '')) fail('source must be an http or https link');
 		if (!Array.isArray(q.answers)) {
 			fail('answers must be a list');
@@ -83,6 +84,42 @@ function steProblems(q) {
 }
 
 /**
+ * The terms that the game explains with a tap. A definition must not give an answer away.
+ * @param {Question} q
+ * @param {string[]} countryNames The names and other names of the countries.
+ * @returns {string[]}
+ */
+function termProblems(q, countryNames) {
+	const terms = q.terms ?? [];
+	if (!Array.isArray(terms)) return ['terms must be a list'];
+	const problems = [];
+	if (terms.length > 4) problems.push('a question has at most 4 terms');
+	for (const t of terms.slice(0, 4)) {
+		if (!t || typeof t !== 'object') {
+			problems.push('each term must be an object with a term and a definition');
+			continue;
+		}
+		const { term, definition } = t;
+		if (!term || !String(q.prompt ?? '').includes(term)) problems.push(`term "${term}" is not in the prompt`);
+		const sentences = String(definition ?? '').split(/(?<=[.!?])\s+/).filter(Boolean);
+		if (!sentences.length) problems.push(`term "${term}" needs a definition`);
+		if (sentences.length > 2) problems.push(`the definition of "${term}" has more than 2 sentences`);
+		if (sentences.some((s) => s.split(/\s+/).filter(Boolean).length > 25))
+			problems.push(`the definition of "${term}" has a sentence of more than 25 words`);
+		// shortcut: only country names and aliases, not demonyms or cities; the review agents check those by hand.
+		// An alias in capitals (CAR, UAE) is an abbreviation: "car" is a common word.
+		const named = countryNames.find((name) =>
+			new RegExp(`(?<!\\p{L})${escape(name)}(?!\\p{L})`, name === name.toUpperCase() ? 'u' : 'iu').test(definition ?? '')
+		);
+		if (named) problems.push(`the definition of "${term}" names a country (${named}), so it can give an answer away`);
+	}
+	return problems;
+}
+
+/** @param {string} text */
+const escape = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+/**
  * Checks content/schedule.json against the questions.
  * @param {import('./schedule.js').Day[]} schedule
  * @param {Question[]} questions
@@ -123,7 +160,11 @@ export function validateSchedule(schedule, questions) {
  */
 export function validateContent({ countries, questions, schedule }) {
 	return [
-		...validateQuestions(questions, new Set(countries.map((c) => c.code))),
+		...validateQuestions(
+			questions,
+			new Set(countries.map((c) => c.code)),
+			countries.flatMap((c) => [c.name, ...(c.aliases ?? [])])
+		),
 		...validateSchedule(schedule, questions)
 	];
 }

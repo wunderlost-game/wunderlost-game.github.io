@@ -82,15 +82,15 @@
 		width: 100%;
 		min-height: 44px;
 		padding: 0.3rem 0.8rem;
-		border: 2px solid var(--ink);
-		border-radius: var(--rough-alt);
-		color: var(--ink);
+		border: 1.5px solid var(--bone);
+		background: var(--abyss);
+		color: var(--text);
 		font: inherit;
 	}
 
 	/* The placeholder is the visible label, so it needs the 4.5:1 contrast of a text colour. */
 	input::placeholder {
-		color: var(--ink-muted);
+		color: var(--quiet);
 		opacity: 1;
 	}
 
@@ -105,9 +105,8 @@
 		margin: 0.2rem 0 0;
 		padding: 0.2rem;
 		list-style: none;
-		border: 1.5px solid var(--ink);
-		border-radius: var(--rough-alt);
-		background: var(--paper);
+		border: 1.5px solid var(--text);
+		background: var(--surface);
 	}
 
 	li {

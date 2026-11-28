@@ -54,14 +54,15 @@ export async function uploadContent(tx, { countries, questions, schedule }) {
 			note: q.note ?? '',
 			source: q.source,
 			as_of: q.asOf || null,
-			status: q.status
+			status: q.status,
+			terms: tx.json(q.terms ?? [])
 		}));
 		await tx`
 			insert into private.questions ${tx(rows)}
 			on conflict (id) do update set
 				category = excluded.category, difficulty = excluded.difficulty, prompt = excluded.prompt,
 				answers = excluded.answers, note = excluded.note, source = excluded.source,
-				as_of = excluded.as_of, status = excluded.status`;
+				as_of = excluded.as_of, status = excluded.status, terms = excluded.terms`;
 	}
 
 	await tx`delete from private.puzzles z where not exists (select 1 from private.plays p where p.date = z.date)`;

@@ -1,21 +1,26 @@
-/* Field Sketchbook tokens (spec section 9.1). Every text colour meets 4.5:1 on paper. */
+/* Lampblack Atlas tokens. Every text colour meets 4.5:1 on --surface. */
 :root {
-	--paper: #ffffff;
-	--ink: #2b4a6f;
-	--ink-muted: #56708c;
-	--accent: #b44f34;
-	--wash-land: #7fb7a4;
-	--wash-shadow: #9cc3e0;
-	--pick: #e07a5f;
-	--ok: #3f7f5f;
-	--bad: #b44f34;
-	--line: #c9d6e2;
-	--font-hand: 'Caveat', 'Segoe Print', 'Bradley Hand', cursive;
-	--font-body: 'Patrick Hand', 'Segoe Print', 'Comic Sans MS', sans-serif;
-	/* Slightly irregular, hand-drawn corners (spec section 9.2, item 3). */
-	--rough: 255px 15px 225px 15px / 15px 225px 15px 255px;
-	--rough-alt: 15px 225px 15px 255px / 255px 15px 225px 15px;
-	color-scheme: light;
+	--abyss: #0e0b0c; /* the ink line, the panels */
+	--oxblood: #43181b; /* the sea */
+	--bone: #e6dbc3; /* the land */
+	--blood: #c8142c; /* picked land and correct land */
+	--blood-deep: #a8102a; /* the main button */
+	--on-blood: #f3ead6;
+	--acid: #b6f03c; /* rim light: a right pick, the focus ring */
+	--ember: #f07a2a; /* sparks on the sea, links */
+	--surface: rgb(14 11 12 / 0.95);
+	--text: #ece2cc;
+	--quiet: #8f8275;
+	--line: #5a4c44;
+	--accent: var(--ember);
+	--ok: var(--acid);
+	--bad: #ff4b5c;
+	--font-display: 'Cinzel', 'Trajan Pro', Georgia, serif;
+	--font-body: 'Alegreya Sans', 'Gill Sans', 'Trebuchet MS', sans-serif;
+	/* The size of the cut corners of a plate. */
+	--cut: 9px;
+	color-scheme: dark;
+	scrollbar-color: var(--quiet) transparent;
 }
 
 * {
@@ -30,36 +35,47 @@ body {
 
 body {
 	margin: 0;
-	background: var(--paper);
-	color: var(--ink);
+	background: radial-gradient(ellipse at 50% 20%, #2a0f12, var(--abyss) 70%) fixed var(--abyss);
+	color: var(--text);
 	font: 1.15rem/1.45 var(--font-body);
+}
+
+::selection {
+	background: var(--blood);
+	color: var(--on-blood);
+}
+
+input,
+textarea {
+	caret-color: var(--acid);
 }
 
 h1,
 h2,
-.hand {
-	font-family: var(--font-hand);
+.display {
+	font-family: var(--font-display);
 	font-weight: 700;
-	line-height: 1.1;
+	line-height: 1.15;
 	text-wrap: balance;
 }
 
 h1 {
-	font-size: 2.2rem;
+	font-size: 2rem;
 	margin: 0;
 }
 
 h2 {
-	font-size: 1.7rem;
-	margin: 1rem 0 0.3rem;
+	font-size: 1.45rem;
+	margin: 1.2rem 0 0.3rem;
 }
 
 a {
 	color: var(--accent);
+	text-underline-offset: 0.18em;
 }
 
 :focus-visible {
-	outline: 2px solid var(--accent);
+	outline: 2px solid var(--acid);
 	outline-offset: 3px;
 }
 
@@ -68,26 +84,62 @@ h1:focus {
 	outline: none;
 }
 
+/* A black plate with cut corners and a red top edge. The shape is on a layer behind the content,
+   so a focus ring or a definition can go outside it. The element must have a position. */
+.plate {
+	isolation: isolate;
+}
+
+.plate::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	border-top: 2px solid var(--blood);
+	background: var(--surface);
+	clip-path: polygon(
+		var(--cut) 0,
+		calc(100% - var(--cut)) 0,
+		100% var(--cut),
+		100% calc(100% - var(--cut)),
+		calc(100% - var(--cut)) 100%,
+		var(--cut) 100%,
+		0 calc(100% - var(--cut)),
+		0 var(--cut)
+	);
+}
+
 .button {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
 	min-width: 44px;
 	min-height: 44px;
-	padding: 0.35rem 1.2rem;
-	border: 2px solid var(--ink);
-	border-radius: var(--rough);
-	background: var(--paper);
-	color: var(--ink);
-	font: inherit;
-	font-size: 1.2rem;
+	padding: 0.35rem 1.1rem;
+	border: 1.5px solid var(--bone);
+	background: var(--abyss);
+	color: var(--text);
+	font: 700 0.95rem/1.1 var(--font-display);
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
 	text-decoration: none;
 	cursor: pointer;
+	transition: background-color 0.15s ease-out;
+}
+
+.button:hover:not(:disabled) {
+	background: #241b1c;
 }
 
 .button.primary {
-	background: var(--ink);
-	color: var(--paper);
+	border-color: var(--blood-deep);
+	background: var(--blood-deep);
+	color: var(--on-blood);
+}
+
+.button.primary:hover:not(:disabled) {
+	border-color: var(--blood);
+	background: var(--blood);
 }
 
 .button:disabled {
@@ -97,22 +149,22 @@ h1:focus {
 
 .chip {
 	display: inline-block;
-	padding: 0.05rem 0.7rem;
-	border: 1.5px solid var(--accent);
-	border-radius: var(--rough-alt);
-	color: var(--accent);
-	font-size: 1rem;
+	padding: 0.2rem 0.55rem 0.15rem;
+	border: 1px solid var(--quiet);
+	color: var(--text);
+	font: 700 0.72rem/1.2 var(--font-display);
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
 }
 
 .message {
 	margin: 0;
 	padding: 0.6rem 0.9rem;
-	border: 1.5px dashed var(--accent);
-	border-radius: var(--rough-alt);
+	border: 1.5px dashed var(--ember);
 }
 
 .muted {
-	color: var(--ink-muted);
+	color: var(--quiet);
 }
 
 .ok {
