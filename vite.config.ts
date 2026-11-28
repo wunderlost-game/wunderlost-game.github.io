@@ -35,7 +35,9 @@ export default defineConfig({
 				test: {
 					name: 'db',
 					environment: 'node',
-					include: ['scripts/**/*.db.test.js']
+					include: ['scripts/**/*.db.test.js'],
+					// The files share the game tables. In parallel on an empty database they can deadlock.
+					fileParallelism: false
 				}
 			},
 			{
