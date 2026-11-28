@@ -33,6 +33,9 @@ export function validateQuestions(questions, countryCodes) {
 		if (!CATEGORIES.includes(q.category)) fail(`category ${q.category} is not valid`);
 		if (![1, 2, 3].includes(q.difficulty)) fail('difficulty must be 1, 2 or 3');
 		if (!['draft', 'approved'].includes(q.status)) fail('status must be draft or approved');
+		// A tap on the map and the search box show the names, so a question about their letters is too easy.
+		if (q.status === 'approved' && /\bnames?\b.*\b(?:ends?|starts?|begins?|contains?)\b|\bletters?\b|\bspel(?:led|t|ling)\b/.test(prompt))
+			fail('the map and the search box show country names, so the question gives its answers');
 		if (!/^https?:\/\/\S+$/.test(q.source ?? '')) fail('source must be an http or https link');
 		if (!Array.isArray(q.answers)) {
 			fail('answers must be a list');

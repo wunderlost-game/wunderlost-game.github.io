@@ -93,7 +93,7 @@
 		"date": "2026-12-08",
 		"number": 11,
 		"questions": [
-			"culture-stan-names",
+			"nature-sahara-countries",
 			"sports-rugby-world-cup-winners",
 			"animals-mandrill-range"
 		]
@@ -264,18 +264,9 @@
 		"date": "2026-12-27",
 		"number": 30,
 		"questions": [
-			"culture-land-names",
+			"nature-rhine-countries",
 			"landmarks-silk-roads-corridors",
 			"animals-malayan-tapir-range"
-		]
-	},
-	{
-		"date": "2026-12-28",
-		"number": 31,
-		"questions": [
-			"nature-rhine-countries",
-			"food-dish-cheese-homes-less-known",
-			"sports-afcon-winners"
 		]
 	}
 ]

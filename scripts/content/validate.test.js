@@ -95,6 +95,20 @@ describe('validateQuestions', () => {
 			'food-test: answers must be a list'
 		]);
 	});
+
+	it('rejects an approved question about how country names are spelled', () => {
+		const message = 'food-test: the map and the search box show country names, so the question gives its answers';
+		for (const prompt of [
+			'Pick countries with a name that ends in -stan',
+			"Pick countries whose English short name ends in -land",
+			'Pick countries whose name starts with the letter M'
+		]) {
+			expect(validateQuestions([question({ prompt, status: 'approved' })], codes)).toEqual([message]);
+			expect(validateQuestions([question({ prompt })], codes)).toEqual([]);
+		}
+		const listing = question({ prompt: "Pick countries named in UNESCO's couscous heritage listing", status: 'approved' });
+		expect(validateQuestions([listing], codes)).toEqual([]);
+	});
 });
 
 describe('validateSchedule', () => {

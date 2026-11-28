@@ -33,7 +33,7 @@
 		"note": "The English short name of the country must end in -stan. Kurdistan, Hindustan and Baluchistan are not countries in the game list.",
 		"source": "https://en.wikipedia.org/wiki/-stan",
 		"asOf": "",
-		"status": "approved"
+		"status": "draft"
 	},
 	{
 		"id": "culture-union-jack-flags",
@@ -297,7 +297,7 @@
 		"note": "The English short name of the country, as in the game list, must end in -land. The Netherlands ends in -lands, so it does not count. Eswatini was called Swaziland until 2018, so it does not count now. Greenland is part of Denmark and is not a country in the game list. England and Scotland are parts of the United Kingdom, and the name United Kingdom does not end in -land. The Marshall Islands and the Solomon Islands end in -Islands, so they do not count.",
 		"source": "https://en.wikipedia.org/wiki/List_of_sovereign_states",
 		"asOf": "",
-		"status": "approved"
+		"status": "draft"
 	},
 	{
 		"id": "culture-rupee-currencies",
