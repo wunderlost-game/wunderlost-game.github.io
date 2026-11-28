@@ -131,7 +131,7 @@
 		"id": "culture-nobel-literature-spanish",
 		"category": "culture",
 		"difficulty": 3,
-		"prompt": "Pick countries with a Nobel Literature winner who wrote in Spanish",
+		"prompt": "Pick countries with a Nobel Literature winner who wrote in Spanish (prizes up to 2026)",
 		"answers": [
 			"ESP",
 			"CHL",
@@ -582,7 +582,7 @@
 		"id": "culture-euro-outside-eu",
 		"category": "culture",
 		"difficulty": 3,
-		"prompt": "Pick countries that use the euro but are not in the European Union",
+		"prompt": "Pick countries that used the euro but were not in the European Union in November 2026",
 		"answers": [
 			"AND",
 			"XKX",

@@ -3,7 +3,7 @@
 		"id": "culture-eurovision-multiple-winners",
 		"category": "music",
 		"difficulty": 3,
-		"prompt": "Pick countries that won the Eurovision Song Contest at least 3 times",
+		"prompt": "Pick countries that won the Eurovision Song Contest at least 3 times up to 2026",
 		"terms": [
 			{
 				"term": "Eurovision",

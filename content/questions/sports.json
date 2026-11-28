@@ -3,7 +3,7 @@
 		"id": "sports-summer-olympics-hosts",
 		"category": "sports",
 		"difficulty": 1,
-		"prompt": "Pick countries that hosted the Summer Olympics",
+		"prompt": "Pick countries that hosted the Summer Olympics up to 2026",
 		"answers": [
 			"GRC",
 			"FRA",
@@ -34,7 +34,7 @@
 		"id": "sports-world-cup-winners",
 		"category": "sports",
 		"difficulty": 1,
-		"prompt": "Pick countries that won the FIFA Men's World Cup",
+		"prompt": "Pick countries that won the FIFA Men's World Cup up to 2026",
 		"terms": [
 			{
 				"term": "FIFA",
@@ -60,7 +60,7 @@
 		"id": "sports-winter-olympics-hosts",
 		"category": "sports",
 		"difficulty": 2,
-		"prompt": "Pick countries that hosted the Winter Olympics",
+		"prompt": "Pick countries that hosted the Winter Olympics up to 2026",
 		"answers": [
 			"FRA",
 			"CHE",
@@ -85,7 +85,7 @@
 		"id": "sports-rugby-world-cup-winners",
 		"category": "sports",
 		"difficulty": 2,
-		"prompt": "Pick countries that won the Rugby World Cup (men's)",
+		"prompt": "Pick countries that won the Rugby World Cup (men's) up to 2026",
 		"terms": [
 			{
 				"term": "Rugby",
@@ -107,7 +107,7 @@
 		"id": "sports-womens-world-cup-winners",
 		"category": "sports",
 		"difficulty": 2,
-		"prompt": "Pick countries that won the FIFA Women's World Cup",
+		"prompt": "Pick countries that won the FIFA Women's World Cup up to 2026",
 		"terms": [
 			{
 				"term": "FIFA",
@@ -130,7 +130,7 @@
 		"id": "sports-womens-world-cup-hosts",
 		"category": "sports",
 		"difficulty": 3,
-		"prompt": "Pick countries that hosted the FIFA Women's World Cup",
+		"prompt": "Pick countries that hosted the FIFA Women's World Cup up to 2026",
 		"terms": [
 			{
 				"term": "FIFA",
@@ -156,7 +156,7 @@
 		"id": "sports-f1-champion-nationalities",
 		"category": "sports",
 		"difficulty": 3,
-		"prompt": "Pick countries of drivers who won the Formula 1 drivers' title",
+		"prompt": "Pick countries of drivers who won the Formula 1 drivers' title up to 2025",
 		"terms": [
 			{
 				"term": "Formula 1",
@@ -189,7 +189,7 @@
 		"id": "sports-tour-de-france-winner-nationalities",
 		"category": "sports",
 		"difficulty": 3,
-		"prompt": "Pick countries of riders who won the Tour de France overall title",
+		"prompt": "Pick countries of riders who won the Tour de France overall title up to 2026",
 		"terms": [
 			{
 				"term": "Tour de France",
@@ -222,7 +222,7 @@
 		"id": "sports-copa-america-winners",
 		"category": "sports",
 		"difficulty": 1,
-		"prompt": "Pick countries that won the men's Copa America football tournament",
+		"prompt": "Pick countries that won the men's Copa America football tournament up to 2026",
 		"answers": [
 			"ARG",
 			"BRA",
@@ -242,7 +242,7 @@
 		"id": "sports-euro-winners",
 		"category": "sports",
 		"difficulty": 1,
-		"prompt": "Pick countries that won the men's UEFA European Championship",
+		"prompt": "Pick countries that won the men's UEFA European Championship up to 2026",
 		"answers": [
 			"ESP",
 			"DEU",
@@ -281,7 +281,7 @@
 		"id": "sports-rugby-world-cup-hosts",
 		"category": "sports",
 		"difficulty": 2,
-		"prompt": "Pick countries that hosted matches of the men's Rugby World Cup",
+		"prompt": "Pick countries that hosted matches of the men's Rugby World Cup up to 2026",
 		"terms": [
 			{
 				"term": "Rugby",
@@ -306,7 +306,7 @@
 		"id": "sports-asian-cup-winners",
 		"category": "sports",
 		"difficulty": 3,
-		"prompt": "Pick countries that won the AFC Asian Cup (men's football)",
+		"prompt": "Pick countries that won the AFC Asian Cup (men's football) up to 2026",
 		"answers": [
 			"KOR",
 			"ISR",
@@ -327,7 +327,7 @@
 		"id": "sports-world-cup-hosts",
 		"category": "sports",
 		"difficulty": 1,
-		"prompt": "Pick countries that hosted matches of the FIFA Men's World Cup",
+		"prompt": "Pick countries that hosted matches of the FIFA Men's World Cup up to 2026",
 		"terms": [
 			{
 				"term": "FIFA",
@@ -364,7 +364,7 @@
 		"id": "sports-womens-euro-winners",
 		"category": "sports",
 		"difficulty": 2,
-		"prompt": "Pick countries that won the UEFA Women's European Championship",
+		"prompt": "Pick countries that won the UEFA Women's European Championship up to 2026",
 		"answers": [
 			"DEU",
 			"NOR",
@@ -381,7 +381,7 @@
 		"id": "sports-afcon-winners",
 		"category": "sports",
 		"difficulty": 3,
-		"prompt": "Pick countries that won the Africa Cup of Nations (men's football)",
+		"prompt": "Pick countries that won the Africa Cup of Nations (men's football) up to 2026",
 		"answers": [
 			"EGY",
 			"ETH",
@@ -408,7 +408,7 @@
 		"id": "sports-club-world-cup-winners",
 		"category": "sports",
 		"difficulty": 2,
-		"prompt": "Pick countries of clubs that won the FIFA Club World Cup",
+		"prompt": "Pick countries of clubs that won the FIFA Club World Cup up to 2026",
 		"answers": [
 			"BRA",
 			"GBR",
@@ -431,7 +431,7 @@
 		"id": "sports-commonwealth-games-hosts",
 		"category": "sports",
 		"difficulty": 2,
-		"prompt": "Pick countries that hosted the Commonwealth Games",
+		"prompt": "Pick countries that hosted the Commonwealth Games up to 2026",
 		"answers": [
 			"CAN",
 			"GBR",
@@ -485,7 +485,7 @@
 		"id": "sports-olympic-womens-hockey-gold",
 		"category": "sports",
 		"difficulty": 3,
-		"prompt": "Pick countries that won Olympic gold in women's field hockey",
+		"prompt": "Pick countries that won Olympic gold in women's field hockey up to 2026",
 		"answers": [
 			"ZWE",
 			"NLD",
@@ -509,7 +509,7 @@
 		"id": "sports-olympic-baseball-gold",
 		"category": "sports",
 		"difficulty": 2,
-		"prompt": "Pick countries that won Olympic gold in baseball",
+		"prompt": "Pick countries that won Olympic gold in baseball up to 2026",
 		"answers": [
 			"CUB",
 			"USA",
@@ -531,7 +531,7 @@
 		"id": "sports-olympic-golf-gold",
 		"category": "sports",
 		"difficulty": 3,
-		"prompt": "Pick countries of Olympic golf gold medal winners",
+		"prompt": "Pick countries of Olympic golf gold medal winners up to 2026",
 		"answers": [
 			"USA",
 			"CAN",
@@ -549,7 +549,7 @@
 		"id": "sports-world-cup-finalists",
 		"category": "sports",
 		"difficulty": 1,
-		"prompt": "Pick countries that played in a men's FIFA World Cup final",
+		"prompt": "Pick countries that played in a men's FIFA World Cup final up to 2026",
 		"answers": [
 			"URY",
 			"ARG",
@@ -581,7 +581,7 @@
 		"id": "sports-euro-finalists",
 		"category": "sports",
 		"difficulty": 1,
-		"prompt": "Pick countries that played in a men's UEFA European Championship final",
+		"prompt": "Pick countries that played in a men's UEFA European Championship final up to 2026",
 		"answers": [
 			"RUS",
 			"SRB",
@@ -613,7 +613,7 @@
 		"id": "sports-asian-games-hosts",
 		"category": "sports",
 		"difficulty": 2,
-		"prompt": "Pick countries that hosted the Asian Games",
+		"prompt": "Pick countries that hosted the Asian Games up to 2026",
 		"answers": [
 			"IND",
 			"PHL",
@@ -640,7 +640,7 @@
 		"id": "sports-womens-cricket-world-cup-winners",
 		"category": "sports",
 		"difficulty": 2,
-		"prompt": "Pick countries that won the Women's Cricket World Cup",
+		"prompt": "Pick countries that won the Women's Cricket World Cup up to 2026",
 		"answers": [
 			"GBR",
 			"AUS",
@@ -662,7 +662,7 @@
 		"id": "sports-ryder-cup-hosts",
 		"category": "sports",
 		"difficulty": 2,
-		"prompt": "Pick countries that hosted the Ryder Cup in golf",
+		"prompt": "Pick countries that hosted the Ryder Cup in golf up to 2026",
 		"answers": [
 			"USA",
 			"GBR",
@@ -686,7 +686,7 @@
 		"id": "sports-olympic-basketball-medals",
 		"category": "sports",
 		"difficulty": 2,
-		"prompt": "Pick countries that won a medal in men's Olympic basketball",
+		"prompt": "Pick countries that won a medal in men's Olympic basketball up to 2026",
 		"answers": [
 			"USA",
 			"CAN",
@@ -714,7 +714,7 @@
 		"id": "sports-olympic-volleyball-gold",
 		"category": "sports",
 		"difficulty": 2,
-		"prompt": "Pick countries that won Olympic gold in men's volleyball",
+		"prompt": "Pick countries that won Olympic gold in men's volleyball up to 2026",
 		"answers": [
 			"BRA",
 			"FRA",
@@ -735,7 +735,7 @@
 		"id": "sports-mediterranean-games-hosts",
 		"category": "sports",
 		"difficulty": 3,
-		"prompt": "Pick countries that hosted the Mediterranean Games",
+		"prompt": "Pick countries that hosted the Mediterranean Games up to 2026",
 		"answers": [
 			"EGY",
 			"ESP",
@@ -765,7 +765,7 @@
 		"id": "sports-olympic-ice-hockey-gold",
 		"category": "sports",
 		"difficulty": 1,
-		"prompt": "Pick countries that won Olympic gold in men's ice hockey",
+		"prompt": "Pick countries that won Olympic gold in men's ice hockey up to 2026",
 		"answers": [
 			"CAN",
 			"RUS",

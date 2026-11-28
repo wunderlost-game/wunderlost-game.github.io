@@ -28,7 +28,7 @@
 		"id": "landmarks-ten-tallest-buildings",
 		"category": "landmarks",
 		"difficulty": 2,
-		"prompt": "Pick countries with a building among the 10 tallest in the world",
+		"prompt": "Pick countries with a building among the 10 tallest in the world in November 2026",
 		"answers": [
 			"ARE",
 			"MYS",
@@ -144,7 +144,7 @@
 		"id": "landmarks-longest-suspension-bridges",
 		"category": "landmarks",
 		"difficulty": 3,
-		"prompt": "Pick countries with a bridge among the 10 longest suspension bridge spans",
+		"prompt": "Pick countries with a bridge among the 10 longest suspension bridge spans in November 2026",
 		"terms": [
 			{
 				"term": "suspension bridge",
@@ -166,7 +166,7 @@
 		"id": "landmarks-disney-theme-parks",
 		"category": "landmarks",
 		"difficulty": 1,
-		"prompt": "Pick countries with a Disney theme park",
+		"prompt": "Pick countries with a Disney theme park in November 2026",
 		"answers": [
 			"USA",
 			"FRA",
@@ -182,7 +182,7 @@
 		"id": "landmarks-legoland-parks",
 		"category": "landmarks",
 		"difficulty": 3,
-		"prompt": "Pick countries with an outdoor Legoland theme park (not a water park)",
+		"prompt": "Pick countries with an outdoor Legoland theme park (not a water park) in November 2026",
 		"terms": [
 			{
 				"term": "Legoland",
@@ -231,7 +231,7 @@
 		"id": "landmarks-universal-theme-parks",
 		"category": "landmarks",
 		"difficulty": 3,
-		"prompt": "Pick countries with an open Universal Studios or Universal theme park",
+		"prompt": "Pick countries with an open Universal Studios or Universal theme park in November 2026",
 		"terms": [
 			{
 				"term": "Universal Studios",
@@ -278,7 +278,7 @@
 		"id": "landmarks-roman-frontiers-heritage",
 		"category": "landmarks",
 		"difficulty": 3,
-		"prompt": "Pick countries with a Roman frontier World Heritage Site (Frontiers of the Roman Empire)",
+		"prompt": "Pick countries with a Roman frontier World Heritage Site in November 2026 (Frontiers of the Roman Empire)",
 		"terms": [
 			{
 				"term": "World Heritage Site",
@@ -302,7 +302,7 @@
 		"id": "landmarks-silk-roads-corridors",
 		"category": "landmarks",
 		"difficulty": 2,
-		"prompt": "Pick countries with a part of a Silk Roads World Heritage Site",
+		"prompt": "Pick countries with a part of a Silk Roads World Heritage Site in November 2026",
 		"terms": [
 			{
 				"term": "Silk Roads",
@@ -613,7 +613,7 @@
 		"id": "landmarks-moravian-church-settlements",
 		"category": "landmarks",
 		"difficulty": 3,
-		"prompt": "Pick countries with a part of the Moravian Church Settlements World Heritage Site",
+		"prompt": "Pick countries with a part of the Moravian Church Settlements World Heritage Site in November 2026",
 		"answers": [
 			"DNK",
 			"DEU",

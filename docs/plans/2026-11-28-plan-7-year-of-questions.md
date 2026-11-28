@@ -19,7 +19,7 @@ The owner made these decisions in chat on 28 November 2026.
    - Do not use a test that the player can see on the map, for example "no sea coast". The 3 landlocked topics are skipped.
    - "World organizations" is approved as family O (see "Family rules for this plan").
    - The owner left Taiwan to the batch session. Taiwan counts like Kosovo: it is an answer when the fact is true for it. The note gives only the fact, for example "Asus has its head office in Taipei."
-   - An answer must be true on the day that the game asks the question. Example: the hosts of the Women's World Cup count only the past, as seen from 28 November 2026. The method for questions that come back after a 2027 event is open.
+   - An answer counts only the past. The prompt states the time limit: "up to 2026" for events, and "in November 2026" for a list that can change. Example: "Pick countries that hosted the FIFA Women's World Cup up to 2026." The year is the last year in the answers, so Formula 1 uses "up to 2025". 47 approved prompts got a limit on 28 November 2026. This replaces the rule that answers stay true until 31 December 2027.
 
 ## Numbers
 
