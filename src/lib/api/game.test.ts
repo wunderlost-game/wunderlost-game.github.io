@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { gameApi, toGameError, type RpcClient } from './game';
+import { gameApi, practiceApi, toGameError, type RpcClient } from './game';
 import { GameError } from './types';
 
 type Result = { data: unknown; error: { message: string } | null };
@@ -48,6 +48,81 @@ describe('gameApi', () => {
 	it('treats a client that throws as offline', async () => {
 		const { client } = fakeClient(new Error('network down'));
 		await expect(gameApi(client).getPuzzle()).rejects.toMatchObject({ kind: 'offline' });
+	});
+});
+
+/** A client that records each call and gives the result of that function name. */
+function fakeClientByFn(results: Record<string, Result>) {
+	const calls: [string, Record<string, unknown> | undefined][] = [];
+	const client: RpcClient = {
+		rpc(fn, args) {
+			calls.push([fn, args]);
+			return Promise.resolve(results[fn] ?? { data: null, error: null });
+		}
+	};
+	return { client, calls };
+}
+
+describe('practiceApi', () => {
+	const puzzle = { date: '2026-11-28', number: 0, questions: [] };
+	const results = {
+		start_practice: { data: 7, error: null },
+		get_practice_day: { data: puzzle, error: null }
+	};
+
+	it('starts a day on the first getPuzzle and loads it', async () => {
+		const { client, calls } = fakeClientByFn(results);
+		expect(await practiceApi(client, 'code').getPuzzle()).toEqual(puzzle);
+		expect(calls).toEqual([
+			['start_practice', { p_code: 'code' }],
+			['get_practice_day', { p_day: 7 }]
+		]);
+	});
+
+	it('loads the same day again on a second getPuzzle', async () => {
+		const { client, calls } = fakeClientByFn(results);
+		const api = practiceApi(client, 'code');
+		await api.getPuzzle();
+		calls.length = 0;
+		await api.getPuzzle();
+		expect(calls).toEqual([['get_practice_day', { p_day: 7 }]]);
+	});
+
+	it('gives null and calls nothing more when no day starts', async () => {
+		const { client, calls } = fakeClientByFn({ start_practice: { data: null, error: null } });
+		expect(await practiceApi(client, 'code').getPuzzle()).toBeNull();
+		expect(calls).toEqual([['start_practice', { p_code: 'code' }]]);
+	});
+
+	it('sends the picks of one question of the day', async () => {
+		const { client, calls } = fakeClientByFn(results);
+		const api = practiceApi(client, 'code');
+		await api.getPuzzle();
+		calls.length = 0;
+		await api.submitPicks('2026-11-28', 2, ['FRA']);
+		expect(calls).toEqual([
+			['submit_practice_picks', { p_day: 7, p_question: 2, p_picks: ['FRA'] }]
+		]);
+	});
+
+	it('calls get_my_practice_stats', async () => {
+		const { client, calls } = fakeClientByFn({
+			get_my_practice_stats: { data: { finished: 1, average: 250, best: 250 }, error: null }
+		});
+		expect(await practiceApi(client, 'code').getMyPracticeStats()).toEqual({
+			finished: 1,
+			average: 250,
+			best: 250
+		});
+		expect(calls).toEqual([['get_my_practice_stats', undefined]]);
+	});
+
+	it('turns not_tester into a GameError of that kind', async () => {
+		const { client } = fakeClientByFn({ start_practice: { data: null, error: { message: 'not_tester' } } });
+		await expect(practiceApi(client, 'bad').getPuzzle()).rejects.toMatchObject({
+			name: 'GameError',
+			kind: 'not_tester'
+		});
 	});
 });
 

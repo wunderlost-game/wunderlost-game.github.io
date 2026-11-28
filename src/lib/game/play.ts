@@ -1,3 +1,4 @@
+import type { DayApi } from '../api/game';
 import { GameError, type GameApi, type GameErrorKind, type Puzzle, type Reveal } from '../api/types';
 
 /** Where the player is in the day. `index` is 0, 1 or 2. */
@@ -25,7 +26,8 @@ export const MESSAGES = {
 	offline: "Can't reach the server. Check your connection and try again.",
 	closed: "This puzzle ended at 00:00 UTC. Today's puzzle is ready.",
 	empty: 'No puzzle today. Come back tomorrow.',
-	picks: 'Something went wrong with your picks. Try again.'
+	picks: 'Something went wrong with your picks. Try again.',
+	tester: 'This tester link is not valid. Ask for a new one.'
 } as const;
 
 export const loading: Play = { puzzle: null, phase: { kind: 'loading' }, picks: [], message: null, retry: null };
@@ -46,13 +48,16 @@ export function firstOpen(puzzle: Puzzle): Phase {
 }
 
 /** Loads today's puzzle. The server decides which day is today (spec section 8.6). */
-export async function load(api: GameApi): Promise<Play> {
+export async function load(api: Pick<GameApi, 'getPuzzle'>): Promise<Play> {
 	try {
 		const puzzle = await api.getPuzzle();
 		if (!puzzle) return { ...loading, phase: { kind: 'empty' }, message: MESSAGES.empty };
 		return { ...loading, puzzle, phase: firstOpen(puzzle) };
 	} catch (error) {
 		logUnexpected(error);
+		if (kindOf(error) === 'not_tester') {
+			return { ...loading, phase: { kind: 'failed' }, message: MESSAGES.tester, retry: null };
+		}
 		return { ...loading, phase: { kind: 'failed' }, message: MESSAGES.offline, retry: 'load' };
 	}
 }
@@ -65,7 +70,7 @@ function withReveal(puzzle: Puzzle, index: number, reveal: Reveal): Puzzle {
 }
 
 /** Submits the picks of the open question. Handles each error of spec section 10. */
-export async function lockIn(api: GameApi, play: Play): Promise<Play> {
+export async function lockIn(api: DayApi, play: Play): Promise<Play> {
 	const { puzzle, phase, picks } = play;
 	if (!puzzle || phase.kind !== 'question' || picks.length === 0) return play;
 	try {

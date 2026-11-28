@@ -59,6 +59,15 @@ describe('firstOpen', () => {
 });
 
 describe('load', () => {
+	it('shows the tester message with no Retry button for not_tester', async () => {
+		const play = await load(fakeApi({ getPuzzle: fail('not_tester') }));
+		expect([play.phase, play.message, play.retry]).toEqual([
+			{ kind: 'failed' },
+			MESSAGES.tester,
+			null
+		]);
+	});
+
 	it('opens the first question with no reveal', async () => {
 		const play = await load(fakeApi({ getPuzzle: async () => puzzle(1) }));
 		expect([play.phase, play.puzzle?.number, play.message]).toEqual([

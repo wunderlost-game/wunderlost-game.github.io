@@ -1,6 +1,6 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { PUBLIC_SUPABASE_PUBLISHABLE_KEY, PUBLIC_SUPABASE_URL } from '$app/env/public';
-import { gameApi } from './game';
+import { gameApi, practiceApi, type PracticeApi } from './game';
 import { GameError, type GameApi } from './types';
 
 /** A request with no answer in this time fails as "offline" (spec section 10). */
@@ -70,3 +70,22 @@ export const api: GameApi = {
 		return calls().getMyStats();
 	}
 };
+
+/** Debug mode: the practice day functions for one tester code. Each call signs in first. */
+export function practice(code: string): PracticeApi {
+	const day = practiceApi({ rpc: (fn, args) => client().rpc(fn, args) }, code);
+	return {
+		async getPuzzle() {
+			await signedIn();
+			return day.getPuzzle();
+		},
+		async submitPicks(date, question, picks) {
+			await signedIn();
+			return day.submitPicks(date, question, picks);
+		},
+		async getMyPracticeStats() {
+			await signedIn();
+			return day.getMyPracticeStats();
+		}
+	};
+}

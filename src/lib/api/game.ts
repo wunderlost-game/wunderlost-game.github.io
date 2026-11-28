@@ -3,6 +3,7 @@ import {
 	GameError,
 	type GameApi,
 	type GameErrorKind,
+	type PracticeStats,
 	type Puzzle,
 	type Reveal,
 	type Stats
@@ -23,9 +24,9 @@ export function toGameError(error: { message?: string } | null | undefined): Gam
 	return new GameError(known ? (message as GameErrorKind) : 'offline', message);
 }
 
-/** The 3 game functions of spec section 8.5. Every failure is a GameError. */
-export function gameApi(client: RpcClient): GameApi {
-	async function call<T>(fn: string, args?: Record<string, unknown>): Promise<T> {
+/** Calls a game function. Every failure is a GameError. */
+function caller(client: RpcClient) {
+	return async function call<T>(fn: string, args?: Record<string, unknown>): Promise<T> {
 		let result: { data: unknown; error: { message: string } | null };
 		try {
 			result = await client.rpc(fn, args);
@@ -34,12 +35,36 @@ export function gameApi(client: RpcClient): GameApi {
 		}
 		if (result.error) throw toGameError(result.error);
 		return result.data as T;
-	}
+	};
+}
 
+/** The 3 game functions of spec section 8.5. Every failure is a GameError. */
+export function gameApi(client: RpcClient): GameApi {
+	const call = caller(client);
 	return {
 		getPuzzle: () => call<Puzzle | null>('get_puzzle'),
 		submitPicks: (date, question, picks) =>
 			call<Reveal>('submit_picks', { p_date: date, p_question: question, p_picks: picks }),
 		getMyStats: () => call<Stats>('get_my_stats')
+	};
+}
+
+/** The game functions that a day of play needs. */
+export type DayApi = Pick<GameApi, 'getPuzzle' | 'submitPicks'>;
+
+export type PracticeApi = DayApi & { getMyPracticeStats(): Promise<PracticeStats> };
+
+/** Debug mode: one practice day. The first getPuzzle starts the day, and later calls load it again. */
+export function practiceApi(client: RpcClient, code: string): PracticeApi {
+	const call = caller(client);
+	let day: number | null = null;
+	return {
+		async getPuzzle() {
+			day ??= await call<number | null>('start_practice', { p_code: code });
+			return day === null ? null : call<Puzzle | null>('get_practice_day', { p_day: day });
+		},
+		submitPicks: (_date, question, picks) =>
+			call<Reveal>('submit_practice_picks', { p_day: day, p_question: question, p_picks: picks }),
+		getMyPracticeStats: () => call<PracticeStats>('get_my_practice_stats')
 	};
 }

@@ -24,6 +24,8 @@ export type PuzzleQuestion = {
 
 export type Puzzle = { date: string; number: number; questions: PuzzleQuestion[] };
 
+export type PracticeStats = { finished: number; average: number | null; best: number | null };
+
 export type Stats = { finished: number; currentStreak: number; bestStreak: number };
 
 /** The error names of the game functions (Plan 2, decision 1), and "offline" for every other failure. */
@@ -34,6 +36,7 @@ export const ERROR_KINDS = [
 	'bad_question',
 	'bad_picks',
 	'already_submitted',
+	'not_tester',
 	'offline'
 ] as const;
 
