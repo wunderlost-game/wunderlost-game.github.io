@@ -103,3 +103,11 @@ export function screenView(map: Box, width: number, height: number, free: [Box, 
 	const y = map.y + map.h / 2 - (best.y + best.h / 2) / s;
 	return { x, y, w: width / s, h: height / s };
 }
+
+/**
+ * The point on the screen that stays still while the zoom goes back to the start view (zoom 1, no move).
+ * Null at zoom 1, where nothing moves.
+ */
+export function resetPoint({ k, x, y }: { k: number; x: number; y: number }): [number, number] | null {
+	return k === 1 ? null : [-x / (k - 1), -y / (k - 1)];
+}

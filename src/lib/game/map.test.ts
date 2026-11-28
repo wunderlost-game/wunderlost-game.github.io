@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { pinPoints, screenView, shapeLabel, type MapShape } from './map';
+import { zoomIdentity } from 'd3-zoom';
+import { pinPoints, resetPoint, screenView, shapeLabel, type MapShape } from './map';
 import world from '../../../static/map/world.json';
 
 describe('shapeLabel', () => {
@@ -99,5 +100,21 @@ describe('screenView', () => {
 	it('still gives a view when the overlays fill the screen', () => {
 		const view = screenView(map, 200, 100, [{ x: 0, y: 0, w: -20, h: -60 }]);
 		expect([view.w, view.h].every((n) => Number.isFinite(n) && n > 0)).toBe(true);
+	});
+});
+
+describe('resetPoint', () => {
+	it('gives the point that stays still while the zoom goes back to the start view', () => {
+		const transform = zoomIdentity.translate(-300, -120).scale(3);
+		const point = resetPoint(transform);
+		expect(point).not.toBeNull();
+		// At the start view, each map point shows at the same point on the screen.
+		const [x, y] = transform.invert(point!);
+		expect(x).toBeCloseTo(point![0]);
+		expect(y).toBeCloseTo(point![1]);
+	});
+
+	it('gives no point at the start zoom, where nothing moves', () => {
+		expect(resetPoint(zoomIdentity)).toBeNull();
 	});
 });

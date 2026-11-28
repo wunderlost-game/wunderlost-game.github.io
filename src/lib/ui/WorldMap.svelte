@@ -30,9 +30,9 @@
 		type ZoomBehavior,
 		type ZoomTransform
 	} from 'd3-zoom';
-	import { cubicOut } from 'svelte/easing';
+	import { cubicOut, quadOut } from 'svelte/easing';
 	import { prefersReducedMotion } from 'svelte/motion';
-	import { pinPoints, screenView, shapeLabel } from '#lib/game/map';
+	import { pinPoints, resetPoint, screenView, shapeLabel } from '#lib/game/map';
 	import { revealAt } from '#lib/game/sound';
 	import SoundToggle from './SoundToggle.svelte';
 
@@ -50,6 +50,9 @@
 	const DASH_PX = [22, 1.8, 34, 1.4, 14, 2.2];
 	/** The shadow crescent on the lower right of each coast, in screen pixels. */
 	const SHADE_PX = [2.4, 1.8];
+	/** A button zoom moves in 4 held steps, 12 each second, like a hand-drawn film (stop motion). The steps get smaller at the end. */
+	const STOP_MOTION = [1, 2, 3, 4].map((n) => quadOut(n / 4));
+	const STEP_MS = 1000 / 12;
 	const PIN = 'M0 0C-6-9-9-13-9-18a9 9 0 1 1 18 0c0 5-3 9-9 18z';
 
 	let {
@@ -83,6 +86,9 @@
 	let label = $state('');
 	let svg = $state<SVGSVGElement>();
 	let zoomer: ZoomBehavior<SVGSVGElement, unknown> | undefined;
+	let stepper: ReturnType<typeof setTimeout> | undefined;
+	/** The zoom at the end of the button zoom in progress. A second tap continues from there. */
+	let goal: number | undefined;
 
 	onMount(() => {
 		loadWorld()
@@ -173,6 +179,10 @@
 				[view.x + view.w, view.y + view.h]
 			])
 			.clickDistance(4)
+			.on('start', (event: D3ZoomEvent<SVGSVGElement, unknown>) => {
+				// A finger, the mouse or the wheel stops a button zoom.
+				if (event.sourceEvent) stopSteps();
+			})
 			.on('zoom', (event: D3ZoomEvent<SVGSVGElement, unknown>) => (transform = event.transform));
 		const selection = select(element).call(behaviour).on('dblclick.zoom', null);
 		// A new view (a turned screen or a new overlay height) can leave the map out of bounds.
@@ -192,20 +202,47 @@
 		element.addEventListener('click', click);
 		element.addEventListener('pointerover', over);
 		return () => {
+			stopSteps();
 			selection.on('.zoom', null);
 			element.removeEventListener('click', click);
 			element.removeEventListener('pointerover', over);
 		};
 	});
 
+	function stopSteps() {
+		clearTimeout(stepper);
+		goal = undefined;
+	}
+
+	/** Zooms to k in held steps (STOP_MOTION). The map point at the screen point stays still. */
+	function stepTo(k: number, point: [number, number]) {
+		if (!svg || !zoomer) return;
+		const [selection, behaviour, from] = [select(svg), zoomer, transform.k];
+		const parts = prefersReducedMotion.current ? [1] : STOP_MOTION;
+		stopSteps();
+		goal = k;
+		const step = (i: number) => {
+			const last = i + 1 === parts.length;
+			// Zoom 1 has only one view. The last step goes there exactly, with no rounding error.
+			if (last && k === 1) selection.call(behaviour.transform, zoomIdentity);
+			else selection.call(behaviour.scaleTo, from * (k / from) ** parts[i], point);
+			if (!last) stepper = setTimeout(step, STEP_MS, i + 1);
+			else goal = undefined;
+		};
+		step(0);
+	}
+
 	function zoomBy(factor: number) {
 		// Zoom about the middle of the free part. The centre of the map box is there (see screenView).
-		if (svg && zoomer && mapBox)
-			select(svg).call(zoomer.scaleBy, factor, [mapBox.x + mapBox.w / 2, mapBox.y + mapBox.h / 2]);
+		const k = Math.min(MAX_ZOOM, Math.max(1, (goal ?? transform.k) * factor));
+		// At a zoom limit, a tap changes nothing. A zoom in progress continues.
+		if (mapBox && k !== (goal ?? transform.k)) stepTo(k, [mapBox.x + mapBox.w / 2, mapBox.y + mapBox.h / 2]);
 	}
 
 	function reset() {
-		if (svg && zoomer) select(svg).call(zoomer.transform, zoomIdentity);
+		const point = resetPoint(transform);
+		if (point) stepTo(1, point);
+		else if (svg && zoomer) select(svg).call(zoomer.transform, zoomIdentity);
 	}
 </script>
 
