@@ -1,7 +1,7 @@
 -- Spec section 8.4: private tables are closed to players, and countries are read-only.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(12);
+select plan(15);
 
 set local role anon;
 set local request.jwt.claims to '{"role": "anon"}';
@@ -15,6 +15,9 @@ set local request.jwt.claims to '{"sub": "11111111-1111-1111-1111-111111111111",
 select throws_ok('select * from private.questions', '42501', null, 'a player cannot read questions');
 select throws_ok('select * from private.puzzles', '42501', null, 'a player cannot read puzzles');
 select throws_ok('select * from private.plays', '42501', null, 'a player cannot read plays');
+select throws_ok('select * from private.settings', '42501', null, 'a player cannot read settings');
+select throws_ok('select * from private.practice_days', '42501', null, 'a player cannot read practice days');
+select throws_ok('select * from private.practice_plays', '42501', null, 'a player cannot read practice plays');
 select throws_ok(
 	$$insert into public.countries (code, name) values ('XXX', 'Nowhere')$$, '42501', null,
 	'a player cannot add countries'
