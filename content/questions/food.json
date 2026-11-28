@@ -173,5 +173,55 @@
 		"source": "https://en.wikipedia.org/wiki/Khachapuri",
 		"asOf": "",
 		"status": "approved"
+	},
+	{
+		"id": "food-dish-homes-famous",
+		"category": "food",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of sushi, pad thai, fish and chips, jerk chicken and fondue",
+		"answers": [
+			"JPN",
+			"THA",
+			"GBR",
+			"JAM",
+			"CHE"
+		],
+		"note": "Each dish has one home country. Sushi is from Japan. Pad thai is from Thailand. Fish and chips is from England, which counts as the United Kingdom. Jerk is from Jamaica. Fondue is from Switzerland. Countries that serve these dishes now do not count. The source is the Wikipedia article on sushi. The articles on pad thai, fish and chips, jerk (cooking) and fondue give the same countries.",
+		"source": "https://en.wikipedia.org/wiki/Sushi",
+		"asOf": "",
+		"status": "approved"
+	},
+	{
+		"id": "food-dish-cheese-homes-less-known",
+		"category": "food",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of feta, Stilton, Gorgonzola, beef Stroganoff and banh mi",
+		"answers": [
+			"GRC",
+			"GBR",
+			"ITA",
+			"RUS",
+			"VNM"
+		],
+		"note": "Each food has one home country. Feta is from Greece. Stilton is from England, which counts as the United Kingdom. Gorgonzola is from Italy (Lombardy). Beef Stroganoff is from Russia. Banh mi is from Viet Nam. Countries with similar foods, such as Bulgaria and Turkey with white brined cheese, do not count. The source is the Wikipedia article on feta. The articles on Stilton cheese, Gorgonzola, beef Stroganoff and banh mi give the same countries.",
+		"source": "https://en.wikipedia.org/wiki/Feta",
+		"asOf": "",
+		"status": "approved"
+	},
+	{
+		"id": "food-iftar-unesco",
+		"category": "food",
+		"difficulty": 3,
+		"prompt": "Pick countries named in UNESCO's Iftar heritage listing",
+		"answers": [
+			"AZE",
+			"IRN",
+			"TUR",
+			"UZB"
+		],
+		"note": "Iftar, the meal that ends the daily fast in Ramadan, is on the UNESCO Representative List of the Intangible Cultural Heritage of Humanity. UNESCO inscribed it in 2023 as \"Iftar/Eftari/Iftar/Iftor and its socio-cultural traditions\". The four submitting states are Azerbaijan, Iran, Turkiye and Uzbekistan. The UNESCO file shows no later extension. Other countries that keep the Iftar tradition do not count.",
+		"source": "https://ich.unesco.org/en/RL/01984",
+		"asOf": "2026-11-28",
+		"status": "approved"
 	}
 ]

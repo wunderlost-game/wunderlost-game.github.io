@@ -315,5 +315,81 @@
 		"source": "https://en.wikipedia.org/wiki/Carpathian_Mountains",
 		"asOf": "",
 		"status": "approved"
+	},
+	{
+		"id": "nature-sahara-countries",
+		"category": "nature",
+		"difficulty": 1,
+		"prompt": "Pick countries that the Sahara desert covers",
+		"answers": [
+			"DZA",
+			"TCD",
+			"EGY",
+			"LBY",
+			"MLI",
+			"MRT",
+			"MAR",
+			"NER",
+			"SDN",
+			"TUN"
+		],
+		"note": "The Sahara covers large parts of Algeria, Chad, Egypt, Libya, Mali, Mauritania, Niger and Sudan. It covers parts of southern Morocco and southern Tunisia. Western Sahara is not one of the game's 197 countries. Eritrea, Senegal, Burkina Faso and Nigeria do not count. They lie in the Sahel or other dry land, not in the Sahara.",
+		"source": "https://en.wikipedia.org/wiki/Sahara",
+		"asOf": "",
+		"status": "approved"
+	},
+	{
+		"id": "nature-rhine-countries",
+		"category": "nature",
+		"difficulty": 1,
+		"prompt": "Pick countries that the Rhine flows through or borders",
+		"answers": [
+			"CHE",
+			"LIE",
+			"AUT",
+			"DEU",
+			"FRA",
+			"NLD"
+		],
+		"note": "The Rhine starts in Switzerland. It forms the border of Switzerland with Liechtenstein and with Austria. It also touches Lake Constance, where Austria and Germany meet Switzerland. It forms part of the border of France with Germany. It then flows through Germany and the Netherlands to the North Sea. Italy, Belgium and Luxembourg do not count. They are in the basin or near it, but the river does not touch their land.",
+		"source": "https://en.wikipedia.org/wiki/Rhine",
+		"asOf": "",
+		"status": "approved"
+	},
+	{
+		"id": "nature-persian-gulf-coast",
+		"category": "nature",
+		"difficulty": 2,
+		"prompt": "Pick countries that have a coast on the Persian Gulf (also called the Arabian Gulf)",
+		"answers": [
+			"IRN",
+			"IRQ",
+			"KWT",
+			"SAU",
+			"BHR",
+			"QAT",
+			"ARE",
+			"OMN"
+		],
+		"note": "The sea is also called the Arabian Gulf. Both names are in use. Eight countries have a coast on it: Iran, Iraq, Kuwait, Saudi Arabia, Bahrain, Qatar, the United Arab Emirates and Oman. Oman counts for its Musandam exclave, which has a short coast on the gulf. The main part of Oman faces the Gulf of Oman and the Arabian Sea. Jordan and Yemen do not count.",
+		"source": "https://en.wikipedia.org/wiki/Persian_Gulf",
+		"asOf": "",
+		"status": "approved"
+	},
+	{
+		"id": "nature-lake-chad-shore",
+		"category": "nature",
+		"difficulty": 3,
+		"prompt": "Pick countries that have a shore on Lake Chad",
+		"answers": [
+			"TCD",
+			"CMR",
+			"NER",
+			"NGA"
+		],
+		"note": "Lake Chad lies where 4 countries meet: Chad, Cameroon, Niger and Nigeria. The lake is much smaller than it was in the 1960s. Niger and Nigeria touch mostly the northern part, and in dry years its water may not reach their shores. They stay in the answers. The Central African Republic, Libya and Sudan do not count. Some of the rivers that feed the lake flow through the Central African Republic, but it has no shore.",
+		"source": "https://en.wikipedia.org/wiki/Lake_Chad",
+		"asOf": "2026-11-28",
+		"status": "approved"
 	}
 ]

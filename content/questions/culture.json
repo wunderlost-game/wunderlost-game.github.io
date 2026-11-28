@@ -279,5 +279,58 @@
 		"source": "https://en.wikipedia.org/wiki/List_of_capital_cities_by_elevation",
 		"asOf": "2026-11-28",
 		"status": "approved"
+	},
+	{
+		"id": "culture-land-names",
+		"category": "culture",
+		"difficulty": 1,
+		"prompt": "Pick countries whose English short name ends in -land",
+		"answers": [
+			"FIN",
+			"ISL",
+			"IRL",
+			"NZL",
+			"POL",
+			"CHE",
+			"THA"
+		],
+		"note": "The English short name of the country, as in the game list, must end in -land. The Netherlands ends in -lands, so it does not count. Eswatini was called Swaziland until 2018, so it does not count now. Greenland is part of Denmark and is not a country in the game list. England and Scotland are parts of the United Kingdom, and the name United Kingdom does not end in -land. The Marshall Islands and the Solomon Islands end in -Islands, so they do not count.",
+		"source": "https://en.wikipedia.org/wiki/List_of_sovereign_states",
+		"asOf": "",
+		"status": "approved"
+	},
+	{
+		"id": "culture-rupee-currencies",
+		"category": "culture",
+		"difficulty": 2,
+		"prompt": "Pick countries whose national currency is called the rupee",
+		"answers": [
+			"IND",
+			"PAK",
+			"LKA",
+			"NPL",
+			"MUS",
+			"SYC"
+		],
+		"note": "The name of the national currency now in use must be the rupee. India, Pakistan, Sri Lanka, Nepal, Mauritius and Seychelles use a rupee. Indonesia uses the rupiah, which is a different word, so it does not count. The Maldives uses the rufiyaa, which does not count. Bhutan uses the ngultrum. The Indian rupee is also accepted in Bhutan, but it is not the national currency of Bhutan.",
+		"source": "https://en.wikipedia.org/wiki/List_of_circulating_currencies",
+		"asOf": "2026-11-28",
+		"status": "approved"
+	},
+	{
+		"id": "culture-swahili-official",
+		"category": "culture",
+		"difficulty": 3,
+		"prompt": "Pick countries where Swahili is an official language at national level",
+		"answers": [
+			"TZA",
+			"KEN",
+			"UGA",
+			"RWA"
+		],
+		"note": "Swahili must be an official language of the whole country. Tanzania uses it for government and courts. Kenya names it an official language in the 2010 constitution. Uganda made it a second official language, with English (2005, and a cabinet decision in 2022). Rwanda made it a fourth official language by a law in 2017. The DR Congo only has Swahili as a national language, and its official language is French, so it does not count. Burundi has Kirundi, French and English as official languages, so Swahili does not count there. Swahili is also spoken in Mozambique, Somalia and the Comoros, but it is not official there.",
+		"source": "https://en.wikipedia.org/wiki/Swahili_language",
+		"asOf": "2026-11-28",
+		"status": "approved"
 	}
 ]

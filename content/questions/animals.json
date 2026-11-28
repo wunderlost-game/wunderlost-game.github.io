@@ -213,5 +213,81 @@
 		"source": "https://www.iucnredlist.org/species/41624/45209377",
 		"asOf": "2026-11-28",
 		"status": "approved"
+	},
+	{
+		"id": "animals-jaguar-range",
+		"category": "animals",
+		"difficulty": 1,
+		"prompt": "Pick countries where wild jaguars live",
+		"answers": [
+			"ARG",
+			"BLZ",
+			"BOL",
+			"BRA",
+			"COL",
+			"CRI",
+			"ECU",
+			"FRA",
+			"GTM",
+			"GUY",
+			"HND",
+			"MEX",
+			"NIC",
+			"PAN",
+			"PRY",
+			"PER",
+			"SUR",
+			"USA",
+			"VEN"
+		],
+		"note": "The IUCN Red List gives 19 countries where the jaguar is native and living now. A territory counts for its country, so French Guiana counts as France. The United States is on the IUCN list because a few jaguars live in Arizona and New Mexico, near the border with Mexico. El Salvador and Uruguay do not count, because IUCN lists the jaguar as extinct there. Chile does not count. The leopard and the puma are different animals.",
+		"source": "https://www.iucnredlist.org/species/15953/123791436",
+		"asOf": "2026-11-28",
+		"status": "approved"
+	},
+	{
+		"id": "animals-plains-zebra-range",
+		"category": "animals",
+		"difficulty": 1,
+		"prompt": "Pick countries where wild plains zebras are native",
+		"answers": [
+			"AGO",
+			"BWA",
+			"COD",
+			"SWZ",
+			"ETH",
+			"KEN",
+			"MWI",
+			"MOZ",
+			"NAM",
+			"RWA",
+			"ZAF",
+			"SSD",
+			"TZA",
+			"UGA",
+			"ZMB",
+			"ZWE",
+			"SOM"
+		],
+		"note": "The IUCN Red List gives 16 countries where the plains zebra is native and living now. Somalia is also in the answers, because IUCN says the plains zebra is only possibly extinct there. Burundi and Lesotho do not count, because it is extinct there. A feral herd in California is not native, so it does not count. Grevy's zebra and the mountain zebra are different species. They do not count, even where they live in the same countries.",
+		"source": "https://www.iucnredlist.org/species/41013/45172424",
+		"asOf": "2026-11-28",
+		"status": "approved"
+	},
+	{
+		"id": "animals-malayan-tapir-range",
+		"category": "animals",
+		"difficulty": 3,
+		"prompt": "Pick countries where wild Malayan tapirs live",
+		"answers": [
+			"IDN",
+			"MYS",
+			"MMR",
+			"THA"
+		],
+		"note": "The IUCN Red List gives 4 countries where the Malayan tapir is native and living now: Indonesia (Sumatra), Malaysia (the peninsula), Myanmar and Thailand. Records from Cambodia and Viet Nam are not confirmed, so they do not count. Borneo does not count, because the tapir is thought to be extinct there. Other tapirs live in Central and South America. They are different species.",
+		"source": "https://www.iucnredlist.org/species/21472/45173636",
+		"asOf": "2026-11-28",
+		"status": "approved"
 	}
 ]

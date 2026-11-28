@@ -245,5 +245,81 @@
 		"source": "https://whc.unesco.org/en/list/?search=frontiers+of+the+roman+empire",
 		"asOf": "2026-11-28",
 		"status": "approved"
+	},
+	{
+		"id": "landmarks-silk-roads-corridors",
+		"category": "landmarks",
+		"difficulty": 2,
+		"prompt": "Pick countries with a part of the Silk Roads World Heritage Site",
+		"answers": [
+			"CHN",
+			"KAZ",
+			"KGZ",
+			"TJK",
+			"TKM",
+			"UZB"
+		],
+		"note": "UNESCO has inscribed 2 Silk Roads corridors. Chang'an-Tianshan (2014) is in China, Kazakhstan and Kyrgyzstan. Zarafshan-Karakum (2023) is in Tajikistan, Turkmenistan and Uzbekistan. The Fergana-Syrdarya corridor (Kazakhstan, Kyrgyzstan, Tajikistan, Uzbekistan) is not inscribed: the Committee deferred it in 2026. It would add no new country. Iran, India, Turkey and Mongolia do not count. Their Silk Road places are on tentative lists or are other sites.",
+		"source": "https://whc.unesco.org/en/list/?search=silk+roads",
+		"asOf": "2026-11-28",
+		"status": "approved"
+	},
+	{
+		"id": "landmarks-kalmar-union-lands",
+		"category": "landmarks",
+		"difficulty": 2,
+		"prompt": "Pick countries with land that was part of the Kalmar Union",
+		"answers": [
+			"DNK",
+			"NOR",
+			"SWE",
+			"FIN",
+			"ISL",
+			"GBR",
+			"DEU",
+			"RUS"
+		],
+		"note": "The Kalmar Union (1397 to 1523) joined the kingdoms of Denmark, Norway and Sweden under one king. Finland was then part of Sweden. Iceland, Greenland and the Faroe Islands were Norwegian lands, and they count for Iceland and Denmark. Orkney and Shetland were Norwegian until 1468, so the United Kingdom counts. Vyborg was Swedish until 1710, so Russia counts. Germany counts too: from 1460 the union king also ruled Schleswig, a Danish fief, and Holstein. The south of Schleswig and all of Holstein are now in Germany. Estonia does not count, because Denmark sold its Estonian land in 1346, before the union.",
+		"source": "https://en.wikipedia.org/wiki/Kalmar_Union",
+		"asOf": "",
+		"status": "approved"
+	},
+	{
+		"id": "landmarks-struve-arc",
+		"category": "landmarks",
+		"difficulty": 3,
+		"prompt": "Pick countries with a part of the Struve Geodetic Arc World Heritage Site",
+		"answers": [
+			"NOR",
+			"SWE",
+			"FIN",
+			"RUS",
+			"EST",
+			"LVA",
+			"LTU",
+			"BLR",
+			"MDA",
+			"UKR"
+		],
+		"note": "UNESCO listed the Struve Geodetic Arc in 2005. It has 34 survey points in 10 countries, from Hammerfest in Norway to the Black Sea in Ukraine. The 10 countries are Norway, Sweden, Finland, Russia, Estonia, Latvia, Lithuania, Belarus, Moldova and Ukraine. Denmark, Poland and Romania do not count. The arc does not cross them.",
+		"source": "https://en.wikipedia.org/wiki/Struve_Geodetic_Arc",
+		"asOf": "",
+		"status": "approved"
+	},
+	{
+		"id": "landmarks-stecci-graveyards",
+		"category": "landmarks",
+		"difficulty": 3,
+		"prompt": "Pick countries with a part of the Stećci Medieval Tombstone Graveyards World Heritage Site",
+		"answers": [
+			"BIH",
+			"HRV",
+			"MNE",
+			"SRB"
+		],
+		"note": "UNESCO listed 28 graveyards with stećci (medieval tombstones) in 2016. They are in Bosnia and Herzegovina, Croatia, Montenegro and Serbia. Most are in Bosnia and Herzegovina. Slovenia, North Macedonia and Albania do not count. They have no inscribed part.",
+		"source": "https://en.wikipedia.org/wiki/Ste%C4%87ci",
+		"asOf": "",
+		"status": "approved"
 	}
 ]

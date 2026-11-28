@@ -280,5 +280,80 @@
 		"source": "https://en.wikipedia.org/wiki/AFC_Asian_Cup",
 		"asOf": "2026-11-28",
 		"status": "approved"
+	},
+	{
+		"id": "sports-world-cup-hosts",
+		"category": "sports",
+		"difficulty": 1,
+		"prompt": "Pick countries that have hosted matches of the FIFA Men's World Cup",
+		"answers": [
+			"URY",
+			"ITA",
+			"FRA",
+			"BRA",
+			"CHE",
+			"SWE",
+			"CHL",
+			"GBR",
+			"MEX",
+			"DEU",
+			"ARG",
+			"ESP",
+			"USA",
+			"JPN",
+			"KOR",
+			"ZAF",
+			"RUS",
+			"QAT",
+			"CAN"
+		],
+		"note": "Counts every tournament from 1930 to 2026. A country counts if it held at least one match. The 2002 tournament had two hosts, Japan and South Korea. The 2026 tournament had three hosts, Canada, Mexico and the United States, and it is already played. England counts as the United Kingdom. West Germany counts as Germany. Future tournaments do not count. Spain, Portugal and Morocco host in 2030, with 3 centenary matches in Uruguay, Argentina and Paraguay. Saudi Arabia hosts in 2034. Morocco, Portugal, Paraguay and Saudi Arabia have not held a match yet.",
+		"source": "https://en.wikipedia.org/wiki/List_of_FIFA_World_Cup_hosts",
+		"asOf": "2026-11-28",
+		"status": "approved"
+	},
+	{
+		"id": "sports-womens-euro-winners",
+		"category": "sports",
+		"difficulty": 2,
+		"prompt": "Pick countries that have won the UEFA Women's European Championship",
+		"answers": [
+			"DEU",
+			"NOR",
+			"SWE",
+			"NLD",
+			"GBR"
+		],
+		"note": "Counts all 14 official tournaments from 1984 to 2025. Sweden won in 1984. Norway won in 1987 and 1993. Germany won 8 times from 1989 to 2013, and West Germany counts as Germany for 1989. The Netherlands won in 2017. England won in 2022 and in 2025, and England counts as the United Kingdom. Spain lost the 2025 final on penalties. Italy and Denmark won earlier unofficial tournaments (1969 and 1979), which UEFA does not count. The next tournament (2029) is not played yet.",
+		"source": "https://en.wikipedia.org/wiki/UEFA_Women%27s_Championship",
+		"asOf": "2026-11-28",
+		"status": "approved"
+	},
+	{
+		"id": "sports-afcon-winners",
+		"category": "sports",
+		"difficulty": 3,
+		"prompt": "Pick countries that have won the Africa Cup of Nations (men's football)",
+		"answers": [
+			"EGY",
+			"ETH",
+			"GHA",
+			"COD",
+			"SDN",
+			"COG",
+			"MAR",
+			"NGA",
+			"CMR",
+			"DZA",
+			"CIV",
+			"ZAF",
+			"TUN",
+			"ZMB",
+			"SEN"
+		],
+		"note": "Counts all editions from 1957 to 2025. Egypt won 7 times, and the 1959 title was won as the United Arab Republic, which the Confederation of African Football (CAF) counts for Egypt. The 1968 and 1974 titles were won as Congo-Kinshasa and Zaire. CAF counts both for the DR Congo. The Republic of Congo (COG) won in 1972, and the DR Congo is a different country. Sudan (SDN) won in 1970, and South Sudan is a different country. Morocco won in 1976 and Senegal won in 2021, so both count whatever the final result of 2025 is. In the 2025 final, Senegal beat Morocco 1-0 after extra time. CAF later gave the title to Morocco, but the Court of Arbitration for Sport confirmed the Senegal win on 24 November 2026. Morocco says it will challenge this. Mali, Burkina Faso, Libya and Uganda lost a final but never won.",
+		"source": "https://en.wikipedia.org/wiki/Africa_Cup_of_Nations",
+		"asOf": "2026-11-28",
+		"status": "approved"
 	}
 ]
