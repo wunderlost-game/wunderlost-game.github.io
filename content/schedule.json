@@ -478,5 +478,291 @@
 			"sports-womens-cricket-world-cup-winners",
 			"landmarks-garibaldi-battles"
 		]
+	},
+	{
+		"date": "2027-01-11",
+		"number": 45,
+		"questions": [
+			"tech-home-beauty-loreal",
+			"nature-caribbean-coast-mainland",
+			"flags-one-white-star",
+			"food-home-soups",
+			"culture-us-dollar-outside-us"
+		]
+	},
+	{
+		"date": "2027-01-12",
+		"number": 46,
+		"questions": [
+			"animals-sea-otter-range",
+			"nature-balkan-peninsula",
+			"music-home-films-ne-zha-dangal",
+			"sports-olympic-womens-football-gold",
+			"landmarks-via-egnatia"
+		]
+	},
+	{
+		"date": "2027-01-13",
+		"number": 47,
+		"questions": [
+			"culture-schengen-not-eu",
+			"tech-home-computers-asus",
+			"landmarks-opec-founders",
+			"food-best-restaurant-winners",
+			"flags-blue-green-red-white"
+		]
+	},
+	{
+		"date": "2027-01-14",
+		"number": 48,
+		"questions": [
+			"nature-seven-summits",
+			"culture-dollar-asia-oceania",
+			"animals-teak-native",
+			"music-home-bands-led-zeppelin-gojira",
+			"sports-asian-winter-games-hosts"
+		]
+	},
+	{
+		"date": "2027-01-15",
+		"number": 49,
+		"questions": [
+			"culture-nato-not-eu",
+			"landmarks-arab-league-founders",
+			"flags-black-white-green-red",
+			"tech-home-aircraft-boeing",
+			"food-dish-homes-lesser-known"
+		]
+	},
+	{
+		"date": "2027-01-16",
+		"number": 50,
+		"questions": [
+			"tech-home-clothing-gap",
+			"sports-european-cup-winner-club-countries",
+			"animals-american-crocodile-range",
+			"nature-megadiverse-countries",
+			"music-home-singers-fela-kuti-amr-diab"
+		]
+	},
+	{
+		"date": "2027-01-17",
+		"number": 51,
+		"questions": [
+			"tech-home-cars-citroen",
+			"landmarks-nato-founders",
+			"food-mediterranean-diet-unesco",
+			"culture-riyal-rial-currencies",
+			"flags-non-eagle-bird"
+		]
+	},
+	{
+		"date": "2027-01-18",
+		"number": 52,
+		"questions": [
+			"landmarks-ecsc-founders",
+			"animals-bald-eagle-range",
+			"nature-iberian-peninsula",
+			"sports-confederations-cup-winners",
+			"music-home-films-boy-lucia"
+		]
+	},
+	{
+		"date": "2027-01-19",
+		"number": 53,
+		"questions": [
+			"sports-cricket-world-cup-host-countries",
+			"animals-wolverine-range",
+			"culture-shilling-currencies",
+			"tech-home-sport-puma",
+			"food-home-north-african-dishes"
+		]
+	},
+	{
+		"date": "2027-01-20",
+		"number": 54,
+		"questions": [
+			"nature-mediterranean-coast-europe",
+			"tech-first-orbital-launch",
+			"landmarks-asean-founders",
+			"sports-masters-champion-nations",
+			"music-home-films-lagaan-amores"
+		]
+	},
+	{
+		"date": "2027-01-21",
+		"number": 55,
+		"questions": [
+			"tech-home-cars-mercedes",
+			"nature-mediterranean-coast-asia",
+			"culture-malay-official",
+			"animals-brown-throated-sloth-range",
+			"food-home-coffee-drinks"
+		]
+	},
+	{
+		"date": "2027-01-22",
+		"number": 56,
+		"questions": [
+			"culture-arabic-official-asia",
+			"tech-home-motorcycles-ducati",
+			"nature-tropic-of-cancer-land",
+			"sports-pan-american-games-hosts",
+			"landmarks-longest-suspension-bridges"
+		]
+	},
+	{
+		"date": "2027-01-23",
+		"number": 57,
+		"questions": [
+			"tech-moon-landers",
+			"sports-womens-world-cup-finalist-countries",
+			"culture-english-official-asia",
+			"animals-hamadryas-baboon-range",
+			"food-home-west-central-african-dishes"
+		]
+	},
+	{
+		"date": "2027-01-24",
+		"number": 58,
+		"questions": [
+			"animals-coyote-range",
+			"landmarks-euro-area-founders",
+			"culture-capital-on-danube",
+			"sports-tour-de-france-start-hosts",
+			"nature-decade-volcanoes"
+		]
+	},
+	{
+		"date": "2027-01-25",
+		"number": 59,
+		"questions": [
+			"culture-ecowas-members",
+			"tech-home-tyres-michelin",
+			"nature-prime-meridian-land",
+			"sports-futsal-world-cup-winners",
+			"food-iftar-unesco"
+		]
+	},
+	{
+		"date": "2027-01-26",
+		"number": 60,
+		"questions": [
+			"landmarks-caesar-battles",
+			"tech-home-cars-porsche",
+			"sports-olympic-basketball-medals",
+			"nature-adriatic-sea-coast",
+			"animals-vicuna-range"
+		]
+	},
+	{
+		"date": "2027-01-27",
+		"number": 61,
+		"questions": [
+			"landmarks-spanish-american-independence-battles",
+			"sports-olympic-mens-football-gold-countries",
+			"animals-american-flamingo-range",
+			"culture-mercosur-full-members",
+			"food-home-latin-american-dishes"
+		]
+	},
+	{
+		"date": "2027-01-28",
+		"number": 62,
+		"questions": [
+			"tech-home-fashion-dior",
+			"culture-romance-official-europe",
+			"animals-tea-plant-native",
+			"landmarks-efta-founders",
+			"nature-coral-triangle"
+		]
+	},
+	{
+		"date": "2027-01-29",
+		"number": 63,
+		"questions": [
+			"landmarks-dday-forces",
+			"culture-slavic-official",
+			"nature-caucasus-mountains",
+			"sports-wimbledon-womens-champion-nations",
+			"food-bocuse-dor-winners"
+		]
+	},
+	{
+		"date": "2027-01-30",
+		"number": 64,
+		"questions": [
+			"tech-home-luxury-louis-vuitton",
+			"culture-brics-full-members",
+			"animals-spectacled-bear-range",
+			"landmarks-thirty-years-war-battles",
+			"food-home-african-dishes-east-south"
+		]
+	},
+	{
+		"date": "2027-01-31",
+		"number": 65,
+		"questions": [
+			"tech-home-cameras-canon",
+			"sports-euro-host-countries",
+			"nature-zambezi-river",
+			"landmarks-eu-largest-enlargement",
+			"food-home-rare-cheeses"
+		]
+	},
+	{
+		"date": "2027-02-01",
+		"number": 66,
+		"questions": [
+			"culture-germanic-official",
+			"sports-wimbledon-open-era-champion-countries",
+			"landmarks-antarctic-treaty-first-signers",
+			"tech-home-studios-cdprojekt",
+			"animals-mandrill-range"
+		]
+	},
+	{
+		"date": "2027-02-02",
+		"number": 67,
+		"questions": [
+			"tech-home-cars-peugeot",
+			"sports-uefa-cup-europa-league-winner-countries",
+			"animals-bairds-tapir-range",
+			"nature-danube-countries",
+			"landmarks-struve-arc"
+		]
+	},
+	{
+		"date": "2027-02-03",
+		"number": 68,
+		"questions": [
+			"tech-home-department-stores-macys",
+			"culture-unsc-permanent-seat",
+			"landmarks-french-west-africa",
+			"animals-cork-oak-native",
+			"sports-olympic-badminton-gold"
+		]
+	},
+	{
+		"date": "2027-02-04",
+		"number": 69,
+		"questions": [
+			"tech-home-cars-honda",
+			"culture-g20-members",
+			"landmarks-marshall-plan-recipients",
+			"sports-womens-world-cup-winners",
+			"animals-hermanns-tortoise-range"
+		]
+	},
+	{
+		"date": "2027-02-05",
+		"number": 70,
+		"questions": [
+			"tech-home-supermarkets-walmart",
+			"culture-commonwealth-asia",
+			"landmarks-ww1-eastern-front-battles",
+			"sports-copa-libertadores-winner-nations",
+			"animals-pygmy-hippo-range"
+		]
 	}
 ]
