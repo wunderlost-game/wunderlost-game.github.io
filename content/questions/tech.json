@@ -1,0 +1,537 @@
+[
+	{
+		"id": "tech-home-cars-toyota-ford",
+		"category": "tech",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of Toyota, Ford, Volkswagen, Ferrari, Renault and Volvo Cars",
+		"answers": [
+			"JPN",
+			"USA",
+			"DEU",
+			"ITA",
+			"FRA",
+			"SWE"
+		],
+		"note": "The Geely group owns Volvo Cars, but the company started in Sweden and its headquarters is still in Gothenburg. Source for the others: the Wikipedia articles on Ford Motor Company, Volkswagen, Ferrari, Renault and Volvo Cars.",
+		"source": "https://en.wikipedia.org/wiki/Toyota",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Volvo Cars",
+				"definition": "A maker of cars. It is known for safety features."
+			},
+			{
+				"term": "Ferrari",
+				"definition": "A maker of fast sports cars. It also races in Formula 1."
+			}
+		]
+	},
+	{
+		"id": "tech-home-cars-luxury",
+		"category": "tech",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of Rolls-Royce, Cadillac, Audi, Maserati and Lexus",
+		"answers": [
+			"GBR",
+			"USA",
+			"DEU",
+			"ITA",
+			"JPN"
+		],
+		"note": "Rolls-Royce means Rolls-Royce Motor Cars. BMW owns it, but it started in England and its headquarters is in Goodwood. Audi, Maserati and Lexus also have their headquarters in their home country. Source: the Wikipedia articles on each brand.",
+		"source": "https://en.wikipedia.org/wiki/Rolls-Royce_Motor_Cars",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Maserati",
+				"definition": "A maker of fast luxury cars. Its logo is a trident."
+			},
+			{
+				"term": "Lexus",
+				"definition": "The luxury car brand of a large car maker."
+			}
+		]
+	},
+	{
+		"id": "tech-home-phones-apple",
+		"category": "tech",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of Apple, Samsung, Nokia and Huawei",
+		"answers": [
+			"USA",
+			"KOR",
+			"FIN",
+			"CHN"
+		],
+		"note": "Samsung started in 1938 in Taegu, which is in South Korea today. Its headquarters is in Seoul. Source for the others: the Wikipedia articles on Samsung, Nokia and Huawei.",
+		"source": "https://en.wikipedia.org/wiki/Apple_Inc.",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Nokia",
+				"definition": "A maker of phones and network equipment. It sold many early mobile phones."
+			}
+		]
+	},
+	{
+		"id": "tech-home-games-nintendo",
+		"category": "tech",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of Nintendo, Ubisoft, Rovio, Mojang and Electronic Arts",
+		"answers": [
+			"JPN",
+			"FRA",
+			"FIN",
+			"SWE",
+			"USA"
+		],
+		"note": "Microsoft owns Mojang, but the studio started in Sweden and its headquarters is still in Stockholm. Sega owns Rovio, and a group of investors owns Electronic Arts. Their headquarters did not move. Source for the others: the Wikipedia articles on Ubisoft, Rovio Entertainment, Mojang Studios and Electronic Arts.",
+		"source": "https://en.wikipedia.org/wiki/Nintendo",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Ubisoft",
+				"definition": "A maker of video games. Its games include Assassin's Creed."
+			},
+			{
+				"term": "Rovio",
+				"definition": "The maker of the game Angry Birds."
+			},
+			{
+				"term": "Mojang",
+				"definition": "The maker of the game Minecraft."
+			}
+		]
+	},
+	{
+		"id": "tech-home-toys-lego",
+		"category": "tech",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of Lego, Hasbro, Bandai, Playmobil and Hornby",
+		"answers": [
+			"DNK",
+			"USA",
+			"JPN",
+			"DEU",
+			"GBR"
+		],
+		"note": "Hasbro started in Providence in the United States. Hornby has its headquarters in Margate in England. Source for the others: the Wikipedia articles on Hasbro, Bandai, Playmobil and Hornby Railways.",
+		"source": "https://en.wikipedia.org/wiki/Lego",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Playmobil",
+				"definition": "A toy brand with small plastic figures."
+			},
+			{
+				"term": "Hornby",
+				"definition": "A maker of model trains and model railways."
+			},
+			{
+				"term": "Bandai",
+				"definition": "A maker of toys, models and figures."
+			}
+		]
+	},
+	{
+		"id": "tech-home-sport-nike",
+		"category": "tech",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of Nike, Adidas, Asics, Decathlon and Anta",
+		"answers": [
+			"USA",
+			"DEU",
+			"JPN",
+			"FRA",
+			"CHN"
+		],
+		"note": "Decathlon is a shop chain and sports brand. Its headquarters is in Villeneuve-d'Ascq. Source for the others: the Wikipedia articles on Adidas, Asics, Decathlon Group and Anta Sports.",
+		"source": "https://en.wikipedia.org/wiki/Nike,_Inc.",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Asics",
+				"definition": "A maker of shoes and clothes for sport."
+			},
+			{
+				"term": "Anta",
+				"definition": "A maker of sports shoes and sports clothes."
+			},
+			{
+				"term": "Decathlon",
+				"definition": "A large shop chain that sells sports goods."
+			}
+		]
+	},
+	{
+		"id": "tech-home-fashion-zara",
+		"category": "tech",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of Zara, H&M, Uniqlo, Levi's, Burberry and Gucci",
+		"answers": [
+			"ESP",
+			"SWE",
+			"JPN",
+			"USA",
+			"GBR",
+			"ITA"
+		],
+		"note": "Burberry started in Basingstoke in England and its headquarters is in London. Gucci started in Florence and its headquarters is there. Source for the others: the Wikipedia articles on H&M, Uniqlo, Levi Strauss & Co., Burberry and Gucci.",
+		"source": "https://en.wikipedia.org/wiki/Zara_(retailer)",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Uniqlo",
+				"definition": "A chain of shops that sells simple clothes."
+			},
+			{
+				"term": "Burberry",
+				"definition": "A luxury fashion brand. It is known for a check pattern."
+			},
+			{
+				"term": "Gucci",
+				"definition": "A luxury fashion brand."
+			}
+		]
+	},
+	{
+		"id": "tech-home-airlines-etihad",
+		"category": "tech",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of Etihad Airways, Lufthansa, Qantas, KLM, Ryanair and Azul",
+		"answers": [
+			"ARE",
+			"DEU",
+			"AUS",
+			"NLD",
+			"IRL",
+			"BRA"
+		],
+		"note": "Source for the others: the Wikipedia articles on Lufthansa, Qantas, KLM, Ryanair and Azul Brazilian Airlines. Each airline started in its home country, and its headquarters is still there.",
+		"source": "https://en.wikipedia.org/wiki/Etihad_Airways",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Etihad Airways",
+				"definition": "A large airline that started in 2003."
+			},
+			{
+				"term": "KLM",
+				"definition": "One of the oldest airlines in the world that still uses its first name."
+			},
+			{
+				"term": "Ryanair",
+				"definition": "A low-cost airline with many flights inside Europe."
+			},
+			{
+				"term": "Azul",
+				"definition": "A large airline that started flights in 2008."
+			}
+		]
+	},
+	{
+		"id": "tech-home-appliances-philips",
+		"category": "tech",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of Philips, Bosch, Electrolux, LG, Panasonic and Whirlpool",
+		"answers": [
+			"NLD",
+			"DEU",
+			"SWE",
+			"KOR",
+			"JPN",
+			"USA"
+		],
+		"note": "Source for the others: the Wikipedia articles on Bosch (company), Electrolux, LG, Panasonic and Whirlpool Corporation. Each company started in its home country, and its headquarters is still there.",
+		"source": "https://en.wikipedia.org/wiki/Philips",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Electrolux",
+				"definition": "A maker of home appliances such as fridges and vacuum cleaners."
+			},
+			{
+				"term": "Whirlpool",
+				"definition": "A maker of machines that wash clothes and other home appliances."
+			}
+		]
+	},
+	{
+		"id": "tech-home-software-microsoft",
+		"category": "tech",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Microsoft, SAP, Alibaba, Shopify and Dassault Systèmes",
+		"answers": [
+			"USA",
+			"DEU",
+			"CHN",
+			"CAN",
+			"FRA"
+		],
+		"note": "Microsoft started in Albuquerque and has its headquarters in Redmond. Both places are in the United States. Source for the others: the Wikipedia articles on SAP SE, Alibaba Group, Shopify and Dassault Systèmes.",
+		"source": "https://en.wikipedia.org/wiki/Microsoft",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "SAP",
+				"definition": "A maker of business software."
+			},
+			{
+				"term": "Alibaba",
+				"definition": "A large company for online shops and cloud services."
+			},
+			{
+				"term": "Shopify",
+				"definition": "A company that sells tools for online shops."
+			},
+			{
+				"term": "Dassault Systèmes",
+				"definition": "A maker of 3D design software for industry."
+			}
+		]
+	},
+	{
+		"id": "tech-home-car-rental-hertz",
+		"category": "tech",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Hertz, Europcar, Sixt and Localiza",
+		"answers": [
+			"USA",
+			"FRA",
+			"DEU",
+			"BRA"
+		],
+		"note": "Hertz started in Chicago and its headquarters is in Florida. Source for the others: the Wikipedia articles on Europcar, Sixt and Localiza.",
+		"source": "https://en.wikipedia.org/wiki/Hertz_Global_Holdings",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Europcar",
+				"definition": "A company that rents cars and vans."
+			},
+			{
+				"term": "Sixt",
+				"definition": "A company that rents cars."
+			},
+			{
+				"term": "Localiza",
+				"definition": "A company that rents cars. It is large in its home region."
+			}
+		]
+	},
+	{
+		"id": "tech-home-chips-intel",
+		"category": "tech",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of Intel, ASML, ARM, Infineon and Renesas",
+		"answers": [
+			"USA",
+			"NLD",
+			"GBR",
+			"DEU",
+			"JPN"
+		],
+		"note": "ARM started in Cambridge in England and its headquarters is still there. The SoftBank group owns ARM, but this does not change its home. Hitachi and Mitsubishi Electric formed Renesas Technology in Japan in 2003. It joined NEC Electronics in 2010 to form Renesas Electronics. Source for the others: the Wikipedia articles on ASML Holding, Arm Holdings, Infineon Technologies and Renesas Electronics.",
+		"source": "https://en.wikipedia.org/wiki/Intel",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "ASML",
+				"definition": "A maker of the machines that print patterns on computer chips."
+			},
+			{
+				"term": "ARM",
+				"definition": "A company that designs processor chips and sells the designs."
+			},
+			{
+				"term": "Infineon",
+				"definition": "A maker of chips for cars and power systems."
+			},
+			{
+				"term": "Renesas",
+				"definition": "A maker of chips for cars and machines."
+			}
+		]
+	},
+	{
+		"id": "tech-home-ev-byd",
+		"category": "tech",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of BYD, Rivian, Rimac and Togg",
+		"answers": [
+			"CHN",
+			"USA",
+			"TUR",
+			"HRV"
+		],
+		"note": "Rivian started in Florida and its headquarters is in California. Rimac started in 2009 near Zagreb, and its headquarters is still there. Source for the others: the Wikipedia articles on Rivian, Rimac Group and Togg.",
+		"source": "https://en.wikipedia.org/wiki/BYD_Company",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "BYD",
+				"definition": "A large maker of electric cars and batteries."
+			},
+			{
+				"term": "Rivian",
+				"definition": "A maker of electric trucks and vans."
+			},
+			{
+				"term": "Rimac",
+				"definition": "A maker of very fast electric sports cars and their parts."
+			},
+			{
+				"term": "Togg",
+				"definition": "A maker of electric cars that started in 2018."
+			}
+		]
+	},
+	{
+		"id": "tech-home-motorcycles-bajaj",
+		"category": "tech",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Bajaj, Piaggio, Norton, Harley-Davidson and Jawa",
+		"answers": [
+			"IND",
+			"ITA",
+			"GBR",
+			"USA",
+			"CZE"
+		],
+		"note": "TVS Motor Company owns Norton, but the brand started in England and its headquarters is in Solihull. The Jawa brand started in 1929. The present company, JAWA Moto, has its headquarters in Czechia. Source for the others: the Wikipedia articles on Piaggio, Norton Motorcycle Company, Harley-Davidson and Jawa Moto.",
+		"source": "https://en.wikipedia.org/wiki/Bajaj_Auto",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Bajaj",
+				"definition": "A large maker of motorcycles and three-wheeled vehicles."
+			},
+			{
+				"term": "Piaggio",
+				"definition": "A maker of scooters and light vehicles."
+			},
+			{
+				"term": "Jawa",
+				"definition": "A maker of motorcycles with a long history."
+			}
+		]
+	},
+	{
+		"id": "tech-home-bicycles-trek",
+		"category": "tech",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Trek, Bianchi, Brompton, Canyon and Gazelle",
+		"answers": [
+			"USA",
+			"ITA",
+			"GBR",
+			"DEU",
+			"NLD"
+		],
+		"note": "Bianchi started in Milan and its headquarters is in Treviglio. Source for the others: the Wikipedia articles on Bianchi, Brompton Bicycle, Canyon Bicycles and Gazelle.",
+		"source": "https://en.wikipedia.org/wiki/Trek_Bicycle_Corporation",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Bianchi",
+				"definition": "A maker of bicycles. It is one of the oldest bicycle makers."
+			},
+			{
+				"term": "Brompton",
+				"definition": "A maker of bicycles that fold."
+			},
+			{
+				"term": "Canyon",
+				"definition": "A maker of road and mountain bicycles that it sells online."
+			},
+			{
+				"term": "Gazelle",
+				"definition": "A maker of city bicycles."
+			}
+		]
+	},
+	{
+		"id": "tech-home-furniture-fritz-hansen",
+		"category": "tech",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of Fritz Hansen, Herman Miller, Kartell, Artek and Ercol",
+		"answers": [
+			"DNK",
+			"USA",
+			"ITA",
+			"FIN",
+			"GBR"
+		],
+		"note": "Herman Miller is now part of MillerKnoll, which has its headquarters in Zeeland in the United States. Vitra owns Artek, but Artek started in Helsinki and its home is still there. Ercol started in 1920 and is now in Princes Risborough in England. Source for the others: the Wikipedia articles on MillerKnoll, Kartell, Artek and Ercol.",
+		"source": "https://en.wikipedia.org/wiki/Fritz_Hansen_(company)",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Herman Miller",
+				"definition": "A maker of office and home furniture."
+			},
+			{
+				"term": "Kartell",
+				"definition": "A maker of design furniture from plastic."
+			},
+			{
+				"term": "Artek",
+				"definition": "A maker of design furniture and lamps."
+			},
+			{
+				"term": "Ercol",
+				"definition": "A maker of wooden furniture."
+			}
+		]
+	},
+	{
+		"id": "tech-home-lab-eppendorf",
+		"category": "tech",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of Eppendorf, Shimadzu, Thermo Fisher and Tecan",
+		"answers": [
+			"DEU",
+			"JPN",
+			"USA",
+			"CHE"
+		],
+		"note": "Thermo Fisher Scientific has its headquarters in Waltham. Its parts, Thermo Electron and Fisher Scientific, started in the United States. Source for the others: the Wikipedia articles on Shimadzu, Thermo Fisher Scientific and Tecan.",
+		"source": "https://en.wikipedia.org/wiki/Eppendorf_(company)",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Eppendorf",
+				"definition": "A maker of laboratory tubes, pipettes and other lab tools."
+			},
+			{
+				"term": "Shimadzu",
+				"definition": "A maker of instruments for science and industry."
+			},
+			{
+				"term": "Thermo Fisher",
+				"definition": "A maker of equipment for science labs."
+			},
+			{
+				"term": "Tecan",
+				"definition": "A maker of machines that do lab work on their own."
+			}
+		]
+	}
+]

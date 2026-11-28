@@ -989,5 +989,312 @@
 				"definition": "Meat that stews for hours in a clay pot."
 			}
 		]
+	},
+	{
+		"id": "food-home-cocktails",
+		"category": "food",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Mojito, Caipirinha, Bellini, Michelada and Mint julep",
+		"answers": [
+			"CUB",
+			"BRA",
+			"ITA",
+			"MEX",
+			"USA"
+		],
+		"note": "The Wikipedia article on each drink gives its home country. The articles are Mojito, Caipirinha, Bellini (cocktail), Michelada and Mint julep. The Mint julep article links the drink to the Southern United States.",
+		"source": "https://en.wikipedia.org/wiki/Mojito",
+		"asOf": "",
+		"terms": [
+			{
+				"term": "Caipirinha",
+				"definition": "A drink of sugar cane spirit, lime, sugar and ice."
+			},
+			{
+				"term": "Bellini",
+				"definition": "A drink of white wine with bubbles and peach purée."
+			},
+			{
+				"term": "Michelada",
+				"definition": "A drink of beer with lime juice, sauces and spices."
+			},
+			{
+				"term": "Mint julep",
+				"definition": "A drink of a strong spirit, sugar, mint and crushed ice."
+			}
+		],
+		"status": "approved"
+	},
+	{
+		"id": "food-home-soups",
+		"category": "food",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Caldo verde, Miso soup, Minestrone and Bouillabaisse",
+		"answers": [
+			"PRT",
+			"JPN",
+			"ITA",
+			"FRA"
+		],
+		"note": "The Wikipedia article on each dish gives its home country. Bouillabaisse comes from Marseille, so it counts for France.",
+		"source": "https://en.wikipedia.org/wiki/Caldo_verde",
+		"asOf": "",
+		"terms": [
+			{
+				"term": "Caldo verde",
+				"definition": "A soup of potatoes, thin strips of green cabbage and olive oil."
+			},
+			{
+				"term": "Miso soup",
+				"definition": "A soup of fermented soybean paste in a light stock. The stock is often made from fish or seaweed."
+			},
+			{
+				"term": "Minestrone",
+				"definition": "A thick soup of many vegetables, often with beans and pasta."
+			},
+			{
+				"term": "Bouillabaisse",
+				"definition": "A fish soup with herbs and several kinds of fish and shellfish."
+			}
+		],
+		"status": "approved"
+	},
+	{
+		"id": "food-home-sauces",
+		"category": "food",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of Worcestershire sauce, Pesto, Sriracha, Guacamole and Harissa",
+		"answers": [
+			"GBR",
+			"ITA",
+			"THA",
+			"MEX",
+			"TUN"
+		],
+		"note": "The Wikipedia article on each sauce gives its home country. Worcestershire sauce started in England, so it counts for the United Kingdom. The article on Sriracha names the town of Si Racha as its home. Countries that only make a sauce do not count.",
+		"source": "https://en.wikipedia.org/wiki/Worcestershire_sauce",
+		"asOf": "",
+		"terms": [
+			{
+				"term": "Worcestershire sauce",
+				"definition": "A dark sauce of fermented ingredients with a sharp, salty taste."
+			},
+			{
+				"term": "Sriracha",
+				"definition": "A hot sauce of chili peppers, vinegar, garlic and sugar."
+			},
+			{
+				"term": "Harissa",
+				"definition": "A hot paste of chili peppers, garlic and spices."
+			},
+			{
+				"term": "Pesto",
+				"definition": "A green sauce of basil, cheese, pine nuts, garlic and oil."
+			}
+		],
+		"status": "approved"
+	},
+	{
+		"id": "food-home-street-snacks",
+		"category": "food",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of Currywurst, Takoyaki, Corn dog and Poffertjes",
+		"answers": [
+			"DEU",
+			"JPN",
+			"USA",
+			"NLD"
+		],
+		"note": "The Wikipedia article on each snack gives its home country. Currywurst started in West Berlin, so it counts for Germany. Countries where people only eat a snack do not count.",
+		"source": "https://en.wikipedia.org/wiki/Currywurst",
+		"asOf": "",
+		"terms": [
+			{
+				"term": "Currywurst",
+				"definition": "A sausage with a sauce of tomato and curry powder."
+			},
+			{
+				"term": "Takoyaki",
+				"definition": "Fried batter balls with a piece of octopus inside."
+			},
+			{
+				"term": "Corn dog",
+				"definition": "A sausage on a stick, in a fried batter of corn flour."
+			},
+			{
+				"term": "Poffertjes",
+				"definition": "Small, soft pancakes that are made with yeast."
+			}
+		],
+		"status": "approved"
+	},
+	{
+		"id": "food-home-rice-dishes",
+		"category": "food",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of Risotto, Jambalaya, Onigiri and Zongzi",
+		"answers": [
+			"ITA",
+			"USA",
+			"JPN",
+			"CHN"
+		],
+		"note": "The Wikipedia article on each dish gives its home country. Jambalaya developed in Louisiana, so it counts for the United States. Nasi goreng and congee are not in this question, because their articles name no single home.",
+		"source": "https://en.wikipedia.org/wiki/Risotto",
+		"asOf": "",
+		"terms": [
+			{
+				"term": "Risotto",
+				"definition": "A creamy rice dish that cooks slowly in broth."
+			},
+			{
+				"term": "Jambalaya",
+				"definition": "A rice dish with meat or seafood, vegetables and spices."
+			},
+			{
+				"term": "Onigiri",
+				"definition": "A ball of rice, often wrapped in seaweed."
+			},
+			{
+				"term": "Zongzi",
+				"definition": "Sticky rice with meat or beans inside, wrapped in leaves and boiled."
+			}
+		],
+		"status": "approved"
+	},
+	{
+		"id": "food-home-tempura-kimchi",
+		"category": "food",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of Kung Pao chicken, Tempura, Kimchi, Sisig and Dosa",
+		"answers": [
+			"CHN",
+			"JPN",
+			"KOR",
+			"PRK",
+			"PHL",
+			"IND"
+		],
+		"note": "The Wikipedia article on each dish gives its home country. Kimchi is older than the division of Korea, so it counts for South Korea and North Korea. Dosa is a dish of South Indian cuisine, so it counts for India. Sisig comes from the province of Pampanga. The article calls tempura a Japanese dish, but the method came from Portuguese Jesuits.",
+		"source": "https://en.wikipedia.org/wiki/Kung_Pao_chicken",
+		"asOf": "",
+		"terms": [
+			{
+				"term": "Kung Pao chicken",
+				"definition": "A spicy stir-fry of chicken, peanuts and chili peppers."
+			},
+			{
+				"term": "Kimchi",
+				"definition": "Spicy fermented vegetables, often cabbage."
+			},
+			{
+				"term": "Sisig",
+				"definition": "Small pieces of pork with onion, chili and lime. It often comes on a very hot iron plate."
+			},
+			{
+				"term": "Dosa",
+				"definition": "A thin, crisp pancake of fermented rice and lentil batter."
+			}
+		],
+		"status": "approved"
+	},
+	{
+		"id": "food-home-cheesy-dishes",
+		"category": "food",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Lasagne, Raclette, Pão de queijo and Croque monsieur",
+		"answers": [
+			"ITA",
+			"CHE",
+			"BRA",
+			"FRA"
+		],
+		"note": "The Wikipedia article on each dish gives its home country. Raclette comes from the canton of Valais. Pão de queijo comes from the state of Minas Gerais. Welsh rarebit is not in this question, because its article doubts a Welsh origin.",
+		"source": "https://en.wikipedia.org/wiki/Lasagne",
+		"asOf": "",
+		"terms": [
+			{
+				"term": "Raclette",
+				"definition": "A dish of hot melted cheese that people scrape onto potatoes."
+			},
+			{
+				"term": "Pão de queijo",
+				"definition": "A small, baked cheese bread ball."
+			},
+			{
+				"term": "Croque monsieur",
+				"definition": "A hot sandwich with ham and cheese."
+			}
+		],
+		"status": "approved"
+	},
+	{
+		"id": "food-home-latin-american-dishes",
+		"category": "food",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of Lomo saltado, Coxinha, Chivito, Bandeja paisa and Baleada",
+		"answers": [
+			"PER",
+			"BRA",
+			"URY",
+			"COL",
+			"HND"
+		],
+		"note": "The Wikipedia article on each dish gives its home country. Pupusa is not in this question, because its article names both El Salvador and Honduras. Ajiaco is not in this question, because its article names three countries.",
+		"source": "https://en.wikipedia.org/wiki/Lomo_saltado",
+		"asOf": "",
+		"terms": [
+			{
+				"term": "Coxinha",
+				"definition": "A fried snack of shredded chicken in a dough shaped like a teardrop."
+			},
+			{
+				"term": "Chivito",
+				"definition": "A sandwich of steak, cheese, ham and egg."
+			},
+			{
+				"term": "Baleada",
+				"definition": "A flour tortilla with beans, cream and cheese."
+			},
+			{
+				"term": "Bandeja paisa",
+				"definition": "A large plate of rice, beans, meat, egg, plantain and avocado."
+			}
+		],
+		"status": "approved"
+	},
+	{
+		"id": "food-home-african-dishes",
+		"category": "food",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of Bobotie, Suya, Waakye and Matapa",
+		"answers": [
+			"ZAF",
+			"NGA",
+			"GHA",
+			"MOZ"
+		],
+		"note": "The Wikipedia article on each dish gives its home country. Tagine and doro wat are not in this question, because their articles name more than one country.",
+		"source": "https://en.wikipedia.org/wiki/Bobotie",
+		"asOf": "",
+		"terms": [
+			{
+				"term": "Bobotie",
+				"definition": "Spiced minced meat baked with egg on top."
+			},
+			{
+				"term": "Suya",
+				"definition": "Spiced meat on skewers, grilled over a fire."
+			},
+			{
+				"term": "Waakye",
+				"definition": "Rice and beans that cook together."
+			},
+			{
+				"term": "Matapa",
+				"definition": "A dish of ground cassava leaves with peanuts and coconut milk."
+			}
+		],
+		"status": "approved"
 	}
 ]

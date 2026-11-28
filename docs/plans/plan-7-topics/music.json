@@ -55,7 +55,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Daft_Punk",
 		"asOf": false,
-		"risk": "Check the \"Origin\" field of each band article. Members from other countries do not change the home. Source link is a search aid: check the article of the first item and then each other item."
+		"risk": "Check the \"Origin\" field of each band article. Members from other countries do not change the home. Source link is a search aid: check the article of the first item and then each other item.",
+		"batch": 2
 	},
 	{
 		"difficulty": 1,
@@ -74,7 +75,8 @@
 		"answersExpected": 6,
 		"source": "https://en.wikipedia.org/wiki/Nirvana",
 		"asOf": false,
-		"risk": "Check the \"Origin\" field of each band article. Members from other countries do not change the home. Source link is a search aid: check the article of the first item and then each other item."
+		"risk": "Check the \"Origin\" field of each band article. Members from other countries do not change the home. Source link is a search aid: check the article of the first item and then each other item.",
+		"batch": 2
 	},
 	{
 		"difficulty": 1,
@@ -93,7 +95,8 @@
 		"answersExpected": 6,
 		"source": "https://en.wikipedia.org/wiki/Bon_Jovi",
 		"asOf": false,
-		"risk": "Check the \"Origin\" field of each band article. Members from other countries do not change the home. Source link is a search aid: check the article of the first item and then each other item."
+		"risk": "Check the \"Origin\" field of each band article. Members from other countries do not change the home. Source link is a search aid: check the article of the first item and then each other item.",
+		"batch": 2
 	},
 	{
 		"difficulty": 1,
@@ -222,7 +225,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Kylie_Minogue",
 		"asOf": false,
-		"risk": "Check that birth country and nationality match for each singer. Source link is a search aid: check the article of the first item and then each other item."
+		"risk": "Check that birth country and nationality match for each singer. Source link is a search aid: check the article of the first item and then each other item.",
+		"batch": 2
 	},
 	{
 		"difficulty": 1,
@@ -240,7 +244,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Rosal%C3%ADa",
 		"asOf": false,
-		"risk": "Check that birth country and nationality match for each singer. Source link is a search aid: check the article of the first item and then each other item."
+		"risk": "Check that birth country and nationality match for each singer. Source link is a search aid: check the article of the first item and then each other item.",
+		"batch": 2
 	},
 	{
 		"difficulty": 1,
@@ -368,7 +373,8 @@
 		"answersExpected": 6,
 		"source": "https://en.wikipedia.org/wiki/Das_Boot",
 		"asOf": false,
-		"risk": "Check that the infobox lists one country only. Drop a film with a co-production. Source link is a search aid: check the article of the first item and then each other item."
+		"risk": "Check that the infobox lists one country only. Drop a film with a co-production. Source link is a search aid: check the article of the first item and then each other item.",
+		"batch": 2
 	},
 	{
 		"difficulty": 1,
@@ -386,7 +392,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Ne_Zha",
 		"asOf": false,
-		"risk": "Check that the infobox lists one country only. Drop a film with a co-production. Source link is a search aid: check the article of the first item and then each other item."
+		"risk": "Check that the infobox lists one country only. Drop a film with a co-production. Source link is a search aid: check the article of the first item and then each other item.",
+		"batch": 2
 	},
 	{
 		"difficulty": 1,
@@ -478,7 +485,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Steven_Spielberg",
 		"asOf": false,
-		"risk": "Check that birth country and nationality match for each director. Source link is a search aid: check the article of the first item and then each other item."
+		"risk": "Check that birth country and nationality match for each director. Source link is a search aid: check the article of the first item and then each other item.",
+		"batch": 2
 	},
 	{
 		"difficulty": 1,
@@ -496,7 +504,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Peter_Jackson",
 		"asOf": false,
-		"risk": "Check that birth country and nationality match for each director. Source link is a search aid: check the article of the first item and then each other item."
+		"risk": "Check that birth country and nationality match for each director. Source link is a search aid: check the article of the first item and then each other item.",
+		"batch": 2
 	},
 	{
 		"difficulty": 1,
@@ -572,7 +581,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Johann_Sebastian_Bach",
 		"asOf": false,
-		"risk": "Check that the birthplace is in this country today. Source link is a search aid: check the article of the first item and then each other item."
+		"risk": "Check that the birthplace is in this country today. Source link is a search aid: check the article of the first item and then each other item.",
+		"skip": "Composers, instruments and dances wait for the owner. The batch 1 samples are drafts."
 	},
 	{
 		"difficulty": 1,
@@ -591,7 +601,8 @@
 		"answersExpected": 6,
 		"source": "https://en.wikipedia.org/wiki/Joseph_Haydn",
 		"asOf": false,
-		"risk": "Check that the birthplace is in this country today. Source link is a search aid: check the article of the first item and then each other item."
+		"risk": "Check that the birthplace is in this country today. Source link is a search aid: check the article of the first item and then each other item.",
+		"skip": "Composers, instruments and dances wait for the owner. The batch 1 samples are drafts."
 	},
 	{
 		"difficulty": 1,
@@ -610,7 +621,8 @@
 		"answersExpected": 6,
 		"source": "https://en.wikipedia.org/wiki/Richard_Wagner",
 		"asOf": false,
-		"risk": "Check that the birthplace is in this country today. Source link is a search aid: check the article of the first item and then each other item."
+		"risk": "Check that the birthplace is in this country today. Source link is a search aid: check the article of the first item and then each other item.",
+		"skip": "Composers, instruments and dances wait for the owner. The batch 1 samples are drafts."
 	},
 	{
 		"difficulty": 1,
@@ -629,7 +641,8 @@
 		"answersExpected": 6,
 		"source": "https://en.wikipedia.org/wiki/Hans_Zimmer",
 		"asOf": false,
-		"risk": "Check that the birthplace is in this country today. Source link is a search aid: check the article of the first item and then each other item."
+		"risk": "Check that the birthplace is in this country today. Source link is a search aid: check the article of the first item and then each other item.",
+		"skip": "Composers, instruments and dances wait for the owner. The batch 1 samples are drafts."
 	},
 	{
 		"difficulty": 1,
@@ -648,7 +661,8 @@
 		"answersExpected": 6,
 		"source": "https://en.wikipedia.org/wiki/Dmitri_Shostakovich",
 		"asOf": false,
-		"risk": "Check that the birthplace is in this country today. Source link is a search aid: check the article of the first item and then each other item."
+		"risk": "Check that the birthplace is in this country today. Source link is a search aid: check the article of the first item and then each other item.",
+		"skip": "Composers, instruments and dances wait for the owner. The batch 1 samples are drafts."
 	},
 	{
 		"difficulty": 1,
@@ -666,7 +680,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Johann_Strauss_II",
 		"asOf": false,
-		"risk": "Check that the birthplace is in this country today. Source link is a search aid: check the article of the first item and then each other item."
+		"risk": "Check that the birthplace is in this country today. Source link is a search aid: check the article of the first item and then each other item.",
+		"skip": "Composers, instruments and dances wait for the owner. The batch 1 samples are drafts."
 	},
 	{
 		"difficulty": 1,
@@ -704,7 +719,8 @@
 		"answersExpected": 6,
 		"source": "https://en.wikipedia.org/wiki/steelpan",
 		"asOf": false,
-		"risk": "Check that the article gives one home country. Drop an instrument with a disputed home. Source link is a search aid: check the article of the first item and then each other item."
+		"risk": "Check that the article gives one home country. Drop an instrument with a disputed home. Source link is a search aid: check the article of the first item and then each other item.",
+		"skip": "Composers, instruments and dances wait for the owner. The batch 1 samples are drafts."
 	},
 	{
 		"difficulty": 1,
@@ -721,7 +737,8 @@
 		"answersExpected": 4,
 		"source": "https://en.wikipedia.org/wiki/piano",
 		"asOf": false,
-		"risk": "Check that the article gives one home country. Drop an instrument with a disputed home. Source link is a search aid: check the article of the first item and then each other item."
+		"risk": "Check that the article gives one home country. Drop an instrument with a disputed home. Source link is a search aid: check the article of the first item and then each other item.",
+		"skip": "Composers, instruments and dances wait for the owner. The batch 1 samples are drafts."
 	},
 	{
 		"difficulty": 1,
@@ -760,7 +777,8 @@
 		"answersExpected": 6,
 		"source": "https://en.wikipedia.org/wiki/kathak",
 		"asOf": false,
-		"risk": "Check that the article gives one home country. Drop a dance with a disputed home. Source link is a search aid: check the article of the first item and then each other item."
+		"risk": "Check that the article gives one home country. Drop a dance with a disputed home. Source link is a search aid: check the article of the first item and then each other item.",
+		"skip": "Composers, instruments and dances wait for the owner. The batch 1 samples are drafts."
 	},
 	{
 		"difficulty": 2,
@@ -797,7 +815,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Led_Zeppelin",
 		"asOf": false,
-		"risk": "Check the \"Origin\" field of each band article. Members from other countries do not change the home. Source link is a search aid: check the article of the first item and then each other item."
+		"risk": "Check the \"Origin\" field of each band article. Members from other countries do not change the home. Source link is a search aid: check the article of the first item and then each other item.",
+		"batch": 2
 	},
 	{
 		"difficulty": 2,
@@ -979,7 +998,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Fela_Kuti",
 		"asOf": false,
-		"risk": "Check that birth country and nationality match for each singer. Source link is a search aid: check the article of the first item and then each other item."
+		"risk": "Check that birth country and nationality match for each singer. Source link is a search aid: check the article of the first item and then each other item.",
+		"batch": 2
 	},
 	{
 		"difficulty": 2,
@@ -1145,7 +1165,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Boy",
 		"asOf": false,
-		"risk": "Check that the infobox lists one country only. Drop a film with a co-production. Source link is a search aid: check the article of the first item and then each other item."
+		"risk": "Check that the infobox lists one country only. Drop a film with a co-production. Source link is a search aid: check the article of the first item and then each other item.",
+		"batch": 2
 	},
 	{
 		"difficulty": 2,
@@ -1272,7 +1293,8 @@
 		"answersExpected": 6,
 		"source": "https://en.wikipedia.org/wiki/Pablo_Larra%C3%ADn",
 		"asOf": false,
-		"risk": "Check that birth country and nationality match for each director. Source link is a search aid: check the article of the first item and then each other item."
+		"risk": "Check that birth country and nationality match for each director. Source link is a search aid: check the article of the first item and then each other item.",
+		"batch": 2
 	},
 	{
 		"difficulty": 2,
@@ -1383,7 +1405,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Eug%C3%A8ne_Ysa%C3%BFe",
 		"asOf": false,
-		"risk": "Check that the birthplace is in this country today. Source link is a search aid: check the article of the first item and then each other item."
+		"risk": "Check that the birthplace is in this country today. Source link is a search aid: check the article of the first item and then each other item.",
+		"skip": "Composers, instruments and dances wait for the owner. The batch 1 samples are drafts."
 	},
 	{
 		"difficulty": 2,
@@ -1402,7 +1425,8 @@
 		"answersExpected": 6,
 		"source": "https://en.wikipedia.org/wiki/Arvo_P%C3%A4rt",
 		"asOf": false,
-		"risk": "Check that the birthplace is in this country today. Source link is a search aid: check the article of the first item and then each other item."
+		"risk": "Check that the birthplace is in this country today. Source link is a search aid: check the article of the first item and then each other item.",
+		"skip": "Composers, instruments and dances wait for the owner. The batch 1 samples are drafts."
 	},
 	{
 		"difficulty": 2,
@@ -1419,7 +1443,8 @@
 		"answersExpected": 4,
 		"source": "https://en.wikipedia.org/wiki/Toru_Takemitsu",
 		"asOf": false,
-		"risk": "Check that the birthplace is in this country today. Source link is a search aid: check the article of the first item and then each other item."
+		"risk": "Check that the birthplace is in this country today. Source link is a search aid: check the article of the first item and then each other item.",
+		"skip": "Composers, instruments and dances wait for the owner. The batch 1 samples are drafts."
 	},
 	{
 		"difficulty": 2,
@@ -1436,7 +1461,8 @@
 		"answersExpected": 4,
 		"source": "https://en.wikipedia.org/wiki/Antonio_Lauro",
 		"asOf": false,
-		"risk": "Check that the birthplace is in this country today. Source link is a search aid: check the article of the first item and then each other item."
+		"risk": "Check that the birthplace is in this country today. Source link is a search aid: check the article of the first item and then each other item.",
+		"skip": "Composers, instruments and dances wait for the owner. The batch 1 samples are drafts."
 	},
 	{
 		"difficulty": 2,
@@ -1455,7 +1481,8 @@
 		"answersExpected": 6,
 		"source": "https://en.wikipedia.org/wiki/Hardanger_fiddle",
 		"asOf": false,
-		"risk": "Check that the article gives one home country. Drop an instrument with a disputed home. Source link is a search aid: check the article of the first item and then each other item."
+		"risk": "Check that the article gives one home country. Drop an instrument with a disputed home. Source link is a search aid: check the article of the first item and then each other item.",
+		"skip": "Composers, instruments and dances wait for the owner. The batch 1 samples are drafts."
 	},
 	{
 		"difficulty": 2,
@@ -1473,7 +1500,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/caj%C3%B3n",
 		"asOf": false,
-		"risk": "Check that the article gives one home country. Drop an instrument with a disputed home. Source link is a search aid: check the article of the first item and then each other item."
+		"risk": "Check that the article gives one home country. Drop an instrument with a disputed home. Source link is a search aid: check the article of the first item and then each other item.",
+		"skip": "Composers, instruments and dances wait for the owner. The batch 1 samples are drafts."
 	},
 	{
 		"difficulty": 2,
@@ -1492,7 +1520,8 @@
 		"answersExpected": 6,
 		"source": "https://en.wikipedia.org/wiki/breakdance",
 		"asOf": false,
-		"risk": "Check that the article gives one home country. Drop a dance with a disputed home. Source link is a search aid: check the article of the first item and then each other item."
+		"risk": "Check that the article gives one home country. Drop a dance with a disputed home. Source link is a search aid: check the article of the first item and then each other item.",
+		"skip": "Composers, instruments and dances wait for the owner. The batch 1 samples are drafts."
 	},
 	{
 		"difficulty": 2,
@@ -1510,7 +1539,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/zamba",
 		"asOf": false,
-		"risk": "Check that the article gives one home country. Drop a dance with a disputed home. Source link is a search aid: check the article of the first item and then each other item."
+		"risk": "Check that the article gives one home country. Drop a dance with a disputed home. Source link is a search aid: check the article of the first item and then each other item.",
+		"skip": "Composers, instruments and dances wait for the owner. The batch 1 samples are drafts."
 	},
 	{
 		"difficulty": 3,
@@ -2057,7 +2087,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Alberto_Nepomuceno",
 		"asOf": false,
-		"risk": "Check that the birthplace is in this country today. Source link is a search aid: check the article of the first item and then each other item."
+		"risk": "Check that the birthplace is in this country today. Source link is a search aid: check the article of the first item and then each other item.",
+		"skip": "Composers, instruments and dances wait for the owner. The batch 1 samples are drafts."
 	},
 	{
 		"difficulty": 3,
@@ -2076,7 +2107,8 @@
 		"answersExpected": 6,
 		"source": "https://en.wikipedia.org/wiki/Xian_Xinghai",
 		"asOf": false,
-		"risk": "Check that the birthplace is in this country today. Source link is a search aid: check the article of the first item and then each other item."
+		"risk": "Check that the birthplace is in this country today. Source link is a search aid: check the article of the first item and then each other item.",
+		"skip": "Composers, instruments and dances wait for the owner. The batch 1 samples are drafts."
 	},
 	{
 		"difficulty": 3,
@@ -2094,7 +2126,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Arcangelo_Corelli",
 		"asOf": false,
-		"risk": "Check that the birthplace is in this country today. Source link is a search aid: check the article of the first item and then each other item."
+		"risk": "Check that the birthplace is in this country today. Source link is a search aid: check the article of the first item and then each other item.",
+		"skip": "Composers, instruments and dances wait for the owner. The batch 1 samples are drafts."
 	},
 	{
 		"difficulty": 3,
@@ -2113,7 +2146,8 @@
 		"answersExpected": 6,
 		"source": "https://en.wikipedia.org/wiki/Koji_Kondo",
 		"asOf": false,
-		"risk": "Check that the birthplace is in this country today. Source link is a search aid: check the article of the first item and then each other item."
+		"risk": "Check that the birthplace is in this country today. Source link is a search aid: check the article of the first item and then each other item.",
+		"skip": "Composers, instruments and dances wait for the owner. The batch 1 samples are drafts."
 	},
 	{
 		"difficulty": 3,
@@ -2130,7 +2164,8 @@
 		"answersExpected": 4,
 		"source": "https://en.wikipedia.org/wiki/Sofia_Gubaidulina",
 		"asOf": false,
-		"risk": "Check that the birthplace is in this country today. Source link is a search aid: check the article of the first item and then each other item."
+		"risk": "Check that the birthplace is in this country today. Source link is a search aid: check the article of the first item and then each other item.",
+		"skip": "Composers, instruments and dances wait for the owner. The batch 1 samples are drafts."
 	},
 	{
 		"difficulty": 3,
@@ -2147,7 +2182,8 @@
 		"answersExpected": 4,
 		"source": "https://en.wikipedia.org/wiki/shamisen",
 		"asOf": false,
-		"risk": "Check that the article gives one home country. Drop an instrument with a disputed home. Source link is a search aid: check the article of the first item and then each other item."
+		"risk": "Check that the article gives one home country. Drop an instrument with a disputed home. Source link is a search aid: check the article of the first item and then each other item.",
+		"skip": "Composers, instruments and dances wait for the owner. The batch 1 samples are drafts."
 	},
 	{
 		"difficulty": 3,
@@ -2165,7 +2201,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Ondes_Martenot",
 		"asOf": false,
-		"risk": "Check that the article gives one home country. Drop an instrument with a disputed home. Source link is a search aid: check the article of the first item and then each other item."
+		"risk": "Check that the article gives one home country. Drop an instrument with a disputed home. Source link is a search aid: check the article of the first item and then each other item.",
+		"skip": "Composers, instruments and dances wait for the owner. The batch 1 samples are drafts."
 	},
 	{
 		"difficulty": 3,
@@ -2183,7 +2220,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/bodhr%C3%A1n",
 		"asOf": false,
-		"risk": "Check that the article gives one home country. Drop an instrument with a disputed home. Source link is a search aid: check the article of the first item and then each other item."
+		"risk": "Check that the article gives one home country. Drop an instrument with a disputed home. Source link is a search aid: check the article of the first item and then each other item.",
+		"skip": "Composers, instruments and dances wait for the owner. The batch 1 samples are drafts."
 	},
 	{
 		"difficulty": 3,
@@ -2201,7 +2239,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/bongo",
 		"asOf": false,
-		"risk": "Check that the article gives one home country. Drop an instrument with a disputed home. Source link is a search aid: check the article of the first item and then each other item."
+		"risk": "Check that the article gives one home country. Drop an instrument with a disputed home. Source link is a search aid: check the article of the first item and then each other item.",
+		"skip": "Composers, instruments and dances wait for the owner. The batch 1 samples are drafts."
 	},
 	{
 		"difficulty": 3,
@@ -2219,7 +2258,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/apsara_dance",
 		"asOf": false,
-		"risk": "Check that the article gives one home country. Drop a dance with a disputed home. Source link is a search aid: check the article of the first item and then each other item."
+		"risk": "Check that the article gives one home country. Drop a dance with a disputed home. Source link is a search aid: check the article of the first item and then each other item.",
+		"skip": "Composers, instruments and dances wait for the owner. The batch 1 samples are drafts."
 	},
 	{
 		"difficulty": 3,
@@ -2237,7 +2277,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/kuduro",
 		"asOf": false,
-		"risk": "Check that the article gives one home country. Drop a dance with a disputed home. Source link is a search aid: check the article of the first item and then each other item."
+		"risk": "Check that the article gives one home country. Drop a dance with a disputed home. Source link is a search aid: check the article of the first item and then each other item.",
+		"skip": "Composers, instruments and dances wait for the owner. The batch 1 samples are drafts."
 	},
 	{
 		"difficulty": 3,
@@ -2255,6 +2296,7 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/bon_odori",
 		"asOf": false,
-		"risk": "Check that the article gives one home country. Drop a dance with a disputed home. Source link is a search aid: check the article of the first item and then each other item."
+		"risk": "Check that the article gives one home country. Drop a dance with a disputed home. Source link is a search aid: check the article of the first item and then each other item.",
+		"skip": "Composers, instruments and dances wait for the owner. The batch 1 samples are drafts."
 	}
 ]

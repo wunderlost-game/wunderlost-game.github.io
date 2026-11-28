@@ -544,5 +544,246 @@
 		"asOf": "2026-11-28",
 		"status": "approved",
 		"terms": []
+	},
+	{
+		"id": "sports-world-cup-finalists",
+		"category": "sports",
+		"difficulty": 1,
+		"prompt": "Pick countries that played in a men's FIFA World Cup final",
+		"answers": [
+			"URY",
+			"ARG",
+			"ITA",
+			"CZE",
+			"SVK",
+			"DEU",
+			"HUN",
+			"BRA",
+			"SWE",
+			"NLD",
+			"FRA",
+			"HRV",
+			"GBR",
+			"ESP"
+		],
+		"note": "Thirteen teams played in a final. Czechoslovakia counts for Czechia and Slovakia. West Germany counts for Germany, because FIFA adds its record to Germany. England counts as the United Kingdom. Spain and Argentina played the 2026 final. The next World Cup will take place in 2030.",
+		"source": "https://en.wikipedia.org/wiki/List_of_FIFA_World_Cup_finals",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "FIFA World Cup",
+				"definition": "A football tournament for national teams. It takes place every four years."
+			}
+		]
+	},
+	{
+		"id": "sports-euro-finalists",
+		"category": "sports",
+		"difficulty": 1,
+		"prompt": "Pick countries that played in a men's UEFA European Championship final",
+		"answers": [
+			"RUS",
+			"SRB",
+			"ESP",
+			"ITA",
+			"DEU",
+			"CZE",
+			"SVK",
+			"BEL",
+			"FRA",
+			"NLD",
+			"DNK",
+			"GRC",
+			"PRT",
+			"GBR"
+		],
+		"note": "The Soviet Union counts for Russia. Yugoslavia counts for Serbia, because UEFA treats Serbia as its successor. Czechoslovakia counts for Czechia and Slovakia. West Germany counts as Germany. England counts as the United Kingdom. The next tournament will take place in 2028.",
+		"source": "https://en.wikipedia.org/wiki/UEFA_European_Championship",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "UEFA European Championship",
+				"definition": "A football tournament for national teams of one continent. It takes place every four years."
+			}
+		]
+	},
+	{
+		"id": "sports-asian-games-hosts",
+		"category": "sports",
+		"difficulty": 2,
+		"prompt": "Pick countries that hosted the Asian Games",
+		"answers": [
+			"IND",
+			"PHL",
+			"JPN",
+			"IDN",
+			"THA",
+			"IRN",
+			"KOR",
+			"CHN",
+			"QAT"
+		],
+		"note": "Nine countries hosted the Asian Games. Thailand hosted four times. Japan hosted the 2026 Games in Aichi and Nagoya. Doha, in Qatar, will host the 2030 Games and Riyadh will host the 2034 Games. Qatar is already on the list.",
+		"source": "https://en.wikipedia.org/wiki/Asian_Games",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Asian Games",
+				"definition": "A multi-sport event for athletes of one continent. It takes place every four years."
+			}
+		]
+	},
+	{
+		"id": "sports-womens-cricket-world-cup-winners",
+		"category": "sports",
+		"difficulty": 2,
+		"prompt": "Pick countries that won the Women's Cricket World Cup",
+		"answers": [
+			"GBR",
+			"AUS",
+			"NZL",
+			"IND"
+		],
+		"note": "England counts as the United Kingdom. Australia, England, India and New Zealand won the tournament. India won for the first time in 2025. The next tournament will take place in 2029.",
+		"source": "https://en.wikipedia.org/wiki/Women's_Cricket_World_Cup",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Women's Cricket World Cup",
+				"definition": "A world title tournament for national women's cricket teams."
+			}
+		]
+	},
+	{
+		"id": "sports-ryder-cup-hosts",
+		"category": "sports",
+		"difficulty": 2,
+		"prompt": "Pick countries that hosted the Ryder Cup in golf",
+		"answers": [
+			"USA",
+			"GBR",
+			"IRL",
+			"ESP",
+			"FRA",
+			"ITA"
+		],
+		"note": "England, Scotland and Wales count as the United Kingdom. Ireland hosted in 2006, Spain in 1997, France in 2018 and Italy in 2023. The 2027 match will take place in Ireland. The 2029 match will take place in the United States and the 2031 match in Spain. These countries are already on the list.",
+		"source": "https://en.wikipedia.org/wiki/Ryder_Cup",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Ryder Cup",
+				"definition": "A golf contest between two teams. It takes place every two years."
+			}
+		]
+	},
+	{
+		"id": "sports-olympic-basketball-medals",
+		"category": "sports",
+		"difficulty": 2,
+		"prompt": "Pick countries that won a medal in men's Olympic basketball",
+		"answers": [
+			"USA",
+			"CAN",
+			"MEX",
+			"FRA",
+			"BRA",
+			"URY",
+			"CUB",
+			"ESP",
+			"ITA",
+			"HRV",
+			"LTU",
+			"ARG",
+			"RUS",
+			"SRB",
+			"AUS"
+		],
+		"note": "The source says no team carried on the records of the Soviet Union or Yugoslavia. Their medals add no other country. Russia won bronze in 2012. Serbia won silver in 2016 and bronze in 2024. Croatia won silver in 1992. Lithuania won bronze in 1992, 1996 and 2000. Slovenia and Germany finished fourth, so they do not count.",
+		"source": "https://en.wikipedia.org/wiki/Basketball_at_the_Summer_Olympics",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "sports-olympic-volleyball-gold",
+		"category": "sports",
+		"difficulty": 2,
+		"prompt": "Pick countries that won Olympic gold in men's volleyball",
+		"answers": [
+			"BRA",
+			"FRA",
+			"JPN",
+			"NLD",
+			"POL",
+			"RUS",
+			"SRB",
+			"USA"
+		],
+		"note": "The Soviet Union won in 1964, 1968 and 1980. Russia also won in 2012, so Russia counts. Yugoslavia won in 2000. The Serbian team page counts this gold for Serbia, so Serbia counts.",
+		"source": "https://en.wikipedia.org/wiki/Volleyball_at_the_Summer_Olympics",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "sports-mediterranean-games-hosts",
+		"category": "sports",
+		"difficulty": 3,
+		"prompt": "Pick countries that hosted the Mediterranean Games",
+		"answers": [
+			"EGY",
+			"ESP",
+			"LBN",
+			"ITA",
+			"TUN",
+			"TUR",
+			"DZA",
+			"HRV",
+			"MAR",
+			"SYR",
+			"GRC",
+			"FRA"
+		],
+		"note": "Split in 1979 counts for Croatia. Latakia in 1987 counts for Syria and Casablanca in 1983 counts for Morocco. The 2026 Games in Taranto took place in Italy, which is already on the list. The next Games will take place in 2030.",
+		"source": "https://en.wikipedia.org/wiki/Mediterranean_Games",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Mediterranean Games",
+				"definition": "A multi-sport event for athletes of countries around one sea. It takes place every four years."
+			}
+		]
+	},
+	{
+		"id": "sports-olympic-ice-hockey-gold",
+		"category": "sports",
+		"difficulty": 1,
+		"prompt": "Pick countries that won Olympic gold in men's ice hockey",
+		"answers": [
+			"CAN",
+			"RUS",
+			"USA",
+			"SWE",
+			"CZE",
+			"FIN",
+			"GBR"
+		],
+		"note": "The IIHF counts the Soviet Union, the Unified Team of 1992 and the Olympic Athletes from Russia as Russia. The IOC lists them separately, but Russia counts. Great Britain won in 1936 and counts as the United Kingdom. Czechia won in 1998. The United States won in 1960, 1980 and 2026. The next Games will take place in 2030.",
+		"source": "https://en.wikipedia.org/wiki/Ice_hockey_at_the_Olympic_Games",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "ice hockey",
+				"definition": "A team sport on ice. Players hit a small disc with a stick."
+			}
+		]
 	}
 ]

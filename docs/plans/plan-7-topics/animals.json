@@ -172,7 +172,8 @@
 		"answersExpected": 10,
 		"source": "https://www.iucnredlist.org/search?query=Connochaetes%20taurinus&searchType=species",
 		"asOf": false,
-		"risk": "Reintroductions and game-farm herds need care. Check Angola, Eswatini and Mozambique."
+		"risk": "Reintroductions and game-farm herds need care. Check Angola, Eswatini and Mozambique.",
+		"batch": 2
 	},
 	{
 		"difficulty": 1,
@@ -187,7 +188,8 @@
 		"answersExpected": 13,
 		"source": "https://www.iucnredlist.org/search?query=Hydrochoerus%20hydrochaeris&searchType=species",
 		"asOf": false,
-		"risk": "Check Panama."
+		"risk": "Check Panama.",
+		"batch": 2
 	},
 	{
 		"difficulty": 1,
@@ -202,7 +204,8 @@
 		"answersExpected": 17,
 		"source": "https://www.iucnredlist.org/search?query=Myrmecophaga%20tridactyla&searchType=species",
 		"asOf": false,
-		"risk": "Extinct in Uruguay and El Salvador. Check Belize, Guatemala and Costa Rica."
+		"risk": "Extinct in Uruguay and El Salvador. Check Belize, Guatemala and Costa Rica.",
+		"batch": 2
 	},
 	{
 		"difficulty": 1,
@@ -217,7 +220,8 @@
 		"answersExpected": 4,
 		"source": "https://www.iucnredlist.org/search?query=Monodon%20monoceros&searchType=species",
 		"asOf": false,
-		"risk": "Canada, Denmark (Greenland), Norway (Svalbard), Russia. US records are vagrants."
+		"risk": "Canada, Denmark (Greenland), Norway (Svalbard), Russia. US records are vagrants.",
+		"skip": "Nearly the same answers as the polar bear question."
 	},
 	{
 		"difficulty": 1,
@@ -232,7 +236,7 @@
 		"answersExpected": 9,
 		"source": "https://www.iucnredlist.org/search?query=Bubo%20scandiacus&searchType=species",
 		"asOf": false,
-		"risk": "Hard: winter visitors versus breeding countries. Settle with the IUCN range map. Drop if unclear."
+		"risk": "Hard: winter visitors versus breeding countries. Settle with the IUCN range map. Drop if unclear. Batch 2: no BirdLife country table could be read, so it waits for a source."
 	},
 	{
 		"difficulty": 1,
@@ -247,7 +251,8 @@
 		"answersExpected": 5,
 		"source": "https://www.iucnredlist.org/search?query=Delphinapterus%20leucas&searchType=species",
 		"asOf": false,
-		"risk": "Check Norway (Svalbard) and Japan (vagrants)."
+		"risk": "Check Norway (Svalbard) and Japan (vagrants).",
+		"skip": "Nearly the same answers as the polar bear question."
 	},
 	{
 		"difficulty": 1,
@@ -262,7 +267,7 @@
 		"answersExpected": 15,
 		"source": "https://www.iucnredlist.org/search?query=Ara%20macao&searchType=species",
 		"asOf": false,
-		"risk": "Free reintroductions (Costa Rica, Mexico) are inside the old range. Check Belize and Honduras."
+		"risk": "Free reintroductions (Costa Rica, Mexico) are inside the old range. Check Belize and Honduras. Batch 2: no BirdLife country table could be read, so it waits for a source."
 	},
 	{
 		"difficulty": 1,
@@ -277,7 +282,7 @@
 		"answersExpected": 8,
 		"source": "https://www.iucnredlist.org/search?query=Ramphastos%20toco&searchType=species",
 		"asOf": false,
-		"risk": "Check Uruguay and French Guiana."
+		"risk": "Check Uruguay and French Guiana. Batch 2: no BirdLife country table could be read, so it waits for a source."
 	},
 	{
 		"difficulty": 1,
@@ -292,7 +297,8 @@
 		"answersExpected": 11,
 		"source": "https://www.iucnredlist.org/search?query=Helarctos%20malayanus&searchType=species",
 		"asOf": false,
-		"risk": "Check Bangladesh and Brunei."
+		"risk": "Check Bangladesh and Brunei.",
+		"batch": 2
 	},
 	{
 		"difficulty": 1,
@@ -307,7 +313,8 @@
 		"answersExpected": 12,
 		"source": "https://www.iucnredlist.org/search?query=Diceros%20bicornis&searchType=species",
 		"asOf": false,
-		"risk": "Reintroductions (Rwanda, Malawi, Zambia, Botswana, Chad, Mozambique) need a news source each."
+		"risk": "Reintroductions (Rwanda, Malawi, Zambia, Botswana, Chad, Mozambique) need a news source each.",
+		"batch": 2
 	},
 	{
 		"difficulty": 1,
@@ -629,7 +636,8 @@
 		"answersExpected": 9,
 		"source": "https://www.iucnredlist.org/search?query=Papio%20ursinus&searchType=species",
 		"asOf": false,
-		"risk": "Check Lesotho and Eswatini."
+		"risk": "Check Lesotho and Eswatini.",
+		"batch": 2
 	},
 	{
 		"difficulty": 2,
@@ -644,7 +652,9 @@
 		"answersExpected": 15,
 		"source": "https://www.iucnredlist.org/search?query=Tragelaphus%20strepsiceros&searchType=species",
 		"asOf": false,
-		"risk": "Check Chad and Somalia."
+		"risk": "Check Chad and Somalia.",
+		"batch": 2,
+		"skip": "More than 20 answers with the doubtful countries (batch 2)."
 	},
 	{
 		"difficulty": 2,
@@ -659,7 +669,8 @@
 		"answersExpected": 12,
 		"source": "https://www.iucnredlist.org/search?query=Hippotragus%20niger&searchType=species",
 		"asOf": false,
-		"risk": "Check Eswatini."
+		"risk": "Check Eswatini.",
+		"batch": 2
 	},
 	{
 		"difficulty": 2,
@@ -899,7 +910,8 @@
 		"answersExpected": 16,
 		"source": "https://powo.science.kew.org/results?q=Theobroma%20cacao",
 		"asOf": false,
-		"risk": "POWO native range. Check each country."
+		"risk": "POWO native range. Check each country.",
+		"batch": 2
 	},
 	{
 		"difficulty": 2,
@@ -914,7 +926,8 @@
 		"answersExpected": 8,
 		"source": "https://powo.science.kew.org/results?q=Camellia%20sinensis",
 		"asOf": false,
-		"risk": "Cultivated everywhere. Use POWO native range only."
+		"risk": "Cultivated everywhere. Use POWO native range only.",
+		"batch": 2
 	},
 	{
 		"difficulty": 2,
@@ -1323,7 +1336,9 @@
 		"answersExpected": 14,
 		"source": "https://www.iucnredlist.org/search?query=Felis%20margarita&searchType=species",
 		"asOf": false,
-		"risk": "Check Tunisia and Niger."
+		"risk": "Check Tunisia and Niger.",
+		"batch": 2,
+		"skip": "More than 20 answers with the doubtful countries (batch 2)."
 	},
 	{
 		"difficulty": 3,
@@ -1384,7 +1399,8 @@
 		"answersExpected": 5,
 		"source": "https://www.iucnredlist.org/search?query=Axis%20axis&searchType=species",
 		"asOf": false,
-		"risk": "Introduced herds in many countries."
+		"risk": "Introduced herds in many countries.",
+		"batch": 2
 	},
 	{
 		"difficulty": 3,
@@ -1714,7 +1730,8 @@
 		"answersExpected": 8,
 		"source": "https://powo.science.kew.org/results?q=Pinus%20cembra",
 		"asOf": false,
-		"risk": "Alps and Carpathians."
+		"risk": "Alps and Carpathians.",
+		"skip": "The WCVP range has the region NW. Balkan Pen., which covers several countries, Kosovo too."
 	},
 	{
 		"difficulty": 3,
@@ -1849,7 +1866,8 @@
 		"answersExpected": 7,
 		"source": "https://powo.science.kew.org/results?q=Victoria%20amazonica",
 		"asOf": false,
-		"risk": "Check Colombia and Bolivia."
+		"risk": "Check Colombia and Bolivia.",
+		"batch": 2
 	},
 	{
 		"difficulty": 3,

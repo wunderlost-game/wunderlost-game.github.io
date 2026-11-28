@@ -647,5 +647,141 @@
 				"definition": "A small wild cat with thick, grey fur and a flat face. It has short legs."
 			}
 		]
+	},
+	{
+		"id": "animals-blue-wildebeest-range",
+		"category": "animals",
+		"difficulty": 1,
+		"prompt": "Pick countries where wild blue wildebeest are native",
+		"answers": [
+			"AGO",
+			"BWA",
+			"SWZ",
+			"KEN",
+			"MOZ",
+			"NAM",
+			"ZAF",
+			"TZA",
+			"ZMB",
+			"ZWE"
+		],
+		"note": "The country list comes from the Mammal Diversity Database. Wikipedia names the same countries. Namibia counts because people brought wild herds back there. Malawi does not count because the animal is extinct there. Herds on game farms do not count.",
+		"source": "https://www.iucnredlist.org/search?query=Connochaetes%20taurinus&searchType=species",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "blue wildebeest",
+				"definition": "A large antelope with a dark mane and a beard. It eats grass and lives in big herds."
+			}
+		]
+	},
+	{
+		"id": "animals-capybara-range",
+		"category": "animals",
+		"difficulty": 1,
+		"prompt": "Pick countries where capybaras are native",
+		"answers": [
+			"ARG",
+			"BOL",
+			"BRA",
+			"COL",
+			"ECU",
+			"FRA",
+			"GUY",
+			"PRY",
+			"PER",
+			"SUR",
+			"URY",
+			"VEN",
+			"PAN"
+		],
+		"note": "The country list comes from the Mammal Diversity Database. French Guiana counts as France. Panama is arguable, so it counts. The database lists the capybaras of eastern Panama as a separate species, the lesser capybara. Chile does not count.",
+		"source": "https://www.iucnredlist.org/search?query=Hydrochoerus%20hydrochaeris&searchType=species",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "capybaras",
+				"definition": "The largest rodent in the world. It has a round body and lives near water."
+			}
+		]
+	},
+	{
+		"id": "animals-sun-bear-range",
+		"category": "animals",
+		"difficulty": 1,
+		"prompt": "Pick countries where wild sun bears live",
+		"answers": [
+			"BGD",
+			"BRN",
+			"KHM",
+			"CHN",
+			"IND",
+			"IDN",
+			"LAO",
+			"MYS",
+			"MMR",
+			"THA",
+			"VNM"
+		],
+		"note": "The country list comes from the Mammal Diversity Database. The database marks China as doubtful, so it counts. Wikipedia says scientists confirmed the bear in Yunnan in 2017. Singapore does not count because the bear is extinct there. The bear is rare in Thailand, but it counts.",
+		"source": "https://www.iucnredlist.org/search?query=Helarctos%20malayanus&searchType=species",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "sun bears",
+				"definition": "A small bear with a pale mark on its chest. It lives in tropical forests."
+			}
+		]
+	},
+	{
+		"id": "animals-tea-plant-native",
+		"category": "animals",
+		"difficulty": 2,
+		"prompt": "Pick countries where tea plants are native",
+		"answers": [
+			"CHN",
+			"IND",
+			"BTN",
+			"LAO",
+			"MMR",
+			"THA",
+			"VNM"
+		],
+		"note": "The data is the native range in Plants of the World Online (Kew). Kew lists the plant as introduced in Nepal, Bangladesh, Japan, Sri Lanka and Turkey, so they do not count. Bhutan is arguable, so it counts. Kew gives the region East Himalaya, and Wikipedia names Bhutan for one variety of the plant. Kew does not list Taiwan, so it does not count.",
+		"source": "https://powo.science.kew.org/results?q=Camellia%20sinensis",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "tea plants",
+				"definition": "Small trees or bushes. People pick their young leaves to make tea."
+			}
+		]
+	},
+	{
+		"id": "animals-giant-water-lily-native",
+		"category": "animals",
+		"difficulty": 3,
+		"prompt": "Pick countries where giant water lilies (Victoria amazonica) are native",
+		"answers": [
+			"BOL",
+			"BRA",
+			"COL",
+			"GUY",
+			"PER"
+		],
+		"note": "The data is the native range in Plants of the World Online (Kew). Kew lists the plant as introduced in Bangladesh and Vietnam, so they do not count. Venezuela and Suriname are not in the Kew native list. In 2022, scientists named the plants of Bolivia a new species. Kew still lists Bolivia for Victoria amazonica, so Bolivia counts. A close relative, Victoria cruziana, grows in Paraguay and Argentina. It does not count.",
+		"source": "https://powo.science.kew.org/results?q=Victoria%20amazonica",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "giant water lilies",
+				"definition": "Water plants with huge round leaves that float. A leaf can be more than 2 metres wide."
+			}
+		]
 	}
 ]

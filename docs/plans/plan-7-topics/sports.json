@@ -11,7 +11,8 @@
 		"answersExpected": 14,
 		"source": "https://en.wikipedia.org/wiki/List_of_FIFA_World_Cup_finals",
 		"asOf": true,
-		"risk": "Spain beat Argentina in 2026. Czechoslovakia counts for Czechia and Slovakia, West Germany for Germany, England for the United Kingdom. 2026 final result checked on the web."
+		"risk": "Spain beat Argentina in 2026. Czechoslovakia counts for Czechia and Slovakia, West Germany for Germany, England for the United Kingdom. 2026 final result checked on the web.",
+		"batch": 2
 	},
 	{
 		"difficulty": 1,
@@ -25,7 +26,68 @@
 		"answersExpected": 14,
 		"source": "https://en.wikipedia.org/wiki/UEFA_European_Championship",
 		"asOf": false,
-		"risk": "Soviet Union counts for Russia, Yugoslavia for Serbia (as UEFA does), Czechoslovakia for Czechia and Slovakia, West Germany for Germany. Next edition 2028. Checked on the Wikipedia article. "
+		"risk": "Soviet Union counts for Russia, Yugoslavia for Serbia (as UEFA does), Czechoslovakia for Czechia and Slovakia, West Germany for Germany. Next edition 2028. Checked on the Wikipedia article. ",
+		"batch": 2
+	},
+	{
+		"difficulty": 1,
+		"family": "6",
+		"topic": "Olympic men's ice hockey gold",
+		"test": "Country of a team with a gold medal in the Olympic men's ice hockey tournament",
+		"prompt": "Pick countries that won Olympic gold in men's ice hockey",
+		"items": [
+			"Olympic men's ice hockey gold"
+		],
+		"answersExpected": 7,
+		"source": "https://en.wikipedia.org/wiki/Ice_hockey_at_the_Olympic_Games",
+		"asOf": true,
+		"risk": "Soviet Union, Unified Team 1992 and OAR 2018 count for Russia because the IIHF combines them (the IOC does not). Great Britain 1936 counts as the United Kingdom. USA won 2026. Next Games 2030.",
+		"batch": 2
+	},
+	{
+		"difficulty": 1,
+		"family": "6",
+		"topic": "Teams of the Six Nations rugby tournament",
+		"test": "Country of a team that plays in the men's Six Nations",
+		"prompt": "Pick countries with a team in the rugby Six Nations",
+		"items": [
+			"Teams of the Six Nations rugby tournament"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Six_Nations_Championship",
+		"asOf": true,
+		"risk": "England, Scotland and Wales count as the United Kingdom. Only 4 answers. A change of members before 2028 is unlikely but possible.",
+		"batch": 2
+	},
+	{
+		"difficulty": 1,
+		"family": "6",
+		"topic": "African quarter-finalists of the men's World Cup",
+		"test": "African country whose team reached a World Cup quarter-final",
+		"prompt": "Pick African countries that reached a men's World Cup quarter-final",
+		"items": [
+			"African quarter-finalists of the men's World Cup"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/African_nations_at_the_FIFA_World_Cup",
+		"asOf": true,
+		"risk": "Cameroon 1990, Senegal 2002, Ghana 2010, Morocco 2022 and 2026. Only 4 answers. Next World Cup 2030.",
+		"batch": 2
+	},
+	{
+		"difficulty": 1,
+		"family": "6",
+		"topic": "Olympic men's football gold in this century",
+		"test": "Country of the gold medal team of the Olympic men's football tournament in 2000-2024",
+		"prompt": "Pick countries that won men's Olympic football gold this century",
+		"items": [
+			"Olympic men's football gold in this century"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Football_at_the_Summer_Olympics",
+		"asOf": true,
+		"risk": "Cameroon, Argentina, Mexico, Brazil, Spain. 'This century' is relative, so the prompt may need a rewrite after 2028. Next Games 2028.",
+		"batch": 2
 	},
 	{
 		"difficulty": 2,
@@ -69,7 +131,8 @@
 		"answersExpected": 9,
 		"source": "https://en.wikipedia.org/wiki/Asian_Games",
 		"asOf": true,
-		"risk": "Check that Japan 2026 (Aichi-Nagoya) is played before the note date. Japan is already a host."
+		"risk": "Check that Japan 2026 (Aichi-Nagoya) is played before the note date. Japan is already a host.",
+		"batch": 2
 	},
 	{
 		"difficulty": 2,
@@ -113,7 +176,8 @@
 		"answersExpected": 4,
 		"source": "https://en.wikipedia.org/wiki/Women's_Cricket_World_Cup",
 		"asOf": true,
-		"risk": "Checked: India won 2025. Next edition 2029."
+		"risk": "Checked: India won 2025. Next edition 2029.",
+		"batch": 2
 	},
 	{
 		"difficulty": 2,
@@ -141,7 +205,8 @@
 		"answersExpected": 6,
 		"source": "https://en.wikipedia.org/wiki/Ryder_Cup",
 		"asOf": true,
-		"risk": "United States, United Kingdom, Ireland, Spain, France, Italy. 2027 is in Ireland, already a host. Germany hosts in 2031."
+		"risk": "United States, United Kingdom, Ireland, Spain, France, Italy. 2027 is in Ireland, already a host. Germany hosts in 2031.",
+		"batch": 2
 	},
 	{
 		"difficulty": 2,
@@ -183,7 +248,8 @@
 		"answersExpected": 17,
 		"source": "https://en.wikipedia.org/wiki/List_of_FIFA_World_Cup_finals",
 		"asOf": false,
-		"risk": "Japan (2002 Yokohama), United States (1994, 2026). Checked on the Wikipedia article. "
+		"risk": "Japan (2002 Yokohama), United States (1994, 2026). Checked on the Wikipedia article. ",
+		"skip": "Nearly the same answers as the World Cup hosts question."
 	},
 	{
 		"difficulty": 2,
@@ -225,7 +291,8 @@
 		"answersExpected": 15,
 		"source": "https://en.wikipedia.org/wiki/Basketball_at_the_Summer_Olympics",
 		"asOf": false,
-		"risk": "Argentina, Australia, Brazil, Canada, Croatia, Cuba, France, Italy, Lithuania, Mexico, Russia, Serbia, Spain, Uruguay, United States. The Soviet Union, Yugoslavia and Serbia and Montenegro count for no country. Check Russia 2012 and the successor rule."
+		"risk": "Argentina, Australia, Brazil, Canada, Croatia, Cuba, France, Italy, Lithuania, Mexico, Russia, Serbia, Spain, Uruguay, United States. The Soviet Union, Yugoslavia and Serbia and Montenegro count for no country. Check Russia 2012 and the successor rule.",
+		"batch": 2
 	},
 	{
 		"difficulty": 2,
@@ -239,7 +306,8 @@
 		"answersExpected": 7,
 		"source": "https://en.wikipedia.org/wiki/Volleyball_at_the_Summer_Olympics",
 		"asOf": false,
-		"risk": "Brazil, France, Japan, Netherlands, Poland, Russia, United States. USSR counts for no country. FR Yugoslavia 2000 may count for Serbia: settle in the note. Checked on the Wikipedia article. "
+		"risk": "Brazil, France, Japan, Netherlands, Poland, Russia, United States. USSR counts for no country. FR Yugoslavia 2000 may count for Serbia: settle in the note. Checked on the Wikipedia article. ",
+		"batch": 2
 	},
 	{
 		"difficulty": 2,
@@ -380,7 +448,8 @@
 		"answersExpected": 12,
 		"source": "https://en.wikipedia.org/wiki/Mediterranean_Games",
 		"asOf": false,
-		"risk": "Taranto 2026 is in Italy, already a host."
+		"risk": "Taranto 2026 is in Italy, already a host.",
+		"batch": 2
 	},
 	{
 		"difficulty": 3,

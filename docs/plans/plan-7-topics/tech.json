@@ -16,7 +16,8 @@
   "answersExpected": 6,
   "source": "https://en.wikipedia.org/wiki/Toyota",
   "asOf": false,
-  "risk": "The note names the articles of Ford, Volkswagen, Ferrari, Renault, Volvo Cars."
+  "risk": "The note names the articles of Ford, Volkswagen, Ferrari, Renault, Volvo Cars.",
+  "batch": 2
  },
  {
   "difficulty": 1,
@@ -71,7 +72,8 @@
   "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/Rolls-Royce_Motor_Cars",
   "asOf": false,
-  "risk": "The note names the articles of Cadillac, Audi, Maserati, Lexus."
+  "risk": "The note names the articles of Cadillac, Audi, Maserati, Lexus.",
+  "batch": 2
  },
  {
   "difficulty": 1,
@@ -106,7 +108,8 @@
   "answersExpected": 4,
   "source": "https://en.wikipedia.org/wiki/Apple_Inc.",
   "asOf": false,
-  "risk": "The note names the articles of Samsung, Nokia, Huawei."
+  "risk": "The note names the articles of Samsung, Nokia, Huawei.",
+  "batch": 2
  },
  {
   "difficulty": 1,
@@ -124,7 +127,8 @@
   "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/Nintendo",
   "asOf": false,
-  "risk": "The note names the articles of Ubisoft, Rovio, Mojang, Electronic Arts."
+  "risk": "The note names the articles of Ubisoft, Rovio, Mojang, Electronic Arts.",
+  "batch": 2
  },
  {
   "difficulty": 1,
@@ -142,7 +146,8 @@
   "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/Lego",
   "asOf": false,
-  "risk": "The note names the articles of Hasbro, Bandai, Playmobil, Hornby."
+  "risk": "The note names the articles of Hasbro, Bandai, Playmobil, Hornby.",
+  "batch": 2
  },
  {
   "difficulty": 1,
@@ -160,7 +165,8 @@
   "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/Nike,_Inc.",
   "asOf": false,
-  "risk": "The note names the articles of Adidas, Asics, Decathlon, Anta."
+  "risk": "The note names the articles of Adidas, Asics, Decathlon, Anta.",
+  "batch": 2
  },
  {
   "difficulty": 1,
@@ -179,7 +185,8 @@
   "answersExpected": 6,
   "source": "https://en.wikipedia.org/wiki/Zara_(retailer)",
   "asOf": false,
-  "risk": "The note names the articles of H&M, Uniqlo, Levi's, Burberry, Gucci."
+  "risk": "The note names the articles of H&M, Uniqlo, Levi's, Burberry, Gucci.",
+  "batch": 2
  },
  {
   "difficulty": 1,
@@ -234,7 +241,8 @@
   "answersExpected": 6,
   "source": "https://en.wikipedia.org/wiki/Emirates_(airline)",
   "asOf": false,
-  "risk": "The note names the articles of Lufthansa, Qantas, Singapore Airlines, Air Canada, Qatar Airways."
+  "risk": "The note names the articles of Lufthansa, Qantas, Singapore Airlines, Air Canada, Qatar Airways.",
+  "batch": 2
  },
  {
   "difficulty": 1,
@@ -253,7 +261,8 @@
   "answersExpected": 6,
   "source": "https://en.wikipedia.org/wiki/Philips",
   "asOf": false,
-  "risk": "The note names the articles of Bosch, Electrolux, LG, Panasonic, Dyson."
+  "risk": "The note names the articles of Bosch, Electrolux, LG, Panasonic, Dyson.",
+  "batch": 2
  },
  {
   "difficulty": 1,
@@ -271,7 +280,8 @@
   "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/Microsoft",
   "asOf": false,
-  "risk": "Spotify has a legal office in Luxembourg. Its main office is in Stockholm. Settle this in the note. The note names the articles of SAP, Spotify, Alibaba, Opera."
+  "risk": "Spotify has a legal office in Luxembourg. Its main office is in Stockholm. Settle this in the note. The note names the articles of SAP, Spotify, Alibaba, Opera.",
+  "batch": 2
  },
  {
   "difficulty": 1,
@@ -604,7 +614,8 @@
   "answersExpected": 4,
   "source": "https://en.wikipedia.org/wiki/Logitech",
   "asOf": false,
-  "risk": "The note names the articles of Corsair, SteelSeries, Cherry."
+  "risk": "The note names the articles of Corsair, SteelSeries, Cherry.",
+  "batch": 2
  },
  {
   "difficulty": 2,
@@ -621,7 +632,8 @@
   "answersExpected": 4,
   "source": "https://en.wikipedia.org/wiki/Hertz_Global_Holdings",
   "asOf": false,
-  "risk": "The note names the articles of Europcar, Sixt, Localiza."
+  "risk": "The note names the articles of Europcar, Sixt, Localiza.",
+  "batch": 2
  },
  {
   "difficulty": 2,
@@ -639,7 +651,8 @@
   "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/Intel",
   "asOf": false,
-  "risk": "The note names the articles of ASML, ARM, Infineon, Renesas."
+  "risk": "The note names the articles of ASML, ARM, Infineon, Renesas.",
+  "batch": 2
  },
  {
   "difficulty": 2,
@@ -656,7 +669,8 @@
   "answersExpected": 4,
   "source": "https://en.wikipedia.org/wiki/BYD_Company",
   "asOf": false,
-  "risk": "Polestar and VinFast have holding companies in other countries. Settle the main office in the note. The note names the articles of Rivian, Polestar, VinFast."
+  "risk": "Polestar and VinFast have holding companies in other countries. Settle the main office in the note. The note names the articles of Rivian, Polestar, VinFast.",
+  "batch": 2
  },
  {
   "difficulty": 2,
@@ -674,7 +688,8 @@
   "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/Bajaj_Auto",
   "asOf": false,
-  "risk": "The note names the articles of Piaggio, Norton, Zero, Jawa."
+  "risk": "The note names the articles of Piaggio, Norton, Zero, Jawa.",
+  "batch": 2
  },
  {
   "difficulty": 2,
@@ -692,7 +707,8 @@
   "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/Trek_Bicycle_Corporation",
   "asOf": false,
-  "risk": "The note names the articles of Bianchi, Brompton, Canyon, Gazelle."
+  "risk": "The note names the articles of Bianchi, Brompton, Canyon, Gazelle.",
+  "batch": 2
  },
  {
   "difficulty": 2,
@@ -1336,7 +1352,8 @@
   "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/Vitra_(furniture)",
   "asOf": false,
-  "risk": "The note names the articles of Fritz Hansen, Herman Miller, Kartell, Artek."
+  "risk": "The note names the articles of Fritz Hansen, Herman Miller, Kartell, Artek.",
+  "batch": 2
  },
  {
   "difficulty": 3,
@@ -1353,7 +1370,8 @@
   "answersExpected": 4,
   "source": "https://en.wikipedia.org/wiki/Eppendorf_(company)",
   "asOf": false,
-  "risk": "The note names the articles of Shimadzu, Thermo Fisher Scientific, Oxford Instruments."
+  "risk": "The note names the articles of Shimadzu, Thermo Fisher Scientific, Oxford Instruments.",
+  "batch": 2
  },
  {
   "difficulty": 3,
@@ -1372,7 +1390,8 @@
   "answersExpected": 6,
   "source": "https://en.wikipedia.org/wiki/Icelandair",
   "asOf": false,
-  "risk": "The note names the articles of TAP Air Portugal, LOT Polish Airlines, Aegean Airlines, airBaltic, Air Serbia."
+  "risk": "The note names the articles of TAP Air Portugal, LOT Polish Airlines, Aegean Airlines, airBaltic, Air Serbia.",
+  "batch": 2
  },
  {
   "difficulty": 3,

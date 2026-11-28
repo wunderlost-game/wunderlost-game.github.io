@@ -41,7 +41,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Nordic_Council",
 		"asOf": true,
-		"risk": "From memory. Faroe Islands, Greenland and Aland have seats but count for Denmark and Finland."
+		"risk": "From memory. Faroe Islands, Greenland and Aland have seats but count for Denmark and Finland.",
+		"skip": "Membership of an organization belongs to the World organizations candidate, which the owner did not approve."
 	},
 	{
 		"difficulty": 1,
@@ -55,7 +56,8 @@
 		"answersExpected": 12,
 		"source": "https://en.wikipedia.org/wiki/Eurozone",
 		"asOf": false,
-		"risk": "Eurozone page: 12 founding members introduced euro notes and coins in 2002 (Austria, Belgium, Finland, France, Germany, Greece, Ireland, Italy, Luxembourg, Netherlands, Portugal, Spain). Greece joined in 2001 and the page counts it. The current euro area has 21 members, so a topic for all members is not possible. Euro item shared with 2 other topics."
+		"risk": "Eurozone page: 12 founding members introduced euro notes and coins in 2002 (Austria, Belgium, Finland, France, Germany, Greece, Ireland, Italy, Luxembourg, Netherlands, Portugal, Spain). Greece joined in 2001 and the page counts it. The current euro area has 21 members, so a topic for all members is not possible. Euro item shared with 2 other topics.",
+		"batch": 2
 	},
 	{
 		"difficulty": 1,
@@ -73,7 +75,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Pablo_Picasso",
 		"asOf": false,
-		"risk": "Spain, France, Netherlands, Italy, Mexico. Wikipedia first sentences checked: Spanish, French, Dutch, Italian, Mexican."
+		"risk": "Spain, France, Netherlands, Italy, Mexico. Wikipedia first sentences checked: Spanish, French, Dutch, Italian, Mexican.",
+		"skip": "People are a new kind of item for this category. It waits for the owner, like the composers."
 	},
 	{
 		"difficulty": 1,
@@ -92,7 +95,53 @@
 		"answersExpected": 6,
 		"source": "https://en.wikipedia.org/wiki/William_Shakespeare",
 		"asOf": false,
-		"risk": "United Kingdom (England), Spain, Russia, Germany, Italy, France. Checked on Wikipedia."
+		"risk": "United Kingdom (England), Spain, Russia, Germany, Italy, France. Checked on Wikipedia.",
+		"skip": "People are a new kind of item for this category. It waits for the owner, like the composers."
+	},
+	{
+		"difficulty": 1,
+		"family": "4",
+		"topic": "left-hand traffic in Europe",
+		"test": "Cars drive on the left side of the road",
+		"prompt": "Pick European countries where cars drive on the left side of the road",
+		"items": [
+			"left-hand traffic"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Left-_and_right-hand_traffic",
+		"asOf": true,
+		"risk": "Cyprus counts as Europe (EU member).",
+		"batch": 2
+	},
+	{
+		"difficulty": 1,
+		"family": "4",
+		"topic": "left-hand traffic in Oceania",
+		"test": "Cars drive on the left side of the road",
+		"prompt": "Pick countries in Oceania where cars drive on the left side of the road",
+		"items": [
+			"left-hand traffic"
+		],
+		"answersExpected": 10,
+		"source": "https://en.wikipedia.org/wiki/Left-_and_right-hand_traffic",
+		"asOf": true,
+		"risk": "Vanuatu and Palau drive on the right.",
+		"batch": 2
+	},
+	{
+		"difficulty": 1,
+		"family": "4",
+		"topic": "left-hand traffic in the Americas",
+		"test": "Cars drive on the left side of the road",
+		"prompt": "Pick countries in the Americas where cars drive on the left side of the road",
+		"items": [
+			"left-hand traffic"
+		],
+		"answersExpected": 11,
+		"source": "https://en.wikipedia.org/wiki/Left-_and_right-hand_traffic",
+		"asOf": true,
+		"risk": "Guyana and Suriname plus 9 island countries.",
+		"batch": 2
 	},
 	{
 		"difficulty": 2,
@@ -151,7 +200,8 @@
 		"answersExpected": 14,
 		"source": "https://en.wikipedia.org/wiki/Left-_and_right-hand_traffic",
 		"asOf": false,
-		"risk": "Botswana, Eswatini, Kenya, Lesotho, Malawi, Mauritius, Mozambique, Namibia, Seychelles, South Africa, Tanzania, Uganda, Zambia, Zimbabwe. Page confirms Sierra Leone is right-hand. Country list from memory."
+		"risk": "Botswana, Eswatini, Kenya, Lesotho, Malawi, Mauritius, Mozambique, Namibia, Seychelles, South Africa, Tanzania, Uganda, Zambia, Zimbabwe. Page confirms Sierra Leone is right-hand. Country list from memory.",
+		"batch": 2
 	},
 	{
 		"difficulty": 2,
@@ -196,7 +246,8 @@
 		"answersExpected": 12,
 		"source": "https://en.wikipedia.org/wiki/Cyrillic_script",
 		"asOf": true,
-		"risk": "Count checked on the Wikipedia page in this session. Page-based list: Russia, Belarus, Ukraine, Bulgaria, North Macedonia, Serbia, Montenegro, Kyrgyzstan, Tajikistan, Mongolia, Uzbekistan (both scripts), Kazakhstan (change to Latin planned). Bosnia and Herzegovina (Serbian Cyrillic) is an edge case. Moldova and Azerbaijan do not count."
+		"risk": "Count checked on the Wikipedia page in this session. Page-based list: Russia, Belarus, Ukraine, Bulgaria, North Macedonia, Serbia, Montenegro, Kyrgyzstan, Tajikistan, Mongolia, Uzbekistan (both scripts), Kazakhstan (change to Latin planned). Bosnia and Herzegovina (Serbian Cyrillic) is an edge case. Moldova and Azerbaijan do not count.",
+		"batch": 2
 	},
 	{
 		"difficulty": 2,
@@ -210,7 +261,8 @@
 		"answersExpected": 7,
 		"source": "https://en.wikipedia.org/wiki/Turkic_languages",
 		"asOf": false,
-		"risk": "Azerbaijan, Kazakhstan, Kyrgyzstan, Turkey, Turkmenistan, Uzbekistan, Cyprus (Turkish). From memory. Cyprus is an edge case."
+		"risk": "Azerbaijan, Kazakhstan, Kyrgyzstan, Turkey, Turkmenistan, Uzbekistan, Cyprus (Turkish). From memory. Cyprus is an edge case.",
+		"batch": 2
 	},
 	{
 		"difficulty": 2,
@@ -224,7 +276,8 @@
 		"answersExpected": 6,
 		"source": "https://en.wikipedia.org/wiki/Indo-Aryan_languages",
 		"asOf": false,
-		"risk": "Bangladesh, India, Maldives, Nepal, Pakistan, Sri Lanka. From memory."
+		"risk": "Bangladesh, India, Maldives, Nepal, Pakistan, Sri Lanka. From memory.",
+		"batch": 2
 	},
 	{
 		"difficulty": 2,
@@ -696,7 +749,8 @@
 		"answersExpected": 6,
 		"source": "https://en.wikipedia.org/wiki/Euro",
 		"asOf": true,
-		"risk": "Andorra, Kosovo, Monaco, Montenegro, San Marino, Vatican City. From memory: the section was not read. Euro item shared with 2 other topics."
+		"risk": "Andorra, Kosovo, Monaco, Montenegro, San Marino, Vatican City. From memory: the section was not read. Euro item shared with 2 other topics.",
+		"batch": 2
 	},
 	{
 		"difficulty": 3,

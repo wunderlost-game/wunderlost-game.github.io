@@ -71,7 +71,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Mojito",
 		"asOf": false,
-		"risk": ""
+		"risk": "",
+		"batch": 2
 	},
 	{
 		"difficulty": 1,
@@ -200,7 +201,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Gazpacho",
 		"asOf": false,
-		"risk": ""
+		"risk": "",
+		"batch": 2
 	},
 	{
 		"difficulty": 1,
@@ -219,7 +221,8 @@
 		"answersExpected": 6,
 		"source": "https://en.wikipedia.org/wiki/Worcestershire_sauce",
 		"asOf": false,
-		"risk": ""
+		"risk": "",
+		"batch": 2
 	},
 	{
 		"difficulty": 1,
@@ -236,7 +239,8 @@
 		"answersExpected": 4,
 		"source": "https://en.wikipedia.org/wiki/Currywurst",
 		"asOf": false,
-		"risk": ""
+		"risk": "",
+		"batch": 2
 	},
 	{
 		"difficulty": 1,
@@ -254,7 +258,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Risotto",
 		"asOf": false,
-		"risk": ""
+		"risk": "",
+		"batch": 2
 	},
 	{
 		"difficulty": 1,
@@ -271,7 +276,8 @@
 		"answersExpected": 4,
 		"source": "https://en.wikipedia.org/wiki/Bordeaux_wine",
 		"asOf": false,
-		"risk": ""
+		"risk": "",
+		"batch": 2
 	},
 	{
 		"difficulty": 1,
@@ -289,7 +295,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Kung_Pao_chicken",
 		"asOf": false,
-		"risk": ""
+		"risk": "",
+		"batch": 2
 	},
 	{
 		"difficulty": 1,
@@ -640,7 +647,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Lasagne",
 		"asOf": false,
-		"risk": ""
+		"risk": "",
+		"batch": 2
 	},
 	{
 		"difficulty": 2,
@@ -659,7 +667,8 @@
 		"answersExpected": 6,
 		"source": "https://en.wikipedia.org/wiki/Roquefort",
 		"asOf": false,
-		"risk": ""
+		"risk": "",
+		"batch": 2
 	},
 	{
 		"difficulty": 2,
@@ -677,7 +686,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Lomo_saltado",
 		"asOf": false,
-		"risk": ""
+		"risk": "",
+		"batch": 2
 	},
 	{
 		"difficulty": 2,
@@ -696,7 +706,8 @@
 		"answersExpected": 6,
 		"source": "https://en.wikipedia.org/wiki/Tagine",
 		"asOf": false,
-		"risk": ""
+		"risk": "",
+		"batch": 2
 	},
 	{
 		"difficulty": 2,

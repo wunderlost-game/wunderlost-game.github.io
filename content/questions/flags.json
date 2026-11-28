@@ -409,5 +409,238 @@
 		"asOf": "2026-11-28",
 		"status": "approved",
 		"terms": []
+	},
+	{
+		"id": "flags-europe-red-white-blue",
+		"category": "flags",
+		"difficulty": 1,
+		"prompt": "Pick countries in Europe whose flag has red, white and blue and no other colour",
+		"answers": [
+			"CZE",
+			"FRA",
+			"GBR",
+			"ISL",
+			"LUX",
+			"NLD",
+			"NOR",
+			"RUS",
+			"SVK",
+			"SRB"
+		],
+		"note": "A colour in a coat of arms or an emblem counts. If the state flag and the civil flag differ, a country counts if one of them passes. Slovakia counts because its arms are red, white and blue. Croatia is out because its arms have gold. Serbia counts, because its civil flag has no arms. Slovenia is out because its stars are gold. Austria has no blue. Europe follows the UN geoscheme, so Russia counts. A light blue counts as blue.",
+		"source": "https://en.wikipedia.org/wiki/Gallery_of_sovereign_state_flags",
+		"asOf": "",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "flags-red-white-blue-stripes",
+		"category": "flags",
+		"difficulty": 1,
+		"prompt": "Pick countries with a red, white and blue flag that has three or more stripes",
+		"answers": [
+			"CRI",
+			"CUB",
+			"FRA",
+			"KHM",
+			"LAO",
+			"LBR",
+			"LUX",
+			"NLD",
+			"PRK",
+			"RUS",
+			"SVK",
+			"THA",
+			"USA",
+			"SRB"
+		],
+		"note": "The flag has all three colours and no other colour. A colour in a coat of arms or an emblem counts. If the state flag and the civil flag differ, a country counts if one of them passes. Costa Rica counts because its civil flag has no arms. Slovakia counts because its arms are red, white and blue. Chile and Czechia have two bands, so they are out. Paraguay is out because its emblem has a yellow star. Serbia counts, because its civil flag has no arms. Croatia and Slovenia are out because their arms have gold. The United Kingdom, Norway and Iceland have crosses, not stripes.",
+		"source": "https://en.wikipedia.org/wiki/Gallery_of_sovereign_state_flags",
+		"asOf": "",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "flags-orange-or-saffron",
+		"category": "flags",
+		"difficulty": 1,
+		"prompt": "Pick countries whose flag has orange or saffron",
+		"answers": [
+			"ARM",
+			"BTN",
+			"CIV",
+			"CYP",
+			"IND",
+			"IRL",
+			"LKA",
+			"MHL",
+			"NER",
+			"ZMB",
+			"BOL",
+			"SLV",
+			"NIC"
+		],
+		"note": "A colour in a coat of arms or an emblem counts. If the state flag and the civil flag differ, a country counts if one of them passes. Cyprus is arguable, so it counts. The page of its flag calls the colour of the island copper, a shade near orange. Sri Lanka counts for its orange stripe. Zambia counts for its orange stripe and eagle. India has a saffron stripe. El Salvador and Nicaragua count, because the rainbow in their coat of arms has orange. Bolivia counts, because its constitution makes the Wiphala, a flag with orange squares, a national symbol. The Netherlands has no orange.",
+		"source": "https://en.wikipedia.org/wiki/Gallery_of_sovereign_state_flags",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "saffron",
+				"definition": "A deep orange colour with some yellow in it."
+			}
+		]
+	},
+	{
+		"id": "flags-asia-star",
+		"category": "flags",
+		"difficulty": 1,
+		"prompt": "Pick countries in Asia whose flag has a star",
+		"answers": [
+			"AZE",
+			"CHN",
+			"ISR",
+			"JOR",
+			"MMR",
+			"MYS",
+			"PAK",
+			"PHL",
+			"PRK",
+			"SGP",
+			"SYR",
+			"TJK",
+			"TKM",
+			"TLS",
+			"TUR",
+			"UZB",
+			"VNM"
+		],
+		"note": "Asia follows the UN geoscheme. A star with a crescent counts. Israel counts for its Star of David. The Philippines count for three stars. Tajikistan counts for the seven stars above its crown. Taiwan has a white sun and Nepal has a sun, so they are out.",
+		"source": "https://en.wikipedia.org/wiki/Gallery_of_sovereign_state_flags",
+		"asOf": "",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "flags-one-white-star",
+		"category": "flags",
+		"difficulty": 2,
+		"prompt": "Pick countries whose flag has one white star and no crescent",
+		"answers": [
+			"CHL",
+			"CUB",
+			"JOR",
+			"LBR",
+			"MHL",
+			"MMR",
+			"NRU",
+			"SOM",
+			"TGO",
+			"TLS"
+		],
+		"note": "Each flag has one white star. Turkey and Pakistan have a crescent, so they are out. Panama and Bosnia and Herzegovina have more stars. Djibouti and North Korea have a red star. Burkina Faso has a yellow star.",
+		"source": "https://en.wikipedia.org/wiki/Gallery_of_sovereign_state_flags",
+		"asOf": "",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "flags-oceania-star",
+		"category": "flags",
+		"difficulty": 2,
+		"prompt": "Pick countries in Oceania whose flag has a star",
+		"answers": [
+			"AUS",
+			"FSM",
+			"MHL",
+			"NRU",
+			"NZL",
+			"PNG",
+			"SLB",
+			"TUV",
+			"WSM"
+		],
+		"note": "Australia counts for its large star and the Southern Cross. Tuvalu has nine yellow stars. Nauru and the Marshall Islands count for their white stars with many points. Timor-Leste is in Asia, so it does not count. Vanuatu and Tonga have no star. Kiribati and Palau have no star. Fiji has a shield, not a star.",
+		"source": "https://en.wikipedia.org/wiki/Gallery_of_sovereign_state_flags",
+		"asOf": "",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "flags-seven-horizontal-stripes",
+		"category": "flags",
+		"difficulty": 2,
+		"prompt": "Pick countries whose flag has seven or more horizontal stripes",
+		"answers": [
+			"GRC",
+			"LBR",
+			"MYS",
+			"URY",
+			"USA",
+			"ZWE"
+		],
+		"note": "Each flag page gives the count. Greece and Uruguay have nine. Liberia has eleven. Malaysia has fourteen. The United States has thirteen. Zimbabwe has seven. Uganda has six, so it is out. Cuba, Thailand, Suriname and Togo have five.",
+		"source": "https://en.wikipedia.org/wiki/Flag_of_Zimbabwe",
+		"asOf": "",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "flags-black-white-green-red",
+		"category": "flags",
+		"difficulty": 2,
+		"prompt": "Pick countries whose flag has black, white, green and red and no other colour",
+		"answers": [
+			"AFG",
+			"ARE",
+			"IRQ",
+			"JOR",
+			"KEN",
+			"KWT",
+			"LBY",
+			"PSE",
+			"SDN",
+			"SYR"
+		],
+		"note": "A colour in a coat of arms or an emblem counts. If the state flag and the civil flag differ, a country counts if one of them passes. Afghanistan has two flags in use. It counts because one of them passes. Kenya has black, red, green and white, with a white and red shield. Syria changed its flag in 2025, but the old and new flags both pass. Egypt has a gold eagle. Yemen has no green. Malawi has no white.",
+		"source": "https://en.wikipedia.org/wiki/List_of_flags_by_color_combination",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "flags-non-eagle-bird",
+		"category": "flags",
+		"difficulty": 3,
+		"prompt": "Pick countries whose flag has a bird that is not an eagle",
+		"answers": [
+			"DMA",
+			"KIR",
+			"PNG",
+			"UGA",
+			"ZWE"
+		],
+		"note": "The bird must be its own symbol and not a small part of a coat of arms. Zimbabwe is arguable, so it counts. Experts are not sure which bird its flag shows, and it can be an eagle. A condor in the arms of Ecuador does not count. A quetzal in the arms of Guatemala does not count.",
+		"source": "https://en.wikipedia.org/wiki/Gallery_of_sovereign_state_flags",
+		"asOf": "",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "flags-blue-green-red-white",
+		"category": "flags",
+		"difficulty": 3,
+		"prompt": "Pick countries whose flag has blue, green, red and white and no other colour",
+		"answers": [
+			"AZE",
+			"DJI",
+			"GMB",
+			"UZB"
+		],
+		"note": "A colour in a coat of arms or an emblem counts. If the state flag and the civil flag differ, a country counts if one of them passes. A light blue counts as blue. The Dominican Republic is out because its arms have a golden cross. Equatorial Guinea is out because its arms have yellow stars. Lesotho has a black hat. Namibia has a gold sun. Tajikistan has a yellow crown.",
+		"source": "https://en.wikipedia.org/wiki/Gallery_of_sovereign_state_flags",
+		"asOf": "",
+		"status": "approved",
+		"terms": []
 	}
 ]

@@ -26,7 +26,8 @@
 		"answersExpected": 8,
 		"source": "https://en.wikipedia.org/wiki/Seven_Wonders_of_the_Modern_World",
 		"asOf": false,
-		"risk": "Opened and checked: Channel Tunnel (UK, France), CN Tower (Canada), Empire State Building and Golden Gate Bridge (US), Itaipu Dam (Brazil, Paraguay), North Sea Protection Works (Netherlands), Panama Canal (Panama). Channel Tunnel is also in the rail tunnel topic; CN Tower is not used elsewhere."
+		"risk": "Opened and checked: Channel Tunnel (UK, France), CN Tower (Canada), Empire State Building and Golden Gate Bridge (US), Itaipu Dam (Brazil, Paraguay), North Sea Protection Works (Netherlands), Panama Canal (Panama). Channel Tunnel is also in the rail tunnel topic; CN Tower is not used elsewhere.",
+		"batch": 2
 	},
 	{
 		"difficulty": 1,
@@ -40,7 +41,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_by_year_of_inscription",
 		"asOf": true,
-		"risk": "My count of the Wikipedia list: Italy 62, China 61, Germany 57, France 56, Spain 50 (India 45, UK 37 with territories). Spain is at the line, so check the UNESCO number. A transboundary site counts once for each country in my count; the note must settle this."
+		"risk": "My count of the Wikipedia list: Italy 62, China 61, Germany 57, France 56, Spain 50 (India 45, UK 37 with territories). Spain is at the line, so check the UNESCO number. A transboundary site counts once for each country in my count; the note must settle this.",
+		"skip": "The World Heritage Committee adds sites in July 2027, so the answers can change."
 	},
 	{
 		"difficulty": 1,
@@ -54,7 +56,8 @@
 		"answersExpected": 16,
 		"source": "https://en.wikipedia.org/wiki/Eastern_Front_(World_War_II)",
 		"asOf": false,
-		"risk": "Checked on the page: Russia, Ukraine, Belarus, Poland, Romania, Hungary, Germany, Austria, Czechia, Slovakia, Serbia, Moldova, Estonia, Latvia, Lithuania. Edge: Norway (Kirkenes), Finland (page names no battle on Finnish land). Crimea battles must not be the only reason for Ukraine; Kyiv and Kharkiv are enough."
+		"risk": "Checked on the page: Russia, Ukraine, Belarus, Poland, Romania, Hungary, Germany, Austria, Czechia, Slovakia, Serbia, Moldova, Estonia, Latvia, Lithuania. Edge: Norway (Kirkenes), Finland (page names no battle on Finnish land). Crimea battles must not be the only reason for Ukraine; Kyiv and Kharkiv are enough.",
+		"skip": "Battles took place in Crimea. Family 7 does not allow disputed land."
 	},
 	{
 		"difficulty": 1,
@@ -68,7 +71,84 @@
 		"answersExpected": 16,
 		"source": "https://en.wikipedia.org/wiki/Pacific_War",
 		"asOf": false,
-		"risk": "Checked on the page: Philippines, Papua New Guinea, Solomon Islands, Japan, China, Malaysia, Singapore, Indonesia, Timor-Leste, Myanmar, Thailand, India, Marshall Islands, Kiribati, Palau, United States. Edge: Vietnam, Laos, Cambodia (1940 invasion). Soviet fighting on the Kuril Islands is disputed land and does not count."
+		"risk": "Checked on the page: Philippines, Papua New Guinea, Solomon Islands, Japan, China, Malaysia, Singapore, Indonesia, Timor-Leste, Myanmar, Thailand, India, Marshall Islands, Kiribati, Palau, United States. Edge: Vietnam, Laos, Cambodia (1940 invasion). Soviet fighting on the Kuril Islands is disputed land and does not count.",
+		"batch": 2,
+		"skip": "The Soviet landing on the Kuril Islands was a land battle, and the islands are disputed."
+	},
+	{
+		"difficulty": 1,
+		"family": "3",
+		"topic": "Marshall Plan recipients",
+		"test": "The country is a row of the Marshall Plan aid table",
+		"prompt": "Pick countries that received money from the Marshall Plan",
+		"items": [
+			"Marshall Plan recipients"
+		],
+		"answersExpected": 16,
+		"source": "https://en.wikipedia.org/wiki/Marshall_Plan",
+		"asOf": false,
+		"risk": "Wikipedia aid table: 15 rows, Belgium+Luxembourg and Italy+Trieste joined, so 16 countries. Switzerland joined talks but is not in the table. Politics-light history.",
+		"batch": 2
+	},
+	{
+		"difficulty": 1,
+		"family": "3",
+		"topic": "British Raj",
+		"test": "The land of the country was part of the British Raj",
+		"prompt": "Pick countries with land that was part of the British Raj",
+		"items": [
+			"British Raj"
+		],
+		"answersExpected": 7,
+		"source": "https://en.wikipedia.org/wiki/British_Raj",
+		"asOf": false,
+		"risk": "Article: India, Pakistan, Bangladesh, Myanmar. Inclusive rule adds Yemen (Aden to 1937) and Malaysia and Singapore (Straits Settlements 1858 to 1867). The 3 extra are arguable.",
+		"batch": 2
+	},
+	{
+		"difficulty": 1,
+		"family": "3",
+		"topic": "New7Wonders of Nature",
+		"test": "The country has part of one of the 7 winners",
+		"prompt": "Pick countries with one of the New7Wonders of Nature",
+		"items": [
+			"New7Wonders of Nature"
+		],
+		"answersExpected": 15,
+		"source": "https://en.wikipedia.org/wiki/New7Wonders_of_Nature",
+		"asOf": false,
+		"risk": "Vote ended 2011. Amazon has 9 countries (French Guiana counts as France). Some overlap with nature-amazon-rainforest, but the list is different. Difficulty 1 is borderline.",
+		"batch": 2
+	},
+	{
+		"difficulty": 1,
+		"family": "3",
+		"topic": "European Coal and Steel Community founders",
+		"test": "The country signed the Treaty of Paris of 1951 as a founder",
+		"prompt": "Pick countries that founded the European Coal and Steel Community",
+		"items": [
+			"European Coal and Steel Community founders"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/European_Coal_and_Steel_Community",
+		"asOf": false,
+		"risk": "Inner six, West Germany counts as Germany. Fixed history. Might feel like politics to the owner.",
+		"batch": 2
+	},
+	{
+		"difficulty": 1,
+		"family": "3",
+		"topic": "Antarctic Treaty original signers",
+		"test": "The country is one of the 12 first signers",
+		"prompt": "Pick the 12 countries that first signed the Antarctic Treaty",
+		"items": [
+			"Antarctic Treaty original signers"
+		],
+		"answersExpected": 12,
+		"source": "https://en.wikipedia.org/wiki/Antarctic_Treaty_System",
+		"asOf": false,
+		"risk": "Russia signed as the Soviet Union (parties table shows Russia, signed 1 Dec 1959). Weak fit for landmarks and history, but fixed and well known.",
+		"batch": 2
 	},
 	{
 		"difficulty": 2,
@@ -127,7 +207,8 @@
 		"answersExpected": 4,
 		"source": "https://en.wikipedia.org/wiki/Mughal_Empire",
 		"asOf": false,
-		"risk": "Infobox: India, Pakistan, Bangladesh, Afghanistan. Kashmir is disputed, but the test is country level."
+		"risk": "Infobox: India, Pakistan, Bangladesh, Afghanistan. Kashmir is disputed, but the test is country level.",
+		"batch": 2
 	},
 	{
 		"difficulty": 2,
@@ -141,7 +222,8 @@
 		"answersExpected": 9,
 		"source": "https://en.wikipedia.org/wiki/German_Empire",
 		"asOf": false,
-		"risk": "Infobox: Germany, Poland, Russia, Lithuania, France, Denmark, Belgium, Netherlands, Czechia. Colonies are not counted. Check the full infobox."
+		"risk": "Infobox: Germany, Poland, Russia, Lithuania, France, Denmark, Belgium, Netherlands, Czechia. Colonies are not counted. Check the full infobox.",
+		"batch": 2
 	},
 	{
 		"difficulty": 2,
@@ -155,7 +237,8 @@
 		"answersExpected": 13,
 		"source": "https://en.wikipedia.org/wiki/Holy_Roman_Empire",
 		"asOf": false,
-		"risk": "Infobox: France, Belgium, Netherlands, Germany, Italy, Luxembourg, Switzerland, Liechtenstein, Austria, Czechia, Slovenia, Poland. The lead adds Monaco. Inclusive rule: Monaco counts."
+		"risk": "Infobox: France, Belgium, Netherlands, Germany, Italy, Luxembourg, Switzerland, Liechtenstein, Austria, Czechia, Slovenia, Poland. The lead adds Monaco. Inclusive rule: Monaco counts.",
+		"batch": 2
 	},
 	{
 		"difficulty": 2,
@@ -169,7 +252,8 @@
 		"answersExpected": 16,
 		"source": "https://en.wikipedia.org/wiki/Carolingian_Empire",
 		"asOf": false,
-		"risk": "Infobox: Andorra, Austria, Belgium, France, Germany, Hungary, Italy, Liechtenstein, Luxembourg, Monaco, Netherlands, San Marino, Slovenia, Spain, Switzerland, Vatican City."
+		"risk": "Infobox: Andorra, Austria, Belgium, France, Germany, Hungary, Italy, Liechtenstein, Luxembourg, Monaco, Netherlands, San Marino, Slovenia, Spain, Switzerland, Vatican City.",
+		"batch": 2
 	},
 	{
 		"difficulty": 2,

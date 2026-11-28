@@ -690,5 +690,411 @@
 				"definition": "A composer of calm, emotional music for instruments with strings."
 			}
 		]
+	},
+	{
+		"id": "music-home-bands-daft-punk-coldplay",
+		"category": "music",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of Daft Punk, A-ha, Soda Stereo, The Cranberries and Coldplay",
+		"answers": [
+			"FRA",
+			"NOR",
+			"ARG",
+			"IRL",
+			"GBR"
+		],
+		"note": "Each home is the Origin field in the Wikipedia article of the band. Coldplay lists England, which counts as the United Kingdom.",
+		"source": "https://en.wikipedia.org/wiki/Daft_Punk",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Soda Stereo",
+				"definition": "A rock band that started in 1982. It was a very successful band in its region."
+			},
+			{
+				"term": "A-ha",
+				"definition": "A pop band that had a world hit in 1985 with the song \"Take On Me\"."
+			}
+		]
+	},
+	{
+		"id": "music-home-singers-sia-stromae",
+		"category": "music",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of Sia, Psy, Taylor Swift, Stromae and Ed Sheeran",
+		"answers": [
+			"AUS",
+			"KOR",
+			"USA",
+			"BEL",
+			"GBR"
+		],
+		"note": "The Wikipedia article of each singer gives the same country for the birth place and the nationality. Ed Sheeran was born in England, which counts as the United Kingdom.",
+		"source": "https://en.wikipedia.org/wiki/Sia_(musician)",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Psy",
+				"definition": "A singer and rapper. His dance song was a huge hit on video sites in 2012."
+			},
+			{
+				"term": "Stromae",
+				"definition": "A singer and producer. His song \"Papaoutai\" was a hit in 2013."
+			}
+		]
+	},
+	{
+		"id": "music-home-films-das-boot-citizen-kane",
+		"category": "music",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of Das Boot, Bicycle Thieves, Mad Max, Seven Samurai, Citizen Kane",
+		"answers": [
+			"DEU",
+			"ITA",
+			"AUS",
+			"JPN",
+			"USA"
+		],
+		"note": "Each Wikipedia film article names one country of production. The article on Das Boot gives West Germany, which counts as Germany.",
+		"source": "https://en.wikipedia.org/wiki/Das_Boot",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Das Boot",
+				"definition": "A war film from 1981 about the crew of a submarine."
+			},
+			{
+				"term": "Bicycle Thieves",
+				"definition": "A film from 1948 about a poor man whose bicycle is stolen."
+			}
+		]
+	},
+	{
+		"id": "music-home-directors-spielberg-miyazaki",
+		"category": "music",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of Spielberg, del Toro, Miyazaki, Herzog and Park Chan-wook",
+		"answers": [
+			"USA",
+			"MEX",
+			"JPN",
+			"DEU",
+			"KOR"
+		],
+		"note": "The Wikipedia article of each director gives the same country for the birth place and the nationality. Miyazaki was born in Tokyo when Japan was an empire, and the country is the same.",
+		"source": "https://en.wikipedia.org/wiki/Steven_Spielberg",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "del Toro",
+				"definition": "A film director known for fantasy and horror films with monsters."
+			},
+			{
+				"term": "Park Chan-wook",
+				"definition": "A film director known for dark thriller films, for example \"Oldboy\"."
+			},
+			{
+				"term": "Herzog",
+				"definition": "Werner Herzog, a film director. He also makes documentary films about nature and people."
+			}
+		]
+	},
+	{
+		"id": "music-home-bands-nirvana-pink-floyd",
+		"category": "music",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of Nirvana, Maná, Blackpink, Aqua, Kraftwerk and Pink Floyd",
+		"answers": [
+			"USA",
+			"MEX",
+			"KOR",
+			"DNK",
+			"DEU",
+			"GBR"
+		],
+		"note": "Each home is the Origin field in the Wikipedia article of the band. Kraftwerk lists West Germany, which counts as Germany. Pink Floyd lists England, which counts as the United Kingdom.",
+		"source": "https://en.wikipedia.org/wiki/Nirvana_(band)",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Maná",
+				"definition": "A rock band that started in the 1980s. It sold millions of records."
+			},
+			{
+				"term": "Aqua",
+				"definition": "A pop group. Its 1997 song \"Barbie Girl\" was a worldwide hit."
+			},
+			{
+				"term": "Kraftwerk",
+				"definition": "A band that made electronic music with synthesizers. It started in 1970."
+			}
+		]
+	},
+	{
+		"id": "music-home-singers-rosalia-anitta",
+		"category": "music",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Rosalía, Anitta, Nena, Justin Bieber and Sezen Aksu",
+		"answers": [
+			"ESP",
+			"BRA",
+			"DEU",
+			"CAN",
+			"TUR"
+		],
+		"note": "The Wikipedia article of each singer gives the same country for the birth place and the nationality. Nena was born in West Germany, which counts as Germany.",
+		"source": "https://en.wikipedia.org/wiki/Rosal%C3%ADa",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Anitta",
+				"definition": "A pop singer and songwriter. She became famous in 2013."
+			},
+			{
+				"term": "Nena",
+				"definition": "A singer. Her song about 99 balloons was a hit in many countries."
+			},
+			{
+				"term": "Sezen Aksu",
+				"definition": "A singer and songwriter. She wrote songs for many other singers."
+			}
+		]
+	},
+	{
+		"id": "music-home-films-ne-zha-dangal",
+		"category": "music",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of the films Ne Zha 2, Dangal, Your Name and Life of Brian",
+		"answers": [
+			"CHN",
+			"IND",
+			"JPN",
+			"GBR"
+		],
+		"note": "Each Wikipedia film article names one country of production. The article on Life of Brian gives the United Kingdom.",
+		"source": "https://en.wikipedia.org/wiki/Ne_Zha_2",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Ne Zha 2",
+				"definition": "An animated film from 2025 about a boy with magic powers. It earned a record sum for an animated film."
+			},
+			{
+				"term": "Dangal",
+				"definition": "A film from 2016 about a man who trains his daughters to be wrestlers."
+			},
+			{
+				"term": "Your Name",
+				"definition": "An animated film from 2016 about two teenagers who swap bodies in their dreams."
+			}
+		]
+	},
+	{
+		"id": "music-home-directors-jackson-leone",
+		"category": "music",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Peter Jackson, Luhrmann, von Trier, Leone and Zhang Yimou",
+		"answers": [
+			"NZL",
+			"AUS",
+			"DNK",
+			"ITA",
+			"CHN"
+		],
+		"note": "The Wikipedia article of each director gives the same country for the birth place and the nationality. Leone was born in Rome when Italy was a kingdom, and the country is the same.",
+		"source": "https://en.wikipedia.org/wiki/Peter_Jackson",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Luhrmann",
+				"definition": "A film director known for colourful films, for example \"Moulin Rouge!\"."
+			},
+			{
+				"term": "von Trier",
+				"definition": "A film director known for films that people often discuss."
+			},
+			{
+				"term": "Leone",
+				"definition": "A film director who made famous western films about cowboys."
+			},
+			{
+				"term": "Zhang Yimou",
+				"definition": "A film director known for colourful historical films and martial arts films."
+			}
+		]
+	},
+	{
+		"id": "music-home-bands-bon-jovi-oasis",
+		"category": "music",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Bon Jovi, Gipsy Kings, Ace of Base, Within Temptation and Oasis",
+		"answers": [
+			"USA",
+			"FRA",
+			"SWE",
+			"NLD",
+			"GBR"
+		],
+		"note": "Each home is the Origin field in the Wikipedia article of the band. The Gipsy Kings list Arles and Montpellier. Oasis lists England, which counts as the United Kingdom.",
+		"source": "https://en.wikipedia.org/wiki/Bon_Jovi",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Gipsy Kings",
+				"definition": "A band that plays fast, rhythmic music on guitars."
+			},
+			{
+				"term": "Ace of Base",
+				"definition": "A pop group. Its 1993 song \"The Sign\" was a worldwide hit."
+			},
+			{
+				"term": "Within Temptation",
+				"definition": "A metal band with a female lead singer. It plays music with an orchestra sound."
+			}
+		]
+	},
+	{
+		"id": "music-home-bands-led-zeppelin-gojira",
+		"category": "music",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Led Zeppelin, Linkin Park, Sabaton, Gojira and Helloween",
+		"answers": [
+			"GBR",
+			"USA",
+			"SWE",
+			"FRA",
+			"DEU"
+		],
+		"note": "Each home is the Origin field in the Wikipedia article of the band. Led Zeppelin lists England, which counts as the United Kingdom. Helloween lists West Germany, which counts as Germany.",
+		"source": "https://en.wikipedia.org/wiki/Led_Zeppelin",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Sabaton",
+				"definition": "A metal band. Its songs tell stories about famous battles."
+			},
+			{
+				"term": "Gojira",
+				"definition": "A heavy metal band. Its songs are about nature and the environment."
+			},
+			{
+				"term": "Helloween",
+				"definition": "A metal band that started in 1984. It helped to start a fast style of metal music."
+			}
+		]
+	},
+	{
+		"id": "music-home-singers-fela-kuti-amr-diab",
+		"category": "music",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of Fela Kuti, Youssou N'Dour, Amr Diab and Mory Kanté",
+		"answers": [
+			"NGA",
+			"SEN",
+			"EGY",
+			"GIN"
+		],
+		"note": "The Wikipedia article of each singer gives the same country for the birth place and the nationality. Kuti, N'Dour and Kanté were born before their country was independent.",
+		"source": "https://en.wikipedia.org/wiki/Fela_Kuti",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Fela Kuti",
+				"definition": "A musician who started the Afrobeat style. He also spoke out in his songs against rulers."
+			},
+			{
+				"term": "Youssou N'Dour",
+				"definition": "A singer with a high voice. His song \"7 Seconds\" was a hit in 1994."
+			},
+			{
+				"term": "Amr Diab",
+				"definition": "A pop singer who sold millions of albums."
+			},
+			{
+				"term": "Mory Kanté",
+				"definition": "A singer and player of the kora. His 1987 song \"Yé ké yé ké\" was a big hit."
+			}
+		]
+	},
+	{
+		"id": "music-home-films-boy-lucia",
+		"category": "music",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of the films Boy, Mr Lazarescu, Lucía, Leviathan and Lunana",
+		"answers": [
+			"NZL",
+			"ROU",
+			"CUB",
+			"RUS",
+			"BTN"
+		],
+		"note": "Each Wikipedia film article names one country of production. Boy is the 2010 film by Taika Waititi. The film Lucía is the 1968 film by Humberto Solás. Leviathan is the 2014 film.",
+		"source": "https://en.wikipedia.org/wiki/Boy_(2010_film)",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Boy",
+				"definition": "A film from 2010 by Taika Waititi. A boy waits for his father to come home."
+			},
+			{
+				"term": "Mr Lazarescu",
+				"definition": "A film about an old man, Mr Lazarescu, who is ill. An ambulance takes him from hospital to hospital in one night."
+			},
+			{
+				"term": "Leviathan",
+				"definition": "A drama film from 2014 about a man who fights an official for his land."
+			},
+			{
+				"term": "Lucía",
+				"definition": "A film from 1968 with three stories about women in three different periods."
+			}
+		]
+	},
+	{
+		"id": "music-home-directors-larrain-cuaron",
+		"category": "music",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of the directors Larraín, Martel, Cuarón, Meirelles and Llosa",
+		"answers": [
+			"CHL",
+			"ARG",
+			"MEX",
+			"BRA",
+			"PER"
+		],
+		"note": "The Wikipedia article of each director gives the same country for the birth place and the nationality.",
+		"source": "https://en.wikipedia.org/wiki/Pablo_Larra%C3%ADn",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Larraín",
+				"definition": "Pablo Larraín, a film director. He made the film \"Jackie\"."
+			},
+			{
+				"term": "Martel",
+				"definition": "Lucrecia Martel, a film director known for slow films about family life."
+			},
+			{
+				"term": "Meirelles",
+				"definition": "Fernando Meirelles, a film director. He made the film \"The Constant Gardener\"."
+			},
+			{
+				"term": "Llosa",
+				"definition": "Claudia Llosa, a film director. Her film \"The Milk of Sorrow\" won a top prize at a film festival in 2009."
+			}
+		]
 	}
 ]

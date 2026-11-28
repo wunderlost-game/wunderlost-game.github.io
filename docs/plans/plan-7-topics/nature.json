@@ -11,7 +11,8 @@
   "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/Himalayas",
   "asOf": false,
-  "risk": "Draft: Bhutan, China, India, Nepal, Pakistan. Near misses: Afghanistan and Myanmar (Hindu Kush and Patkai edges)."
+  "risk": "Draft: Bhutan, China, India, Nepal, Pakistan. Near misses: Afghanistan and Myanmar (Hindu Kush and Patkai edges).",
+  "batch": 2
  },
  {
   "difficulty": 1,
@@ -25,7 +26,8 @@
   "answersExpected": 8,
   "source": "https://en.wikipedia.org/wiki/Red_Sea",
   "asOf": false,
-  "risk": "Draft: Djibouti, Egypt, Eritrea, Israel, Jordan, Saudi Arabia, Sudan, Yemen. Djibouti is in the infobox but its coast is at the Bab-el-Mandeb end. Near miss: Somalia."
+  "risk": "Draft: Djibouti, Egypt, Eritrea, Israel, Jordan, Saudi Arabia, Sudan, Yemen. Djibouti is in the infobox but its coast is at the Bab-el-Mandeb end. Near miss: Somalia.",
+  "batch": 2
  },
  {
   "difficulty": 1,
@@ -39,7 +41,8 @@
   "answersExpected": 7,
   "source": "https://en.wikipedia.org/wiki/North_Sea",
   "asOf": false,
-  "risk": "Draft: Belgium, Denmark, France, Germany, Netherlands, Norway, United Kingdom. The infobox also lists drainage countries (Switzerland, Austria and others): they do not count."
+  "risk": "Draft: Belgium, Denmark, France, Germany, Netherlands, Norway, United Kingdom. The infobox also lists drainage countries (Switzerland, Austria and others): they do not count.",
+  "batch": 2
  },
  {
   "difficulty": 1,
@@ -53,7 +56,8 @@
   "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/Arctic_Ocean",
   "asOf": false,
-  "risk": "Draft: Canada, Denmark (Greenland), Norway, Russia, United States (Alaska). Near misses: Iceland, Finland, Sweden. Greenland counts for Denmark."
+  "risk": "Draft: Canada, Denmark (Greenland), Norway, Russia, United States (Alaska). Near misses: Iceland, Finland, Sweden. Greenland counts for Denmark.",
+  "skip": "5 of its 6 answers repeat the Arctic Circle question."
  },
  {
   "difficulty": 1,
@@ -67,7 +71,8 @@
   "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/Mediterranean_Sea",
   "asOf": false,
-  "risk": "Draft: Algeria, Egypt, Libya, Morocco, Tunisia. All Mediterranean countries together are 21, so the question needs the Africa limit. Near miss: Mauritania."
+  "risk": "Draft: Algeria, Egypt, Libya, Morocco, Tunisia. All Mediterranean countries together are 21, so the question needs the Africa limit. Near miss: Mauritania.",
+  "batch": 2
  },
  {
   "difficulty": 1,
@@ -81,7 +86,8 @@
   "answersExpected": 13,
   "source": "https://en.wikipedia.org/wiki/Pacific_Ocean",
   "asOf": false,
-  "risk": "Draft: Canada, Chile, Colombia, Costa Rica, Ecuador, El Salvador, Guatemala, Honduras, Mexico, Nicaragua, Panama, Peru, United States. Honduras counts for the Gulf of Fonseca. Near miss: Belize."
+  "risk": "Draft: Canada, Chile, Colombia, Costa Rica, Ecuador, El Salvador, Guatemala, Honduras, Mexico, Nicaragua, Panama, Peru, United States. Honduras counts for the Gulf of Fonseca. Near miss: Belize.",
+  "batch": 2
  },
  {
   "difficulty": 1,
@@ -95,7 +101,8 @@
   "answersExpected": 13,
   "source": "https://en.wikipedia.org/wiki/Caribbean",
   "asOf": false,
-  "risk": "Draft: Antigua and Barbuda, Bahamas, Barbados, Cuba, Dominica, Dominican Republic, Grenada, Haiti, Jamaica, Saint Kitts and Nevis, Saint Lucia, Saint Vincent and the Grenadines, Trinidad and Tobago. The Bahamas lie in the Atlantic but Wikipedia lists them. Dependent territories add no country. Mainland Caribbean countries (Belize) do not count."
+  "risk": "Draft: Antigua and Barbuda, Bahamas, Barbados, Cuba, Dominica, Dominican Republic, Grenada, Haiti, Jamaica, Saint Kitts and Nevis, Saint Lucia, Saint Vincent and the Grenadines, Trinidad and Tobago. The Bahamas lie in the Atlantic but Wikipedia lists them. Dependent territories add no country. Mainland Caribbean countries (Belize) do not count.",
+  "batch": 2
  },
  {
   "difficulty": 1,
@@ -123,7 +130,8 @@
   "answersExpected": 16,
   "source": "https://en.wikipedia.org/wiki/Landlocked_country",
   "asOf": false,
-  "risk": "Draft: Botswana, Burkina Faso, Burundi, Central African Republic, Chad, Eswatini, Ethiopia, Lesotho, Malawi, Mali, Niger, Rwanda, South Sudan, Uganda, Zambia, Zimbabwe. This is a negative test: family 2 says the feature must touch land. Owner may want a ruling."
+  "risk": "Draft: Botswana, Burkina Faso, Burundi, Central African Republic, Chad, Eswatini, Ethiopia, Lesotho, Malawi, Mali, Niger, Rwanda, South Sudan, Uganda, Zambia, Zimbabwe. This is a negative test: family 2 says the feature must touch land. Owner may want a ruling.",
+  "batch": 2
  },
  {
   "difficulty": 1,
@@ -151,7 +159,8 @@
   "answersExpected": 17,
   "source": "https://en.wikipedia.org/wiki/Tropic_of_Cancer",
   "asOf": true,
-  "risk": "Draft: Algeria, Bahamas, Bangladesh, Chad, China, Egypt, India, Libya, Mali, Mauritania, Mexico, Myanmar, Niger, Oman, Saudi Arabia, Taiwan, United Arab Emirates. Western Sahara is not on the map. Taiwan is on the map. Bahamas counts for a small island. The line moves slowly, so asOf is set. Near miss: Morocco."
+  "risk": "Draft: Algeria, Bahamas, Bangladesh, Chad, China, Egypt, India, Libya, Mali, Mauritania, Mexico, Myanmar, Niger, Oman, Saudi Arabia, Taiwan, United Arab Emirates. Western Sahara is not on the map. Taiwan is on the map. Bahamas counts for a small island. The line moves slowly, so asOf is set. Near miss: Morocco.",
+  "batch": 2
  },
  {
   "difficulty": 2,
@@ -165,7 +174,8 @@
   "answersExpected": 8,
   "source": "https://en.wikipedia.org/wiki/Prime_meridian",
   "asOf": false,
-  "risk": "Draft: Algeria, Burkina Faso, France, Ghana, Mali, Spain, Togo, United Kingdom. Near misses: Portugal, Nigeria, Netherlands."
+  "risk": "Draft: Algeria, Burkina Faso, France, Ghana, Mali, Spain, Togo, United Kingdom. Near misses: Portugal, Nigeria, Netherlands.",
+  "batch": 2
  },
  {
   "difficulty": 2,
@@ -179,7 +189,8 @@
   "answersExpected": 18,
   "source": "https://en.wikipedia.org/wiki/30th_parallel_north",
   "asOf": false,
-  "risk": "Draft: Afghanistan, Algeria, China, Egypt, India, Iran, Iraq, Israel, Japan, Jordan, Kuwait, Libya, Mexico, Morocco, Nepal, Pakistan, Saudi Arabia, United States. Draft list computed from Natural Earth 10 m borders; check tiny islands against the Wikipedia article."
+  "risk": "Draft: Afghanistan, Algeria, China, Egypt, India, Iran, Iraq, Israel, Japan, Jordan, Kuwait, Libya, Mexico, Morocco, Nepal, Pakistan, Saudi Arabia, United States. Draft list computed from Natural Earth 10 m borders; check tiny islands against the Wikipedia article.",
+  "batch": 2
  },
  {
   "difficulty": 2,
@@ -193,7 +204,8 @@
   "answersExpected": 16,
   "source": "https://en.wikipedia.org/wiki/40th_parallel_north",
   "asOf": false,
-  "risk": "Draft: Albania, Armenia, Azerbaijan, China, Greece, Italy, Japan, Kyrgyzstan, North Korea, Portugal, Spain, Tajikistan, Turkey, Turkmenistan, Uzbekistan, United States. Draft list computed from Natural Earth 10 m borders; check tiny islands against the Wikipedia article."
+  "risk": "Draft: Albania, Armenia, Azerbaijan, China, Greece, Italy, Japan, Kyrgyzstan, North Korea, Portugal, Spain, Tajikistan, Turkey, Turkmenistan, Uzbekistan, United States. Draft list computed from Natural Earth 10 m borders; check tiny islands against the Wikipedia article.",
+  "batch": 2
  },
  {
   "difficulty": 2,
@@ -207,7 +219,8 @@
   "answersExpected": 6,
   "source": "https://en.wikipedia.org/wiki/Congo_rainforest",
   "asOf": false,
-  "risk": "Draft: Cameroon, Central African Republic, Democratic Republic of the Congo, Equatorial Guinea, Gabon, Republic of the Congo. Near misses: Angola (Cabinda), Uganda. Check the article for Angola."
+  "risk": "Draft: Cameroon, Central African Republic, Democratic Republic of the Congo, Equatorial Guinea, Gabon, Republic of the Congo. Near misses: Angola (Cabinda), Uganda. Check the article for Angola.",
+  "batch": 2
  },
  {
   "difficulty": 2,
@@ -464,7 +477,8 @@
   "answersExpected": 19,
   "source": "https://en.wikipedia.org/wiki/20th_parallel_north",
   "asOf": false,
-  "risk": "Draft: Algeria, Chad, China, Cuba, Haiti, India, Laos, Libya, Mali, Mauritania, Mexico, Myanmar, Niger, Oman, Saudi Arabia, Sudan, Thailand, United States (Hawaii), Vietnam. Draft list computed from Natural Earth 10 m borders; check tiny islands against the Wikipedia article."
+  "risk": "Draft: Algeria, Chad, China, Cuba, Haiti, India, Laos, Libya, Mali, Mauritania, Mexico, Myanmar, Niger, Oman, Saudi Arabia, Sudan, Thailand, United States (Hawaii), Vietnam. Draft list computed from Natural Earth 10 m borders; check tiny islands against the Wikipedia article.",
+  "batch": 2
  },
  {
   "difficulty": 3,
@@ -478,7 +492,8 @@
   "answersExpected": 13,
   "source": "https://en.wikipedia.org/wiki/50th_parallel_north",
   "asOf": false,
-  "risk": "Draft: Belgium, Canada, China, Czechia, France, Germany, Kazakhstan, Luxembourg, Mongolia, Poland, Russia, Ukraine, United Kingdom. Draft list computed from Natural Earth 10 m borders; check tiny islands against the Wikipedia article. Near misses: Netherlands, Slovakia."
+  "risk": "Draft: Belgium, Canada, China, Czechia, France, Germany, Kazakhstan, Luxembourg, Mongolia, Poland, Russia, Ukraine, United Kingdom. Draft list computed from Natural Earth 10 m borders; check tiny islands against the Wikipedia article. Near misses: Netherlands, Slovakia.",
+  "batch": 2
  },
  {
   "difficulty": 3,

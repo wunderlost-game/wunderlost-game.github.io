@@ -655,5 +655,123 @@
 				"definition": "A public vote that chose 7 cities. A private foundation ran the vote."
 			}
 		]
+	},
+	{
+		"id": "landmarks-modern-wonders-asce",
+		"category": "landmarks",
+		"difficulty": 2,
+		"prompt": "Pick countries with one of the Seven Wonders of the Modern World",
+		"answers": [
+			"GBR",
+			"FRA",
+			"CAN",
+			"USA",
+			"BRA",
+			"PRY",
+			"NLD",
+			"PAN"
+		],
+		"note": "The American Society of Civil Engineers made the list. The Channel Tunnel counts for the United Kingdom and France. The Itaipu Dam counts for Brazil and Paraguay. The Empire State Building and the Golden Gate Bridge are both in the United States.",
+		"source": "https://en.wikipedia.org/wiki/Seven_Wonders_of_the_Modern_World",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Seven Wonders of the Modern World",
+				"definition": "A list of seven large building projects. Civil engineers chose them as great works."
+			}
+		]
+	},
+	{
+		"id": "landmarks-german-empire",
+		"category": "landmarks",
+		"difficulty": 2,
+		"prompt": "Pick countries with land that was part of the German Empire",
+		"answers": [
+			"DEU",
+			"POL",
+			"RUS",
+			"LTU",
+			"FRA",
+			"DNK",
+			"BEL",
+			"CZE",
+			"NLD"
+		],
+		"note": "France got Alsace-Lorraine back after 1918. Denmark got North Schleswig. Belgium got Eupen and Malmedy. Czechoslovakia got the Hultschin district, now in Czechia. Lithuania got Memel. Poland got parts of West Prussia and Silesia. Russia counts for the north of East Prussia, now the Kaliningrad region. The Netherlands counts for the Duivelsberg, a small hill that became Dutch in 1949. Colonies do not count.",
+		"source": "https://en.wikipedia.org/wiki/German_Empire",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "German Empire",
+				"definition": "A state of many kingdoms and duchies under one emperor. It ended after the First World War."
+			}
+		]
+	},
+	{
+		"id": "landmarks-holy-roman-empire",
+		"category": "landmarks",
+		"difficulty": 2,
+		"prompt": "Pick countries with land that was part of the Holy Roman Empire",
+		"answers": [
+			"FRA",
+			"BEL",
+			"NLD",
+			"DEU",
+			"ITA",
+			"LUX",
+			"CHE",
+			"LIE",
+			"AUT",
+			"CZE",
+			"SVN",
+			"POL",
+			"MCO",
+			"HRV"
+		],
+		"note": "The infobox of the source lists 12 countries. The lead of the article also names Monaco, so Monaco counts. Croatia is arguable, so it counts. The area around Pazin, in the Imperial March of Istria, was imperial land. Only parts of France, Italy, Poland and Croatia were in the empire.",
+		"source": "https://en.wikipedia.org/wiki/Holy_Roman_Empire",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Holy Roman Empire",
+				"definition": "A union of many states under one emperor. It lasted for many centuries."
+			}
+		]
+	},
+	{
+		"id": "landmarks-new7wonders-nature",
+		"category": "landmarks",
+		"difficulty": 2,
+		"prompt": "Pick countries with one of the New7Wonders of Nature",
+		"answers": [
+			"BRA",
+			"BOL",
+			"COL",
+			"ECU",
+			"FRA",
+			"GUY",
+			"PER",
+			"SUR",
+			"VEN",
+			"VNM",
+			"KOR",
+			"ARG",
+			"PHL",
+			"IDN",
+			"ZAF"
+		],
+		"note": "The public vote ended in 2011. The Amazon list names 9 countries, and French Guiana counts as France. Iguazu Falls counts for Argentina and Brazil. This is not the list of New 7 Wonders of the World.",
+		"source": "https://en.wikipedia.org/wiki/New7Wonders_of_Nature",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "New7Wonders of Nature",
+				"definition": "A list of seven natural sites that people chose in a public vote."
+			}
+		]
 	}
 ]

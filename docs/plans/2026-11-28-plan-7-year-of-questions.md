@@ -74,6 +74,7 @@ Start after the STE session pushes.
 | Task 1 (categories) | – | – | done, live on 2026-11-28 |
 | Task 2 (topics) | – | – | done: 9 lists, 904 topics |
 | 1 | 78, and 5 owner samples as drafts | 2027-01-19 | live on 2026-11-28 |
+| 2 | 81, and 1 owner draft | not scheduled yet | merged and pushed on 2026-11-28, the main session schedules it |
 
 ### Notes on the topic supply (2026-11-28)
 
@@ -91,3 +92,15 @@ Start after the STE session pushes.
 - A fact check after the blind check fixed 6 questions. France now counts for the CFP franc, by the territory rule. 5 notes got better sources or more careful words (king cobra, fennec fox, saltwater crocodile, butter chicken, Spanish in Antigua and Barbuda).
 - The owner samples of the new kinds (composers, instruments and dances) wait in the content files as drafts.
 - 20 approved questions have no day yet, because batch 1 has fewer difficulty 1 questions than difficulty 2. Batch 2 needs more difficulty 1 questions.
+
+### Notes on batch 2 (2026-11-28)
+
+- Counts came from the stock and the new rules. The approved stock was 53, 69 and 57 (difficulty 1, 2, 3). A pool for 93 days at 2, 2 and 1 questions a day needs approximately 186, 186 and 93. That is 21, 21 and 10 for each category. So the topic picks were 54 at difficulty 1, 41 at difficulty 2 and 11 at difficulty 3. The sports, culture and landmarks agents also wrote 12 new difficulty 1 topics.
+- 113 drafts. 10 were dropped before the blind check and 21 after the reviews and the blind check. The reasons are in the batch folder. 81 questions are approved: 33, 33 and 15. Tech and industry has its first 17 questions, and Animals and plants has its first 2 plant questions (tea and the giant water lily).
+- The reviews moved 16 questions to a higher difficulty. A "home of" question is difficulty 1 only if most players know the home of 3 of its items.
+- Dropped kinds: memberships of organizations and treaties, and the form of government. They belong to the candidate "World organizations", which the owner did not approve. Taiwan as an answer was also avoided (the gaming gear question).
+- The blind check found 17 drafts with other answers. The inclusive rule added Serbia (civil flag), Kosovo (Serbian is official) and the United Kingdom (euro in Akrotiri and Dhekelia). It also added the Netherlands (German Empire), Croatia (Holy Roman Empire), and Bolivia, El Salvador and Nicaragua (orange).
+- The web fact check found 16 defects in 14 questions. 9 were fixed. IUCN source links stay (family 1 rule), and the United Kingdom stays by the territory rule. Events in 2028 are after the limit of the plan.
+- IUCN and Kew block scripts. Mammal ranges come from the Mammal Diversity Database, and plant ranges from the Kew data through GBIF. Snowy owl, scarlet macaw and toco toucan wait for a bird source.
+- The owner decides on nature-landlocked-africa, a new kind of family 2 test (no sea coast). It stays a draft.
+- After batch 2, 34 approved difficulty 1 questions have no day, which is approximately 17 days. Difficulty 1 is still the limit, so batch 3 needs more difficulty 1 topics.

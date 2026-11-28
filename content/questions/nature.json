@@ -416,5 +416,244 @@
 		"source": "https://en.wikipedia.org/wiki/Lake_Chad",
 		"asOf": "2026-11-28",
 		"status": "approved"
+	},
+	{
+		"id": "nature-red-sea-coast",
+		"category": "nature",
+		"difficulty": 1,
+		"prompt": "Pick countries that have a coast on the Red Sea",
+		"answers": [
+			"DJI",
+			"EGY",
+			"ERI",
+			"ISR",
+			"JOR",
+			"SAU",
+			"SDN",
+			"YEM"
+		],
+		"note": "The Wikipedia article lists these eight countries. The southern limit of the sea is a line between Husn Murad and Ras Siyyan. Djibouti counts because its northern coast is inside this limit. Israel and Jordan are arguable, so they count. Their only coast is on the Gulf of Aqaba, an arm of the Red Sea. Somalia does not count. Its coast is on the Gulf of Aden and the Indian Ocean.",
+		"source": "https://en.wikipedia.org/wiki/Red_Sea",
+		"asOf": "",
+		"terms": [],
+		"status": "approved"
+	},
+	{
+		"id": "nature-north-sea-coast",
+		"category": "nature",
+		"difficulty": 1,
+		"prompt": "Pick countries that have a coast on the North Sea",
+		"answers": [
+			"BEL",
+			"DNK",
+			"FRA",
+			"DEU",
+			"NLD",
+			"NOR",
+			"GBR"
+		],
+		"note": "The Wikipedia article names these seven countries. France counts because the southwest limit of the sea starts at a French lighthouse. Sweden does not count, because its coast is on the Skagerrak and Kattegat. Switzerland and Austria only have rivers that flow to the North Sea.",
+		"source": "https://en.wikipedia.org/wiki/North_Sea",
+		"asOf": "",
+		"terms": [],
+		"status": "approved"
+	},
+	{
+		"id": "nature-landlocked-africa",
+		"category": "nature",
+		"difficulty": 1,
+		"prompt": "Pick countries in Africa that have no sea coast",
+		"answers": [
+			"BWA",
+			"BFA",
+			"BDI",
+			"CAF",
+			"TCD",
+			"SWZ",
+			"ETH",
+			"LSO",
+			"MWI",
+			"MLI",
+			"NER",
+			"RWA",
+			"SSD",
+			"UGA",
+			"ZMB",
+			"ZWE"
+		],
+		"note": "The Wikipedia article on landlocked countries lists these 16 African countries. The Wikipedia article \"Landlocked developing countries\" has the same 16. South Sudan counts. It had no coast when it became independent in 2011. Eswatini counts because it lies between Mozambique and South Africa and has no coast. Ethiopia counts because it lost its coast when Eritrea became independent. Lesotho counts because South Africa surrounds it.",
+		"source": "https://en.wikipedia.org/wiki/Landlocked_country",
+		"asOf": "",
+		"terms": [],
+		"status": "draft"
+	},
+	{
+		"id": "nature-pacific-coast-americas",
+		"category": "nature",
+		"difficulty": 1,
+		"prompt": "Pick countries in the Americas that have a coast on the Pacific Ocean",
+		"answers": [
+			"CAN",
+			"CHL",
+			"COL",
+			"CRI",
+			"ECU",
+			"SLV",
+			"GTM",
+			"HND",
+			"MEX",
+			"NIC",
+			"PAN",
+			"PER",
+			"USA"
+		],
+		"note": "The Wikipedia article lists these 13 countries of the Americas. Honduras counts because it has a coast on the Gulf of Fonseca, which is part of the Pacific Ocean. Belize does not count. Its coast is on the Caribbean Sea.",
+		"source": "https://en.wikipedia.org/wiki/Pacific_Ocean",
+		"asOf": "",
+		"terms": [],
+		"status": "approved"
+	},
+	{
+		"id": "nature-caribbean-island-countries",
+		"category": "nature",
+		"difficulty": 1,
+		"prompt": "Pick island countries in the Caribbean",
+		"answers": [
+			"ATG",
+			"BHS",
+			"BRB",
+			"CUB",
+			"DMA",
+			"DOM",
+			"GRD",
+			"HTI",
+			"JAM",
+			"KNA",
+			"LCA",
+			"VCT",
+			"TTO"
+		],
+		"note": "The Wikipedia article lists these 13 sovereign states. Each state is on islands. The Bahamas lie in the Atlantic Ocean, but the article lists them. Trinidad and Tobago lie close to South America, but the article lists them. Territories add no country. Belize is on the mainland, so it does not count.",
+		"source": "https://en.wikipedia.org/wiki/Caribbean",
+		"asOf": "",
+		"terms": [],
+		"status": "approved"
+	},
+	{
+		"id": "nature-tropic-of-cancer-land",
+		"category": "nature",
+		"difficulty": 2,
+		"prompt": "Pick countries where the Tropic of Cancer crosses land",
+		"answers": [
+			"DZA",
+			"BHS",
+			"BGD",
+			"TCD",
+			"CHN",
+			"EGY",
+			"IND",
+			"LBY",
+			"MLI",
+			"MRT",
+			"MEX",
+			"MMR",
+			"NER",
+			"OMN",
+			"SAU",
+			"TWN",
+			"ARE"
+		],
+		"note": "The Wikipedia article lists these places. The line touches the northernmost point of Chad, so Chad counts. Taiwan counts. The Bahamas count for the Exuma Islands and Long Island. Western Sahara is not on the game map. The line passes just south of Necker Island in Hawaii, so the United States does not count. The line moves south approximately 15 m each year.",
+		"source": "https://en.wikipedia.org/wiki/Tropic_of_Cancer",
+		"asOf": "2026-11-28",
+		"terms": [
+			{
+				"term": "Tropic of Cancer",
+				"definition": "A line of latitude at approximately 23.4 degrees north of the equator. The Sun is straight overhead there at noon on one day each year."
+			}
+		],
+		"status": "approved"
+	},
+	{
+		"id": "nature-prime-meridian-land",
+		"category": "nature",
+		"difficulty": 2,
+		"prompt": "Pick countries where the prime meridian crosses land",
+		"answers": [
+			"DZA",
+			"BFA",
+			"FRA",
+			"GHA",
+			"MLI",
+			"ESP",
+			"TGO",
+			"GBR"
+		],
+		"note": "The Wikipedia article gives this list for the IERS Reference Meridian, which is the line that maps use today. Portugal, Nigeria and the Netherlands do not count. Land in Antarctica does not count, so the claim of Norway there adds no country.",
+		"source": "https://en.wikipedia.org/wiki/Prime_meridian",
+		"asOf": "",
+		"terms": [
+			{
+				"term": "prime meridian",
+				"definition": "The line of longitude at 0 degrees. Maps use it as the start for east and west."
+			}
+		],
+		"status": "approved"
+	},
+	{
+		"id": "nature-congo-rainforest-countries",
+		"category": "nature",
+		"difficulty": 2,
+		"prompt": "Pick countries that have a part of the Congo rainforest",
+		"answers": [
+			"AGO",
+			"CMR",
+			"CAF",
+			"COD",
+			"COG",
+			"GNQ",
+			"GAB"
+		],
+		"note": "The Wikipedia article lists these seven countries. Angola counts for its province of Cabinda. The article does not list Uganda or Nigeria.",
+		"source": "https://en.wikipedia.org/wiki/Congo_rainforest",
+		"asOf": "",
+		"terms": [
+			{
+				"term": "Congo rainforest",
+				"definition": "A very large tropical forest. Many rare animals and plants live in it."
+			}
+		],
+		"status": "approved"
+	},
+	{
+		"id": "nature-50th-parallel-north-land",
+		"category": "nature",
+		"difficulty": 3,
+		"prompt": "Pick countries where the 50th parallel north crosses land",
+		"answers": [
+			"BEL",
+			"CAN",
+			"CHN",
+			"CZE",
+			"FRA",
+			"DEU",
+			"KAZ",
+			"LUX",
+			"MNG",
+			"POL",
+			"RUS",
+			"UKR",
+			"GBR"
+		],
+		"note": "The Wikipedia article lists these places. Canada counts for its mainland, Vancouver Island and Newfoundland. The United Kingdom counts for the Lizard Peninsula. Russia counts for Sakhalin. The Netherlands and Slovakia do not count.",
+		"source": "https://en.wikipedia.org/wiki/50th_parallel_north",
+		"asOf": "",
+		"terms": [
+			{
+				"term": "50th parallel north",
+				"definition": "A line around the Earth at 50 degrees north of the equator."
+			}
+		],
+		"status": "approved"
 	}
 ]

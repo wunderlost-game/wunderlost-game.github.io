@@ -468,5 +468,151 @@
 				"definition": "A currency that a group of island countries share. A regional central bank issues it."
 			}
 		]
+	},
+	{
+		"id": "culture-left-hand-traffic-africa",
+		"category": "culture",
+		"difficulty": 2,
+		"prompt": "Pick African countries where cars drive on the left side of the road",
+		"answers": [
+			"BWA",
+			"SWZ",
+			"KEN",
+			"LSO",
+			"MWI",
+			"MUS",
+			"MOZ",
+			"NAM",
+			"SYC",
+			"ZAF",
+			"TZA",
+			"UGA",
+			"ZMB",
+			"ZWE"
+		],
+		"note": "Mozambique drives on the left because it borders former British colonies. Sierra Leone and Gambia changed to the right. Rwanda and Burundi drive on the right.",
+		"source": "https://en.wikipedia.org/wiki/Left-_and_right-hand_traffic",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "culture-cyrillic-official-script",
+		"category": "culture",
+		"difficulty": 2,
+		"prompt": "Pick countries where an official language is written in the Cyrillic script",
+		"answers": [
+			"RUS",
+			"BLR",
+			"UKR",
+			"BGR",
+			"MKD",
+			"SRB",
+			"MNE",
+			"BIH",
+			"KGZ",
+			"TJK",
+			"MNG",
+			"KAZ",
+			"UZB",
+			"XKX"
+		],
+		"note": "Bosnia and Herzegovina counts because Cyrillic is an official script there. Uzbekistan uses a Latin alphabet by law, but Cyrillic is still in wide use. Kazakhstan has no date for a change to Latin. Mongolia plans to add the traditional script, not to drop Cyrillic. Kosovo counts, because Serbian is an official language there. Moldova does not count, because only Transnistria uses Cyrillic officially.",
+		"source": "https://en.wikipedia.org/wiki/Cyrillic_script",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Cyrillic script",
+				"definition": "An alphabet that has its own letters. Many languages use it."
+			}
+		]
+	},
+	{
+		"id": "culture-turkic-official-languages",
+		"category": "culture",
+		"difficulty": 2,
+		"prompt": "Pick countries where a Turkic language is an official language",
+		"answers": [
+			"AZE",
+			"KAZ",
+			"KGZ",
+			"TUR",
+			"TKM",
+			"UZB",
+			"CYP"
+		],
+		"note": "Cyprus counts because Greek and Turkish are its two official languages. Kosovo does not count, because Turkish is official only in some municipalities. A Turkic language that is official only in a region, for example in Russia or Afghanistan, does not count. Kazakhstan and Kyrgyzstan also have Russian as an official language.",
+		"source": "https://en.wikipedia.org/wiki/List_of_official_languages_by_country_and_territory",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Turkic language",
+				"definition": "A language from one large family of related languages. Its members share many words and grammar rules."
+			}
+		]
+	},
+	{
+		"id": "culture-indo-aryan-official-languages",
+		"category": "culture",
+		"difficulty": 2,
+		"prompt": "Pick countries where an Indo-Aryan language is an official language",
+		"answers": [
+			"BGD",
+			"IND",
+			"MDV",
+			"NPL",
+			"PAK",
+			"LKA",
+			"FJI"
+		],
+		"note": "Fiji counts, because Hindi is one of its official languages. The official languages in this list are Bengali, Hindi, Urdu, Nepali, Sinhala and Dhivehi. Pashayi is official only in some areas of Afghanistan, so Afghanistan does not count. A language that is official only in a region does not count.",
+		"source": "https://en.wikipedia.org/wiki/List_of_official_languages_by_country_and_territory",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Indo-Aryan language",
+				"definition": "A language from one large family of related languages. Its members share many words and grammar rules."
+			}
+		]
+	},
+	{
+		"id": "culture-euro-outside-eu",
+		"category": "culture",
+		"difficulty": 3,
+		"prompt": "Pick countries that use the euro but are not in the European Union",
+		"answers": [
+			"AND",
+			"XKX",
+			"MCO",
+			"MNE",
+			"SMR",
+			"VAT",
+			"GBR"
+		],
+		"note": "Andorra, Monaco, San Marino and Vatican City have an agreement with the EU and make their own euro coins. Kosovo and Montenegro adopted the euro on their own. Akrotiri and Dhekelia, a British territory on Cyprus, uses the euro, so the United Kingdom counts.",
+		"source": "https://en.wikipedia.org/wiki/Eurozone",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "culture-left-hand-traffic-europe",
+		"category": "culture",
+		"difficulty": 1,
+		"prompt": "Pick European countries where cars drive on the left side of the road",
+		"answers": [
+			"CYP",
+			"IRL",
+			"MLT",
+			"GBR"
+		],
+		"note": "Cyprus counts as European because it is an EU member. Gibraltar, a British territory, drives on the right. All other European countries drive on the right.",
+		"source": "https://en.wikipedia.org/wiki/Left-_and_right-hand_traffic",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": []
 	}
 ]

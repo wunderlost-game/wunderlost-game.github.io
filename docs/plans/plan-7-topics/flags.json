@@ -166,7 +166,8 @@
 		],
 		"source": "https://en.wikipedia.org/wiki/List_of_flags_by_color_combination",
 		"asOf": false,
-		"risk": "Slovakia counts because its arms use only red, white and blue. Slovenia, Serbia and Croatia are out because their arms have other colours."
+		"risk": "Slovakia counts because its arms use only red, white and blue. Slovenia, Serbia and Croatia are out because their arms have other colours.",
+		"batch": 2
 	},
 	{
 		"difficulty": 1,
@@ -230,7 +231,8 @@
 		],
 		"source": "https://en.wikipedia.org/wiki/List_of_flags_by_design",
 		"asOf": false,
-		"risk": "Afghanistan counts for the flag of the Taliban government. Israel counts because the blue stripes are thin."
+		"risk": "Afghanistan counts for the flag of the Taliban government. Israel counts because the blue stripes are thin.",
+		"skip": "The test is unclear, and Afghanistan depends on a disputed flag."
 	},
 	{
 		"difficulty": 1,
@@ -285,7 +287,8 @@
 		],
 		"source": "https://en.wikipedia.org/wiki/List_of_flags_by_design",
 		"asOf": false,
-		"risk": "Flags with a crescent and a star count. Israel (Star of David) and the Philippines (3 stars and a sun) count."
+		"risk": "Flags with a crescent and a star count. Israel (Star of David) and the Philippines (3 stars and a sun) count.",
+		"batch": 2
 	},
 	{
 		"difficulty": 1,
@@ -381,7 +384,8 @@
 		],
 		"source": "https://en.wikipedia.org/wiki/List_of_flags_by_color_combination",
 		"asOf": false,
-		"risk": "Chile has two stripes, so it is out. Slovakia counts because its arms use only red, white and blue."
+		"risk": "Chile has two stripes, so it is out. Slovakia counts because its arms use only red, white and blue.",
+		"batch": 2
 	},
 	{
 		"difficulty": 1,
@@ -404,7 +408,8 @@
 		],
 		"source": "https://en.wikipedia.org/wiki/List_of_flags_by_color_combination",
 		"asOf": false,
-		"risk": "Taiwan is out because it has a sun, not a star. Australia and New Zealand count with their Union Jack."
+		"risk": "Taiwan is out because it has a sun, not a star. Australia and New Zealand count with their Union Jack.",
+		"batch": 2
 	},
 	{
 		"difficulty": 1,
@@ -425,7 +430,8 @@
 		],
 		"source": "https://en.wikipedia.org/wiki/Crux",
 		"asOf": false,
-		"risk": "Brazil counts because the Wikipedia article on Crux lists its flag. Papua New Guinea has the five stars of the Southern Cross."
+		"risk": "Brazil counts because the Wikipedia article on Crux lists its flag. Papua New Guinea has the five stars of the Southern Cross.",
+		"batch": 2
 	},
 	{
 		"difficulty": 1,
@@ -502,7 +508,8 @@
 		],
 		"source": "https://en.wikipedia.org/wiki/Orange_(colour)",
 		"asOf": false,
-		"risk": "The Netherlands is out because its flag has no orange. Sri Lanka and Bhutan count for their orange parts."
+		"risk": "The Netherlands is out because its flag has no orange. Sri Lanka and Bhutan count for their orange parts.",
+		"batch": 2
 	},
 	{
 		"difficulty": 1,
@@ -543,7 +550,8 @@
 		],
 		"source": "https://en.wikipedia.org/wiki/List_of_flags_by_color_combination",
 		"asOf": false,
-		"risk": "Region follows the UN geoscheme. Peru counts for the national flag, which has no arms."
+		"risk": "Region follows the UN geoscheme. Peru counts for the national flag, which has no arms.",
+		"batch": 2
 	},
 	{
 		"difficulty": 1,
@@ -880,7 +888,8 @@
 		],
 		"source": "https://en.wikipedia.org/wiki/List_of_flags_by_design",
 		"asOf": false,
-		"risk": "Algeria, Tunisia and Turkey have a crescent, so they are out."
+		"risk": "Algeria, Tunisia and Turkey have a crescent, so they are out.",
+		"batch": 2
 	},
 	{
 		"difficulty": 2,
@@ -934,7 +943,8 @@
 		],
 		"source": "https://en.wikipedia.org/wiki/List_of_flags_by_design",
 		"asOf": false,
-		"risk": "Algeria, Comoros, Libya, Mauritania and Tunisia have a crescent, so they are out."
+		"risk": "Algeria, Comoros, Libya, Mauritania and Tunisia have a crescent, so they are out.",
+		"skip": "More than 20 answers when emblem stars count."
 	},
 	{
 		"difficulty": 2,
@@ -957,7 +967,8 @@
 		],
 		"source": "https://en.wikipedia.org/wiki/List_of_flags_by_design",
 		"asOf": false,
-		"risk": ""
+		"risk": "",
+		"batch": 2
 	},
 	{
 		"difficulty": 2,
@@ -1138,7 +1149,8 @@
 		],
 		"source": "https://en.wikipedia.org/wiki/List_of_flags_by_design",
 		"asOf": false,
-		"risk": "Kenya and Mozambique have three main stripes with thin edge stripes, so they are out. Mauritius has four stripes."
+		"risk": "Kenya and Mozambique have three main stripes with thin edge stripes, so they are out. Mauritius has four stripes.",
+		"batch": 2
 	},
 	{
 		"difficulty": 2,
@@ -1163,7 +1175,8 @@
 		],
 		"source": "https://en.wikipedia.org/wiki/List_of_flags_by_design",
 		"asOf": false,
-		"risk": "Albania has an eagle, not a coat of arms, so it is out. Liechtenstein has a crown only, so it is out."
+		"risk": "Albania has an eagle, not a coat of arms, so it is out. Liechtenstein has a crown only, so it is out.",
+		"batch": 2
 	},
 	{
 		"difficulty": 2,
@@ -1208,7 +1221,8 @@
 		],
 		"source": "https://en.wikipedia.org/wiki/Pan-Arab_colors",
 		"asOf": false,
-		"risk": "Egypt is out because of its gold eagle. Yemen has no green."
+		"risk": "Egypt is out because of its gold eagle. Yemen has no green.",
+		"batch": 2
 	},
 	{
 		"difficulty": 2,
@@ -1780,7 +1794,8 @@
 		],
 		"source": "https://en.wikipedia.org/wiki/List_of_flags_by_design",
 		"asOf": false,
-		"risk": "Guatemala, Ecuador and Fiji have birds only in arms, so they are out."
+		"risk": "Guatemala, Ecuador and Fiji have birds only in arms, so they are out.",
+		"batch": 2
 	},
 	{
 		"difficulty": 3,
@@ -1818,7 +1833,8 @@
 		],
 		"source": "https://en.wikipedia.org/wiki/List_of_flags_by_color_combination",
 		"asOf": false,
-		"risk": ""
+		"risk": "",
+		"batch": 2
 	},
 	{
 		"difficulty": 3,
