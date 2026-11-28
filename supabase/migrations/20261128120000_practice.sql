@@ -25,6 +25,11 @@ create table private.practice_plays (
 	primary key (day_id, question)
 );
 
+-- Spec section 8.4: Row Level Security is on for every table. Only the game functions read these tables.
+alter table private.settings enable row level security;
+alter table private.practice_days enable row level security;
+alter table private.practice_plays enable row level security;
+
 -- The same shape as private.reveal, for a practice play.
 create function private.practice_reveal(p_play private.practice_plays) returns jsonb
 language sql stable set search_path = pg_catalog, pg_temp
@@ -69,6 +74,7 @@ begin
 		raise exception 'not_tester';
 	end if;
 	-- One random triple of difficulties 1, 2 and 3 from 3 different categories.
+	-- shortcut: the cross join grows with the cube of the question count. Pick a, then b, then c when a difficulty has more than ~150 questions.
 	select array[a.id, b.id, c.id] into v_ids
 	from private.questions a, private.questions b, private.questions c
 	where a.status = 'approved' and b.status = 'approved' and c.status = 'approved'

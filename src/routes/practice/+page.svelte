@@ -4,7 +4,7 @@
 	import { practice } from '#lib/api/client';
 	import type { PracticeApi } from '#lib/api/game';
 	import type { PracticeStats } from '#lib/api/types';
-	import { TESTER_KEY } from '#lib/game/debug';
+	import { TESTER_KEY, readTester } from '#lib/game/debug';
 	import { load, loading, lockIn, next, type Play } from '#lib/game/play';
 	import { formatScore } from '#lib/game/score';
 	import { resultLines, totalScore } from '#lib/game/share';
@@ -53,9 +53,10 @@
 
 	onMount(() => {
 		try {
-			code = localStorage.getItem(TESTER_KEY);
+			// The page mounts before the layout stores a code from the address, so it reads the address too.
+			code = readTester(location.search, localStorage.getItem(TESTER_KEY));
 		} catch {
-			code = null;
+			code = readTester(location.search, null);
 		}
 		if (code === null) {
 			missing = true;

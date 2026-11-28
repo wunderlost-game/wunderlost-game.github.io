@@ -1,7 +1,7 @@
 -- Practice days: the tester code, the question choice, the access rules and the separate stats.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(35);
+select plan(36);
 
 -- Fixture: empty tables, then 5 questions. Only q1, q2 and q3 make a valid triple.
 delete from private.practice_plays;
@@ -155,18 +155,13 @@ update ctx set day2 = public.start_practice('test-code');
 select is(
 	public.get_my_practice_stats()->>'finished', '1', 'one finished practice day (the second day has no answers)'
 );
-reset role;
-set local request.jwt.claims to '{"sub": "11111111-1111-1111-1111-111111111111", "role": "authenticated"}';
-select is(
-	(public.get_my_practice_stats()->>'average')::integer,
-	(select sum(score)::integer from private.practice_plays where day_id = (select day from ctx)),
-	'the average is the day total'
-);
-select is(
-	(public.get_my_practice_stats()->>'best')::integer,
-	(select sum(score)::integer from private.practice_plays where day_id = (select day from ctx)),
-	'the best is the day total'
-);
+-- Day 1 totals 50 + 600 + 600 = 1250. Day 2 totals 100 - 50 + 150 = 200.
+select public.submit_practice_picks((select day2 from ctx), 1::smallint, array['FRA']);
+select public.submit_practice_picks((select day2 from ctx), 2::smallint, array['GBR']);
+select public.submit_practice_picks((select day2 from ctx), 3::smallint, array['FRA', 'DEU', 'GBR']);
+select is(public.get_my_practice_stats()->>'finished', '2', 'two finished practice days');
+select is((public.get_my_practice_stats()->>'average')::integer, 725, 'the average is the mean day total');
+select is((public.get_my_practice_stats()->>'best')::integer, 1250, 'the best is the highest day total');
 set local request.jwt.claims to '{"sub": "22222222-2222-2222-2222-222222222222", "role": "authenticated"}';
 select is(public.get_my_practice_stats()->>'finished', '0', 'player B has no finished practice day');
 select is(public.get_my_practice_stats()->'average', 'null'::jsonb, 'player B has a null average');

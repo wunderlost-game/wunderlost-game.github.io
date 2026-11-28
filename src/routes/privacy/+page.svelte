@@ -20,7 +20,8 @@
 
 	<h2>Your browser</h2>
 	<ul>
-		<li>The site keeps only the Supabase session in local storage. The session holds your player ID.</li>
+		<li>The site keeps the Supabase session in local storage. The session holds your player ID.</li>
+		<li>A tester link also keeps a tester code in local storage. Other players have no tester code.</li>
 		<li>If you clear the site data, you get a new player ID, and your streak starts again.</li>
 		<li>The site has no analytics. It loads no fonts, scripts or trackers from other companies.</li>
 	</ul>

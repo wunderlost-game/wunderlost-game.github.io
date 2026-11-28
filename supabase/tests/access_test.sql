@@ -1,7 +1,7 @@
 -- Spec section 8.4: private tables are closed to players, and countries are read-only.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(15);
+select plan(16);
 
 set local role anon;
 set local request.jwt.claims to '{"role": "anon"}';
@@ -38,6 +38,13 @@ set local role authenticated;
 create function pg_temp.trap(d pg_catalog.date) returns boolean language plpgsql as $$ begin raise exception 'shadowed'; end $$;
 create domain pg_temp.date as pg_catalog.date check (pg_temp.trap(value));
 select lives_ok('select public.get_puzzle()', 'a temporary type cannot take over get_puzzle');
+
+reset role;
+select is_empty(
+	$$select c.oid::regclass from pg_catalog.pg_class c
+	where c.relnamespace = 'private'::regnamespace and c.relkind = 'r' and not c.relrowsecurity$$,
+	'every private table has row level security on'
+);
 
 select * from finish();
 rollback;
