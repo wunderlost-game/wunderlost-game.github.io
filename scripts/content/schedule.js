@@ -7,6 +7,10 @@ import { FIVE_QUESTIONS_FROM, PLAN_AHEAD_DAYS, REUSE_AFTER_DAYS, levelsFor } fro
 const DAY_MS = 86_400_000;
 /** The fixed seed of the random picks: the same content always gives the same schedule. */
 const SEED = 20261128;
+/** Two questions are close when this part or more of all their answers is shared (Jaccard index). */
+const CLOSE = 0.6;
+/** A pick avoids questions that are close to a question of the same day or of the days less than this before. */
+const APART_DAYS = 14;
 
 /**
  * @param {string} date YYYY-MM-DD
@@ -30,6 +34,8 @@ export function daysBetween(from, to) {
  * Each new day has one question for each difficulty of levelsFor(date), in that order, from different categories.
  * It prefers the categories that were used least recently. In each category it picks at random from the pool:
  * the unused questions and the questions whose last day is REUSE_AFTER_DAYS or more days before.
+ * It skips a question whose answers are CLOSE to a question of the same day or the last APART_DAYS days,
+ * unless the category has no other question for that slot.
  * Today, the past days and the days that obey the rules stay the same. From the first future day with other
  * difficulties than levelsFor(date) (for example 3 questions on or after S), the schedule is planned again.
  * @param {{ schedule: Day[], questions: Question[], today: string, fiveFrom?: string }} input
@@ -66,6 +72,14 @@ export function planSchedule({ schedule, questions, today, fiveFrom = FIVE_QUEST
 	};
 	kept.forEach(use);
 
+	const answersOf = new Map(questions.map((q) => [q.id, new Set(q.answers)]));
+	const close = (/** @type {string} */ a, /** @type {string} */ b) => {
+		const [x, y] = [answersOf.get(a), answersOf.get(b)];
+		if (!x || !y) return false;
+		const shared = [...x].filter((code) => y.has(code)).length;
+		return shared / (x.size + y.size - shared) >= CLOSE;
+	};
+
 	const next = cut >= 0 ? schedule[cut].date : kept.length ? addDays(kept[kept.length - 1].date, 1) : today;
 	let date = next > today ? next : today;
 	const first = schedule[0]?.date ?? date;
@@ -94,10 +108,16 @@ export function planSchedule({ schedule, questions, today, fiveFrom = FIVE_QUEST
 		const fits = (/** @type {string} */ c, /** @type {number} */ level) => pool.get(`${c}:${level}`) ?? [];
 		const chosen = bestCategories(order, levels, (c, level) => fits(c, level).length > 0, lastUsed);
 		if (!chosen) break;
-		const ids = chosen.map((c, i) => {
+		const recent = [...lastDate].filter(([, last]) => daysBetween(last, date) < APART_DAYS).map(([id]) => id);
+		/** @type {string[]} */
+		const ids = [];
+		for (const [i, c] of chosen.entries()) {
 			const list = fits(c, levels[i]);
-			return list[Math.floor(random() * list.length)].id;
-		});
+			// A close question comes only when its category has no other question for this slot.
+			const apart = list.filter((q) => ![...recent, ...ids].some((id) => close(q.id, id)));
+			const from = apart.length ? apart : list;
+			ids.push(from[Math.floor(random() * from.length)].id);
+		}
 		const day = { date, number: daysBetween(first, date) + 1, questions: ids };
 		added.push(day);
 		use(day);

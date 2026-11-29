@@ -115,6 +115,28 @@ describe('planSchedule', () => {
 		const { futureDays } = planSchedule({ schedule: [], questions: all, today, fiveFrom: LATER });
 		expect(futureDays).toBe(CATEGORIES.length - 1);
 	});
+
+	it('keeps a question at least 14 days from a question with almost the same answers, when the category has another one', () => {
+		// Each question has its own answers. Each category also has a "twin" at difficulty 1 with the answers of animals-1, which is on today's day.
+		const own = all.map((q, i) => ({ ...q, answers: [`A${i}`, `B${i}`, `C${i}`] }));
+		const twinAnswers = own.find((q) => q.id === 'animals-1')?.answers;
+		const twins = CATEGORIES.filter((c) => c !== 'animals').map((c) => ({
+			...question(c, 1),
+			id: `${c}-1-twin`,
+			answers: twinAnswers
+		}));
+		const schedule = [{ date: today, number: 1, questions: ['animals-1', 'culture-2', 'sports-3'] }];
+		const { added } = planSchedule({ schedule, questions: [...own, ...twins], today, fiveFrom: LATER });
+		const firstEasy = new Map();
+		for (const day of added) {
+			const id = day.questions[0];
+			const category = id.split('-')[0];
+			if (!firstEasy.has(category)) firstEasy.set(category, { id, date: day.date });
+		}
+		const early = [...firstEasy.values()].filter((pick) => pick.date < addDays(today, 14));
+		expect(early.length).toBeGreaterThan(3);
+		for (const pick of early) expect(pick.id).not.toMatch(/-twin$/);
+	});
 });
 
 describe('planSchedule from the switch date S', () => {
