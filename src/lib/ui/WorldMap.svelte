@@ -537,15 +537,13 @@
 					moved = ++moves;
 					showFeatures(globe);
 				});
-				globe.on('webglcontextrestored', () => {
-					showFeatures(globe);
-					drawMarks(globe);
-				});
 				globe.on('movestart', (event: { originalEvent?: Event }) => {
 					// A finger, the mouse or the wheel stops a button zoom.
 					if (event.originalEvent) stopSteps();
 				});
 				globe.on('moveend', () => {
+					// While the WebGL context is lost, there is no style.
+					if (!globe.style) return;
 					if (globe.getZoom() >= DETAIL_ZOOM - 1) {
 						loadDetail(globe, base.under.concat(base.over));
 						// When the 10m rivers and lakes are ready, they replace the others from DETAIL_ZOOM.
@@ -557,6 +555,7 @@
 				});
 
 				const hitAt = (event: MapMouseEvent) => {
+					if (!globe.style) return { shape: undefined };
 					const layers = ['dot', 'shown', 'dot-group', 'land-land', 'detail-land', 'dot-tap', 'shown-tap'].filter((id) => globe.getLayer(id));
 					const hit = globe.queryRenderedFeatures(event.point, { layers })[0];
 					return hit?.properties.cluster ? { group: hit } : { shape: hit?.properties as MapShape | undefined };
@@ -583,9 +582,12 @@
 					if (shape) label = shapeLabel(shape);
 					globe.getCanvas().style.cursor = group || shape?.code ? 'pointer' : shape ? 'default' : '';
 				});
-				// After a lost WebGL context, MapLibre loads the style again without custom layers: the outline comes back here.
+				// After a lost WebGL context, MapLibre loads the style again without custom layers: the outline comes back here, and the
+				// gates and the drawing of the marks start again.
 				globe.on('style.load', () => {
 					if (!globe.getLayer('edge')) globe.addLayer(edgeLayer(globe));
+					showFeatures(globe);
+					drawMarks(globe);
 				});
 				globe.on('load', () => {
 					ready = true;
@@ -780,8 +782,10 @@
 	function drawMarks(globe: GlobeMap) {
 		let last = performance.now();
 		const step = () => {
-			// While the WebGL context is lost, MapLibre has no style. The drawing goes on when the context comes back (webglcontextrestored).
-			if (!globe.style) return void (drawFrame = 0);
+			// No frame is waiting now. So when a step stops early (an error, or no style while the WebGL context is lost), the next
+			// drawMarks starts the drawing again (style.load does that after a lost context).
+			drawFrame = 0;
+			if (!globe.style) return;
 			const now = performance.now();
 			const amount = prefersReducedMotion.current ? 1 : (now - last) / DRAW_MS;
 			last = now;
