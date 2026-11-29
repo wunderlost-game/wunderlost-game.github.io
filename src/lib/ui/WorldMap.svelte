@@ -8,6 +8,10 @@
 	const files = new Map<string, Promise<unknown>>();
 	/** The ratchet clicks of the zoom: one player for the audio of the page, also when a new map mounts for each question. */
 	let clicks: { audio: AudioContext; play: (click: Click) => void } | undefined;
+	/** Stacked: the picks box is closed. It stays so for the whole visit, also on the next question (owner request, 2026-11-29). */
+	let folded = $state(false);
+	/** Stacked: the height of the picks box when it is open. The globe fits above it also while the box is closed, so it does not jump. */
+	let openBody = $state(0);
 
 	/** Loads a file of static/map once for the whole visit. */
 	function load<T>(file: 'world.json' | 'world-10m.json'): Promise<T> {
@@ -36,7 +40,7 @@
 </script>
 
 <script lang="ts">
-	import { onMount, untrack, type Snippet } from 'svelte';
+	import { onMount, tick as settled, untrack, type Snippet } from 'svelte';
 	import type { FeatureCollection, Point } from 'geojson';
 	import type {
 		CustomLayerInterface,
@@ -51,7 +55,7 @@
 	} from 'maplibre-gl';
 	import { cubicOut } from 'svelte/easing';
 	import { prefersReducedMotion } from 'svelte/motion';
-	import { DIAL_BOX, ZOOM_SLOW, stopMotion } from '#lib/game/dial';
+	import { DIAL_BOX, RH, ZOOM_SLOW, stopMotion } from '#lib/game/dial';
 	import { circleFit, drawStep, globeEdge, globeZoom, inkOf, isFacing, landFeatures, middle, shapeLabel, type Box, type MapShape } from '#lib/game/map';
 	import { MARK_GAP_PX, MARK_MIN, MARK_SIZES, MARK_SPACING, MARK_STEPS, RIPPLE_FACTORS } from '#lib/game/marks.js';
 	import { ART_BOX, SEA_ART, drawSvg, rhumbLines, seaArt } from '#lib/game/sea.js';
@@ -120,7 +124,8 @@
 		answers = null,
 		onpick,
 		head,
-		body
+		body,
+		bar
 	}: {
 		/** The picked countries. */
 		picked?: string[];
@@ -132,6 +137,11 @@
 		head: Snippet;
 		/** The second card in the column at the right: the picks or the result. */
 		body: Snippet;
+		/**
+		 * Stacked: the picks box can close to this short bar (the number of picks and Lock in). Its argument opens the box again.
+		 * With no bar (the reveal), the box is always open.
+		 */
+		bar?: Snippet<[() => void]>;
 	} = $props();
 
 	/** The reveal times (revealAt) count from here. */
@@ -147,6 +157,8 @@
 	let contentHeight = $state(0);
 	let headHeight = $state(0);
 	let bodyHeight = $state(0);
+	let foldButton = $state<HTMLButtonElement>();
+	let bodyCard = $state<HTMLDivElement>();
 	let zoomWidth = $state(44);
 	let zoomHeight = $state(44);
 	let dial = $state<ReturnType<typeof ZoomDial>>();
@@ -167,21 +179,33 @@
 	let goal: number | undefined;
 
 	const stacked = $derived(boxWidth > 0 && boxWidth < STACK_PX && boxHeight > boxWidth);
+	/** Stacked, with a bar: the picks box can close. */
+	const foldable = $derived(stacked && !!bar);
+	const shut = $derived(foldable && folded);
+	// After the DOM update, so the height is of the open box. bodyHeight comes later (ResizeObserver): just after the box opens,
+	// it is still the height of the bar. The effect runs again when the open box changes its height (bodyHeight).
+	$effect(() => {
+		if (bodyHeight && foldable && !folded && bodyCard) openBody = bodyCard.offsetHeight;
+	});
+	/** The height of the picks box for the globe: as open, also while it is closed and in the frame where it opens again. */
+	const fitBody = $derived(foldable && openBody ? openBody : bodyHeight);
 	/** Screen pixels between the bottom of the column and the zoom buttons. */
 	const below = $derived(boxHeight - panelHeight - zoomHeight - 4 * GAP_PX);
-	/** Stacked: screen pixels between the question at the top and the picks at the bottom. */
-	const between = $derived(boxHeight - headHeight - bodyHeight - 4 * GAP_PX);
+	/** Stacked: screen pixels between the question at the top and the picks at the bottom (the box as open). */
+	const between = $derived(boxHeight - headHeight - fitBody - 4 * GAP_PX);
 	/** The column is too high for the screen. It stops above the zoom buttons and scrolls. */
 	const tight = $derived(!stacked && boxHeight > 0 && contentHeight + zoomHeight + 3 * GAP_PX > boxHeight);
 	/** The globe at the start zoom: its diameter and its centre in screen pixels.
-	    It shows whole, left of the column or below it, and not under the zoom ring. Stacked, it shows between the question and the
-	    picks, and not under the zoom ring or the sound button. */
+	    It shows whole, left of the column or below it, and not under the zoom ring at the bottom left. Stacked, it shows between
+	    the question and the picks, and not under the zoom ring or the sound button above the picks. */
 	const fit = $derived.by(() => {
 		if (!boxWidth || !boxHeight) return null;
 		const grow = ({ x, y, w, h }: Box) => ({ x: x - GAP_PX, y: y - GAP_PX, w: w + 2 * GAP_PX, h: h + 2 * GAP_PX });
 		const top = stacked ? headHeight + 2 * GAP_PX : GAP_PX;
-		const covers = [grow({ x: GAP_PX + DIAL_BOX.x, y: top + DIAL_BOX.y, w: DIAL_BOX.w, h: DIAL_BOX.h })];
-		if (stacked) covers.push(grow({ x: boxWidth - GAP_PX - zoomWidth, y: boxHeight - bodyHeight - 2 * GAP_PX - zoomHeight, w: zoomWidth, h: zoomHeight }));
+		/** The bottom of the free part at the left: above the picks (stacked) or the screen edge. The ring and the sound button sit on it. */
+		const floor = stacked ? boxHeight - fitBody - 2 * GAP_PX : boxHeight - GAP_PX;
+		const covers = [grow({ x: GAP_PX + DIAL_BOX.x, y: floor - RH + DIAL_BOX.y, w: DIAL_BOX.w, h: DIAL_BOX.h })];
+		if (stacked) covers.push(grow({ x: boxWidth - GAP_PX - zoomWidth, y: floor - zoomHeight, w: zoomWidth, h: zoomHeight }));
 		const { x, y, r } = circleFit(
 			stacked
 				? [{ x: GAP_PX, y: top, w: boxWidth - 2 * GAP_PX, h: between }]
@@ -1303,6 +1327,12 @@
 		step(0);
 	}
 
+	/** Opens the closed picks box from its bar. The bar goes away, so the focus goes to the fold button. */
+	function unfold() {
+		folded = false;
+		void settled().then(() => foldButton?.focus());
+	}
+
 	/** The zoom of the globe in steps of the zoom ring: 0 at the start view. */
 	const ringPos = (globe: GlobeMap) => (globe.getZoom() - leastZoom(globe, globe.getCenter().lat)) / STEP_ZOOM;
 
@@ -1392,7 +1422,17 @@
 	>
 		<div class="cards" bind:offsetHeight={contentHeight}>
 			<div class="card plate" bind:offsetHeight={headHeight}>{@render head()}</div>
-			<div class="card plate" bind:offsetHeight={bodyHeight}>{@render body()}</div>
+			<div class="card plate" class:foldable bind:this={bodyCard} bind:offsetHeight={bodyHeight}>
+				{#if foldable}
+					<button class="fold" bind:this={foldButton} aria-label="Picks" aria-expanded={!folded} onclick={() => (folded = !folded)}>
+						<svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true">
+							<circle cx="14" cy="14" r="13" />
+							<path d={folded ? 'M9 16l5-5 5 5' : 'M9 12l5 5 5-5'} />
+						</svg>
+					</button>
+				{/if}
+				{#if shut && bar}{@render bar(unfold)}{:else}{@render body()}{/if}
+			</div>
 		</div>
 	</div>
 	{#if ready}
@@ -1497,10 +1537,10 @@
 		pointer-events: none;
 	}
 
-	/* Under the map, so it never covers land. Bottom left, above the country name. */
+	/* Under the map, so it never covers land. Top left (the zoom ring is at the bottom left). */
 	.rose {
 		position: absolute;
-		bottom: 56px;
+		top: 24px;
 		left: 24px;
 		width: 88px;
 		height: 99px;
@@ -1660,10 +1700,10 @@
 		stroke-width: 4.2;
 	}
 
-	/* The zoom ring, at the top left. Stacked, it is below the question. */
+	/* The zoom ring, at the bottom left on every screen (owner request, 2026-11-29). Stacked, it is above the picks and moves with them. */
 	.zoom-ring {
 		position: absolute;
-		top: 8px;
+		bottom: 8px;
 		left: 8px;
 	}
 
@@ -1675,12 +1715,12 @@
 		gap: 0.4rem;
 	}
 
-	/* The name of the last tapped country, in the bottom-left corner. */
+	/* The name of the last tapped country, at the bottom, right of the zoom ring and the tap areas of its caps (DIAL_BOX: 119 px). */
 	.label {
 		position: absolute;
 		bottom: 8px;
-		left: 8px;
-		max-width: calc(100% - 16.5rem);
+		left: 135px;
+		max-width: calc(100% - 135px - 4.5rem);
 		margin: 0;
 		padding: 0.3rem 0.7rem;
 		overflow: hidden;
@@ -1717,25 +1757,61 @@
 			0 -6px 22px -10px rgb(43 31 22 / 0.5);
 	}
 	.stacked .zoom,
+	.stacked .zoom-ring,
 	.stacked .status {
 		bottom: calc(var(--body) + 16px);
 	}
-	/* Stacked, the rose is left of the zoom buttons. */
+	/* Stacked, the rose is at the top right, under the question. */
 	.stacked .rose {
-		bottom: calc(var(--body) + 16px);
-		left: 16px;
+		top: calc(var(--head) + 16px);
+		right: 16px;
+		left: auto;
 		width: 40px;
 		height: 45px;
 	}
-	.stacked .zoom-ring {
-		top: calc(var(--head) + 16px);
-	}
-	/* Right of the zoom ring and the tap areas of its caps (DIAL_BOX: 119 px). */
+	/* Left of the rose (40 px wide, 16 px from the right edge). */
 	.stacked .label {
 		top: calc(var(--head) + 16px);
 		bottom: auto;
-		left: 135px;
-		max-width: calc(100% - 143px);
+		left: 8px;
+		max-width: calc(100% - 72px);
+	}
+	/* The fold button of the picks box: a round tab on its top edge, mostly above it. Its tap area is 44 × 44 px. */
+	.stacked .card.foldable {
+		padding-top: 1rem;
+	}
+	.fold {
+		position: absolute;
+		top: -30px;
+		left: calc(50% - 22px);
+		display: grid;
+		place-items: center;
+		width: 44px;
+		height: 44px;
+		margin: 0;
+		padding: 0;
+		border: 0;
+		border-radius: 50%;
+		background: transparent;
+		color: var(--ink);
+		cursor: pointer;
+		-webkit-tap-highlight-color: transparent;
+	}
+	.fold circle {
+		fill: var(--card);
+		stroke: var(--ink);
+		stroke-width: 1;
+	}
+	.fold path {
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1.8;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+	.fold:focus-visible {
+		outline: 2px solid var(--blue);
+		outline-offset: -6px;
 	}
 
 	@keyframes press {

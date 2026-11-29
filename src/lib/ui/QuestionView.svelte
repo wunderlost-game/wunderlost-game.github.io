@@ -3,7 +3,7 @@
 	import { resolve } from '$app/paths';
 	import type { PuzzleQuestion } from '#lib/api/types';
 	import { category } from '#lib/game/categories';
-	import { addPick, canLockIn, removePick, togglePick } from '#lib/game/picks';
+	import { addPick, canLockIn, removePick, slotCount, togglePick } from '#lib/game/picks';
 	import { scoreHint } from '#lib/game/score';
 	import { PIN_HIT, pickCue, play } from '#lib/game/sound';
 	import CountrySearch from './CountrySearch.svelte';
@@ -63,19 +63,37 @@
 		<CountrySearch {picks} onpick={(code) => change(addPick(picks, code))} />
 		<PickSlots {picks} onremove={(code) => change(removePick(picks, code))} />
 		<p class="muted hint">{scoreHint(picks.length)}</p>
-		{#if message}
-			<div class="message" role="alert">
-				<p>{message}</p>
-				{#if canRetry}
-					<button class="button" onclick={onretry} disabled={busy}>Retry</button>
-				{/if}
-			</div>
-		{/if}
-		<button class="button primary" onclick={lockIn} disabled={busy || !canLockIn(picks)} aria-busy={busy}>
-			{busy ? 'Lock in…' : 'Lock in'}
-		</button>
+		{@render problem()}
+		{@render lockButton()}
+	{/snippet}
+	{#snippet bar(open: () => void)}
+		<!-- The closed picks box: the player picks on the map and can lock in. A tap on the count opens the box. -->
+		<div class="bar">
+			<button class="count" onclick={open}>
+				{picks.length} of {slotCount(picks)} picked<span class="sr-only">. Show the picks.</span>
+			</button>
+			{@render lockButton()}
+		</div>
+		{@render problem()}
 	{/snippet}
 </WorldMap>
+
+{#snippet problem()}
+	{#if message}
+		<div class="message" role="alert">
+			<p>{message}</p>
+			{#if canRetry}
+				<button class="button" onclick={onretry} disabled={busy}>Retry</button>
+			{/if}
+		</div>
+	{/if}
+{/snippet}
+
+{#snippet lockButton()}
+	<button class="button primary" onclick={lockIn} disabled={busy || !canLockIn(picks)} aria-busy={busy}>
+		{busy ? 'Lock in…' : 'Lock in'}
+	</button>
+{/snippet}
 
 <style>
 	header {
@@ -114,5 +132,34 @@
 
 	.message p {
 		margin: 0 0 0.4rem;
+	}
+
+	.bar {
+		display: flex;
+		gap: 0.8rem;
+		align-items: center;
+	}
+
+	/* The whole count is a tap target that opens the box (at least 44 px high). */
+	.count {
+		flex: 1;
+		min-height: 44px;
+		margin: 0;
+		padding: 0;
+		border: 0;
+		background: none;
+		color: var(--ink);
+		font: inherit;
+		text-align: left;
+		cursor: pointer;
+	}
+
+	.count:focus-visible {
+		outline: 2px solid var(--blue);
+		outline-offset: 2px;
+	}
+
+	.bar :global(.button.primary) {
+		flex: none;
 	}
 </style>
