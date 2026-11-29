@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { deflateSync } from 'node:zlib';
-import { mountainTester, parseAsciiGrid, parseLandCover, treeTester } from './terrain.js';
+import { desertTester, mountainTester, parseAsciiGrid, parseLandCover, treeTester } from './terrain.js';
 
 /** A grid of 0.1° cells around the point [10, lat]: `fill` gives the value of each cell from its centre [longitude, latitude]. */
 function grid(/** @type {(x: number, y: number) => number} */ fill, lat = 0) {
@@ -145,5 +145,29 @@ describe('treeTester', () => {
 	it('does not count the water near a mark on the shore', () => {
 		expect(treeTester(grid((x) => (x > 10.05 ? 17 : x > 9.75 ? 1 : 12)))([10, 0])).toBe('pine');
 		expect(treeTester(grid(() => 17))([10, 0])).toBeUndefined();
+	});
+});
+
+describe('desertTester', () => {
+	const low = grid(() => 400);
+	it('keeps a dune mark where at least half of the land near it is barren (MODIS class 16)', () => {
+		expect(desertTester(grid(() => 16), low)([10, 0])).toBe(true);
+		expect(desertTester(grid((x) => (x < 10.05 ? 16 : 7)), low)([10, 0]), 'mostly barren, some shrubs').toBe(true);
+	});
+
+	it('drops a dune mark on shrubland, grassland or farms', () => {
+		expect(desertTester(grid((x) => (x < 9.95 ? 16 : 7)), low)([10, 0]), 'mostly open shrubland').toBe(false);
+		expect(desertTester(grid(() => 10), low)([10, 0]), 'grassland').toBe(false);
+	});
+
+	it('drops a dune mark on the barren rock of the Arctic and on a high cold plateau (Tibet)', () => {
+		expect(desertTester(grid(() => 16, 60), grid(() => 100, 60))([10, 60]), 'Arctic').toBe(false);
+		expect(desertTester(grid(() => 16, 33), grid(() => 4800, 33))([10, 33]), 'Tibet').toBe(false);
+		expect(desertTester(grid(() => 16, 45), grid(() => 1200, 45))([10, 45]), 'Gobi').toBe(true);
+	});
+
+	it('does not count the water near a mark on the shore', () => {
+		expect(desertTester(grid((x) => (x > 10.05 ? 17 : 16)), low)([10, 0])).toBe(true);
+		expect(desertTester(grid(() => 17), low)([10, 0])).toBe(false);
 	});
 });

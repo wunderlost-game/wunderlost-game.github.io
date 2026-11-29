@@ -1,6 +1,6 @@
 // Reads the terrain data for the groups of marks, so that a mark shows only where its terrain is (owner request,
-// 2026-11-29): mountain marks on high or steep land (NOAA ETOPO1 elevation) and tree marks on forest (NASA MODIS land
-// cover). features.js uses it.
+// 2026-11-29): mountain marks on high or steep land (NOAA ETOPO1 elevation), tree marks on forest and dune marks on desert
+// (NASA MODIS land cover). features.js uses it.
 import { inflateSync } from 'node:zlib';
 
 /**
@@ -24,6 +24,14 @@ const FOREST_SHARE = 0.5;
 const TROPICS = 23.5;
 /** North of this latitude, woody savanna and savanna are the open northern taiga: they have pine trees. */
 const BOREAL = 50;
+/** A dune mark needs this part of the land near it to be barren: sand, rock or salt flats. */
+const DESERT_SHARE = 0.5;
+/** MODIS calls the rock of the Arctic islands barren too. Barren land north of this latitude gets no dunes. */
+const DESERT_NORTH = 55;
+/** Barren land with a point higher than this near the mark, in metres, is a cold high plateau (Tibet): it gets no dunes. */
+const DESERT_TOP = 3000;
+/** The MODIS class of barren land. */
+const BARREN = 16;
 /** The MODIS class of water. */
 const WATER = 17;
 /** The MODIS class of each colour of the map key: https://gibs.earthdata.nasa.gov/colormaps/v1.3/MODIS_IGBP_Land_Cover_Type.xml */
@@ -161,5 +169,20 @@ export function treeTester(cover) {
 			counts.set(kind, (counts.get(kind) ?? 0) + 1);
 		}
 		return [...counts].reduce((a, b) => (b[1] > a[1] ? b : a))[0];
+	};
+}
+
+/**
+ * A test for a dune mark (owner request, 2026-11-29): true when at least DESERT_SHARE of the land near the point is barren,
+ * south of DESERT_NORTH and not higher than DESERT_TOP.
+ * @param {Grid} cover the MODIS classes (parseLandCover)
+ * @param {Grid} elevation the elevation in metres
+ * @returns {(point: [number, number]) => boolean}
+ */
+export function desertTester(cover, elevation) {
+	return (point) => {
+		if (point[1] > DESERT_NORTH || Math.max(...around(elevation, point)) > DESERT_TOP) return false;
+		const land = around(cover, point).filter((c) => c && c !== WATER);
+		return land.length > 0 && land.filter((c) => c === BARREN).length >= DESERT_SHARE * land.length;
 	};
 }

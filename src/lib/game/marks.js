@@ -1,4 +1,4 @@
-// The groups of marks that fill the mountain ranges and the large forests (owner request, 2026-11-29).
+// The groups of marks that fill the mountain ranges, the large forests and the deserts (owner requests, 2026-11-29).
 // scripts/map/features.js makes the marks, and WorldMap.svelte shows them. Both use these values.
 
 /**
@@ -6,7 +6,7 @@
  * Each finer level adds marks between the marks of the levels before it. The marks are on a subdivided icosahedron:
  * these are its median edges after 5, 6 and 7 steps. See MARK_MIN for the nearest two.
  */
-export const MARK_SPACING = { peak: [2.25, 1.125, 0.5625], forest: [2.25, 1.125, 0.5625] };
+export const MARK_SPACING = { peak: [2.25, 1.125, 0.5625], forest: [2.25, 1.125, 0.5625], dune: [2.25, 1.125, 0.5625] };
 
 /** No two grid points are nearer than this part of the spacing (the shortest edge of the grid, 0.881 of the median). */
 export const MARK_MIN = 0.881;
@@ -23,7 +23,7 @@ export const MARK_JITTER = 0.25;
  * 2026-11-29: medium density). Its last step (MARK_STEPS) shows at 2^0.75 × this gap (approximately 18 px and 17 px), so
  * after the owner's zoom review the map is less dense than before, when all marks of a level showed at 12 px and 11 px.
  */
-export const MARK_GAP_PX = { peak: 11, forest: 10 };
+export const MARK_GAP_PX = { peak: 11, forest: 10, dune: 14 };
 
 /**
  * Each level of marks shows in this many steps, spread over one zoom level, so the density changes smoothly (owner

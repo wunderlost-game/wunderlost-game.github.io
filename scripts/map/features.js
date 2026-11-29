@@ -1,4 +1,4 @@
-// Builds static/map/features.json: rivers, lakes, cities, mountains and forests for the zoomed globe.
+// Builds static/map/features.json: rivers, lakes, cities, mountains, forests and deserts for the zoomed globe.
 // Also builds static/map/features-10m.json: more detailed rivers and lakes for the 10m country shapes (MapLibre zoom 4 and more).
 // The game draws them as symbols. The data has no names.
 // Usage: node scripts/map/features.js <folder of the Natural Earth files>
@@ -15,7 +15,7 @@
 //   modis/igbp-2024-0.05deg.png: NASA MODIS land cover of 2024 (NASA GIBS), every 0.05°:
 //   https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&LAYERS=MODIS_Combined_L3_IGBP_Land_Cover_Type_Annual&STYLES=&CRS=EPSG:4326&BBOX=-90,-180,90,180&WIDTH=7200&HEIGHT=3600&FORMAT=image/png&TIME=2024-01-01
 // The output is GeoJSON in [longitude, latitude]. Each feature has k (its kind) and z: the zoom, as a factor of the start zoom,
-// from which the feature shows. Groups of marks show where the terrain data shows mountains or forest, all over the world. Each group feature also has l: its level. The marks of level l are MARK_SPACING[k][l] degrees apart. Each group feature
+// from which the feature shows. Groups of marks show where the terrain data shows mountains, forest or desert, all over the world. Each group feature also has l: its level. The marks of level l are MARK_SPACING[k][l] degrees apart. Each group feature
 // also has b: the step in which its marks show (see MARK_STEPS). A forest feature also has t: its tree kind (pine,
 // broadleaf or jungle). A lake also has r: the zoom factor from which its ripple line shows.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -24,7 +24,7 @@ import { pathToFileURL } from 'node:url';
 import { feature } from 'topojson-client';
 import { geoBounds, geoContains } from 'd3-geo';
 import { MARK_JITTER, MARK_SPACING, MARK_STEPS, RIPPLE_FACTORS } from '../../src/lib/game/marks.js';
-import { mountainTester, parseAsciiGrid, parseLandCover, treeTester } from './terrain.js';
+import { desertTester, mountainTester, parseAsciiGrid, parseLandCover, treeTester } from './terrain.js';
 
 /** On a phone, one degree is approximately this many pixels at the start zoom (zoom factor 1). */
 const PHONE_PX = 3;
@@ -44,6 +44,8 @@ const TOLERANCE_10M = 0.005;
 const TOLERANCE_10M_LAKE = 0.0125;
 /** A group of marks with fewer marks than this does not show (owner request, 2026-11-29: no single marks). */
 export const MIN_GROUP = 3;
+/** A desert keeps this part of the dunes of the finest level, at random, so it is open land with no grid at deep zoom. */
+const DUNE_FINE = 1 / 3;
 /** No mark goes south of this latitude: Antarctica is plain land (owner decision, 2026-11-29). */
 const PLAIN_SOUTH = -60;
 /** The smallest city rank (rank_max) that shows at z4. Rank 12 is approximately 1 million people. */
@@ -460,10 +462,11 @@ export function buildFeatures(folder, detail = buildDetail(folder)) {
 			}
 		}
 	}
-	// Groups of marks: the mountains, then the forests outside the mountain marks, on one grid over the whole world. A mark goes only where
-	// the terrain data shows mountains or forest. No mark goes in a lake of this file or of the 10m file, because the land of
+	// Groups of marks: the mountains, then the forests and the deserts outside the mountain marks, on one grid over the whole world. A
+	// mark goes only where the terrain data shows mountains, forest or desert. No mark goes in a lake of this file or of the 10m file, because the land of
 	// the base map includes the lakes. Islands in these lakes and the smaller lakes can have marks.
-	const isMountain = mountainTester(parseAsciiGrid(readFileSync(`${folder}/terrain/etopo/etopo1-0.1deg.asc`, 'utf8')));
+	const elevation = parseAsciiGrid(readFileSync(`${folder}/terrain/etopo/etopo1-0.1deg.asc`, 'utf8'));
+	const isMountain = mountainTester(elevation);
 	const cover = parseLandCover(readFileSync(`${folder}/terrain/modis/igbp-2024-0.05deg.png`));
 	const lakes = [...out, ...detail.features]
 		.filter((f) => f.properties.k === 'lake')
@@ -474,7 +477,7 @@ export function buildFeatures(folder, detail = buildDetail(folder)) {
 	const peaks = grouped(fillMarks([WORLD], MARK_SPACING.peak, (point) => isMountain(point) && isDry(point), MARK_JITTER), MARK_SPACING.peak);
 	const taken = new Set(peaks.map(({ point }) => point.join()));
 	/** One feature for each level and step of the marks. */
-	const addMarks = (/** @type {{ point: number[], level: number, seed: number }[]} */ marks, /** @type {{ k: 'peak' | 'forest' }} */ properties) =>
+	const addMarks = (/** @type {{ point: number[], level: number, seed: number }[]} */ marks, /** @type {{ k: 'peak' | 'forest' | 'dune' }} */ properties) =>
 		MARK_SPACING[properties.k].forEach((_, l) => {
 			for (let b = 0; b < MARK_STEPS; b++) {
 				const coordinates = marks.filter((m) => m.level === l && Math.floor(m.seed * MARK_STEPS) === b).map((m) => m.point);
@@ -497,6 +500,15 @@ export function buildFeatures(folder, detail = buildDetail(folder)) {
 			trees.filter((m) => kinds.get(m.point.join()) === t),
 			/** @type {const} */ ({ k: 'forest', z: 3, t })
 		);
+	// The deserts keep only DUNE_FINE of the finest level. The seed below the step (MARK_STEPS) of a mark is a second random number.
+	const isDesert = desertTester(cover, elevation);
+	const isDune = (/** @type {[number, number]} */ point) => !taken.has(point.join()) && isDry(point) && isDesert(point);
+	const finest = MARK_SPACING.dune.length - 1;
+	const dunes = grouped(
+		fillMarks([WORLD], MARK_SPACING.dune, isDune, MARK_JITTER).filter((m) => m.level < finest || (m.seed * MARK_STEPS) % 1 < DUNE_FINE),
+		MARK_SPACING.dune
+	);
+	addMarks(dunes, /** @type {const} */ ({ k: 'dune', z: 3 }));
 	return { type: 'FeatureCollection', features: out };
 }
 

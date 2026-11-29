@@ -13,9 +13,9 @@ const data = JSON.parse(text);
 const isOnLand = landTester(JSON.parse(readFileSync('static/map/world.json', 'utf8')));
 
 /** The zoom (a factor of the start zoom) from which each kind shows (owner rules). */
-const ZOOMS = { river: [2, 3], lake: [2, 3], peak: [2], forest: [3], city: [4] };
-const POINTS = ['city', 'peak', 'forest'];
-const GROUPS = /** @type {const} */ (['peak', 'forest']);
+const ZOOMS = { river: [2, 3], lake: [2, 3], peak: [2], forest: [3], dune: [3], city: [4] };
+const POINTS = ['city', 'peak', 'forest', 'dune'];
+const GROUPS = /** @type {const} */ (['peak', 'forest', 'dune']);
 const degrees = (/** @type {number[]} */ a, /** @type {number[]} */ b) => (geoDistance(/** @type {[number, number]} */ (a), /** @type {[number, number]} */ (b)) * 180) / Math.PI;
 
 /** The marks of a kind, each with its level. */
@@ -115,7 +115,7 @@ const leastGap = (/** @type {number[]} */ spacing, /** @type {number} */ level) 
 	MARK_MIN * spacing[level] - 2 * Math.SQRT2 * MARK_JITTER * spacing[spacing.length - 1] - 0.015;
 
 describe(FILE, () => {
-	it('is a GeoJSON collection with the five kinds', () => {
+	it('is a GeoJSON collection with the six kinds', () => {
 		expect(data.type).toBe('FeatureCollection');
 		expect(new Set(data.features.map((f) => f.properties.k))).toEqual(new Set(Object.keys(ZOOMS)));
 	});
@@ -123,7 +123,7 @@ describe(FILE, () => {
 	it('has no name or text label', () => {
 		for (const f of data.features)
 			expect(Object.keys(f.properties).sort()).toEqual(
-				f.properties.k === 'forest' ? ['b', 'k', 'l', 't', 'z'] : f.properties.k === 'peak' ? ['b', 'k', 'l', 'z'] : f.properties.k === 'lake' ? ['k', 'r', 'z'] : ['k', 'z']
+				f.properties.k === 'forest' ? ['b', 'k', 'l', 't', 'z'] : f.properties.k === 'peak' || f.properties.k === 'dune' ? ['b', 'k', 'l', 'z'] : f.properties.k === 'lake' ? ['k', 'r', 'z'] : ['k', 'z']
 			);
 		expect(text).not.toMatch(/"(name|label|code)"/);
 	});
@@ -145,7 +145,7 @@ describe(FILE, () => {
 		expect(points.every(([x, y]) => Math.abs(x) <= 180 && Math.abs(y) <= 90)).toBe(true);
 	});
 
-	it('has every mountain, forest and city on land', () => {
+	it('has every mountain, forest, dune and city on land', () => {
 		const off = POINTS.flatMap((k) => marksOf(k).filter(({ p }) => !isOnLand(/** @type {[number, number]} */ (p))).map(({ p }) => [k, p]));
 		expect(off).toEqual([]);
 	});
@@ -186,6 +186,22 @@ describe(FILE, () => {
 		// The open northern taiga stays: MODIS calls it savanna.
 		expect(inBox(trees, [-78, 48, -66, 54]).length, 'Quebec').toBeGreaterThanOrEqual(120);
 		expect(inBox(trees, [22, 60, 30, 66]).length, 'Finland').toBeGreaterThanOrEqual(45);
+	});
+
+	it('fills the large deserts with dune marks (owner request, 2026-11-29)', () => {
+		const dunes = marksOf('dune');
+		expect(inBox(dunes, [-10, 18, 30, 30]).length, 'Sahara').toBeGreaterThanOrEqual(150);
+		expect(inBox(dunes, [45, 17, 56, 23]).length, 'Rub al Khali').toBeGreaterThanOrEqual(20);
+		expect(inBox(dunes, [77, 37, 88, 40.5]).length, 'Taklamakan').toBeGreaterThanOrEqual(10);
+		// MODIS calls the rock of the Arctic islands and the high cold plateau of Tibet barren too: no dunes there.
+		expect(dunes.filter(({ p }) => p[1] > 55).length, 'Arctic').toBe(0);
+		expect(inBox(dunes, [80, 30, 96, 36]).length, 'Tibetan Plateau').toBeLessThanOrEqual(3);
+		expect(inBox(dunes, [-75, -12, -50, 2]).length, 'Amazon').toBe(0);
+	});
+
+	it('puts no dune where a mountain or a tree mark is: all use one grid', () => {
+		const taken = new Set([...marksOf('peak'), ...marksOf('forest')].map((m) => m.p.join()));
+		expect(marksOf('dune').filter((m) => taken.has(m.p.join()))).toEqual([]);
 	});
 
 	it('keeps the marks of each level apart, so that they do not overlap where the level shows', () => {
@@ -238,7 +254,7 @@ describe(FILE, () => {
 		const lakes = [...data.features, ...detail.features]
 			.filter((f) => f.properties.k === 'lake')
 			.flatMap((f) => f.geometry.coordinates.map((/** @type {number[][][]} */ p) => p[0]));
-		const wet = [...marksOf('peak'), ...marksOf('forest')].filter(({ p }) => lakes.some((ring) => inRing(p, ring)));
+		const wet = GROUPS.flatMap((k) => marksOf(k)).filter(({ p }) => lakes.some((ring) => inRing(p, ring)));
 		expect(wet.map(({ p }) => p)).toEqual([]);
 	});
 
@@ -257,18 +273,19 @@ describe(FILE, () => {
 	});
 
 	it('puts no mark south of 60° S: Antarctica is plain land (owner decision, 2026-11-29)', () => {
-		expect([...marksOf('peak'), ...marksOf('forest')].filter(({ p }) => p[1] < -60)).toEqual([]);
+		expect(GROUPS.flatMap((k) => marksOf(k)).filter(({ p }) => p[1] < -60)).toEqual([]);
 	});
 
 	it('moves the marks enough that their grid does not show at deep zoom (owner review, 2026-11-29)', () => {
-		// The distance from each tree to the nearest tree varies by at least 15 % (coefficient of variation), in the Congo and the Amazon.
-		for (const box of [[12, -5, 30, 4], [-75, -12, -50, 2]]) {
-			const points = inBox(marksOf('forest'), box).map((m) => m.p);
+		// The distance from each mark to the nearest mark of its kind varies by at least 15 % (coefficient of variation): the
+		// trees in the Congo and the Amazon, the dunes in the Sahara.
+		for (const [k, box] of /** @type {const} */ ([['forest', [12, -5, 30, 4]], ['forest', [-75, -12, -50, 2]], ['dune', [-5, 18, 25, 28]]])) {
+			const points = inBox(marksOf(k), [...box]).map((m) => m.p);
 			const ground = (/** @type {number[]} */ a, /** @type {number[]} */ b) => Math.hypot((a[0] - b[0]) * Math.cos((a[1] * Math.PI) / 180), a[1] - b[1]);
 			const nearest = points.map((a, i) => Math.min(...points.filter((_, j) => j !== i).map((b) => ground(a, b))));
 			const mean = nearest.reduce((n, d) => n + d, 0) / nearest.length;
 			const spread = Math.sqrt(nearest.reduce((n, d) => n + (d - mean) ** 2, 0) / nearest.length) / mean;
-			expect(spread, `trees in ${box}`).toBeGreaterThan(0.15);
+			expect(spread, `${k} in ${box}`).toBeGreaterThan(0.15);
 		}
 	});
 

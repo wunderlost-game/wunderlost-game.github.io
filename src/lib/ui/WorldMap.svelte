@@ -673,17 +673,17 @@
 	const FEATURES: Feature[] = [
 		...WATER,
 		...waterOf('features10', DETAIL_ZOOM),
-		// The mountain ranges and the forests are groups of marks. Each level adds marks between the marks before it (marks.js).
-		// A level shows in MARK_STEPS steps over one zoom level, so the density changes smoothly.
+		// The mountain ranges, the forests and the deserts are groups of marks. Each level adds marks between the marks before it
+		// (marks.js). A level shows in MARK_STEPS steps over one zoom level, so the density changes smoothly.
 		// Each forest has a tree kind t (pine, broadleaf or jungle): the name of its image.
-		...(['peak', 'forest'] as const).flatMap((kind) =>
+		...(['peak', 'forest', 'dune'] as const).flatMap((kind) =>
 			MARK_SPACING[kind].flatMap((spacing, level) =>
 				Array.from({ length: MARK_STEPS }, (_, step): Feature => ({
 					z: kind === 'peak' ? 2 : 3,
 					spacing: level ? spacing : undefined,
 					gap: MARK_GAP_PX[kind],
 					delay: step / MARK_STEPS,
-					layer: markOf(`${kind}-${level}-${step}`, kind === 'peak' ? 'peak' : ['get', 't'], [
+					layer: markOf(`${kind}-${level}-${step}`, kind === 'forest' ? ['get', 't'] : kind, [
 						'all',
 						['==', ['get', 'k'], kind],
 						['==', ['get', 'l'], level],
@@ -957,6 +957,47 @@
 					g.fill();
 					g.stroke();
 				}
+			}
+		},
+		// Desert (owner request, 2026-11-29): twin dunes, the same build as the twin peaks. Each dune has a long light windward
+		// side, a short steep slip face in sepia and an ink crest line. The small dune is drawn first.
+		dune: {
+			size: [34, 13],
+			draw: (g) => {
+				const base = 11.5;
+				const dune = (x0: number, cx: number, top: number, x1: number) => {
+					const windward = () => {
+						g.moveTo(x0, base);
+						g.bezierCurveTo(x0 + 0.5 * (cx - x0), base - 0.1 * (base - top), cx - 0.3 * (cx - x0), top, cx, top);
+					};
+					const slip = () => g.quadraticCurveTo(cx + 0.45 * (x1 - cx), top + 0.2 * (base - top), x1, base);
+					// The fill goes a little below the base, so it covers the end of the crest line of the small dune.
+					g.fillStyle = vellum;
+					g.beginPath();
+					windward();
+					slip();
+					g.lineTo(x1, base + 1.5);
+					g.lineTo(x0, base + 1.5);
+					g.closePath();
+					g.fill();
+					g.fillStyle = mix(vellum, sepia, 0.55);
+					g.beginPath();
+					g.moveTo(cx, top);
+					slip();
+					g.lineTo(cx + 0.15 * (x1 - cx), base);
+					g.quadraticCurveTo(cx, top + 0.6 * (base - top), cx, top);
+					g.fill();
+					g.strokeStyle = ink;
+					g.lineWidth = 1.5;
+					g.lineJoin = 'round';
+					g.lineCap = 'round';
+					g.beginPath();
+					windward();
+					slip();
+					g.stroke();
+				};
+				dune(1.5, 11, 6.5, 16.5);
+				dune(9, 24, 2.5, 32.5);
 			}
 		},
 		// A city: a small ink dot with a vellum edge, smaller than the town mark of a small country.
