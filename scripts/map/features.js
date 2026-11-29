@@ -488,7 +488,7 @@ export function buildFeatures(folder, detail = buildDetail(folder)) {
 	const peaks = grouped(fillMarks([WORLD], MARK_SPACING.peak, (point) => isMountain(point) && isDry(point), MARK_JITTER), MARK_SPACING.peak);
 	const taken = new Set(peaks.map(({ point }) => point.join()));
 	/** One feature for each level and step of the marks. */
-	const addMarks = (/** @type {{ point: number[], level: number, seed: number }[]} */ marks, /** @type {{ k: 'peak' | 'forest' | 'dune' }} */ properties) =>
+	const addMarks = (/** @type {{ point: number[], level: number, seed: number }[]} */ marks, /** @type {{ k: 'peak' | 'forest' | 'dune', z: number, t?: string }} */ properties) =>
 		MARK_SPACING[properties.k].forEach((_, l) => {
 			for (let b = 0; b < MARK_STEPS; b++) {
 				const coordinates = marks.filter((m) => m.level === l && Math.floor(m.seed * MARK_STEPS) === b).map((m) => m.point);

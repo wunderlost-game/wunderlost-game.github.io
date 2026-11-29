@@ -200,6 +200,14 @@ describe(FILE, () => {
 		expect(inBox(dunes, [-75, -12, -50, 2]).length, 'Amazon').toBe(0);
 	});
 
+	it('keeps one third of the dunes of the finest level, so a desert is open land at deep zoom', () => {
+		// On the full grid the finest level has three times as many points as the coarser levels together.
+		const dunes = marksOf('dune');
+		const ratio = dunes.filter((m) => m.l === 2).length / dunes.filter((m) => m.l < 2).length;
+		expect(ratio).toBeGreaterThan(0.6);
+		expect(ratio).toBeLessThan(1.6);
+	});
+
 	it('puts no dune where a mountain or a tree mark is: all use one grid', () => {
 		const taken = new Set([...marksOf('peak'), ...marksOf('forest')].map((m) => m.p.join()));
 		expect(marksOf('dune').filter((m) => taken.has(m.p.join()))).toEqual([]);
