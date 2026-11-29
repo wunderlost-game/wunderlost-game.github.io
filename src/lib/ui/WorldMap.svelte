@@ -50,6 +50,7 @@
 	import { prefersReducedMotion } from 'svelte/motion';
 	import { drawStep, globeEdge, globeZoom, inkOf, isFacing, landFeatures, middle, screenView, shapeLabel, type MapShape } from '#lib/game/map';
 	import { MARK_GAP_PX, MARK_MIN, MARK_SIZES, MARK_SPACING, MARK_STEPS, RIPPLE_FACTORS } from '#lib/game/marks.js';
+	import { ART_BOX, SEA_ART, drawSvg, rhumbLines, seaArt } from '#lib/game/sea.js';
 	import { TURN_MS, revealAt } from '#lib/game/sound';
 	import SoundToggle from './SoundToggle.svelte';
 
@@ -297,11 +298,11 @@
 		return globeZoom(fit?.size ?? 1, latitude, cameraDistance(globe));
 	}
 
-	/** True when the place is on the side of the globe that the player sees. */
-	function facing(globe: GlobeMap, place: [number, number]): boolean {
+	/** True when the place is on the side of the globe that the player sees, and at least `margin` (radians) from its edge. */
+	function facing(globe: GlobeMap, place: [number, number], margin = 0): boolean {
 		const { lng, lat } = globe.getCenter();
 		const radius = (512 * 2 ** globe.getZoom()) / (2 * Math.PI) / Math.cos((lat * Math.PI) / 180);
-		return isFacing(place, { center: [lng, lat], radius, distance: cameraDistance(globe) });
+		return isFacing(place, { center: [lng, lat], radius, distance: cameraDistance(globe) }, margin);
 	}
 
 
@@ -318,9 +319,11 @@
 
 	/** The colours of the page (app.css). */
 	const css = typeof document === 'undefined' ? null : getComputedStyle(document.documentElement);
-	const [vellum, sea, ink, sepia, blue, wax] = ['--vellum', '--sea', '--ink', '--sepia', '--blue', '--wax'].map(
+	const [vellum, sea, ink, sepia, blue, wax, paper, gilt] = ['--vellum', '--sea', '--ink', '--sepia', '--blue', '--wax', '--paper', '--gilt'].map(
 		(name) => css?.getPropertyValue(name).trim() || '#000000'
 	);
+	/** The art of the sea (sea.js) in the colours of the page. */
+	const SEA_DRAW = seaArt({ ink, vellum, sea, sepia, blue, wax, paper, gilt });
 	/** Picked land is a little lighter than its wax seal, so the seal shows. */
 	const pickColour = mix(wax, vellum, 0.1);
 
@@ -486,10 +489,31 @@
 							features: { type: 'geojson', data: empty },
 							features10: { type: 'geojson', data: empty },
 							// The faint mountain marks of the start zoom: a small file, so it loads with the globe.
-							start: { type: 'geojson', data: asset('map/start.json') }
+							start: { type: 'geojson', data: asset('map/start.json') },
+							// The sea art shows at the start zoom, so it loads with the globe too.
+							crests: { type: 'geojson', data: asset('map/sea.json') },
+							'sea-art': { type: 'geojson', data: SEA_FEATURES }
 						},
 						layers: [
 							{ id: 'sea', type: 'background', paint: { 'background-color': sea } },
+							// The old-map art of the sea (owner picks, 2026-11-29): wave crests, rhumb lines, then the roses, creatures and ships.
+							// It is under the land, the borders and the picks, and it keeps its size on the screen at each zoom. The crests lie
+							// flat on the sea: crests that face the screen crowd at the edge of the globe and stick out past its outline.
+							{
+								id: 'sea-crest',
+								type: 'symbol',
+								source: 'crests',
+								layout: { 'icon-image': 'sea-crest', 'icon-pitch-alignment': 'map', 'icon-rotation-alignment': 'map', 'icon-allow-overlap': true, 'icon-ignore-placement': true }
+							},
+							{ id: 'sea-rhumb', type: 'line', source: 'sea-art', filter: ['==', ['get', 'k'], 'rhumb'], paint: { 'line-color': ink, 'line-opacity': 0.22, 'line-width': 0.45 } },
+							{
+								id: 'sea-art',
+								type: 'symbol',
+								source: 'sea-art',
+								filter: ['==', ['get', 'k'], 'art'],
+								layout: { 'icon-image': ['concat', 'sea-', ['get', 'a']], 'icon-allow-overlap': true, 'icon-ignore-placement': true },
+								paint: { 'icon-opacity': ['case', ['boolean', ['feature-state', 'far'], false], 0, 1] }
+							},
 							// Tap areas go under the land: a tap on a neighbour's land picks the neighbour.
 							{ id: 'dot-tap', type: 'circle', source: 'dots', paint: tap },
 							{ id: 'shown-tap', type: 'circle', source: 'shown', paint: tap },
@@ -536,6 +560,7 @@
 					// Only a write: a move in an effect (setPadding, jumpTo) must not make the effect depend on `moved`.
 					moved = ++moves;
 					showFeatures(globe);
+					hideFar(globe);
 				});
 				globe.on('movestart', (event: { originalEvent?: Event }) => {
 					// A finger, the mouse or the wheel stops a button zoom.
@@ -588,6 +613,9 @@
 					if (!globe.getLayer('edge')) globe.addLayer(edgeLayer(globe));
 					showFeatures(globe);
 					drawMarks(globe);
+					// The new style has no feature states.
+					far = [];
+					hideFar(globe);
 				});
 				globe.on('load', () => {
 					ready = true;
@@ -595,6 +623,7 @@
 					for (const [code, color] of colours) paint(code, color);
 					frame ||= requestAnimationFrame(tick);
 					showFeatures(globe);
+					hideFar(globe);
 					if (answers) reveal(globe, timers);
 				});
 				map = globe;
@@ -810,6 +839,25 @@
 			drawFrame = moving ? requestAnimationFrame(step) : 0;
 		};
 		drawFrame ||= requestAnimationFrame(step);
+	}
+
+	/** The rhumb lines of the roses and the pieces of SEA_ART. Each piece has an id, so it can hide near the edge of the globe (hideFar). */
+	const SEA_FEATURES: FeatureCollection = {
+		type: 'FeatureCollection',
+		features: [
+			{ type: 'Feature', properties: { k: 'rhumb' }, geometry: { type: 'MultiLineString', coordinates: rhumbLines(SEA_ART.filter((s) => s.art === 'rose').map((s) => s.point)) } },
+			...SEA_ART.map(({ point, art }, i): FeatureCollection['features'][number] => ({ type: 'Feature', id: i + 1, properties: { k: 'art', a: art }, geometry: { type: 'Point', coordinates: point } }))
+		]
+	};
+	/** For each piece of SEA_ART: true when it hides now. */
+	let far: boolean[] = [];
+	/** Hides each piece of SEA_ART near the edge of the globe or behind it, so it does not stick out of the globe (as on the chooser page). */
+	function hideFar(globe: GlobeMap) {
+		if (!globe.style || !globe.getSource('sea-art')) return;
+		SEA_ART.forEach(({ point, edge }, i) => {
+			const hide = !facing(globe, point as [number, number], edge);
+			if (far[i] !== hide) globe.setFeatureState({ source: 'sea-art', id: i + 1 }, { far: (far[i] = hide) });
+		});
 	}
 
 	/** The file of each source that loads late: most players never zoom in that far. */
@@ -1056,6 +1104,7 @@
 	 * layer is drawn; or `art` with `progress`). Each is at 2 pixels for each screen pixel.
 	 */
 	function drawImage(id: string, progress?: number): ImageData | undefined {
+		if (id.startsWith('sea-')) return seaImage(id.slice(4));
 		const [art, layer] = id.split(':');
 		if (MARK_ART[art] && progress === undefined) return markImage(art, drawn.get(layer) ?? 0);
 		const size = id === 'hatch' ? [HATCH_TILE, HATCH_TILE] : id === 'dot-hatch' ? [24, 24] : id === 'dot-group' ? [32, 32] : MARK_ART[art]?.size;
@@ -1121,6 +1170,20 @@
 			MARK_ART[art].draw(g);
 		}
 		return g.getImageData(0, 0, size[0], size[1]);
+	}
+
+	/** The image of a piece of sea art (sea.js) at 2 pixels for each screen pixel, with its point in the middle. `-r`: it faces the other way. */
+	function seaImage(name: string): ImageData | undefined {
+		const art = name.replace(/-r$/, '');
+		const box = ART_BOX[art];
+		if (!box || !SEA_DRAW[art]) return undefined;
+		const canvas = document.createElement('canvas');
+		[canvas.width, canvas.height] = [4 * box[0], 4 * box[1]];
+		const g = canvas.getContext('2d')!;
+		g.translate(2 * box[0], 2 * box[1]);
+		g.scale(name === art ? 2 : -2, 2);
+		drawSvg(g, SEA_DRAW[art](0, 0));
+		return g.getImageData(0, 0, canvas.width, canvas.height);
 	}
 
 	/** The zoom limits and the start view follow the free part of the screen. */

@@ -110,10 +110,12 @@ const vector = ([x, y]: Point) => [Math.cos(y * RAD) * Math.cos(x * RAD), Math.c
 /**
  * True when the point is on the side of the globe that the camera sees.
  * `radius` is the radius of the globe in pixels and `distance` is the distance from the camera to the centre of the view, in pixels.
+ * With a `margin` (radians of the globe), a point nearer the edge than the margin is not facing.
  */
-export function isFacing(point: Point, view: { center: Point; radius: number; distance: number }): boolean {
+export function isFacing(point: Point, view: { center: Point; radius: number; distance: number }, margin = 0): boolean {
 	const [a, b] = [vector(point), vector(view.center)];
-	return a[0] * b[0] + a[1] * b[1] + a[2] * b[2] > view.radius / (view.distance + view.radius);
+	const edge = view.radius / (view.distance + view.radius);
+	return a[0] * b[0] + a[1] * b[1] + a[2] * b[2] > (margin ? Math.cos(Math.acos(edge) - margin) : edge);
 }
 
 /**

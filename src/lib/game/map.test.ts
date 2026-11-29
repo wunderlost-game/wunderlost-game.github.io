@@ -143,6 +143,13 @@ describe('isFacing', () => {
 		expect(isFacing([80, 0], view)).toBe(false);
 		expect(isFacing([180, 0], view)).toBe(false);
 	});
+
+	it('with a margin, is false for a point nearer the edge than the margin (radians)', () => {
+		// The edge is at 72.08°. A margin of 0.2 radians (11.46°) stops at 60.62°.
+		expect(isFacing([60, 0], view, 0.2)).toBe(true);
+		expect(isFacing([61.5, 0], view, 0.2)).toBe(false);
+		expect(isFacing([0, -61.5], view, 0.2)).toBe(false);
+	});
 });
 
 describe('middle', () => {
