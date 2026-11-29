@@ -18,7 +18,8 @@ export const FEATURES = {
 	'Cyprus U.N. Buffer Zone': ['CYP'],
 	'USNB Guantanamo Bay': ['CUB'],
 	Baikonur: ['KAZ'],
-	// Nobody can pick these.
+	// Nobody can pick these. Antarctica is plain land with no label (owner decision, 2026-11-29).
+	Antarctica: [null],
 	'W. Sahara': [null, 'Western Sahara'],
 	'Siachen Glacier': [null, 'Siachen Glacier'],
 	'Spratly Is.': [null, 'Spratly Islands'],

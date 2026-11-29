@@ -245,6 +245,10 @@ describe(FILE, () => {
 			});
 	});
 
+	it('puts no mark south of 60° S: Antarctica is plain land (owner decision, 2026-11-29)', () => {
+		expect([...marksOf('peak'), ...marksOf('forest')].filter(({ p }) => p[1] < -60)).toEqual([]);
+	});
+
 	it('gives each tree point one tree kind', () => {
 		const trees = marksOf('forest').map((m) => m.p.join());
 		expect(new Set(trees).size).toBe(trees.length);

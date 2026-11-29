@@ -1,6 +1,8 @@
 import { describe, it, expect } from 'vitest';
+import type { MultiLineString, MultiPolygon } from 'geojson';
 import { drawStep, globeEdge, globeZoom, inkOf, isFacing, landFeatures, middle, screenView, shapeLabel, unwrap, type World } from './map';
 import world from '../../../static/map/world.json';
+import world10 from '../../../static/map/world-10m.json';
 
 describe('shapeLabel', () => {
 	it('gives the country name for a country', () => {
@@ -52,13 +54,33 @@ describe('landFeatures', () => {
 	});
 
 	it('has no ring that jumps across the globe, so MapLibre draws no band around it', () => {
-		const jumps = features.flatMap((f) =>
-			f.geometry.coordinates.flat().filter((ring) => ring.some(([x], i) => i > 0 && Math.abs(x - ring[i - 1][0]) > 180))
-		);
+		const lines: number[][][] = features.flatMap((f) => (f.geometry.type === 'MultiPolygon' ? f.geometry.coordinates.flat() : f.geometry.coordinates));
+		const jumps = lines.filter((ring) => ring.some(([x], i) => i > 0 && Math.abs(x - ring[i - 1][0]) > 180));
 		expect(jumps).toEqual([]);
 		// Russia crosses the 180° line.
-		const russia = features.find((f) => f.properties.code === 'RUS')!.geometry;
+		const russia = features.find((f) => f.properties.code === 'RUS')!.geometry as MultiPolygon;
 		expect(russia.coordinates.flat(2).some(([x]) => x > 180)).toBe(true);
+	});
+
+	it.each([
+		['the base map', world],
+		['the 10m map', world10]
+	])('fills Antarctica in %s: its ring around the South Pole closes through the pole, so MapLibre gets a closed shape', (_, file) => {
+		const all = landFeatures(file as unknown as World);
+		const poles = all.filter((f) => f.properties.pole === 'fill');
+		expect(poles).toHaveLength(1);
+		const geometry = poles[0].geometry as MultiPolygon;
+		expect(poles[0].properties.code).toBeNull();
+		for (const [ring] of geometry.coordinates) {
+			expect(ring[ring.length - 1]).toEqual(ring[0]);
+			expect(Math.min(...ring.map(([, y]) => y))).toBe(-90);
+		}
+		// The coast of Antarctica is a line without the edges through the pole, so the coast lines do not cross the land.
+		const coasts = all.filter((f) => f.geometry.type === 'MultiLineString');
+		expect(coasts[0]?.properties.pole).toBe('line');
+		expect(coasts).toHaveLength(1);
+		expect(coasts[0].properties.code).toBeNull();
+		expect(Math.min(...(coasts[0].geometry as MultiLineString).coordinates.flat().map(([, y]) => y))).toBeGreaterThan(-89);
 	});
 
 	it('leaves out a country with no shape (Tuvalu): it has only a dot', () => {

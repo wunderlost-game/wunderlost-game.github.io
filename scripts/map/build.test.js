@@ -23,8 +23,9 @@ const codesAt = (list, place) =>
 	list.filter((f) => f.geometry && geoContains(f, place)).map((f) => f.properties.code);
 
 describe('toFeatures', () => {
-	it('removes Antarctica', () => {
-		expect(codesAt(features, [0, -89])).toEqual([]);
+	it('keeps Antarctica as land that nobody can pick, with no label (owner decision, 2026-11-29)', () => {
+		expect(codesAt(features, [0, -80])).toEqual([null]);
+		expect(features.find((f) => geoContains(f, [0, -80]))?.properties).toEqual({ code: null });
 	});
 
 	it('counts Crimea as Ukraine', () => {
@@ -139,8 +140,8 @@ describe('makeDetail', () => {
 			)
 		);
 
-	it('has no Antarctica and counts Crimea as Ukraine', () => {
-		expect(codesAt(shapes, [0, -89])).toEqual([]);
+	it('has Antarctica as land that nobody can pick, and counts Crimea as Ukraine', () => {
+		expect(codesAt(shapes, [0, -80])).toEqual([null]);
 		expect(codesAt(shapes, [34.1, 44.95])).toEqual(['UKR']);
 	});
 

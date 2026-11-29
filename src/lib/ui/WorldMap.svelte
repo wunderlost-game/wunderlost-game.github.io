@@ -419,6 +419,9 @@
 				];
 				const town = { 'circle-radius': DOT_PX, 'circle-color': fill, 'circle-stroke-color': ink, 'circle-stroke-width': 1 };
 				const isMissed: ExpressionSpecification = ['in', ['get', 'code'], ['literal', missed]];
+				// Antarctica around the South Pole is a fill closed through the pole and a coast line (landFeatures): each layer takes one.
+				const notPoleFill: ExpressionSpecification = ['!=', ['get', 'pole'], 'fill'];
+				const notPoleLine: ExpressionSpecification = ['!=', ['get', 'pole'], 'line'];
 				const hatchFade = { duration: prefersReducedMotion.current ? 0 : HATCH_MS, delay: 0 };
 
 				/** The land layers of one source: ripple lines, coast, land and borders. */
@@ -428,17 +431,18 @@
 						// Each ripple line is a wide ink line under a narrower sea line. The land covers the inner half. Round joins:
 						// a wide line with sharp (miter) joins makes spikes at sharp corners and diamonds around small islands.
 						...RIPPLE_PX.flatMap((gap): LayerSpecification[] => [
-							{ id: `${source}-ripple-${gap}`, type: 'line', source, layout: ROUND, paint: { 'line-color': mix(sea, ink, 0.5), 'line-width': 2 * gap + RIPPLE_W } },
-							{ id: `${source}-wash-${gap}`, type: 'line', source, layout: ROUND, paint: { 'line-color': sea, 'line-width': 2 * gap - RIPPLE_W } }
+							{ id: `${source}-ripple-${gap}`, type: 'line', source, filter: notPoleFill, layout: ROUND, paint: { 'line-color': mix(sea, ink, 0.5), 'line-width': 2 * gap + RIPPLE_W } },
+							{ id: `${source}-wash-${gap}`, type: 'line', source, filter: notPoleFill, layout: ROUND, paint: { 'line-color': sea, 'line-width': 2 * gap - RIPPLE_W } }
 						]),
-						{ id: `${source}-coast`, type: 'line', source, layout: ROUND, paint: { 'line-color': ink, 'line-width': 2 * COAST_PX } },
-						{ id: `${source}-land`, type: 'fill', source, paint: { 'fill-color': fill } }
+						{ id: `${source}-coast`, type: 'line', source, filter: notPoleFill, layout: ROUND, paint: { 'line-color': ink, 'line-width': 2 * COAST_PX } },
+						{ id: `${source}-land`, type: 'fill', source, filter: notPoleLine, paint: { 'fill-color': fill } }
 					],
 					over: [
 						{
 							id: `${source}-border`,
 							type: 'line',
 							source,
+							filter: notPoleFill,
 							paint: { 'line-color': sepia, 'line-width': BORDER_PX, 'line-dasharray': DASH_PX.map((n) => n / BORDER_PX) }
 						},
 						// On the reveal, each missed answer gets a blue hatch and a blue edge.

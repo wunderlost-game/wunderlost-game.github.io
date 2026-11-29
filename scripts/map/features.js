@@ -44,6 +44,8 @@ const TOLERANCE = 0.02;
 const TOLERANCE_10M = 0.005;
 /** The same for the 10m lakes. Shore detail smaller than this makes the ripple line zigzag across the edge of the lake. */
 const TOLERANCE_10M_LAKE = 0.0125;
+/** No mark goes south of this latitude: Antarctica is plain land (owner decision, 2026-11-29). */
+const PLAIN_SOUTH = -60;
 /** The smallest city rank (rank_max) that shows at z4. Rank 12 is approximately 1 million people. */
 const MIN_CITY_RANK = 12;
 /** A city on the coast can fall in the sea of the simplified map. It moves to land up to this far, in degrees. */
@@ -460,6 +462,7 @@ export function buildFeatures(folder, detail = buildDetail(folder)) {
 		.filter((f) => f.properties.k === 'lake')
 		.flatMap((f) => f.geometry.coordinates.map((/** @type {number[][][]} */ [ring]) => ({ ring, box: boxOf(ring) })));
 	const isDry = (/** @type {[number, number]} */ point) =>
+		point[1] > PLAIN_SOUTH &&
 		isOnLand(point) && !lakes.some(({ ring, box: [x0, y0, x1, y1] }) => point[0] >= x0 && point[0] <= x1 && point[1] >= y0 && point[1] <= y1 && inRing(point, ring));
 	const ranges = read('ne_50m_geography_regions_polys')
 		.filter((f) => f.properties.FEATURECLA === 'Range/mtn')

@@ -81,10 +81,7 @@ export function toTopology(topology, codes, minWeight) {
 		// The simplification adds a weight to each point. The file needs only the position.
 		topo = { ...topo, arcs: topo.arcs.map((/** @type {number[][]} */ arc) => arc.map(([x, y]) => [x, y])) };
 	}
-	const geometries = moveCrimea(
-		topo,
-		topo.objects.countries.geometries.filter((/** @type {any} */ g) => g.properties.name !== 'Antarctica')
-	);
+	const geometries = moveCrimea(topo, topo.objects.countries.geometries);
 	/** @type {Map<string, { mapping: import('./mapping.js').Mapping, geometries: any[] }>} */
 	const groups = new Map();
 	for (const g of geometries) {

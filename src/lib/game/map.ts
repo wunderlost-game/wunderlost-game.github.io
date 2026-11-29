@@ -1,4 +1,4 @@
-import type { MultiPolygon, Polygon } from 'geojson';
+import type { MultiLineString, MultiPolygon, Polygon } from 'geojson';
 import { feature } from 'topojson-client';
 import { countries } from './countries';
 
@@ -10,6 +10,11 @@ export type MapShape = {
 	dot?: [number, number];
 	/** The place of the pin of a country [longitude, latitude]. A territory has none. */
 	pin?: [number, number];
+	/**
+	 * Only for MapLibre (landFeatures): the two features of the part of Antarctica around the South Pole. The coast lines leave
+	 * out the fill (closed through the pole), and the land fill leaves out the line (a fill of a line makes slivers at the tile edges).
+	 */
+	pole?: 'fill' | 'line';
 };
 
 const countryNames = new Map(countries.map((c) => [c.code, c.name]));
@@ -28,22 +33,50 @@ export type World = {
 	objects: { land: { type: 'GeometryCollection'; geometries: { type: string | null; properties: MapShape }[] } };
 };
 
-/** The land shapes for MapLibre: one GeoJSON feature for each shape. A country with only a dot (Tuvalu) has none. */
+/** After unwrap, the ends of a ring around a pole are 360° apart. */
+const aroundPole = (ring: number[][]) => Math.abs(ring[ring.length - 1][0] - ring[0][0]) > 180;
+
+/** A ring around a pole goes on along the pole and back to its start, in steps of 90° or less (no jump across the globe). */
+function throughPole(ring: number[][]): number[][] {
+	const [first, last] = [ring[0], ring[ring.length - 1]];
+	const pole = ring[0][1] < 0 ? -90 : 90;
+	return [...ring, ...[0, 1, 2, 3, 4].map((i) => [last[0] + ((first[0] - last[0]) * i) / 4, pole]), first];
+}
+
+/**
+ * The land shapes for MapLibre: one GeoJSON feature for each shape. A country with only a dot (Tuvalu) has none.
+ * MapLibre cuts the shapes into tiles on a flat plane, so the part of Antarctica around the South Pole closes through the pole.
+ * That part is a feature of its own for the fill (`pole: 'fill'`), and its coast is a line feature (`pole: 'line'`).
+ */
 export function landFeatures(world: World) {
 	return feature(world, world.objects.land)
 		.features.filter((f) => f.geometry)
-		.map((f) => {
+		.flatMap((f) => {
 			const g = f.geometry as Polygon | MultiPolygon;
-			const polygons = g.type === 'Polygon' ? [g.coordinates] : g.coordinates;
-			const geometry: MultiPolygon = { type: 'MultiPolygon', coordinates: polygons.map((rings) => rings.map(unwrap)) };
-			return { type: 'Feature' as const, properties: f.properties as MapShape, geometry };
+			const properties = f.properties as MapShape;
+			// The 50m data also has a ring at the pole itself. It shows nothing.
+			const polygons = (g.type === 'Polygon' ? [g.coordinates] : g.coordinates).map((rings) =>
+				rings.map(unwrap).filter((ring) => ring.some(([, y]) => Math.abs(y) < 89.9))
+			);
+			const pole = polygons.filter((rings) => rings.some(aroundPole));
+			const rest = polygons.filter((rings) => !rings.some(aroundPole));
+			const shape = (geometry: MultiPolygon | MultiLineString, pole?: 'fill' | 'line') => ({ type: 'Feature' as const, properties: pole ? { ...properties, pole } : properties, geometry });
+			return [
+				...(rest.length ? [shape({ type: 'MultiPolygon', coordinates: rest })] : []),
+				...(pole.length
+					? [
+							shape({ type: 'MultiPolygon', coordinates: pole.map((rings) => rings.map((ring) => (aroundPole(ring) ? throughPole(ring) : ring))) }, 'fill'),
+							shape({ type: 'MultiLineString', coordinates: pole.flat() }, 'line')
+						]
+					: [])
+			];
 		});
 }
 
 /**
  * Longitudes that continue past ±180 where a ring crosses the 180° line.
  * MapLibre cuts a shape into tiles on a flat plane, so a ring that jumps from 179 to −179 makes a band around the globe.
- * A ring around a pole does not close after this. The map has no Antarctica, so it has no such ring.
+ * A ring around a pole does not close after this (Antarctica): landFeatures closes it through the pole.
  */
 export function unwrap(ring: number[][]): number[][] {
 	const out = [ring[0]];
