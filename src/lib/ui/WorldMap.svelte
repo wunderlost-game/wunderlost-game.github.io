@@ -450,7 +450,6 @@
 					shownAt = elapsed();
 					for (const [code, color] of colours) paint(code, color);
 					frame ||= requestAnimationFrame(tick);
-					featureBase = NaN;
 					showFeatures(globe);
 					if (answers) reveal(globe, timers);
 				});
@@ -579,21 +578,28 @@
 
 	/** The zoom (MapLibre) at which the features at "zoom 1" would show. It changes with the latitude of the centre. */
 	let featureBase = NaN;
+	/** The ids of the feature layers that show now. */
+	const shown = new Set<string>();
 	/**
 	 * Each kind of feature shows when the globe is `z` times as large as at the start zoom.
 	 * A finer level of marks also waits until its nearest two marks are `gap` pixels apart on the screen.
+	 * This runs at each move with the exact zoom and latitude. A drag changes both (MapLibre keeps the size of the globe), so a
+	 * gate from an older latitude made a layer near its gate turn on and off again and again.
 	 */
 	function showFeatures(globe: GlobeMap) {
-		const latitude = globe.getCenter().lat;
-		const least = leastZoom(globe, latitude);
 		// Before the style loads, there are no layers yet.
-		if (Math.abs(least - featureBase) < 0.02 || !globe.getLayer(FEATURES[0].layer.id)) return;
-		featureBase = least;
+		if (!globe.getLayer(FEATURES[0].layer.id)) return;
+		const latitude = globe.getCenter().lat;
+		const zoom = globe.getZoom();
+		featureBase = leastZoom(globe, latitude);
 		// On the globe, 1° is 512 · 2^zoom / (360 · cos(latitude of the centre)) pixels.
 		const apart = (spacing: number, gap: number) => Math.log2((gap * 360 * Math.cos((latitude * Math.PI) / 180)) / (512 * MARK_MIN * spacing));
 		for (const { z, spacing, gap, delay = 0, layer } of FEATURES) {
-			const from = Math.max(least + Math.log2(z), spacing && gap ? apart(spacing, gap) : -Infinity) + delay;
-			globe.setPaintProperty(layer.id, OPACITY[layer.type], ['step', ['zoom'], 0, from, 1]);
+			const on = zoom >= Math.max(featureBase + Math.log2(z), spacing && gap ? apart(spacing, gap) : -Infinity) + delay;
+			if (on === shown.has(layer.id)) continue;
+			if (on) shown.add(layer.id);
+			else shown.delete(layer.id);
+			globe.setPaintProperty(layer.id, OPACITY[layer.type], on ? 1 : 0);
 		}
 	}
 
@@ -844,7 +850,6 @@
 		if (!fitted) globe.jumpTo({ center: START, zoom: leastZoom(globe, START[1]) });
 		else if (!globe.isMoving()) globe.jumpTo({ zoom: globeZoom(size, latitude, distance) + factor });
 		fitted = { size, distance };
-		featureBase = NaN;
 		showFeatures(globe);
 	});
 
