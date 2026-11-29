@@ -996,7 +996,9 @@
 		"answersExpected": 4,
 		"source": "https://en.wikipedia.org/wiki/List_of_longest_cable-stayed_bridge_spans",
 		"asOf": true,
-		"risk": "Checked: China, Russia, Japan, France. Gordie Howe (Canada, United States) is 853 m, just under the cut-off at 856 m; check the live list."
+		"risk": "Checked: China, Russia, Japan, France. Gordie Howe (Canada, United States) is 853 m, just under the cut-off at 856 m; check the live list.",
+		"skip": "0.80 overlap with landmarks-tallest-bridges (the same kind, batch 6). Dropped in batch 7.",
+		"batch": 7
 	},
 	{
 		"difficulty": 3,
@@ -1025,7 +1027,8 @@
 		"answersExpected": 6,
 		"source": "https://en.wikipedia.org/wiki/List_of_tallest_church_buildings",
 		"asOf": true,
-		"risk": "Checked: Spain (Sagrada Familia, 2026), Germany, Ivory Coast, France, Vatican City, Austria. Spain depends on Sagrada Familia counting as complete."
+		"risk": "Checked: Spain (Sagrada Familia, 2026), Germany, Ivory Coast, France, Vatican City, Austria. Spain depends on Sagrada Familia counting as complete.",
+		"batch": 7
 	},
 	{
 		"difficulty": 3,
@@ -1070,7 +1073,9 @@
 		"answersExpected": 10,
 		"source": "https://en.wikipedia.org/wiki/List_of_largest_palaces",
 		"asOf": false,
-		"risk": "Checked: Austria, France, Russia, Brunei, Vatican City, China, Poland, Spain, United Arab Emirates, Italy. The page says the ranking is contested (Romania's Palace of the Parliament is not in the table)."
+		"risk": "Checked: Austria, France, Russia, Brunei, Vatican City, China, Poland, Spain, United Arab Emirates, Italy. The page says the ranking is contested (Romania's Palace of the Parliament is not in the table).",
+		"batch": 7,
+		"skip": "The table is marked incomplete, and the page says the title is contested (batch 7 draft agent)."
 	},
 	{
 		"difficulty": 3,
@@ -1099,7 +1104,9 @@
 		"answersExpected": 4,
 		"source": "https://en.wikipedia.org/wiki/List_of_tallest_lighthouses",
 		"asOf": false,
-		"risk": "Checked: France, Italy, Russia, China. Ties give 11 entries. The list comes from the Lighthouse Directory; a tower can be lost."
+		"risk": "Checked: France, Italy, Russia, China. Ties give 11 entries. The list comes from the Lighthouse Directory; a tower can be lost.",
+		"batch": 7,
+		"skip": "The table counts only traditional lighthouses; Jeddah Light and Yokohama Marine Tower make Saudi Arabia and Japan arguable (batch 7 draft agent)."
 	},
 	{
 		"difficulty": 3,
@@ -1463,5 +1470,244 @@
 		"asOf": false,
 		"risk": "BORDERLINE d1, probably d2. Page checked: 8 founders (Albania, Bulgaria, Czechoslovakia, East Germany, Hungary, Poland, Romania, Soviet Union). Players will pick Ukraine, Belarus, the Baltics and Yugoslav successors by mistake. Mapping of 3 former states to present-day countries must be in the note. Mongolia was an observer only.",
 		"batch": 4
+	},
+	{
+		"difficulty": 1,
+		"family": "O",
+		"topic": "G7 first six members",
+		"test": "The country was one of the 6 states at the first G6 summit in Rambouillet.",
+		"prompt": "Pick countries that were the first six members of the G7 group.",
+		"items": [
+			"G7"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/G7",
+		"asOf": false,
+		"risk": "West Germany counts as Germany. Canada joined the next year, so it is not an answer. Culture has a current G7 question (0.86), but it is another category. Expected: DEU FRA ITA JPN GBR USA. Overlap: 0.86 culture-g7-members (other category); 0.33 landmarks (NATO founders). New in batch 7.",
+		"skip": "6 of 7 answers repeat culture-g7-members, and players pick Canada by mistake."
+	},
+	{
+		"difficulty": 1,
+		"family": "O",
+		"topic": "Gulf Cooperation Council founders",
+		"test": "The country signed the 1981 founding document of the GCC.",
+		"prompt": "Pick countries that founded the Gulf Cooperation Council.",
+		"items": [
+			"Gulf Cooperation Council"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Gulf_Cooperation_Council",
+		"asOf": false,
+		"risk": "Founders equal the current members, so culture-gulf-cooperation-council has the same answers (1.00, other category). Drop this topic if the owner wants no repeat of one organization across categories. Expected: BHR KWT OMN QAT SAU ARE. Overlap: 1.00 culture-gulf-cooperation-council (other category). New in batch 7.",
+		"skip": "The founders are the same 6 countries as culture-gulf-cooperation-council."
+	},
+	{
+		"difficulty": 1,
+		"family": "O",
+		"topic": "BRIC first members",
+		"test": "The country was one of the 4 founding countries at the first BRIC summit.",
+		"prompt": "Pick countries that were the first four members of BRICS.",
+		"items": [
+			"BRICS"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/BRICS",
+		"asOf": false,
+		"risk": "South Africa joined later, so it is not an answer. Politics around BRICS is a risk: the note must say only the founding fact. Expected: BRA RUS IND CHN. Overlap: 0.50 tech-moon-landers (other category); 0.36 culture-brics-full-members. New in batch 7.",
+		"skip": "The name is made of the first letters of the answer countries."
+	},
+	{
+		"difficulty": 1,
+		"family": "O",
+		"topic": "Occupation zones in Germany",
+		"test": "The country held an occupation zone in Germany from 1945 (Allied Control Council).",
+		"prompt": "Pick countries that held an occupation zone in Germany after the Second World War.",
+		"items": [
+			"Allied-occupied Germany"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Allied-occupied_Germany",
+		"asOf": false,
+		"risk": "Family O historical: the 4 powers formed the Allied Control Council. Russia counts for the Soviet Union (successor). Exactly 4 answers.",
+		"batch": 7
+	},
+	{
+		"difficulty": 1,
+		"family": "O",
+		"topic": "Nordic Council founders",
+		"test": "The country agreed in 1952 to form the Nordic Council.",
+		"prompt": "Pick countries that founded the Nordic Council.",
+		"items": [
+			"Nordic Council"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Nordic_Council",
+		"asOf": false,
+		"risk": "Finland joined in 1955, so it is a tempting wrong answer. Exactly 4 answers. Same answers as the krona question (1.00, other category). Expected: DNK ISL NOR SWE. Overlap: 1.00 culture-krona-krone-currencies (other category); 0.50 landmarks-kalmar-union-lands (other family). New in batch 7.",
+		"skip": "4 of 5 answers repeat culture-nordic-council-members (batch 6)."
+	},
+	{
+		"difficulty": 2,
+		"family": "O",
+		"topic": "Council of Europe founders",
+		"test": "The country signed the Treaty of London in 1949.",
+		"prompt": "Pick countries that founded the Council of Europe.",
+		"items": [
+			"Council of Europe"
+		],
+		"answersExpected": 10,
+		"source": "https://en.wikipedia.org/wiki/Council_of_Europe",
+		"asOf": false,
+		"risk": "Greece and Turkey joined in 1949-1950 and are not founders. Expected: BEL DNK FRA IRL ITA LUX NLD NOR SWE GBR. Overlap: 0.59 landmarks-marshall-plan-recipients; 0.57 landmarks-nato-founders (same family, below 0.6). New in batch 7.",
+		"batch": 7
+	},
+	{
+		"difficulty": 1,
+		"family": "O",
+		"topic": "Arctic Council founders",
+		"test": "The country signed the 1996 Ottawa Declaration.",
+		"prompt": "Pick countries that founded the Arctic Council.",
+		"items": [
+			"Arctic Council"
+		],
+		"answersExpected": 8,
+		"source": "https://en.wikipedia.org/wiki/Arctic_Council",
+		"asOf": false,
+		"risk": "Denmark counts for Greenland. Same answers as nature-arctic-circle-land (1.00, other category). Expected: CAN DNK FIN ISL NOR RUS SWE USA. Overlap: 1.00 nature-arctic-circle-land (other category). New in batch 7.",
+		"batch": 7
+	},
+	{
+		"difficulty": 2,
+		"family": "O",
+		"topic": "NATO members that joined after the Cold War",
+		"test": "The country joined NATO after 1991.",
+		"prompt": "Pick countries that joined NATO after the Cold War ended.",
+		"items": [
+			"NATO"
+		],
+		"answersExpected": 16,
+		"source": "https://en.wikipedia.org/wiki/Enlargement_of_NATO",
+		"asOf": "2026-11-29",
+		"risk": "The list can change, so the prompt needs a check date. Germany joined in 1955 as West Germany, so it is not an answer. Prompt says 'Cold War ended' with no year; the note gives 1991. The prompt may need 'in November 2026'. Expected: CZE HUN POL BGR EST LVA LTU ROU SVK SVN ALB HRV MNE MKD FIN SWE. Overlap: 0.61 culture-three-seas-members (other category); 0.44 landmarks-eu-largest-enlargement (same family). New in batch 7.",
+		"batch": 7
+	},
+	{
+		"difficulty": 2,
+		"family": "O",
+		"topic": "Mercosur founders",
+		"test": "The country signed the 1991 Treaty of Asuncion.",
+		"prompt": "Pick countries that founded Mercosur.",
+		"items": [
+			"Mercosur"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Mercosur",
+		"asOf": false,
+		"risk": "Venezuela and Bolivia joined later. Exactly 4 answers. Expected: ARG BRA PRY URY. Overlap: 0.67 culture-mercosur-full-members (other category). New in batch 7.",
+		"skip": "All its answers are in an approved question of the same kind or organization (the regional split rule)."
+	},
+	{
+		"difficulty": 2,
+		"family": "O",
+		"topic": "Statute of Westminster dominions",
+		"test": "The country is a present-day country of a dominion named in the 1931 Statute of Westminster.",
+		"prompt": "Pick countries that were dominions in the Statute of Westminster.",
+		"items": [
+			"Statute of Westminster"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Statute_of_Westminster_1931",
+		"asOf": false,
+		"risk": "Newfoundland was a sixth dominion and is part of Canada today. The Irish Free State counts as Ireland. The United Kingdom passed the act and was not a dominion. Source is the article infobox; the Dominion article gives the same list. Expected: CAN AUS IRL NZL ZAF. Overlap: 0.50 sports-rugby-world-cup-winners (other category); 0.43 culture-five-eyes. New in batch 7.",
+		"batch": 7
+	},
+	{
+		"difficulty": 2,
+		"family": "O",
+		"topic": "ECOWAS founders",
+		"test": "The country signed the 1975 Treaty of Lagos.",
+		"prompt": "Pick countries that founded ECOWAS.",
+		"items": [
+			"ECOWAS"
+		],
+		"answersExpected": 15,
+		"source": "https://en.wikipedia.org/wiki/ECOWAS",
+		"asOf": false,
+		"risk": "Cape Verde joined in 1977 and is not a founder. Mauritania left in 2000 but was a founder. The source says all current members except Cape Verde were founders; the list of 15 needs a second source (ECOWAS treaty page). Expected: BEN BFA CIV GMB GHA GIN GNB LBR MLI MRT NER NGA SEN SLE TGO. Overlap: 0.69 culture-ecowas-members (other category); 0.67 landmarks-french-west-africa (other family). New in batch 7.",
+		"batch": 7
+	},
+	{
+		"difficulty": 2,
+		"family": "O",
+		"topic": "Concert of Europe great powers",
+		"test": "The country is the present-day country of one of the 5 great powers of the early Concert of Europe.",
+		"prompt": "Pick countries that were great powers in the early Concert of Europe.",
+		"items": [
+			"Concert of Europe"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Concert_of_Europe",
+		"asOf": false,
+		"risk": "Prussia counts as Germany. France joined as the fifth power in 1818, so the note must explain that the source says five great powers. Austria counts for the Austrian Empire. Expected: AUT FRA DEU RUS GBR. Overlap: 0.57 music-home-composers-beethoven-tchaikovsky (other category); 0.50 landmarks-great-spa-towns (other family). New in batch 7."
+	},
+	{
+		"difficulty": 3,
+		"family": "O",
+		"topic": "SADCC founders",
+		"test": "The country signed the 1980 Lusaka Declaration.",
+		"prompt": "Pick countries that founded the SADCC, the first form of SADC.",
+		"items": [
+			"SADCC"
+		],
+		"answersExpected": 9,
+		"source": "https://en.wikipedia.org/wiki/Southern_African_Development_Coordination_Conference",
+		"asOf": false,
+		"risk": "South Africa and Namibia joined later (1990s) and are not answers. Eswatini was Swaziland in 1980. Expected: AGO BWA LSO MWI MOZ SWZ TZA ZMB ZWE. Overlap: 0.58 animals-blue-wildebeest-range (other category). New in batch 7.",
+		"batch": 7
+	},
+	{
+		"difficulty": 3,
+		"family": "O",
+		"topic": "Shanghai Cooperation Organisation founders",
+		"test": "The country signed the June 2001 declaration that founded the SCO.",
+		"prompt": "Pick countries that founded the Shanghai Cooperation Organisation.",
+		"items": [
+			"Shanghai Cooperation Organisation"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Shanghai_Cooperation_Organisation",
+		"asOf": false,
+		"risk": "Uzbekistan joined the Shanghai Five in 2001 and is a founder of the SCO. India and Pakistan joined in 2017. Same answers as culture-sco-members (0.60, other category). Expected: CHN KAZ KGZ RUS TJK UZB. Overlap: 0.71 landmarks-silk-roads-corridors (other family); 0.60 culture-sco-members (other category). New in batch 7.",
+		"skip": "All its answers are in an approved question of the same kind or organization (the regional split rule)."
+	},
+	{
+		"difficulty": 3,
+		"family": "O",
+		"topic": "Baghdad Pact members",
+		"test": "The country was one of the 5 states that formed the Baghdad Pact in 1955.",
+		"prompt": "Pick countries that formed the Baghdad Pact.",
+		"items": [
+			"Central Treaty Organization"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Central_Treaty_Organization",
+		"asOf": false,
+		"risk": "Iraq left in 1959. The United States only joined the military committee, so it is not an answer. Expected: IRN IRQ PAK TUR GBR. Overlap: 0.50 food-home-middle-east-dishes (other category). New in batch 7.",
+		"batch": 7
+	},
+	{
+		"difficulty": 3,
+		"family": "O",
+		"topic": "First non-permanent seats on the UN Security Council",
+		"test": "The country held one of the 6 non-permanent seats in 1946.",
+		"prompt": "Pick countries with a non-permanent seat on the first UN Security Council.",
+		"items": [
+			"UN Security Council"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/List_of_members_of_the_United_Nations_Security_Council",
+		"asOf": false,
+		"risk": "The 5 permanent members are not answers. Elections are a risk for the brief's rule against elections: the topic is a seat list, not a vote. Expected: AUS BRA EGY MEX NLD POL. Overlap: 0.33 tech-home-airlines-etihad (other category). New in batch 7.",
+		"skip": "The seats come from elections (family O rule)."
 	}
 ]

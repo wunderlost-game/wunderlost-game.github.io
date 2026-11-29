@@ -1929,7 +1929,8 @@
 		"answersExpected": 4,
 		"source": "https://en.wikipedia.org/wiki/Mano_River_Union",
 		"asOf": true,
-		"risk": "Obscure: few players name any. Overlap 0.33 with ECOWAS."
+		"risk": "Obscure: few players name any. Overlap 0.33 with ECOWAS.",
+		"batch": 7
 	},
 	{
 		"difficulty": 3,
@@ -1954,7 +1955,8 @@
 		"answersExpected": 17,
 		"source": "https://en.wikipedia.org/wiki/World_Scout_Jamboree",
 		"asOf": true,
-		"risk": "25 jamborees. 2023 was in South Korea. 2027 (Poland) is future. 1941 and 1979 were cancelled. Host country of the place counts (Olympia London = UK)."
+		"risk": "25 jamborees. 2023 was in South Korea. 2027 (Poland) is future. 1941 and 1979 were cancelled. Host country of the place counts (Olympia London = UK).",
+		"batch": 7
 	},
 	{
 		"difficulty": 3,
@@ -2013,5 +2015,213 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Arab_Maghreb_Union",
 		"batch": 5
+	},
+	{
+		"difficulty": 1,
+		"family": "4",
+		"topic": "Spanish as main official language in South America",
+		"test": "Spanish is the main official language of the country, and the country is in South America.",
+		"prompt": "Pick South American countries where Spanish is the main official language",
+		"items": [],
+		"answersExpected": 9,
+		"source": "https://en.wikipedia.org/wiki/List_of_countries_and_territories_where_Spanish_is_an_official_language",
+		"asOf": false,
+		"risk": "Argentina, Chile and Uruguay: Spanish is official de facto (not in the constitution); the existing Spanish question counts them too. Paraguay and Bolivia share official status with Guarani and indigenous languages. Guyana, Suriname, Brazil and French Guiana do not count. Expected: ARG BOL CHL COL ECU PRY PER URY VEN. Overlap: 0.45 culture-spanish-main-official (family 4, a subset); 0.78 nature-andes-countries (other category). New in batch 7.",
+		"skip": "All its answers are in an approved question of the same kind or organization (the regional split rule)."
+	},
+	{
+		"difficulty": 1,
+		"family": "O",
+		"topic": "Arab League members in Africa",
+		"test": "The country is a voting member of the Arab League, and is in Africa.",
+		"prompt": "Pick African countries that are members of the Arab League in November 2026",
+		"items": [
+			"Arab League"
+		],
+		"answersExpected": 10,
+		"source": "https://en.wikipedia.org/wiki/Arab_League",
+		"asOf": true,
+		"risk": "Eritrea and Chad are observers only, so they do not count. Libya was suspended in 2011 but is a member. 10 members in Africa; the other 12 are in Asia. Palestine is in the Asian group. Expected: DZA COM DJI EGY LBY MRT MAR SOM SDN TUN. Overlap: 0.77 culture-arabic-official-africa (family 4, so allowed); 0.50 culture-arab-maghreb-union (O, answers differ). New in batch 7.",
+		"batch": 7
+	},
+	{
+		"difficulty": 1,
+		"family": "O",
+		"topic": "G20 members in the Americas",
+		"test": "The country is a member of the G20 (the African Union and the EU are not countries), and is in the Americas.",
+		"prompt": "Pick countries in the Americas that are members of the G20 in November 2026",
+		"items": [
+			"G20"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/G20",
+		"asOf": true,
+		"risk": "Only the 19 countries count. A slice of the existing G20 question (5 of 19). Region is clear: all 5 are in the Americas. Expected: ARG BRA CAN MEX USA. Overlap: 0.26 culture-g20-members; 0.50 animals-bald-eagle-range (other category). New in batch 7.",
+		"skip": "All its answers are in an approved question of the same kind or organization (the regional split rule)."
+	},
+	{
+		"difficulty": 1,
+		"family": "O",
+		"topic": "Commonwealth members in the Americas",
+		"test": "The country is a member of the Commonwealth of Nations, and is in the Americas.",
+		"prompt": "Pick countries in the Americas that are in the Commonwealth in November 2026",
+		"items": [
+			"Commonwealth of Nations"
+		],
+		"answersExpected": 13,
+		"source": "https://en.wikipedia.org/wiki/Member_states_of_the_Commonwealth_of_Nations",
+		"asOf": true,
+		"risk": "Republics (Barbados, Dominica, Guyana, Trinidad and Tobago) are full members. Suriname and Haiti are not members. Same kind as the Asia and Oceania questions. Difficulty 1 is arguable (Canada, Jamaica, Bahamas); use 2 if the strict rule says so. Expected: ATG BHS BRB BLZ CAN DMA GRD GUY JAM KNA LCA VCT TTO. Overlap: 0.93 culture-english-official-americas (family 4, allowed but near-identical answers); do not put both in one week; 0.8 would fail against a CARICOM question (family O), so CARICOM was dropped. New in batch 7.",
+		"batch": 7
+	},
+	{
+		"difficulty": 1,
+		"family": "O",
+		"topic": "OPEC members in Asia",
+		"test": "The country is a member of OPEC and is in Asia.",
+		"prompt": "Pick Asian countries that are members of OPEC in November 2026",
+		"items": [
+			"OPEC"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/OPEC",
+		"asOf": true,
+		"risk": "The UAE left OPEC in 2026 (Wikipedia, May 2026 text), so it does not count; Qatar and Indonesia left earlier. Only 4 answers (minimum). The existing OPEC question has the same 11-member list. Expected: IRN IRQ KWT SAU. Overlap: 0.36 culture-opec-members (slice, same family but below 0.6); 0.80 landmarks-opec-founders (other category). New in batch 7.",
+		"skip": "All its answers are in an approved question of the same kind or organization (the regional split rule)."
+	},
+	{
+		"difficulty": 3,
+		"family": "6",
+		"topic": "World Youth Day hosts",
+		"test": "The country held a World Youth Day main event that took place.",
+		"prompt": "Pick countries that hosted a World Youth Day up to 2023",
+		"items": [
+			"World Youth Day"
+		],
+		"answersExpected": 14,
+		"source": "https://en.wikipedia.org/wiki/World_Youth_Day",
+		"asOf": true,
+		"risk": "The 1984 first event was in Vatican City (VAT); Rome 1985 and 2000 count for Italy. South Korea 2027 is in the future. A Catholic event but not a divisive topic; the owner may decide. 14 answers. Expected: VAT ITA ARG ESP POL USA PHL FRA CAN DEU AUS BRA PAN PRT. Overlap: 0.45 sports-f1-champion-nationalities (other category). New in batch 7.",
+		"skip": "A religious event, a kind that waits for the owner."
+	},
+	{
+		"difficulty": 3,
+		"family": "O",
+		"topic": "WAEMU members",
+		"test": "The country is a member of the West African Economic and Monetary Union (UEMOA).",
+		"prompt": "Pick countries in the West African Economic and Monetary Union in November 2026",
+		"items": [
+			"West African Economic and Monetary Union"
+		],
+		"answersExpected": 8,
+		"source": "https://en.wikipedia.org/wiki/West_African_Economic_and_Monetary_Union",
+		"asOf": true,
+		"risk": "Burkina Faso, Mali and Niger left ECOWAS but are still UEMOA members. Same 8 countries as the West African CFA franc area. Prompt length is 79 characters. Expected: BEN BFA CIV GNB MLI NER SEN TGO. Overlap: 0.57 culture-cfa-franc (family 4); 0.64 landmarks-french-west-africa (other category). New in batch 7.",
+		"batch": 7
+	},
+	{
+		"difficulty": 3,
+		"family": "O",
+		"topic": "ECO members",
+		"test": "The country is a full member of the Economic Cooperation Organization.",
+		"prompt": "Pick countries in the Economic Cooperation Organization in November 2026",
+		"items": [
+			"Economic Cooperation Organization"
+		],
+		"answersExpected": 10,
+		"source": "https://en.wikipedia.org/wiki/Economic_Cooperation_Organization",
+		"asOf": true,
+		"risk": "The Turkish Republic of Northern Cyprus is an observer only. Afghanistan stays a member in the ECO list. 10 answers. Expected: AFG AZE IRN KAZ KGZ PAK TJK TUR TKM UZB. Overlap: 0.55 culture-turkic-official-languages (family 4); 0.50 against the OTS topic in this file. New in batch 7.",
+		"batch": 7
+	},
+	{
+		"difficulty": 3,
+		"family": "O",
+		"topic": "Organization of Turkic States members",
+		"test": "The country is a full member of the Organization of Turkic States.",
+		"prompt": "Pick countries in the Organization of Turkic States in November 2026",
+		"items": [
+			"Organization of Turkic States"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Organization_of_Turkic_States",
+		"asOf": true,
+		"risk": "Turkmenistan and Hungary are observers (Wikipedia infobox: 5 members, 4 observers); check this again in the fact check. The word Turkic points to Turkey a little; the editor can decide. 5 answers. Expected: AZE KAZ KGZ TUR UZB. Overlap: 0.71 culture-turkic-official-languages (family 4, allowed); 0.5 against ECO topic. New in batch 7.",
+		"skip": "The name \"Turkic\" gives Turkey away."
+	},
+	{
+		"difficulty": 2,
+		"family": "O",
+		"topic": "Amazon Cooperation Treaty Organization members",
+		"test": "The country is a member of the Amazon Cooperation Treaty Organization (ACTO).",
+		"prompt": "Pick countries in the Amazon Cooperation Treaty Organization in November 2026",
+		"items": [
+			"Amazon Cooperation Treaty Organization"
+		],
+		"answersExpected": 8,
+		"source": "https://en.wikipedia.org/wiki/Amazon_Cooperation_Treaty_Organization",
+		"asOf": true,
+		"risk": "Same 8 countries as the Amazon basin countries in Nature (0.89 overlap, other category). French Guiana (France) is not a member. 'Amazon' names no country. Expected: BOL BRA COL ECU GUY PER SUR VEN. Overlap: 0.89 nature-amazon-rainforest (other category). New in batch 7.",
+		"batch": 7
+	},
+	{
+		"difficulty": 3,
+		"family": "O",
+		"topic": "Pacific Alliance members",
+		"test": "The country is a full member of the Pacific Alliance.",
+		"prompt": "Pick countries in the Pacific Alliance in November 2026",
+		"items": [
+			"Pacific Alliance"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Pacific_Alliance",
+		"asOf": true,
+		"risk": "Costa Rica and Panama are candidates or observers, not full members. Only 4 answers (minimum). The bloc is less active now; the fact check must confirm the 4 members. Expected: CHL COL MEX PER. Overlap: 0.67 culture-nobel-literature-spanish (family 6, allowed). New in batch 7.",
+		"batch": 7
+	},
+	{
+		"difficulty": 2,
+		"family": "O",
+		"topic": "SAARC members",
+		"test": "The country is a member of SAARC.",
+		"prompt": "Pick countries in SAARC in November 2026",
+		"items": [
+			"SAARC"
+		],
+		"answersExpected": 8,
+		"source": "https://en.wikipedia.org/wiki/South_Asian_Association_for_Regional_Cooperation",
+		"asOf": true,
+		"risk": "Afghanistan is still on the SAARC member list. Observers (for example China, Japan, the US) do not count. The acronym is the safe prompt: the full name has 'South Asian'. Expected: AFG BGD BTN IND MDV NPL PAK LKA. Overlap: 0.67 culture-indo-aryan-official-languages (family 4); 0.44 culture-left-hand-traffic-asia. New in batch 7.",
+		"batch": 7
+	},
+	{
+		"difficulty": 2,
+		"family": "O",
+		"topic": "SADC members",
+		"test": "The country is a member of the Southern African Development Community.",
+		"prompt": "Pick countries in the Southern African Development Community in November 2026",
+		"items": [
+			"Southern African Development Community"
+		],
+		"answersExpected": 16,
+		"source": "https://en.wikipedia.org/wiki/Southern_African_Development_Community",
+		"asOf": true,
+		"risk": "16 members; Comoros joined in 2017. Wikipedia says 'as of 2022' for the 16; check the SADC site in the fact check. Prompt length 77. Expected: AGO BWA COM COD SWZ LSO MDG MWI MUS MOZ NAM SYC ZAF TZA ZMB ZWE. Overlap: 0.67 culture-left-hand-traffic-africa (family 4). New in batch 7.",
+		"batch": 7
+	},
+	{
+		"difficulty": 2,
+		"family": "O",
+		"topic": "Eurasian Economic Union members",
+		"test": "The country is a member state of the Eurasian Economic Union.",
+		"prompt": "Pick countries in the Eurasian Economic Union in November 2026",
+		"items": [
+			"Eurasian Economic Union"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Eurasian_Economic_Union",
+		"asOf": true,
+		"risk": "Observer states (for example Uzbekistan, Cuba, Iran) do not count. Iran has a trade agreement only. Expected: ARM BLR KAZ KGZ RUS. Overlap: 0.67 culture-russian-official (family 4); 0.36 culture-sco-members. New in batch 7.",
+		"batch": 7
 	}
 ]

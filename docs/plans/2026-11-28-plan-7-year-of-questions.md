@@ -173,6 +173,17 @@ Batch 6 (2026-11-29):
 - Reviews and fact checks can misread a source. 3 claims that they called missing were in the live wikitext (Khmer Empire, Kaghan Valley, Kazakh alphabets). Check the wikitext before a change.
 - The web fact check found 1 note defect in 32 questions. It is fixed.
 
+Batch 7 (2026-11-29):
+
+- New topic agents found 46 topics for the 3 categories. 3 new difficulty 1 topics passed: the Allied Control Council, the Arctic Council founders and the Arab League in Africa.
+- The Arctic Council founders stay at difficulty 1. The council has no later members, so the founders rule (difficulty 2) does not apply.
+- 2 picks were rejected before the drafts: the largest palaces (the list is incomplete and contested) and the tallest lighthouses (the list counts only traditional lighthouses).
+- 31 drafts. 1 was dropped: the longest cable-stayed bridge spans (0.80 overlap with the tallest bridges, the same kind). 30 questions are approved: 3, 15 and 12. Landmarks has 2/4/3, Nature 0/6/4 and Culture 1/5/5.
+- The reviews moved the Commonwealth in the Americas to difficulty 2.
+- The inclusive rule added arguable answers. Examples are Romania and Poland for the tallest churches, the Jamboree co-hosts, and Kuwait for the Tigris-Euphrates basin.
+- 2 prompts rest on a Wikipedia list (fjord regions and geyser fields). They end "in November 2026", because the list can change.
+- The web fact check found no note defect in 30 questions.
+
 ### Notes: flags, food and music
 
 A separate session writes the rest of plan 7 for Flags, Food and drink, and Music and film. Its batch folder has `decisions.md` with every drop and change.

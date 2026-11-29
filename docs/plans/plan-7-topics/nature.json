@@ -1350,5 +1350,271 @@
   "source": "https://en.wikipedia.org/wiki/Indian_subcontinent",
   "batch": 5,
   "skip": "The name gives India away (batch 5 review)."
+ },
+ {
+  "difficulty": 2,
+  "family": "2",
+  "topic": "Principal fjord regions",
+  "test": "The country has land in one of the principal fjord regions that Wikipedia lists.",
+  "prompt": "Pick countries that have a principal fjord region",
+  "items": [
+   "Norway coast",
+   "Iceland",
+   "West Highlands",
+   "Kola Peninsula",
+   "Fiordland",
+   "Alaska and British Columbia",
+   "Greenland",
+   "Chilean fjords",
+   "Isla de los Estados",
+   "Faroe Islands"
+  ],
+  "answersExpected": 10,
+  "source": "https://en.wikipedia.org/wiki/Fjord#Principal_fjord_regions",
+  "asOf": false,
+  "risk": "Use only the list 'Principal fjord regions'. The next list 'Other glaciated regions' adds Ireland and others, which do not count. Denmark counts for Greenland and the Faroe Islands. UK counts for Scotland. Many players will name only Norway, New Zealand, Iceland and Chile, so D1 is the upper limit; D2 is safe. Expected: DNK ISL GBR NOR RUS NZL USA CAN CHL ARG. Overlap: 0.50 nature-arctic-circle-land. New in batch 7.",
+  "batch": 7
+ },
+ {
+  "difficulty": 2,
+  "family": "2",
+  "topic": "Tigris-Euphrates river basin",
+  "test": "The country has land in the Tigris-Euphrates river basin.",
+  "prompt": "Pick countries that are in the Tigris-Euphrates river basin",
+  "items": [
+   "Tigris",
+   "Euphrates",
+   "Shatt al-Arab"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Tigris–Euphrates_river_system",
+  "asOf": false,
+  "risk": "Wikipedia: basin shared between Turkey, Syria, Iraq, Iran and Kuwait. Saudi Arabia and Jordan have only dry wadis, so they are tempting wrong picks. Kuwait counts through the Shatt al-Arab area only; check the source line before approval. Expected: TUR SYR IRQ IRN KWT. Overlap: 0.50 food-home-middle-east-dishes (other category). New in batch 7.",
+  "batch": 7
+ },
+ {
+  "difficulty": 2,
+  "family": "2",
+  "topic": "African Great Lakes shores",
+  "test": "The country has a shore on a lake that Wikipedia lists as an African Great Lake.",
+  "prompt": "Pick countries with a shore on an African Great Lake",
+  "items": [
+   "Lake Victoria",
+   "Lake Tanganyika",
+   "Lake Malawi",
+   "Lake Albert",
+   "Lake Edward",
+   "Lake Kivu",
+   "Lake Turkana"
+  ],
+  "answersExpected": 10,
+  "source": "https://en.wikipedia.org/wiki/African_Great_Lakes",
+  "asOf": false,
+  "risk": "Wikipedia lists ten riparian countries. Ethiopia counts only for the north tip of Lake Turkana. Lake Malawi is an item but the prompt does not name it, so Malawi is not given away. Near misses: South Sudan, Angola, Namibia. Expected: BDI COD ETH KEN MWI MOZ RWA ZMB TZA UGA. Overlap: 0.50 nature-africa-highest-point-4000m. New in batch 7.",
+  "batch": 7
+ },
+ {
+  "difficulty": 2,
+  "family": "3",
+  "topic": "Shared sea islands above 10,000 km2",
+  "test": "The country shares a sea island of more than 10,000 km2 with another country.",
+  "prompt": "Pick countries that share an island above 10,000 km2 with another country",
+  "items": [
+   "Ireland",
+   "New Guinea",
+   "Borneo",
+   "Hispaniola",
+   "Timor",
+   "Tierra del Fuego"
+  ],
+  "answersExpected": 11,
+  "source": "https://en.wikipedia.org/wiki/List_of_divided_islands",
+  "asOf": false,
+  "risk": "Cyprus (9,251 km2, disputed) falls below the cut-off. Small divided islands (Saint Martin, Usedom, Sebatik) are below the cut-off. UK counts for Northern Ireland. Expected: IRL GBR IDN PNG MYS BRN HTI DOM TLS ARG CHL. Overlap: 0.33 nature-ten-largest-islands. New in batch 7.",
+  "skip": "A test that the player can see on the map: the border runs across the island."
+ },
+ {
+  "difficulty": 2,
+  "family": "3",
+  "topic": "Natural World Heritage Sites, 9 or more",
+  "test": "The country has 9 or more natural sites on the UNESCO World Heritage List.",
+  "prompt": "Pick countries with 9 or more natural World Heritage Sites in November 2026",
+  "items": [
+   "UNESCO natural properties"
+  ],
+  "answersExpected": 6,
+  "source": "https://whc.unesco.org/en/list/?type=natural&order=country",
+  "asOf": true,
+  "risk": "My count from the UNESCO natural list page (not mixed sites): China 15, USA 13, Australia 12, Russia 11, Canada 11, Brazil 9. Next: India 7, France 7, Mexico 6, Italy 6. Shared sites count for each country. Mixed sites would not lift India (8) or Mexico (8) to 9. The checker must recount on the page and settle the mixed-site rule. Expected: CHN USA AUS RUS CAN BRA. Overlap: 0.44 sports-olympic-womens-volleyball-gold (other category). New in batch 7.",
+  "batch": 7
+ },
+ {
+  "difficulty": 2,
+  "family": "3",
+  "topic": "Main geyser fields",
+  "test": "The country has one of the five geyser fields that the Wikipedia Geyser article describes.",
+  "prompt": "Pick countries that have one of the five main geyser fields",
+  "items": [
+   "Yellowstone",
+   "Valley of Geysers",
+   "El Tatio",
+   "Taupo Volcanic Zone",
+   "Haukadalur"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Geyser#Geyser_locales",
+  "asOf": false,
+  "risk": "The article has five locale headings (Yellowstone, Valley of Geysers, El Tatio, Taupo, Iceland). Small fields in other countries (for example Kenya, Argentina, China) are not in those headings. Say 'main' in the note. Players may add Japan or Indonesia as wrong picks. Expected: USA RUS CHL NZL ISL. Overlap: 0.31 landmarks-antarctic-treaty-first-signers. New in batch 7.",
+  "batch": 7
+ },
+ {
+  "difficulty": 2,
+  "family": "2",
+  "topic": "Strait of Malacca",
+  "test": "The country is in the Wikipedia infobox list for the Strait of Malacca.",
+  "prompt": "Pick countries that have a coast on the Strait of Malacca",
+  "items": [
+   "Strait of Malacca"
+  ],
+  "answersExpected": 4,
+  "source": "https://en.wikipedia.org/wiki/Strait_of_Malacca",
+  "asOf": false,
+  "risk": "Thailand counts for the far north end (Satun coast), as the infobox lists it. India and the Philippines use the strait but have no coast on it. 4 answers is the minimum. Expected: IDN MYS SGP THA. Overlap: 0.80 landmarks-asean-founders (other category). New in batch 7.",
+  "batch": 7
+ },
+ {
+  "difficulty": 3,
+  "family": "3",
+  "topic": "Natural World Heritage Site shared by three countries",
+  "test": "The country shares one natural UNESCO site with exactly two other countries.",
+  "prompt": "Pick countries that share a natural World Heritage Site with two other countries",
+  "items": [
+   "Wadden Sea",
+   "W-Arly-Pendjari Complex",
+   "Sangha Trinational",
+   "Western Tien-Shan",
+   "Cold Winter Deserts of Turan"
+  ],
+  "answersExpected": 13,
+  "source": "https://whc.unesco.org/en/list/?type=natural&order=country",
+  "asOf": false,
+  "risk": "From the UNESCO natural list: 5 sites with exactly 3 countries. The Ancient and Primeval Beech Forests (18 countries) do not count. Sites with 2 countries do not count. New inscriptions could add a site; recheck the page. Kazakhstan, Uzbekistan appear in two sites. Expected: DNK DEU NLD BEN BFA NER CMR CAF COG KAZ KGZ UZB TKM. Overlap: 0.29 culture-cfa-franc. New in batch 7.",
+  "batch": 7
+ },
+ {
+  "difficulty": 3,
+  "family": "2",
+  "topic": "Orange River basin",
+  "test": "The country has land in the Orange River basin.",
+  "prompt": "Pick countries that are in the Orange River basin",
+  "items": [
+   "Orange River",
+   "Vaal River"
+  ],
+  "answersExpected": 4,
+  "source": "https://en.wikipedia.org/wiki/Orange_River",
+  "asOf": false,
+  "risk": "Source: Orange River article (flows through Lesotho, South Africa and Namibia; the basin also covers Botswana). Zimbabwe, Eswatini and Mozambique are tempting wrong picks. Botswana counts only as basin. Expected: LSO ZAF NAM BWA. Overlap: 0.33 nature-limpopo-river. New in batch 7.",
+  "batch": 7
+ },
+ {
+  "difficulty": 3,
+  "family": "2",
+  "topic": "Elbe river basin",
+  "test": "The country has land in the Elbe river basin.",
+  "prompt": "Pick countries that are in the Elbe river basin",
+  "items": [
+   "Elbe",
+   "Vltava"
+  ],
+  "answersExpected": 4,
+  "source": "https://en.wikipedia.org/wiki/Elbe",
+  "asOf": false,
+  "risk": "Wikipedia: the basin spans four countries; Austria (0.6%) and Poland (0.2%) are tiny. Slovakia is a tempting wrong pick. Expected: CZE DEU AUT POL. Overlap: 0.43 music-home-composers-beethoven-tchaikovsky (other category). New in batch 7.",
+  "batch": 7
+ },
+ {
+  "difficulty": 3,
+  "family": "3",
+  "topic": "Waterfalls of 900 m or more",
+  "test": "The country has a waterfall with a total height of 900 m or more on the Wikipedia list.",
+  "prompt": "Pick countries with a waterfall that is 900 m or taller",
+  "items": [
+   "Angel Falls",
+   "Tugela Falls",
+   "Tres Hermanas Falls",
+   "Olo'upena Falls"
+  ],
+  "answersExpected": 4,
+  "source": "https://en.wikipedia.org/wiki/List_of_waterfalls_by_height",
+  "asOf": false,
+  "risk": "List heights: Angel 979 m, Tugela 947 m, Tres Hermanas 914 m, Olo'upena 900 m (Hawaii). Heights are disputed (Wikipedia shows an alternative Angel value). Norway, Switzerland and Canada are at 840-875 m. Olo'upena sits exactly on the cut-off; consider 'taller than 890 m'. Expected: VEN ZAF PER USA. Overlap: 0.33 landmarks-bolivar-battles. New in batch 7."
+ },
+ {
+  "difficulty": 3,
+  "family": "3",
+  "topic": "Volcanic Seven Summits (Messner list)",
+  "test": "The country has a peak on the Messner list of the Volcanic Seven Summits.",
+  "prompt": "Pick countries with a peak on the Messner list of Volcanic Seven Summits",
+  "items": [
+   "Ojos del Salado",
+   "Kilimanjaro",
+   "Elbrus",
+   "Pico de Orizaba",
+   "Damavand",
+   "Mount Giluwe",
+   "Mount Sidley"
+  ],
+  "answersExpected": 7,
+  "source": "https://en.wikipedia.org/wiki/Volcanic_Seven_Summits",
+  "asOf": false,
+  "risk": "Use the Messner column only. The Bass list uses Brumlow Top (Australia) instead of Giluwe, so Australia is a tempting wrong pick. Mount Sidley is in Antarctica and gives no country. Elbrus counts as Russia. Expected: ARG CHL TZA RUS MEX IRN PNG. Overlap: 0.33 music-home-directors-larrain-cuaron (other category). New in batch 7.",
+  "batch": 7
+ },
+ {
+  "difficulty": 3,
+  "family": "3",
+  "topic": "Ten longest caves",
+  "test": "The country has one of the 10 longest known caves on the Wikipedia list.",
+  "prompt": "Pick countries with one of the 10 longest caves in November 2026",
+  "items": [
+   "Mammoth Cave",
+   "Sistema Ox Bel Ha",
+   "Shuanghedong",
+   "Sistema Sac Actun",
+   "Jewel Cave",
+   "Wind Cave",
+   "Clearwater Cave",
+   "Optymistychna",
+   "Lechuguilla",
+   "Alto Tejuelo"
+  ],
+  "answersExpected": 6,
+  "source": "https://en.wikipedia.org/wiki/List_of_longest_caves",
+  "asOf": true,
+  "risk": "Rank 10 (Alto Tejuelo, Spain, 218.5 km) is close to Hirlatzhoehle and others; new surveys change the list. Ukraine is Optymistychna, in the Dniester canyon. Check the list again before use. Expected: USA MEX CHN MYS UKR ESP. Overlap: 0.43 tech-home-cars-seat (other category). New in batch 7."
+ },
+ {
+  "difficulty": 2,
+  "family": "3",
+  "topic": "Ten waterfalls with the highest flow",
+  "test": "The country has one of the 10 waterfalls with the highest flow rate on the Wikipedia list.",
+  "prompt": "Pick countries with a waterfall among the 10 with the highest flow rate",
+  "items": [
+   "Inga Falls",
+   "Livingstone Falls",
+   "Boyoma Falls",
+   "Khone Phapheng Falls",
+   "Para Falls",
+   "Paulo Afonso Falls",
+   "Niagara Falls",
+   "Vermilion Falls",
+   "Iguazu Falls",
+   "Limestone Falls"
+  ],
+  "answersExpected": 8,
+  "source": "https://en.wikipedia.org/wiki/List_of_waterfalls_by_flow_rate",
+  "asOf": false,
+  "risk": "Ranks 1 to 10 in the table order. Victoria Falls is rank 12, so Zambia and Zimbabwe are tempting wrong picks. Inga and Livingstone are rapids; the table counts them. Do not use if the owner wants only 'true' waterfalls. Expected: COD COG LAO VEN BRA CAN USA ARG. Overlap: 0.36 sports-pan-american-games-hosts (other category). New in batch 7."
  }
 ]

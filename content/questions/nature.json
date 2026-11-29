@@ -1525,5 +1525,255 @@
 		"asOf": "",
 		"status": "approved",
 		"terms": []
+	},
+	{
+		"id": "nature-principal-fjord-regions",
+		"category": "nature",
+		"difficulty": 2,
+		"prompt": "Pick countries with a principal fjord region on the Wikipedia list in November 2026",
+		"answers": [
+			"DNK",
+			"ISL",
+			"GBR",
+			"NOR",
+			"RUS",
+			"NZL",
+			"USA",
+			"CAN",
+			"CHL",
+			"ARG"
+		],
+		"note": "The source is the list \"Principal fjord regions\" in the Wikipedia article \"Fjord\". The list has the Faroe Islands and Greenland, so Denmark counts. Scotland counts for the United Kingdom. Alaska and Washington count for the United States. Ireland and Sweden are only in the next list, \"Other glaciated or formerly glaciated regions\", so they do not count.",
+		"source": "https://en.wikipedia.org/wiki/Fjord#Principal_fjord_regions",
+		"asOf": "2026-11-29",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "fjord",
+				"definition": "A long, narrow arm of the sea with steep sides. Ice cut it out long ago."
+			}
+		]
+	},
+	{
+		"id": "nature-tigris-euphrates-basin",
+		"category": "nature",
+		"difficulty": 2,
+		"prompt": "Pick countries that are in the Tigris-Euphrates river basin",
+		"answers": [
+			"TUR",
+			"SYR",
+			"IRQ",
+			"IRN",
+			"KWT",
+			"SAU",
+			"JOR"
+		],
+		"note": "The infobox of the source names five basin countries: Turkey, Syria, Iraq, Iran and Kuwait. The FAO basin profile does not name Kuwait. It adds Saudi Arabia and a small desert area of Jordan, as the Euphrates article also says. Kuwait, Saudi Arabia and Jordan are arguable, so they count.",
+		"source": "https://en.wikipedia.org/wiki/Tigris%E2%80%93Euphrates_river_system",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "river basin",
+				"definition": "The land that sends all its rain and stream water into one river system."
+			}
+		]
+	},
+	{
+		"id": "nature-african-great-lakes-shores",
+		"category": "nature",
+		"difficulty": 2,
+		"prompt": "Pick countries with a shore on an African Great Lake",
+		"answers": [
+			"BDI",
+			"COD",
+			"ETH",
+			"KEN",
+			"MWI",
+			"MOZ",
+			"RWA",
+			"ZMB",
+			"TZA",
+			"UGA"
+		],
+		"note": "The source lists these lakes: Victoria, Kyoga, Albert, Edward, Tanganyika, Kivu, Mweru, Bangweulu, Malawi, Turkana and Rukwa. It names ten countries around them. Ethiopia counts for the north end of Lake Turkana.",
+		"source": "https://en.wikipedia.org/wiki/African_Great_Lakes",
+		"asOf": "",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "nature-main-geyser-fields",
+		"category": "nature",
+		"difficulty": 2,
+		"prompt": "Pick countries with a major geyser field on the Wikipedia list in November 2026",
+		"answers": [
+			"USA",
+			"RUS",
+			"CHL",
+			"NZL",
+			"ISL"
+		],
+		"note": "The source is the section \"Major geyser fields and their distribution\" in the Wikipedia article \"Geyser\". It has five fields: Yellowstone, the Valley of Geysers, El Tatio, the Taupō Volcanic Zone and Iceland. Other countries with geysers are not in that section, so they do not count.",
+		"source": "https://en.wikipedia.org/wiki/Geyser#Major_geyser_fields_and_their_distribution",
+		"asOf": "2026-11-29",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "geyser",
+				"definition": "A hot spring that sends up water and steam from time to time."
+			}
+		]
+	},
+	{
+		"id": "nature-strait-of-malacca-coast",
+		"category": "nature",
+		"difficulty": 2,
+		"prompt": "Pick countries that have a coast on the Strait of Malacca",
+		"answers": [
+			"IDN",
+			"MYS",
+			"SGP",
+			"THA"
+		],
+		"note": "The source is the infobox of the Wikipedia article. It lists Indonesia, Malaysia, Singapore and Thailand. The limit of the strait from the International Hydrographic Organization reaches Phuket Island in Thailand. Its east limit is near Tanjong Piai in Malaysia, so Singapore is arguable, and it counts.",
+		"source": "https://en.wikipedia.org/wiki/Strait_of_Malacca",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Strait of Malacca",
+				"definition": "A long, narrow sea between a large island and a peninsula. Many ships use it."
+			}
+		]
+	},
+	{
+		"id": "nature-natural-world-heritage-9-or-more",
+		"category": "nature",
+		"difficulty": 2,
+		"prompt": "Pick countries with 9 or more natural or mixed World Heritage Sites in November 2026",
+		"answers": [
+			"CHN",
+			"USA",
+			"AUS",
+			"RUS",
+			"CAN",
+			"BRA",
+			"FRA"
+		],
+		"note": "The test counts natural and mixed sites on the UNESCO list, checked in November 2026. China, the United States, Australia, Canada, Russia and Brazil each have 9 or more natural sites. France has 7 natural sites and 2 mixed sites, so it counts. India and Mexico have 8 with mixed sites, so they do not count. A site in several countries counts for each country.",
+		"source": "https://whc.unesco.org/en/list/",
+		"asOf": "2026-11-29",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "World Heritage Sites",
+				"definition": "Places that UNESCO lists because they have great value for all people."
+			}
+		]
+	},
+	{
+		"id": "nature-three-country-natural-world-heritage",
+		"category": "nature",
+		"difficulty": 3,
+		"prompt": "Pick countries in a three-country natural World Heritage Site in November 2026",
+		"answers": [
+			"DNK",
+			"DEU",
+			"NLD",
+			"BEN",
+			"BFA",
+			"NER",
+			"CMR",
+			"CAF",
+			"COG",
+			"KAZ",
+			"KGZ",
+			"UZB",
+			"TKM"
+		],
+		"note": "The source is the UNESCO list of natural properties, checked in November 2026. Five sites have exactly three countries: Wadden Sea, W-Arly-Pendjari Complex, Sangha Trinational, Western Tien-Shan and Cold Winter Deserts of Turan. Kazakhstan and Uzbekistan are in two of them. A site with two countries does not count. The Beech Forests site has 18 countries, so it does not count.",
+		"source": "https://whc.unesco.org/en/list/?type=natural&order=country",
+		"asOf": "2026-11-29",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "World Heritage Site",
+				"definition": "A place that UNESCO lists because it has great value for all people."
+			}
+		]
+	},
+	{
+		"id": "nature-orange-river-basin",
+		"category": "nature",
+		"difficulty": 3,
+		"prompt": "Pick countries that are in the Orange River basin",
+		"answers": [
+			"LSO",
+			"ZAF",
+			"NAM",
+			"BWA"
+		],
+		"note": "The river rises in Lesotho and flows through South Africa and Namibia. The article says some sources put a part of the basin in Botswana, but its basin map leaves Botswana out. Botswana is arguable, so it counts. The article names no other country in the basin.",
+		"source": "https://en.wikipedia.org/wiki/Orange_River",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "River basin",
+				"definition": "The land that sends all its rain and stream water into one river system."
+			}
+		]
+	},
+	{
+		"id": "nature-elbe-river-basin",
+		"category": "nature",
+		"difficulty": 3,
+		"prompt": "Pick countries that are in the Elbe river basin",
+		"answers": [
+			"CZE",
+			"DEU",
+			"AUT",
+			"POL"
+		],
+		"note": "The source says the basin spans four countries. Germany has 65.5 percent and Czechia has 33.7 percent. Austria has 0.6 percent and Poland has 0.2 percent. Both are small parts, but they count. The article names no other country in the basin.",
+		"source": "https://en.wikipedia.org/wiki/Elbe",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "river basin",
+				"definition": "The land that sends all its rain and stream water into one river system."
+			}
+		]
+	},
+	{
+		"id": "nature-volcanic-seven-summits-messner",
+		"category": "nature",
+		"difficulty": 3,
+		"prompt": "Pick countries with a peak on the Messner list of Volcanic Seven Summits",
+		"answers": [
+			"ARG",
+			"CHL",
+			"TZA",
+			"RUS",
+			"MEX",
+			"IRN",
+			"PNG"
+		],
+		"note": "The source is the table in the Wikipedia article. This question uses the Messner column. Ojos del Salado is on a border, so Argentina and Chile both count. Mount Sidley is in Antarctica, which is not a country. The Bass list has Brumlow Top in Australia instead of Mount Giluwe, so Australia does not count.",
+		"source": "https://en.wikipedia.org/wiki/Volcanic_Seven_Summits",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Volcanic Seven Summits",
+				"definition": "The highest volcano on each of the seven continents."
+			},
+			{
+				"term": "Messner list",
+				"definition": "One of two lists of these peaks. A well-known mountain climber made it."
+			}
+		]
 	}
 ]

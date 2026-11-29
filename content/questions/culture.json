@@ -2093,5 +2093,304 @@
 				"definition": "A group where members of parliament from several countries work together."
 			}
 		]
+	},
+	{
+		"id": "culture-arab-league-africa",
+		"category": "culture",
+		"difficulty": 1,
+		"prompt": "Pick African countries that are members of the Arab League in November 2026",
+		"answers": [
+			"DZA",
+			"COM",
+			"DJI",
+			"EGY",
+			"LBY",
+			"MRT",
+			"MAR",
+			"SOM",
+			"SDN",
+			"TUN"
+		],
+		"note": "The source is the list of 22 members that have a vote. The region is the UN geoscheme, so 10 members are in Africa. Palestine is in Asia. The League suspended Libya in February 2011 and restored its seat in August 2011, so it counts. Eritrea and Chad are observers only, so they do not count. No member joined or left in 2025 or 2026.",
+		"source": "https://en.wikipedia.org/wiki/Arab_League",
+		"asOf": "2026-11-29",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Arab League",
+				"definition": "A group of states that work together on politics, trade and culture."
+			}
+		]
+	},
+	{
+		"id": "culture-commonwealth-americas",
+		"category": "culture",
+		"difficulty": 2,
+		"prompt": "Pick countries in the Americas that are in the Commonwealth in November 2026",
+		"answers": [
+			"ATG",
+			"BHS",
+			"BRB",
+			"BLZ",
+			"CAN",
+			"DMA",
+			"GRD",
+			"GUY",
+			"JAM",
+			"KNA",
+			"LCA",
+			"VCT",
+			"TTO"
+		],
+		"note": "The source is the table of 56 current members. The region is the UN geoscheme, which puts Canada, Belize and the Caribbean in the Americas. Republics such as Barbados, Dominica, Guyana and Trinidad and Tobago are full members. Suriname and Haiti are not members. No member joined, left or was suspended in 2025 or 2026. Observers and applicants do not count.",
+		"source": "https://en.wikipedia.org/wiki/Member_states_of_the_Commonwealth_of_Nations",
+		"asOf": "2026-11-29",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Commonwealth",
+				"definition": "A group of states that work together on trade, law and culture."
+			}
+		]
+	},
+	{
+		"id": "culture-saarc-members",
+		"category": "culture",
+		"difficulty": 2,
+		"prompt": "Pick countries in SAARC in November 2026",
+		"answers": [
+			"AFG",
+			"BGD",
+			"BTN",
+			"IND",
+			"MDV",
+			"NPL",
+			"PAK",
+			"LKA"
+		],
+		"note": "SAARC has 8 members. Afghanistan is still a member after the change of government in 2021, because no member suspended it. Observer states do not count. No member joined or left in 2025 or 2026. The last summit was in 2014, but the members did not change.",
+		"source": "https://en.wikipedia.org/wiki/South_Asian_Association_for_Regional_Cooperation",
+		"asOf": "2026-11-29",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "SAARC",
+				"definition": "A group of states that work together on trade and politics."
+			}
+		]
+	},
+	{
+		"id": "culture-sadc-members",
+		"category": "culture",
+		"difficulty": 2,
+		"prompt": "Pick countries in the Southern African Development Community in November 2026",
+		"answers": [
+			"AGO",
+			"BWA",
+			"COM",
+			"COD",
+			"SWZ",
+			"LSO",
+			"MDG",
+			"MWI",
+			"MUS",
+			"MOZ",
+			"NAM",
+			"SYC",
+			"ZAF",
+			"TZA",
+			"ZMB",
+			"ZWE"
+		],
+		"note": "The SADC website lists 16 member states. Comoros joined in 2017. No member joined or left in 2025 or 2026. A suspended member still counts. Observers and applicants do not count.",
+		"source": "https://en.wikipedia.org/wiki/Southern_African_Development_Community",
+		"asOf": "2026-11-29",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "culture-eaeu-members",
+		"category": "culture",
+		"difficulty": 2,
+		"prompt": "Pick countries in the Eurasian Economic Union in November 2026",
+		"answers": [
+			"ARM",
+			"BLR",
+			"KAZ",
+			"KGZ",
+			"RUS"
+		],
+		"note": "The union has 5 member states. Observer states, for example Cuba and Uzbekistan, do not count. No member joined or left in 2025 or 2026. A suspended member would count.",
+		"source": "https://en.wikipedia.org/wiki/Eurasian_Economic_Union",
+		"asOf": "2026-11-29",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Eurasian Economic Union",
+				"definition": "A group of states with one market for goods, services and workers."
+			}
+		]
+	},
+	{
+		"id": "culture-acto-members",
+		"category": "culture",
+		"difficulty": 2,
+		"prompt": "Pick countries in the Amazon Cooperation Treaty Organization in November 2026",
+		"answers": [
+			"BOL",
+			"BRA",
+			"COL",
+			"ECU",
+			"GUY",
+			"PER",
+			"SUR",
+			"VEN"
+		],
+		"note": "The organization has 8 member states, as the ACTO website lists. French Guiana is part of France, which is not a member. No member joined or left in 2025 or 2026. Observers and applicants do not count.",
+		"source": "https://en.wikipedia.org/wiki/Amazon_Cooperation_Treaty_Organization",
+		"asOf": "2026-11-29",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Amazon Cooperation Treaty Organization",
+				"definition": "A group of states that work together on shared forests and rivers."
+			}
+		]
+	},
+	{
+		"id": "culture-mano-river-union",
+		"category": "culture",
+		"difficulty": 3,
+		"prompt": "Pick countries in the Mano River Union in November 2026",
+		"answers": [
+			"CIV",
+			"GIN",
+			"LBR",
+			"SLE"
+		],
+		"note": "The union has 4 member states. Côte d'Ivoire joined in 2008. The Wikipedia article lists the same 4 states. No member joined, left or was suspended in 2025 or 2026. Observers and applicants do not count.",
+		"source": "https://en.wikipedia.org/wiki/Mano_River_Union",
+		"asOf": "2026-11-29",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Mano River Union",
+				"definition": "A group of states that work together on trade, peace and safety."
+			}
+		]
+	},
+	{
+		"id": "culture-world-scout-jamboree-hosts",
+		"category": "culture",
+		"difficulty": 3,
+		"prompt": "Pick countries that hosted a World Scout Jamboree up to 2023",
+		"answers": [
+			"GBR",
+			"DNK",
+			"HUN",
+			"NLD",
+			"FRA",
+			"AUT",
+			"CAN",
+			"PHL",
+			"GRC",
+			"USA",
+			"JPN",
+			"NOR",
+			"AUS",
+			"KOR",
+			"CHL",
+			"THA",
+			"SWE",
+			"MEX",
+			"FIN",
+			"ISL"
+		],
+		"note": "A host counts for the country of the site. A co-host is arguable, so it counts. Mexico and Canada shared the 2019 event in the United States. Finland, Iceland, Denmark and Sweden shared the 1975 event in Norway. Cancelled jamborees do not count, so Iran does not count for 1979. The jamboree in Thailand ran from December 2002 to January 2003. The 2027 event is in the future.",
+		"source": "https://en.wikipedia.org/wiki/World_Scout_Jamboree",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "World Scout Jamboree",
+				"definition": "A large camp for young Scouts from many countries. It takes place approximately every four years."
+			}
+		]
+	},
+	{
+		"id": "culture-waemu-members",
+		"category": "culture",
+		"difficulty": 3,
+		"prompt": "Pick countries in the West African Economic and Monetary Union in November 2026",
+		"answers": [
+			"BEN",
+			"BFA",
+			"CIV",
+			"GNB",
+			"MLI",
+			"NER",
+			"SEN",
+			"TGO"
+		],
+		"note": "The union has 8 members. Burkina Faso, Mali and Niger left ECOWAS in January 2025 but are still members of this union. No member joined, left or was suspended in 2025 or 2026. Observers and applicants do not count.",
+		"source": "https://en.wikipedia.org/wiki/West_African_Economic_and_Monetary_Union",
+		"asOf": "2026-11-29",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "West African Economic and Monetary Union",
+				"definition": "A group of states that share one currency and one central bank."
+			}
+		]
+	},
+	{
+		"id": "culture-eco-members",
+		"category": "culture",
+		"difficulty": 3,
+		"prompt": "Pick countries in the Economic Cooperation Organization in November 2026",
+		"answers": [
+			"AFG",
+			"AZE",
+			"IRN",
+			"KAZ",
+			"KGZ",
+			"PAK",
+			"TJK",
+			"TUR",
+			"TKM",
+			"UZB"
+		],
+		"note": "The organization has 10 full members. Afghanistan is still on the member list of the organization. Observers do not count. No member joined, left or was suspended in 2025 or 2026.",
+		"source": "https://en.wikipedia.org/wiki/Economic_Cooperation_Organization",
+		"asOf": "2026-11-29",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Economic Cooperation Organization",
+				"definition": "A group of states that work together on trade, transport and energy."
+			}
+		]
+	},
+	{
+		"id": "culture-pacific-alliance-members",
+		"category": "culture",
+		"difficulty": 3,
+		"prompt": "Pick countries in the Pacific Alliance in November 2026",
+		"answers": [
+			"CHL",
+			"COL",
+			"MEX",
+			"PER"
+		],
+		"note": "The alliance has 4 full members, as its own website shows. Costa Rica, Panama and others are candidates or observers, so they do not count. A dispute about the chair in 2023 did not end any membership. No member joined, left or was suspended in 2025 or 2026.",
+		"source": "https://en.wikipedia.org/wiki/Pacific_Alliance",
+		"asOf": "2026-11-29",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Pacific Alliance",
+				"definition": "A group of states that work together on free trade and travel."
+			}
+		]
 	}
 ]

@@ -1888,5 +1888,240 @@
 				"definition": "A large state of the Middle Ages. It built great stone temples."
 			}
 		]
+	},
+	{
+		"id": "landmarks-allied-control-council",
+		"category": "landmarks",
+		"difficulty": 1,
+		"prompt": "Pick countries that governed occupied Germany together after the Second World War",
+		"answers": [
+			"USA",
+			"GBR",
+			"RUS",
+			"FRA"
+		],
+		"note": "The 4 powers ran Germany together through the Allied Control Council from 1945. They were the United States, the United Kingdom, the Soviet Union and France. The Soviet Union counts as Russia. Some other states had troops or small areas inside the zones, for example Belgium, Denmark, Luxembourg, the Netherlands, Norway and Poland. They did not run Germany, so they do not count. The sectors of Berlin and the zones of Austria do not add a country.",
+		"source": "https://en.wikipedia.org/wiki/Allied_Control_Council",
+		"asOf": "",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "landmarks-arctic-council-founders",
+		"category": "landmarks",
+		"difficulty": 1,
+		"prompt": "Pick countries that founded the Arctic Council",
+		"answers": [
+			"CAN",
+			"DNK",
+			"FIN",
+			"ISL",
+			"NOR",
+			"RUS",
+			"SWE",
+			"USA"
+		],
+		"note": "The Ottawa Declaration of 1996 set up the Arctic Council and named 8 Arctic states as members. The member is the Kingdom of Denmark, which has Arctic land in Greenland. Observer states such as China and Germany are not founders.",
+		"source": "https://arctic-council.org/about/",
+		"asOf": "",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "landmarks-council-of-europe-founders",
+		"category": "landmarks",
+		"difficulty": 2,
+		"prompt": "Pick countries that founded the Council of Europe",
+		"answers": [
+			"BEL",
+			"DNK",
+			"FRA",
+			"IRL",
+			"ITA",
+			"LUX",
+			"NLD",
+			"NOR",
+			"SWE",
+			"GBR"
+		],
+		"note": "Ten states signed the Treaty of London on 5 May 1949. Greece and Turkey joined three months later, so they are not founders. West Germany joined in 1951.",
+		"source": "https://70.coe.int/1949-statute-of-the-council-of-europe-is-signed-in-london-en.html",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Council of Europe",
+				"definition": "A group of states that works for human rights, democracy and the rule of law."
+			}
+		]
+	},
+	{
+		"id": "landmarks-nato-post-cold-war-joiners",
+		"category": "landmarks",
+		"difficulty": 2,
+		"prompt": "Pick countries in NATO in November 2026 that joined after the Cold War ended",
+		"answers": [
+			"CZE",
+			"HUN",
+			"POL",
+			"BGR",
+			"EST",
+			"LVA",
+			"LTU",
+			"ROU",
+			"SVK",
+			"SVN",
+			"ALB",
+			"HRV",
+			"MNE",
+			"MKD",
+			"FIN",
+			"SWE"
+		],
+		"note": "The first round after the Cold War was in 1999. No state joined between 1982 and 1999, so the exact end date of the Cold War does not change the answers. NATO added the land of East Germany in 1990, but this did not add a new country. Germany joined in 1955 as West Germany, so it is not an answer. The source is the Wikipedia list of NATO enlargements.",
+		"source": "https://en.wikipedia.org/wiki/Enlargement_of_NATO",
+		"asOf": "2026-11-29",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "NATO",
+				"definition": "A military alliance of states. Its members promise to help each other if an enemy attacks one of them."
+			},
+			{
+				"term": "Cold War",
+				"definition": "A long time of tension between two groups of powerful states after the Second World War. They did not fight each other directly."
+			}
+		]
+	},
+	{
+		"id": "landmarks-statute-of-westminster-dominions",
+		"category": "landmarks",
+		"difficulty": 2,
+		"prompt": "Pick countries that were dominions named in the Statute of Westminster",
+		"answers": [
+			"CAN",
+			"AUS",
+			"IRL",
+			"NZL",
+			"ZAF"
+		],
+		"note": "The 1931 law covered 6 dominions: Australia, Canada, the Irish Free State, Newfoundland, New Zealand and South Africa. The Irish Free State counts as Ireland. Newfoundland is part of Canada today. The United Kingdom passed the law but was not a dominion.",
+		"source": "https://en.wikipedia.org/wiki/Statute_of_Westminster_1931",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "dominions",
+				"definition": "Countries of an empire that governed themselves. The same monarch led them all."
+			},
+			{
+				"term": "Statute of Westminster",
+				"definition": "A law of 1931. It gave the dominions of an empire the right to make their own laws."
+			}
+		]
+	},
+	{
+		"id": "landmarks-ecowas-founders",
+		"category": "landmarks",
+		"difficulty": 2,
+		"prompt": "Pick countries that founded ECOWAS",
+		"answers": [
+			"BEN",
+			"BFA",
+			"CIV",
+			"GMB",
+			"GHA",
+			"GIN",
+			"GNB",
+			"LBR",
+			"MLI",
+			"MRT",
+			"NER",
+			"NGA",
+			"SEN",
+			"SLE",
+			"TGO"
+		],
+		"note": "The Treaty of Lagos of 1975 made 15 founders. Cape Verde joined later, so it is not a founder. Mauritania, Mali, Burkina Faso and Niger left later, but they were founders and they count. The Wikipedia article says that all current members except Cape Verde were founders.",
+		"source": "https://en.wikipedia.org/wiki/ECOWAS",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "ECOWAS",
+				"definition": "A group of states that works together on trade and cooperation. Its treaty is from 1975."
+			}
+		]
+	},
+	{
+		"id": "landmarks-sadcc-founders",
+		"category": "landmarks",
+		"difficulty": 3,
+		"prompt": "Pick countries that founded the SADCC",
+		"answers": [
+			"AGO",
+			"BWA",
+			"LSO",
+			"MWI",
+			"MOZ",
+			"SWZ",
+			"TZA",
+			"ZMB",
+			"ZWE"
+		],
+		"note": "Nine states signed the Lusaka Declaration on 1 April 1980. Eswatini was named Swaziland then and counts as the same state. Namibia joined in 1990, after its independence. SADCC became SADC in 1992. South Africa was not a signer.",
+		"source": "https://en.wikipedia.org/wiki/Southern_African_Development_Coordination_Conference",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "SADCC",
+				"definition": "A group of states that worked together on trade and growth. It started in 1980."
+			}
+		]
+	},
+	{
+		"id": "landmarks-cento-founders",
+		"category": "landmarks",
+		"difficulty": 3,
+		"prompt": "Pick countries that formed CENTO, the Central Treaty Organization",
+		"answers": [
+			"IRN",
+			"IRQ",
+			"PAK",
+			"TUR",
+			"GBR"
+		],
+		"note": "The source says 5 states formed the alliance in 1955. It had the name Baghdad Pact at the start. Iraq left in 1959 but was a founder. The United States only joined the military committee in 1958, so it is not an answer.",
+		"source": "https://en.wikipedia.org/wiki/Central_Treaty_Organization",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "CENTO",
+				"definition": "A group of states that promised to help each other against an enemy. It was active in the Cold War."
+			}
+		]
+	},
+	{
+		"id": "landmarks-tallest-churches",
+		"category": "landmarks",
+		"difficulty": 3,
+		"prompt": "Pick countries with a church among the 10 tallest churches in the world in November 2026",
+		"answers": [
+			"ESP",
+			"DEU",
+			"CIV",
+			"FRA",
+			"VAT",
+			"AUT",
+			"ROU",
+			"POL"
+		],
+		"note": "The list ranks Christian churches by height. The 10th place is 132.0 m, and 2 churches in Germany share it. The central tower of the Sagrada Familia reached its final height of 172.5 m in February 2026, so Spain counts. The cathedral in Romania is 127.0 m in the list, but other sources give 133 m from the ground. So Romania is arguable, and it counts. The tower of the Licheń basilica in Poland is 141.5 m, but the list treats it as a separate tower. So Poland is arguable, and it counts.",
+		"source": "https://en.wikipedia.org/wiki/List_of_tallest_church_buildings",
+		"asOf": "2026-11-29",
+		"status": "approved",
+		"terms": []
 	}
 ]
