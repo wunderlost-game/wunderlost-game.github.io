@@ -1,11 +1,14 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
-import { buildWorld } from './build.js';
+import { buildDetail, buildWorld } from './build.js';
 
-const json = JSON.stringify(buildWorld());
-mkdirSync('static/map', { recursive: true });
-writeFileSync('static/map/world.json', json);
 const kb = (/** @type {number} */ bytes) => Math.round(bytes / 1024);
-console.log(
-	`Wrote static/map/world.json: ${kb(json.length)} KB, ${kb(gzipSync(json).length)} KB after gzip.`
-);
+mkdirSync('static/map', { recursive: true });
+for (const [file, build] of /** @type {const} */ ([
+	['static/map/world.json', buildWorld],
+	['static/map/world-10m.json', buildDetail]
+])) {
+	const json = JSON.stringify(build());
+	writeFileSync(file, json);
+	console.log(`Wrote ${file}: ${kb(json.length)} KB, ${kb(gzipSync(json).length)} KB after gzip.`);
+}

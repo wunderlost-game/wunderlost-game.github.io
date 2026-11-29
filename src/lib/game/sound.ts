@@ -6,9 +6,12 @@ export type Cue = 'place' | 'remove' | 'lock' | 'right' | 'wrong' | 'bonus';
 /** Seconds from a new pick to the moment its seal is down on the map (the press animation in WorldMap). */
 export const PIN_HIT = 0.14;
 
+/** The globe turns to each pick for this time (ms) before its seal stamps (owner decision, 2026-11-28). */
+export const TURN_MS = 500;
+
 /** The reveal: after REVEAL_LEAD ms, one pick changes each REVEAL_STEP ms. Then the score counts up for SCORE_MS. */
-export const REVEAL_LEAD = 250;
-export const REVEAL_STEP = 300;
+export const REVEAL_LEAD = 250 + TURN_MS;
+export const REVEAL_STEP = 300 + TURN_MS;
 export const SCORE_MS = 700;
 
 /** The time in ms when step `step` of the reveal starts. Steps 0 to n−1 are the picks, step n is the missed answers and the score. */

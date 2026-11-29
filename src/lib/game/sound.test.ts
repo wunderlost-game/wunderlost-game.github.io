@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { REVEAL_LEAD, REVEAL_STEP, SCORE_MS, pickCue, revealAt, revealCues } from './sound';
+import { REVEAL_LEAD, REVEAL_STEP, SCORE_MS, TURN_MS, pickCue, revealAt, revealCues } from './sound';
 
 const picks = (...results: boolean[]) => results.map((correct, i) => ({ code: `C${i}`, correct }));
 
@@ -9,6 +9,17 @@ describe('pickCue', () => {
 		expect(pickCue(['FRA', 'DEU'], ['DEU'])).toBe('remove');
 		// A 5th tap when the 4 slots are full changes nothing.
 		expect(pickCue(['FRA', 'DEU', 'ITA', 'ESP'], ['FRA', 'DEU', 'ITA', 'ESP'])).toBeNull();
+	});
+});
+
+describe('revealAt', () => {
+	it('gives the globe time to turn to each pick before its seal stamps (owner decision, 2026-11-28)', () => {
+		// The globe starts to turn TURN_MS before each step. The old reveal had 250 ms before the first step and 300 ms for each step.
+		expect(revealAt(0) - TURN_MS).toBeGreaterThanOrEqual(250);
+		expect(REVEAL_STEP - TURN_MS).toBeGreaterThanOrEqual(300);
+		// Approximately 0.8 s for each step.
+		expect(REVEAL_STEP).toBeGreaterThanOrEqual(700);
+		expect(REVEAL_STEP).toBeLessThanOrEqual(900);
 	});
 });
 

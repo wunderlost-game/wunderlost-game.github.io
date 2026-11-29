@@ -1,6 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { zoomIdentity } from 'd3-zoom';
-import { pinPoints, resetPoint, screenView, shapeLabel, type MapShape } from './map';
+import { globeZoom, isFacing, landFeatures, middle, screenView, shapeLabel, unwrap, type World } from './map';
 import world from '../../../static/map/world.json';
 
 describe('shapeLabel', () => {
@@ -17,59 +16,122 @@ describe('shapeLabel', () => {
 	});
 });
 
-describe('pinPoints', () => {
-	it('uses the dot of a small country', () => {
-		expect(pinPoints([{ code: 'TUV', dot: [999, 300] }]).get('TUV')).toEqual([999, 300]);
-	});
-
-	it('uses the centre of the box around the largest part of the main shape', () => {
-		const shape: MapShape = { code: 'USA', d: 'M100,100L200,100L200,150ZM10,10L12,10L12,12Z' };
-		expect(pinPoints([shape]).get('USA')).toEqual([150, 125]);
-	});
-
-	it('ignores territories and land that nobody can pick', () => {
-		const points = pinPoints([
-			{ code: 'DNK', d: 'M0,0L4,0L4,4Z' },
-			{ code: 'DNK', name: 'Greenland', d: 'M100,0L300,0L300,200Z' },
-			{ code: null, name: 'Western Sahara', d: 'M0,0L1,1L0,1Z' }
+describe('unwrap', () => {
+	it('continues the longitude past ±180 where a ring crosses the 180° line', () => {
+		const ring = [
+			[179, 0],
+			[-179, 1],
+			[-179, -1],
+			[179, 0]
+		];
+		expect(unwrap(ring)).toEqual([
+			[179, 0],
+			[181, 1],
+			[181, -1],
+			[179, 0]
 		]);
-		expect([...points]).toEqual([['DNK', [2, 2]]]);
 	});
 
-	it('puts the pin of each country on the real map inside its largest part', () => {
-		// Ray casting over the parts of a path. The largest bounding box is the part that pinPoints uses.
-		const inside = ([px, py]: [number, number], ring: number[][]) => {
-			let result = false;
-			for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
-				const [xi, yi] = ring[i];
-				const [xj, yj] = ring[j];
-				if (yi > py !== yj > py && px < ((xj - xi) * (py - yi)) / (yj - yi) + xi) result = !result;
-			}
-			return result;
-		};
-		const largestPart = (d: string) => {
-			const rings = d
-				.split(/(?=M)/)
-				.map((part) => (part.match(/-?[\d.]+,-?[\d.]+/g) ?? []).map((p) => p.split(',').map(Number)))
-				.filter((ring) => ring.length);
-			const area = (ring: number[][]) => {
-				const xs = ring.map(([x]) => x);
-				const ys = ring.map(([, y]) => y);
-				return (Math.max(...xs) - Math.min(...xs)) * (Math.max(...ys) - Math.min(...ys));
-			};
-			return rings.reduce((best, ring) => (area(ring) > area(best) ? ring : best));
-		};
-		const shapes = world.shapes as unknown as MapShape[];
-		const points = pinPoints(shapes);
-		const outside = shapes
-			.filter((s) => s.code && !s.name && !s.dot)
-			.filter((s) => !inside(points.get(s.code!)!, largestPart(s.d ?? '')))
-			.map((s) => s.code);
-		expect(outside).toEqual([]);
+	it('changes nothing in a ring that does not cross the 180° line', () => {
+		const ring = [
+			[10, 0],
+			[20, 5],
+			[10, 5],
+			[10, 0]
+		];
+		expect(unwrap(ring)).toEqual(ring);
+	});
+});
+
+describe('landFeatures', () => {
+	const features = landFeatures(world as unknown as World);
+
+	it('gives one feature for each shape of the real map, with its code and name', () => {
+		expect(features.find((f) => f.properties.name === 'Greenland')?.properties.code).toBe('DNK');
+		expect(features.filter((f) => f.properties.code === 'RUS' && !f.properties.name)).toHaveLength(1);
 	});
 
-	it('gives a point for each of the 197 countries on the real map', () => {
-		expect(pinPoints(world.shapes as unknown as MapShape[]).size).toBe(197);
+	it('has no ring that jumps across the globe, so MapLibre draws no band around it', () => {
+		const jumps = features.flatMap((f) =>
+			f.geometry.coordinates.flat().filter((ring) => ring.some(([x], i) => i > 0 && Math.abs(x - ring[i - 1][0]) > 180))
+		);
+		expect(jumps).toEqual([]);
+		// Russia crosses the 180° line.
+		const russia = features.find((f) => f.properties.code === 'RUS')!.geometry;
+		expect(russia.coordinates.flat(2).some(([x]) => x > 180)).toBe(true);
+	});
+
+	it('leaves out a country with no shape (Tuvalu): it has only a dot', () => {
+		expect(features.some((f) => f.properties.code === 'TUV')).toBe(false);
+	});
+});
+
+describe('globeZoom', () => {
+	/** The width of the globe on the screen, in pixels, at a MapLibre zoom (globe projection). */
+	const width = (zoom: number, latitude: number, distance: number) => {
+		const radius = (512 * 2 ** zoom) / (2 * Math.PI) / Math.cos((latitude * Math.PI) / 180);
+		// The camera sees the edge of the globe nearer the centre than the radius at the centre point.
+		return 2 * radius * Math.sqrt(distance / (distance + 2 * radius));
+	};
+
+	it('gives the zoom at which the globe is `size` pixels wide', () => {
+		for (const [size, latitude, distance] of [
+			[784, 0, 1200],
+			[374, 22, 1266],
+			[180, -60, 1000]
+		])
+			expect(width(globeZoom(size, latitude, distance), latitude, distance)).toBeCloseTo(size, 6);
+	});
+
+	it('gives a smaller zoom for a centre nearer a pole: MapLibre makes the globe larger there', () => {
+		expect(globeZoom(400, 50, 1200)).toBeLessThan(globeZoom(400, 0, 1200));
+	});
+});
+
+describe('isFacing', () => {
+	// A globe 540 pixels in radius with the camera 1200 pixels from its surface: the edge is 72° from the centre.
+	const view = { center: [0, 0] as [number, number], radius: 540, distance: 1200 };
+
+	it('is true for a point on the near side of the globe', () => {
+		expect(isFacing([0, 0], view)).toBe(true);
+		expect(isFacing([60, 0], view)).toBe(true);
+		expect(isFacing([0, -65], view)).toBe(true);
+	});
+
+	it('is false for a point behind the edge of the globe', () => {
+		expect(isFacing([80, 0], view)).toBe(false);
+		expect(isFacing([180, 0], view)).toBe(false);
+	});
+});
+
+describe('middle', () => {
+	it('gives the point in the middle of the points, on the globe', () => {
+		const [x, y] = middle([
+			[0, 0],
+			[90, 0]
+		])!;
+		expect(x).toBeCloseTo(45);
+		expect(y).toBeCloseTo(0);
+	});
+
+	it('works across the 180° line', () => {
+		const [x] = middle([
+			[170, 10],
+			[-170, 10]
+		])!;
+		expect(Math.abs(x)).toBeCloseTo(180);
+	});
+
+	it('gives nothing for no points, or for points all around the globe', () => {
+		expect(middle([])).toBeNull();
+		expect(
+			middle([
+				[0, 0],
+				[90, 0],
+				[180, 0],
+				[-90, 0]
+			])
+		).toBeNull();
 	});
 });
 
@@ -100,21 +162,5 @@ describe('screenView', () => {
 	it('still gives a view when the overlays fill the screen', () => {
 		const view = screenView(map, 200, 100, [{ x: 0, y: 0, w: -20, h: -60 }]);
 		expect([view.w, view.h].every((n) => Number.isFinite(n) && n > 0)).toBe(true);
-	});
-});
-
-describe('resetPoint', () => {
-	it('gives the point that stays still while the zoom goes back to the start view', () => {
-		const transform = zoomIdentity.translate(-300, -120).scale(3);
-		const point = resetPoint(transform);
-		expect(point).not.toBeNull();
-		// At the start view, each map point shows at the same point on the screen.
-		const [x, y] = transform.invert(point!);
-		expect(x).toBeCloseTo(point![0]);
-		expect(y).toBeCloseTo(point![1]);
-	});
-
-	it('gives no point at the start zoom, where nothing moves', () => {
-		expect(resetPoint(zoomIdentity)).toBeNull();
 	});
 });

@@ -1,54 +1,72 @@
 <script module lang="ts">
 	import { asset } from '$app/paths';
-	import type { MapShape } from '#lib/game/map';
+	import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
+	import 'maplibre-gl/dist/maplibre-gl.css';
+	import type { World } from '#lib/game/map';
 
-	type World = { width: number; height: number; shapes: MapShape[] };
-	let worldFile: Promise<World> | undefined;
+	const files = new Map<string, Promise<unknown>>();
 
-	/** Loads static/map/world.json once for the whole visit. */
-	function loadWorld(): Promise<World> {
-		worldFile ??= fetch(asset('map/world.json'))
-			.then((response) => {
-				if (!response.ok) throw new Error(`map/world.json: HTTP ${response.status}`);
-				return response.json() as Promise<World>;
-			})
-			.catch((error: unknown) => {
-				worldFile = undefined; // The next map tries again.
-				throw error;
-			});
-		return worldFile;
+	/** Loads a file of static/map once for the whole visit. */
+	function load<T>(file: 'world.json' | 'world-10m.json'): Promise<T> {
+		let promise = files.get(file);
+		if (!promise) {
+			promise = fetch(asset(`map/${file}`))
+				.then((response) => {
+					if (!response.ok) throw new Error(`map/${file}: HTTP ${response.status}`);
+					return response.json();
+				})
+				.catch((error: unknown) => {
+					files.delete(file); // The next map tries again.
+					throw error;
+				});
+			files.set(file, promise);
+		}
+		return promise as Promise<T>;
 	}
+
+	/** Loads MapLibre once. It is large, so only a page with a map loads it. */
+	const loadLibrary = () =>
+		import('maplibre-gl').then((library) => {
+			library.setWorkerUrl(workerUrl);
+			return library;
+		});
 </script>
 
 <script lang="ts">
-	import { onMount, type Snippet } from 'svelte';
-	import { select } from 'd3-selection';
-	import {
-		zoom,
-		zoomIdentity,
-		type D3ZoomEvent,
-		type ZoomBehavior,
-		type ZoomTransform
-	} from 'd3-zoom';
+	import { onMount, untrack, type Snippet } from 'svelte';
+	import type { FeatureCollection } from 'geojson';
+	import type {
+		ExpressionSpecification,
+		FillLayerSpecification,
+		GeoJSONSource,
+		LayerSpecification,
+		LineLayerSpecification,
+		Map as GlobeMap,
+		MapMouseEvent,
+		SymbolLayerSpecification
+	} from 'maplibre-gl';
 	import { cubicOut, quadOut } from 'svelte/easing';
 	import { prefersReducedMotion } from 'svelte/motion';
-	import { pinPoints, resetPoint, screenView, shapeLabel } from '#lib/game/map';
-	import { revealAt } from '#lib/game/sound';
+	import { globeZoom, isFacing, landFeatures, middle, screenView, shapeLabel, type MapShape } from '#lib/game/map';
+	import { TURN_MS, revealAt } from '#lib/game/sound';
 	import SoundToggle from './SoundToggle.svelte';
 
-	/** Map units around the map. More than the largest dot radius (roadmap Plan 4, note 10). */
-	const MARGIN = 16;
+	/** The deepest zoom (MapLibre zoom, owner decision 2026-11-28). */
+	const MAX_ZOOM = 8;
+	/** From this MapLibre zoom, the map uses the detailed shapes (Natural Earth 10m, owner decision 2026-11-28). */
+	const DETAIL_ZOOM = 4;
+	/** The centre of the globe at the start: Europe and Africa. */
+	const START: [number, number] = [12, 22];
+	/** The globe turns no nearer the poles than this latitude. */
+	const MAX_LATITUDE = 80;
 	/** Dot radius and tap radius in screen pixels, the same at every zoom (roadmap Plan 4, note 7). */
 	const DOT_PX = 5;
 	const TAP_PX = 12;
-	/** The largest zoom. */
-	const MAX_ZOOM = 40;
 	/** Screen pixels between the screen edge, the overlays and the map at the start zoom. The CSS uses 8px too. */
 	const GAP_PX = 8;
 	/** On a portrait screen narrower than this, the question is at the top, the map in the middle and the picks at the bottom. */
 	const STACK_PX = 640;
-	/** The lines of the map, in screen pixels, the same at every zoom (Wayfarer).
-	    The ink coast line: half of the stroke is under the land. */
+	/** The lines of the map, in screen pixels (Wayfarer). The ink coast line: half of the stroke is under the land. */
 	const COAST_PX = 0.95;
 	/** Ripple lines on the sea side of each coast: the distance from the coast, largest first, and the line width. */
 	const RIPPLE_PX = [6.2, 3.2];
@@ -56,13 +74,17 @@
 	/** The dashed sepia country borders. */
 	const BORDER_PX = 0.6;
 	const DASH_PX = [2.4, 1.8];
-	/** The space between the lines of the blue hatch on a missed answer. */
-	const HATCH_PX = 3.2;
+	/** The space between the lines of the blue hatch on a missed answer: the image has 9 pixels at 2 pixels for each screen pixel. */
+	const HATCH_TILE = 9;
 	/** The ink dot in the middle of a town mark. */
 	const PIP_PX = 1.2;
 	/** A button zoom moves in 4 held steps, 12 each second, like a hand-drawn film (stop motion). The steps get smaller at the end. */
 	const STOP_MOTION = [1, 2, 3, 4].map((n) => quadOut(n / 4));
 	const STEP_MS = 1000 / 12;
+	/** The colour changes of the land, in ms: a pick, a right pick on the reveal, the hatch of a missed answer. */
+	const PICK_MS = 180;
+	const VERIFY_MS = 400;
+	const HATCH_MS = 600;
 	/** The wax seal of a pick, in screen pixels: an edge with 12 lobes, a ring and a small star with 4 points. */
 	const SEAL_R = 7;
 	const SEAL = Array.from({ length: 72 }, (_, i) => {
@@ -95,9 +117,12 @@
 		body: Snippet;
 	} = $props();
 
-	let world = $state.raw<World | null>(null);
+	/** The reveal times (revealAt) count from here. */
+	const mountedAt = performance.now();
+	const elapsed = () => performance.now() - mountedAt;
+
 	let failed = $state(false);
-	let transform = $state<ZoomTransform>(zoomIdentity);
+	let ready = $state(false);
 	let boxWidth = $state(0);
 	let boxHeight = $state(0);
 	let panelWidth = $state(0);
@@ -107,27 +132,18 @@
 	let bodyHeight = $state(0);
 	let zoomHeight = $state(44);
 	let label = $state('');
-	let svg = $state<SVGSVGElement>();
-	let zoomer: ZoomBehavior<SVGSVGElement, unknown> | undefined;
+	let container = $state<HTMLDivElement>();
+	let map = $state.raw<GlobeMap>();
+	let pinPlaces = $state.raw(new Map<string, [number, number]>());
+	/** Goes up each time the globe moves, so the pins move with it. */
+	let moved = $state(0);
+	let moves = 0;
+	/** On the reveal: the time (ms after mountedAt) when the pins first show. Their animations start that much later. */
+	let shownAt = $state(0);
 	let stepper: ReturnType<typeof setTimeout> | undefined;
 	/** The zoom at the end of the button zoom in progress. A second tap continues from there. */
 	let goal: number | undefined;
-	/** The player moves the map. Until it stops, the ripple lines hide and the borders have no dashes: both make each frame slow (WebKit). */
-	let moving = $state(false);
 
-	onMount(() => {
-		loadWorld()
-			.then((w) => (world = w))
-			.catch((error: unknown) => {
-				console.error(error);
-				failed = true;
-			});
-	});
-
-	const mapBox = $derived(
-		world && { x: -MARGIN, y: -MARGIN, w: world.width + 2 * MARGIN, h: world.height + 2 * MARGIN }
-	);
-	// A short screen (a phone in landscape) keeps the column, which scrolls. Stacked, the cards would leave no room for the map.
 	const stacked = $derived(boxWidth > 0 && boxWidth < STACK_PX && boxHeight > boxWidth);
 	/** Screen pixels between the bottom of the column and the zoom buttons. */
 	const below = $derived(boxHeight - panelHeight - zoomHeight - 4 * GAP_PX);
@@ -135,124 +151,525 @@
 	const between = $derived(boxHeight - headHeight - bodyHeight - 4 * GAP_PX);
 	/** The column is too high for the screen. It stops above the zoom buttons and scrolls. */
 	const tight = $derived(!stacked && boxHeight > 0 && contentHeight + zoomHeight + 3 * GAP_PX > boxHeight);
-	/** The SVG fills the screen. At the start zoom, the whole map shows left of the column or below it.
-	    Stacked, it shows between the question and the zoom buttons. */
-	const view = $derived(
-		mapBox && boxWidth && boxHeight
-			? screenView(
-					mapBox,
-					boxWidth,
-					boxHeight,
-					stacked
-						? [{ x: GAP_PX, y: headHeight + 2 * GAP_PX, w: boxWidth - 2 * GAP_PX, h: between - zoomHeight - GAP_PX }]
-						: [
-								{ x: GAP_PX, y: GAP_PX, w: boxWidth - panelWidth - 3 * GAP_PX, h: boxHeight - 2 * GAP_PX },
-								{ x: GAP_PX, y: panelHeight + 2 * GAP_PX, w: boxWidth - 2 * GAP_PX, h: below }
-							]
-				)
-			: mapBox
-	);
-	/** Screen pixels for one map unit at the current zoom. */
-	const scale = $derived((view && boxWidth ? boxWidth / view.w : 1) * transform.k);
-	const items = $derived((world?.shapes ?? []).map((shape, i) => ({ shape, i })));
-	const land = $derived(items.filter(({ shape }) => shape.d));
-	/** All land as one path, for the ripple lines, the coast and the borders. */
-	const allLand = $derived(land.map(({ shape }) => shape.d).join(''));
-	const dots = $derived(
-		items.flatMap(({ shape, i }) =>
-			shape.dot ? [{ code: shape.code, i, x: shape.dot[0], y: shape.dot[1] }] : []
-		)
-	);
-	const pins = $derived(world ? pinPoints(world.shapes) : new Map<string, [number, number]>());
+	/** The globe at the start zoom: its diameter and its centre in screen pixels.
+	    It shows whole, left of the column or below it. Stacked, it shows between the question and the zoom buttons. */
+	const fit = $derived.by(() => {
+		if (!boxWidth || !boxHeight) return null;
+		const view = screenView(
+			{ x: 0, y: 0, w: 1, h: 1 },
+			boxWidth,
+			boxHeight,
+			stacked
+				? [{ x: GAP_PX, y: headHeight + 2 * GAP_PX, w: boxWidth - 2 * GAP_PX, h: between - zoomHeight - GAP_PX }]
+				: [
+						{ x: GAP_PX, y: GAP_PX, w: boxWidth - panelWidth - 3 * GAP_PX, h: boxHeight - 2 * GAP_PX },
+						{ x: GAP_PX, y: panelHeight + 2 * GAP_PX, w: boxWidth - 2 * GAP_PX, h: below }
+					]
+		);
+		const size = boxWidth / view.w;
+		return { size, x: (0.5 - view.x) * size, y: (0.5 - view.y) * size };
+	});
 	const answerSet = $derived(new Set(answers ?? []));
 	const pickedSet = $derived(new Set(picked));
-	/** The pins in pick order. The order is the step of each pick on the reveal. */
-	const pinList = $derived(
-		picked.flatMap((code, step) => {
-			const point = pins.get(code);
-			return point ? [{ code, step, x: point[0], y: point[1] }] : [];
-		})
+	/** On the reveal: the correct countries that the player did not pick. */
+	const missed = $derived((answers ?? []).filter((code) => !pickedSet.has(code)));
+	/** The pins in pick order, where they are on the screen. The order is the step of each pick on the reveal. */
+	const pins = $derived.by(() => {
+		void moved;
+		const globe = map;
+		if (!globe || !ready) return [];
+		return picked.flatMap((code, step) => {
+			const place = pinPlaces.get(code);
+			if (!place) return [];
+			const { x, y } = globe.project(place);
+			return [{ code, step, x, y, facing: facing(globe, place) }];
+		});
+	});
+
+	/** The distance in pixels from the camera to the centre of the view, as MapLibre computes it. */
+	function cameraDistance(globe: GlobeMap): number {
+		return (0.5 / Math.tan((globe.getVerticalFieldOfView() * Math.PI) / 360)) * globe.getContainer().clientHeight;
+	}
+
+	/** The zoom that shows the whole globe in the free part of the screen, with its centre at `latitude`. */
+	function leastZoom(globe: GlobeMap, latitude: number): number {
+		return globeZoom(fit?.size ?? 1, latitude, cameraDistance(globe));
+	}
+
+	/** True when the place is on the side of the globe that the player sees. */
+	function facing(globe: GlobeMap, place: [number, number]): boolean {
+		const { lng, lat } = globe.getCenter();
+		const radius = (512 * 2 ** globe.getZoom()) / (2 * Math.PI) / Math.cos((lat * Math.PI) / 180);
+		return isFacing(place, { center: [lng, lat], radius, distance: cameraDistance(globe) });
+	}
+
+
+	/** The colour `a` mixed with `share` of the colour `b`, as CSS color-mix in srgb. Both are #rrggbb. */
+	const mix = (a: string, b: string, share: number) =>
+		'#' +
+		[1, 3, 5]
+			.map((i) =>
+				Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - share) + parseInt(b.slice(i, i + 2), 16) * share)
+					.toString(16)
+					.padStart(2, '0')
+			)
+			.join('');
+
+	/** The colours of the page (app.css). */
+	const css = typeof document === 'undefined' ? null : getComputedStyle(document.documentElement);
+	const [vellum, sea, ink, sepia, blue, wax] = ['--vellum', '--sea', '--ink', '--sepia', '--blue', '--wax'].map(
+		(name) => css?.getPropertyValue(name).trim() || '#000000'
 	);
-	const order = $derived(new Map(picked.map((code, step) => [code, step])));
-	/** On the reveal, the land of each missed answer gets a blue hatch. */
-	const missedLand = $derived(land.filter(({ shape }) => missed(shape.code)));
-	const dashes = $derived(DASH_PX.map((n) => n / scale).join(' '));
-	const uid = $props.id();
+	/** Picked land is a little lighter than its wax seal, so the seal shows. */
+	const pickColour = mix(wax, vellum, 0.1);
 
-	/** On the reveal: a correct country that the player did not pick. */
-	function missed(code: string | null): boolean {
-		return !!answers && !!code && answerSet.has(code) && !pickedSet.has(code);
+	/** The colour of each country now. A country with no colour here is vellum. */
+	const colours = new Map<string, string>();
+	type Fade = { code: string; from: string; to: string; start: number; duration: number };
+	let fades: Fade[] = [];
+	let frame = 0;
+
+	/** Gives the land and the dot of a country a colour. Its territories share its code, so they get the colour too. */
+	function paint(code: string, color: string) {
+		colours.set(code, color);
+		if (ready) for (const source of ['land', 'detail', 'dots']) map?.setFeatureState({ source, id: code }, { color });
 	}
 
-	/** The colour class of a shape. */
-	function kind(code: string | null): string {
-		if (!code) return 'none';
-		if (answers) return answerSet.has(code) ? (pickedSet.has(code) ? 'answer' : 'answer missed') : pickedSet.has(code) ? 'wrong' : '';
-		return pickedSet.has(code) ? 'picked' : '';
+	/** Changes the colour of a country to `to` in `duration` ms from `start` ms after mountedAt. */
+	function fade(code: string, to: string, start: number, duration: number) {
+		const from = colours.get(code) ?? vellum;
+		fades = [...fades.filter((f) => f.code !== code), { code, from, to, start, duration }];
+		frame ||= requestAnimationFrame(tick);
 	}
 
-	/** On the reveal: when a shape changes colour. A wrong pick changes with its pin. The missed answers change after the last pin. */
-	function at(code: string | null): string | undefined {
-		if (!answers || !code) return undefined;
-		const step = order.get(code) ?? (answerSet.has(code) ? picked.length : undefined);
-		return step === undefined ? undefined : `${revealAt(step)}ms`;
+	function tick() {
+		frame = 0;
+		if (!ready) return;
+		const now = elapsed();
+		fades = fades.filter((f) => {
+			if (now < f.start) return true;
+			const t = prefersReducedMotion.current || !f.duration ? 1 : Math.min(1, (now - f.start) / f.duration);
+			paint(f.code, mix(f.from, f.to, cubicOut(t)));
+			return t < 1;
+		});
+		if (fades.length) frame = requestAnimationFrame(tick);
 	}
 
-	/** A pin lifts out of the map when the player removes it. Most of the lift comes first, so it starts with the tap. */
-	function lift(_pin: Element) {
-		const duration = prefersReducedMotion.current ? 0 : 180;
-		return { duration, easing: cubicOut, css: (t: number, u: number) => `transform: translateY(${-12 * u}px); opacity: ${t}` };
-	}
-
-	function shapeAt(target: EventTarget | null): MapShape | undefined {
-		const i = (target as Element | null)?.closest?.('[data-i]')?.getAttribute('data-i');
-		return i == null ? undefined : world?.shapes[Number(i)];
-	}
-
+	/** Question: a pick turns wax red. A removed pick turns back to vellum. */
+	let waxed = new Set<string>();
 	$effect(() => {
-		if (!svg || !view) return;
-		const element = svg;
-		const behaviour = zoom<SVGSVGElement, unknown>()
-			.scaleExtent([1, MAX_ZOOM])
-			.translateExtent([
-				[view.x, view.y],
-				[view.x + view.w, view.y + view.h]
-			])
-			.clickDistance(4)
-			.on('start', (event: D3ZoomEvent<SVGSVGElement, unknown>) => {
-				// A finger, the mouse or the wheel stops a button zoom.
-				if (event.sourceEvent) stopSteps();
-			})
-			.on('zoom', (event: D3ZoomEvent<SVGSVGElement, unknown>) => {
-				transform = event.transform;
-				// A tap does not move the map, so the ripple lines stay. A button zoom keeps them too.
-				if (event.sourceEvent) moving = true;
-			})
-			.on('end', () => (moving = false));
-		const selection = select(element).call(behaviour).on('dblclick.zoom', null);
-		// A new view (a turned screen or a new overlay height) can leave the map out of bounds.
-		selection.call(behaviour.translateBy, 0, 0);
-		zoomer = behaviour;
+		if (answers) return;
+		const now = untrack(elapsed);
+		for (const code of picked) if (!waxed.has(code)) fade(code, pickColour, now, PICK_MS);
+		for (const code of waxed) if (!pickedSet.has(code)) fade(code, vellum, now, PICK_MS);
+		waxed = new Set(picked);
+	});
 
-		const click = (event: MouseEvent) => {
-			const shape = shapeAt(event.target);
-			if (!shape) return;
-			label = shapeLabel(shape);
-			if (shape.code && onpick) onpick(shape.code);
-		};
-		const over = (event: PointerEvent) => {
-			const shape = shapeAt(event.target);
-			if (shape && event.pointerType === 'mouse') label = shapeLabel(shape);
-		};
-		element.addEventListener('click', click);
-		element.addEventListener('pointerover', over);
+	/** Turns the globe so that `center` is in the middle of the free part. The globe keeps its size on the screen. */
+	function turnTo(center: [number, number] | null) {
+		const globe = map;
+		if (!globe || !center) return;
+		stopSteps();
+		if (!prefersReducedMotion.current) {
+			globe.easeTo({ center, duration: TURN_MS });
+			return;
+		}
+		const cos = (latitude: number) => Math.cos((latitude * Math.PI) / 180);
+		globe.jumpTo({ center, zoom: globe.getZoom() + Math.log2(cos(center[1]) / cos(globe.getCenter().lat)) });
+	}
+
+	/** A pick by the search box can be on the far side of the globe. The globe turns to it. */
+	let lastPicks: string[] | undefined;
+	$effect(() => {
+		if (answers || !ready || !map) return;
+		const added = lastPicks && picked.find((code) => !lastPicks!.includes(code));
+		lastPicks = picked;
+		const place = added && pinPlaces.get(added);
+		if (place && !untrack(() => facing(map!, place))) turnTo(place);
+	});
+
+	onMount(() => {
+		let gone = false;
+		const timers: ReturnType<typeof setTimeout>[] = [];
+		Promise.all([loadLibrary(), load<World>('world.json')])
+			.then(([library, world]) => {
+				if (gone || !container) return;
+				const geometries = world.objects.land.geometries;
+				pinPlaces = new Map(geometries.flatMap(({ properties: p }) => (p.code && p.pin ? [[p.code, p.pin]] : [])));
+				const dots: FeatureCollection = {
+					type: 'FeatureCollection',
+					features: geometries.flatMap(({ properties: { dot, ...properties } }) =>
+						dot ? [{ type: 'Feature', properties, geometry: { type: 'Point', coordinates: dot } }] : []
+					)
+				};
+				const empty: FeatureCollection = { type: 'FeatureCollection', features: [] };
+				const fill: ExpressionSpecification = [
+					'case',
+					['==', ['get', 'code'], null],
+					mix(vellum, sepia, 0.18),
+					['to-color', ['coalesce', ['feature-state', 'color'], vellum]]
+				];
+				const isMissed: ExpressionSpecification = ['in', ['get', 'code'], ['literal', missed]];
+				const hatchFade = { duration: prefersReducedMotion.current ? 0 : HATCH_MS, delay: 0 };
+
+				/** The land layers of one source: ripple lines, coast, land and borders. */
+				const landLayers = (source: string, minzoom = 0): { under: LayerSpecification[]; over: LayerSpecification[] } => {
+					const layers: { under: LayerSpecification[]; over: LayerSpecification[] } = {
+					under: [
+						// Each ripple line is a wide ink line under a narrower sea line. The land covers the inner half.
+						...RIPPLE_PX.flatMap((gap): LayerSpecification[] => [
+							{ id: `${source}-ripple-${gap}`, type: 'line', source, paint: { 'line-color': mix(sea, ink, 0.5), 'line-width': 2 * gap + RIPPLE_W } },
+							{ id: `${source}-wash-${gap}`, type: 'line', source, paint: { 'line-color': sea, 'line-width': 2 * gap - RIPPLE_W } }
+						]),
+						{ id: `${source}-coast`, type: 'line', source, paint: { 'line-color': ink, 'line-width': 2 * COAST_PX } },
+						{ id: `${source}-land`, type: 'fill', source, paint: { 'fill-color': fill } }
+					],
+					over: [
+						{
+							id: `${source}-border`,
+							type: 'line',
+							source,
+							paint: { 'line-color': sepia, 'line-width': BORDER_PX, 'line-dasharray': DASH_PX.map((n) => n / BORDER_PX) }
+						},
+						// On the reveal, each missed answer gets a blue hatch and a blue edge.
+						...(answers
+							? ([
+									{ id: `${source}-hatch`, type: 'fill', source, filter: isMissed, paint: { 'fill-pattern': 'hatch', 'fill-opacity': 0, 'fill-opacity-transition': hatchFade } },
+									{ id: `${source}-hatch-edge`, type: 'line', source, filter: isMissed, paint: { 'line-color': blue, 'line-width': 1, 'line-opacity': 0, 'line-opacity-transition': hatchFade } }
+								] satisfies LayerSpecification[])
+							: [])
+					]
+					};
+					const from = (list: LayerSpecification[]) => list.map((layer) => ({ ...layer, minzoom }) as LayerSpecification);
+					return { under: from(layers.under), over: from(layers.over) };
+				};
+				// The detailed shapes show from DETAIL_ZOOM, when they are loaded (loadDetail).
+				const [base, detail] = [landLayers('land'), landLayers('detail', DETAIL_ZOOM)];
+				const globe = new library.Map({
+					container,
+					attributionControl: false,
+					center: START,
+					zoom: 1,
+					maxPitch: 0,
+					dragRotate: false,
+					touchPitch: false,
+					keyboard: false,
+					doubleClickZoom: false,
+					boxZoom: false,
+					clickTolerance: 4,
+					style: {
+						version: 8,
+						projection: { type: 'globe' },
+						// No sky and no air around the globe: the paper of the page shows there.
+						sky: { 'atmosphere-blend': 0 },
+						sources: {
+							land: { type: 'geojson', data: { type: 'FeatureCollection', features: landFeatures(world) }, promoteId: 'code' },
+							detail: { type: 'geojson', data: empty, promoteId: 'code' },
+							dots: { type: 'geojson', data: dots, promoteId: 'code' },
+							features: { type: 'geojson', data: asset('map/features.json') }
+						},
+						layers: [
+							{ id: 'sea', type: 'background', paint: { 'background-color': sea } },
+							// Tap areas go under the land: a tap on a neighbour's land picks the neighbour.
+							{ id: 'dot-tap', type: 'circle', source: 'dots', paint: { 'circle-radius': TAP_PX, 'circle-opacity': 0 } },
+							...base.under,
+							...detail.under,
+							...FEATURES.map((f) => f.layer),
+							...base.over,
+							...detail.over,
+							// A small country is a town mark: a ring with an ink dot.
+							{
+								id: 'dot',
+								type: 'circle',
+								source: 'dots',
+								paint: { 'circle-radius': DOT_PX, 'circle-color': fill, 'circle-stroke-color': ink, 'circle-stroke-width': 1 }
+							},
+							...(answers
+								? ([
+										{
+											id: 'dot-hatch',
+											type: 'symbol',
+											source: 'dots',
+											filter: isMissed,
+											layout: { 'icon-image': 'dot-hatch', 'icon-allow-overlap': true, 'icon-ignore-placement': true },
+											paint: { 'icon-opacity': 0, 'icon-opacity-transition': hatchFade }
+										}
+									] satisfies LayerSpecification[])
+								: []),
+							{ id: 'dot-pip', type: 'circle', source: 'dots', paint: { 'circle-radius': PIP_PX, 'circle-color': ink } }
+						]
+					}
+				});
+				globe.touchZoomRotate.disableRotation();
+				// The canvas takes no focus: the page buttons and the search box do the work of a keyboard.
+				globe.getCanvas().tabIndex = -1;
+				globe.setMissingStyleImageResolver((id) => {
+					const image = drawImage(id);
+					if (image && !globe.hasImage(id)) globe.addImage(id, image, { pixelRatio: 2 });
+				});
+				globe.on('move', () => {
+					// Only a write: a move in an effect (setPadding, jumpTo) must not make the effect depend on `moved`.
+					moved = ++moves;
+					showFeatures(globe);
+				});
+				globe.on('movestart', (event: { originalEvent?: Event }) => {
+					// A finger, the mouse or the wheel stops a button zoom.
+					if (event.originalEvent) stopSteps();
+				});
+				globe.on('moveend', () => {
+					if (globe.getZoom() >= DETAIL_ZOOM - 1) loadDetail(globe, base.under.concat(base.over));
+				});
+
+				const shapeAt = (event: MapMouseEvent): MapShape | undefined => {
+					const layers = ['dot', 'land-land', 'detail-land', 'dot-tap'].filter((id) => globe.getLayer(id));
+					return globe.queryRenderedFeatures(event.point, { layers })[0]?.properties as MapShape | undefined;
+				};
+				globe.on('click', (event: MapMouseEvent) => {
+					const shape = shapeAt(event);
+					if (!shape) return;
+					label = shapeLabel(shape);
+					if (shape.code && onpick) onpick(shape.code);
+				});
+				globe.on('mousemove', (event: MapMouseEvent) => {
+					const shape = shapeAt(event);
+					if (shape) label = shapeLabel(shape);
+					globe.getCanvas().style.cursor = shape?.code ? 'pointer' : shape ? 'default' : '';
+				});
+				globe.on('load', () => {
+					ready = true;
+					shownAt = elapsed();
+					for (const [code, color] of colours) paint(code, color);
+					frame ||= requestAnimationFrame(tick);
+					featureBase = NaN;
+					showFeatures(globe);
+					if (answers) reveal(globe, timers);
+				});
+				map = globe;
+			})
+			.catch((error: unknown) => {
+				console.error(error);
+				failed = true;
+			});
 		return () => {
+			gone = true;
+			timers.forEach(clearTimeout);
+			cancelAnimationFrame(frame);
 			stopSteps();
-			moving = false;
-			selection.on('.zoom', null);
-			element.removeEventListener('click', click);
-			element.removeEventListener('pointerover', over);
+			map?.remove();
 		};
+	});
+
+	/** The reveal: the globe turns to each pick in turn, and its colour changes when its seal stamps. Then the missed answers show. */
+	function reveal(globe: GlobeMap, timers: ReturnType<typeof setTimeout>[]) {
+		const at = (ms: number, act: () => void) => timers.push(setTimeout(act, Math.max(0, ms - elapsed())));
+		// With reduced motion, the colours and the hatch show at once, as the seals do (no CSS animations). The globe still jumps to each pick.
+		const still = prefersReducedMotion.current;
+		picked.forEach((code, step) => {
+			at(revealAt(step) - TURN_MS, () => turnTo(pinPlaces.get(code) ?? null));
+			// A right pick turns from wax red to blue-black. A wrong pick stays red.
+			if (!answerSet.has(code)) paint(code, pickColour);
+			else if (still) paint(code, blue);
+			else {
+				paint(code, pickColour);
+				fade(code, blue, revealAt(step), VERIFY_MS);
+			}
+		});
+		const n = picked.length;
+		const places = missed.flatMap((code) => {
+			const place = pinPlaces.get(code);
+			return place ? [place] : [];
+		});
+		at(revealAt(n) - TURN_MS, () => turnTo(middle(places)));
+		// The hatch fades in (the transition in its layers).
+		at(still ? 0 : revealAt(n), () => {
+			for (const [id, property] of [
+				['land-hatch', 'fill-opacity'],
+				['land-hatch-edge', 'line-opacity'],
+				['detail-hatch', 'fill-opacity'],
+				['detail-hatch-edge', 'line-opacity'],
+				['dot-hatch', 'icon-opacity']
+			] as const)
+				globe.setPaintProperty(id, property, 1);
+		});
+	}
+
+	/** The map features from map/features.json, as symbols with no names. Each kind shows when the globe is `z` times as large as at the start (owner rules). */
+	const FEATURES: { z: number; layer: FillLayerSpecification | LineLayerSpecification | SymbolLayerSpecification }[] = [
+		{ z: 2, layer: { id: 'lake-2', type: 'fill', source: 'features', filter: kindOf('lake', 2), paint: { 'fill-color': sea, 'fill-outline-color': ink, 'fill-opacity': 0 } } },
+		{ z: 3, layer: { id: 'lake-3', type: 'fill', source: 'features', filter: kindOf('lake', 3), paint: { 'fill-color': sea, 'fill-outline-color': ink, 'fill-opacity': 0 } } },
+		{ z: 2, layer: { id: 'river-2', type: 'line', source: 'features', filter: kindOf('river', 2), layout: { 'line-cap': 'round' }, paint: { 'line-color': blue, 'line-width': 0.9, 'line-opacity': 0 } } },
+		{ z: 3, layer: { id: 'river-3', type: 'line', source: 'features', filter: kindOf('river', 3), layout: { 'line-cap': 'round' }, paint: { 'line-color': blue, 'line-width': 0.6, 'line-opacity': 0 } } },
+		{ z: 2, layer: markOf('peak') },
+		{ z: 3, layer: markOf('forest') },
+		{ z: 4, layer: markOf('city') }
+	];
+	function kindOf(kind: string, z: number): ExpressionSpecification {
+		return ['all', ['==', ['get', 'k'], kind], ['==', ['get', 'z'], z]];
+	}
+	/** A mark from an image of drawImage. */
+	function markOf(kind: string): SymbolLayerSpecification {
+		return {
+			id: kind,
+			type: 'symbol',
+			source: 'features',
+			filter: ['==', ['get', 'k'], kind],
+			layout: { 'icon-image': kind, 'icon-allow-overlap': true, 'icon-ignore-placement': true },
+			paint: { 'icon-opacity': 0 }
+		};
+	}
+	/** The opacity property of each kind of layer. */
+	const OPACITY = { fill: 'fill-opacity', line: 'line-opacity', symbol: 'icon-opacity' } as const;
+
+	/** The zoom (MapLibre) at which the features at "zoom 1" would show. It changes with the latitude of the centre. */
+	let featureBase = NaN;
+	/** Each kind of feature shows when the globe is `z` times as large as at the start zoom. */
+	function showFeatures(globe: GlobeMap) {
+		const least = leastZoom(globe, globe.getCenter().lat);
+		// Before the style loads, there are no layers yet.
+		if (Math.abs(least - featureBase) < 0.02 || !globe.getLayer(FEATURES[0].layer.id)) return;
+		featureBase = least;
+		for (const { z, layer } of FEATURES)
+			globe.setPaintProperty(layer.id, OPACITY[layer.type], ['step', ['zoom'], 0, least + Math.log2(z), 1]);
+	}
+
+	let detailState: 'none' | 'loading' | 'done' = 'none';
+	/** Loads the detailed shapes once. When they are ready, they replace the base shapes from DETAIL_ZOOM. */
+	function loadDetail(globe: GlobeMap, baseLayers: LayerSpecification[]) {
+		if (detailState !== 'none') return;
+		detailState = 'loading';
+		load<World>('world-10m.json')
+			.then((world) => {
+				const source = globe.getSource<GeoJSONSource>('detail');
+				if (!source) return;
+				const done = () => {
+					if (!globe.isSourceLoaded('detail')) return;
+					globe.off('sourcedata', done);
+					for (const { id } of baseLayers) globe.setLayerZoomRange(id, 0, DETAIL_ZOOM);
+					detailState = 'done';
+				};
+				globe.on('sourcedata', done);
+				void source.setData({ type: 'FeatureCollection', features: landFeatures(world) });
+			})
+			.catch((error: unknown) => {
+				console.error(error);
+				detailState = 'none'; // The next zoom tries again.
+			});
+	}
+
+	/** Draws an image for the map: the hatch pattern, the hatch on a dot, or a feature mark. Each is at 2 pixels for each screen pixel. */
+	function drawImage(id: string): ImageData | undefined {
+		const sizes: Record<string, [number, number]> = { hatch: [HATCH_TILE, HATCH_TILE], 'dot-hatch': [24, 24], peak: [26, 20], forest: [26, 20], city: [12, 12] };
+		const size = sizes[id];
+		if (!size) return undefined;
+		const canvas = document.createElement('canvas');
+		[canvas.width, canvas.height] = size;
+		const g = canvas.getContext('2d')!;
+		/** Blue lines from the bottom left to the top right, as the old map. They join the lines of the next tile. */
+		const hatch = (w: number, h: number) => {
+			g.strokeStyle = blue;
+			g.lineWidth = 2.2;
+			g.beginPath();
+			for (let k = 0; k <= w + h; k += HATCH_TILE) {
+				g.moveTo(k - h - 1, h + 1);
+				g.lineTo(k + 1, -1);
+			}
+			g.stroke();
+		};
+		if (id === 'hatch') hatch(HATCH_TILE, HATCH_TILE);
+		else if (id === 'dot-hatch') {
+			g.beginPath();
+			g.arc(12, 12, 2 * DOT_PX, 0, 2 * Math.PI);
+			g.save();
+			g.clip();
+			hatch(24, 24);
+			g.restore();
+			g.strokeStyle = blue;
+			g.lineWidth = 2;
+			g.stroke();
+		} else if (id === 'peak') {
+			// A hill as on an old map: the left side is light, the right side has ink shade.
+			g.lineJoin = 'round';
+			g.fillStyle = vellum;
+			g.beginPath();
+			g.moveTo(2, 18);
+			g.lineTo(13, 2);
+			g.lineTo(24, 18);
+			g.closePath();
+			g.fill();
+			g.fillStyle = mix(vellum, sepia, 0.55);
+			g.beginPath();
+			g.moveTo(13, 2);
+			g.lineTo(24, 18);
+			g.lineTo(15, 18);
+			g.closePath();
+			g.fill();
+			g.strokeStyle = ink;
+			g.lineWidth = 1.6;
+			g.beginPath();
+			g.moveTo(2, 18);
+			g.lineTo(13, 2);
+			g.lineTo(24, 18);
+			g.stroke();
+		} else if (id === 'forest') {
+			// Three small trees: a round crown on a short trunk.
+			g.strokeStyle = ink;
+			g.lineWidth = 1.4;
+			for (const [x, y, r] of [
+				[7, 10, 4.5],
+				[19, 10, 4.5],
+				[13, 7, 5]
+			]) {
+				g.beginPath();
+				g.moveTo(x, y + r);
+				g.lineTo(x, y + r + 3.5);
+				g.stroke();
+				g.fillStyle = mix(vellum, sepia, 0.35);
+				g.beginPath();
+				g.arc(x, y, r, 0, 2 * Math.PI);
+				g.fill();
+				g.stroke();
+			}
+		} else {
+			// A city: a small ink dot with a vellum edge, smaller than the town mark of a small country.
+			g.fillStyle = ink;
+			g.strokeStyle = vellum;
+			g.lineWidth = 2;
+			g.beginPath();
+			g.arc(6, 6, 3.6, 0, 2 * Math.PI);
+			g.stroke();
+			g.fill();
+		}
+		return g.getImageData(0, 0, ...size);
+	}
+
+	/** The zoom limits and the start view follow the free part of the screen. */
+	let fitted: { size: number; distance: number } | undefined;
+	$effect(() => {
+		if (!map || !fit) return;
+		const globe = map;
+		const { size, x, y } = fit;
+		const [w, h] = [boxWidth, boxHeight];
+		const latitude = globe.getCenter().lat;
+		const distance = cameraDistance(globe);
+		// The zoom of the player as a factor of the old start zoom at this latitude. It stays the same with the new start zoom.
+		const factor = fitted ? globe.getZoom() - globeZoom(fitted.size, latitude, fitted.distance) : 0;
+		globe.setPadding({
+			left: Math.max(0, 2 * x - w),
+			right: Math.max(0, w - 2 * x),
+			top: Math.max(0, 2 * y - h),
+			bottom: Math.max(0, h - 2 * y)
+		});
+		// The globe is never smaller than at the start. MapLibre keeps its size on the screen when the centre moves to another latitude.
+		globe.setTransformConstrain((center, zoom) => {
+			const next = center.wrap();
+			next.lat = Math.max(-MAX_LATITUDE, Math.min(MAX_LATITUDE, next.lat));
+			return { center: next, zoom: Math.max(globeZoom(size, next.lat, cameraDistance(globe)), Math.min(MAX_ZOOM, zoom)) };
+		});
+		if (!fitted) globe.jumpTo({ center: START, zoom: leastZoom(globe, START[1]) });
+		else if (!globe.isMoving()) globe.jumpTo({ zoom: globeZoom(size, latitude, distance) + factor });
+		fitted = { size, distance };
+		featureBase = NaN;
+		showFeatures(globe);
 	});
 
 	function stopSteps() {
@@ -260,35 +677,44 @@
 		goal = undefined;
 	}
 
-	/** Zooms to k in held steps (STOP_MOTION). The map point at the screen point stays still. */
-	function stepTo(k: number, point: [number, number]) {
-		if (!svg || !zoomer) return;
-		const [selection, behaviour, from] = [select(svg), zoomer, transform.k];
+	/** Zooms to `zoom` in held steps (STOP_MOTION). With `center`, the globe also turns there. */
+	function stepTo(zoom: number, center?: [number, number]) {
+		const globe = map;
+		if (!globe) return;
+		const [from, start] = [globe.getZoom(), globe.getCenter().toArray()];
+		// The short way round: across the 180° line when that is nearer.
+		const east = center ? ((center[0] - start[0] + 540) % 360) - 180 : 0;
 		const parts = prefersReducedMotion.current ? [1] : STOP_MOTION;
 		stopSteps();
-		goal = k;
+		goal = zoom;
 		const step = (i: number) => {
-			const last = i + 1 === parts.length;
-			// Zoom 1 has only one view. The last step goes there exactly, with no rounding error.
-			if (last && k === 1) selection.call(behaviour.transform, zoomIdentity);
-			else selection.call(behaviour.scaleTo, from * (k / from) ** parts[i], point);
-			if (!last) stepper = setTimeout(step, STEP_MS, i + 1);
+			const t = parts[i];
+			globe.jumpTo({
+				zoom: from + (zoom - from) * t,
+				center: center && [start[0] + east * t, start[1] + (center[1] - start[1]) * t]
+			});
+			if (i + 1 < parts.length) stepper = setTimeout(step, STEP_MS, i + 1);
 			else goal = undefined;
 		};
 		step(0);
 	}
 
 	function zoomBy(factor: number) {
-		// Zoom about the middle of the free part. The centre of the map box is there (see screenView).
-		const k = Math.min(MAX_ZOOM, Math.max(1, (goal ?? transform.k) * factor));
+		if (!map) return;
+		const now = goal ?? map.getZoom();
+		const zoom = Math.max(leastZoom(map, map.getCenter().lat), Math.min(MAX_ZOOM, now + Math.log2(factor)));
 		// At a zoom limit, a tap changes nothing. A zoom in progress continues.
-		if (mapBox && k !== (goal ?? transform.k)) stepTo(k, [mapBox.x + mapBox.w / 2, mapBox.y + mapBox.h / 2]);
+		if (Math.abs(zoom - now) > 1e-6) stepTo(zoom);
 	}
 
 	function reset() {
-		const point = resetPoint(transform);
-		if (point) stepTo(1, point);
-		else if (svg && zoomer) select(svg).call(zoomer.transform, zoomIdentity);
+		if (map) stepTo(leastZoom(map, START[1]), START);
+	}
+
+	/** A pin lifts out of the map when the player removes it. Most of the lift comes first, so it starts with the tap. */
+	function lift(_pin: Element) {
+		const duration = prefersReducedMotion.current ? 0 : 180;
+		return { duration, easing: cubicOut, css: (t: number, u: number) => `transform: translateY(${-12 * u}px); opacity: ${t}` };
 	}
 </script>
 
@@ -314,10 +740,8 @@
 			<div class="card plate" bind:offsetHeight={bodyHeight}>{@render body()}</div>
 		</div>
 	</div>
-	{#if failed}
-		<p class="message status">The map did not load. Use the search box to pick countries.</p>
-	{:else if world && view}
-		<!-- A compass rose with rhumb lines, as on a portolan chart. It stays still, under the map, in free sea. -->
+	{#if ready}
+		<!-- A compass rose with rhumb lines, as on a portolan chart. It stays still, under the map, on the paper. -->
 		<svg class="rose" viewBox="-50 -62 100 112" aria-hidden="true">
 			{#each RHUMBS as a (a)}
 				<line class:main={a % 90 === 0} x1="-4000" x2="4000" transform="rotate({a})" />
@@ -337,95 +761,33 @@
 			<circle class="hub" r="2.8" />
 			<text y="-50">N</text>
 		</svg>
-		<svg
-			bind:this={svg}
-			viewBox="{view.x} {view.y} {view.w} {view.h}"
-			role="img"
-			aria-label={answers
-				? 'World map with the correct countries'
-				: 'World map. Tap a country to pick it, or use the search box.'}
-		>
-			<defs>
-				<path id="{uid}-land" d={allLand} />
-				{#if answers}
-					<pattern
-						id="{uid}-hatch"
-						patternUnits="userSpaceOnUse"
-						width={HATCH_PX / scale}
-						height={HATCH_PX / scale}
-						patternTransform="rotate(45)"
-					>
-						<line
-							class="hatch-line"
-							x1={HATCH_PX / 2 / scale}
-							x2={HATCH_PX / 2 / scale}
-							y2={HATCH_PX / scale}
-							stroke-width={1.1 / scale}
-						/>
-					</pattern>
-				{/if}
-			</defs>
-			<g transform={transform.toString()}>
-				<!-- Tap areas go under the land: a tap on a neighbour's land picks the neighbour. -->
-				{#each dots as dot (dot.i)}
-					<circle class="tap" data-i={dot.i} cx={dot.x} cy={dot.y} r={TAP_PX / scale} />
-				{/each}
-				<!-- Each ripple line is a wide ink stroke under a slightly narrower sea stroke. The land covers the inner half. -->
-				<g class="ripples" style:display={moving ? 'none' : null}>
-					{#each RIPPLE_PX as gap (gap)}
-						<use class="ripple" href="#{uid}-land" stroke-width={(2 * gap + RIPPLE_W) / scale} />
-						<use class="wash" href="#{uid}-land" stroke-width={(2 * gap - RIPPLE_W) / scale} />
-					{/each}
-				</g>
-				<use class="coast" href="#{uid}-land" stroke-width={(2 * COAST_PX) / scale} />
-				{#each land as { shape, i } (i)}
-					<path class="land {kind(shape.code)}" data-i={i} d={shape.d} style:--at={at(shape.code)} />
-				{/each}
-				<use
-					class="border"
-					href="#{uid}-land"
-					stroke-width={BORDER_PX / scale}
-					stroke-dasharray={moving ? null : dashes}
-				/>
-				{#each missedLand as { shape, i } (i)}
-					<path class="hatch" d={shape.d} fill="url(#{uid}-hatch)" style:--at={at(shape.code)} />
-				{/each}
-				<!-- A small country is a town mark: a ring with an ink dot. -->
-				{#each dots as dot (dot.i)}
-					<circle
-						class="dot {kind(dot.code)}"
-						data-i={dot.i}
-						cx={dot.x}
-						cy={dot.y}
-						r={DOT_PX / scale}
-						style:--at={at(dot.code)}
-					/>
-					{#if missed(dot.code)}
-						<circle
-							class="hatch"
-							cx={dot.x}
-							cy={dot.y}
-							r={DOT_PX / scale}
-							fill="url(#{uid}-hatch)"
-							style:--at={at(dot.code)}
-						/>
-					{/if}
-					<circle class="pip" cx={dot.x} cy={dot.y} r={PIP_PX / scale} />
-				{/each}
-				<!-- No block between the each and the pin, so the pin can lift out when the player removes it. -->
-				{#each pinList as pin (pin.code)}
-					{@const state = answers ? (answerSet.has(pin.code) ? 'ok' : 'bad') : ''}
-					<g transform="translate({pin.x} {pin.y}) scale({1 / scale})">
-						<g class="pin {state}" style:--at={answers ? `${revealAt(pin.step)}ms` : undefined} out:lift>
-							<ellipse class="shadow" cx={SEAL_R * 0.12} cy={SEAL_R * 0.22} rx={SEAL_R} ry={SEAL_R * 0.96} />
-							<polygon class="wax" points={SEAL} />
-							<circle class="ring" r={SEAL_R * 0.72} />
-							<polygon class="star" points={STAR} />
-							{#if state === 'bad'}<g class="x"><path class="halo" d={CROSS} /><path d={CROSS} /></g>{/if}
-						</g>
+	{/if}
+	<div
+		class="globe"
+		bind:this={container}
+		role="img"
+		aria-label={answers
+			? 'World map with the correct countries'
+			: 'World map. Tap a country to pick it, or use the search box.'}
+	></div>
+	{#if failed}
+		<p class="message status">The map did not load. Use the search box to pick countries.</p>
+	{:else if ready}
+		<!-- The wax seals of the picks. They follow the globe and hide on its far side. -->
+		<svg class="pins" aria-hidden="true">
+			<!-- No block between the each and the pin, so the pin can lift out when the player removes it. -->
+			{#each pins as pin (pin.code)}
+				{@const state = answers ? (answerSet.has(pin.code) ? 'ok' : 'bad') : ''}
+				<g transform="translate({pin.x} {pin.y})" visibility={pin.facing ? null : 'hidden'}>
+					<g class="pin {state}" style:--at={answers ? `${revealAt(pin.step) - shownAt}ms` : undefined} out:lift>
+						<ellipse class="shadow" cx={SEAL_R * 0.12} cy={SEAL_R * 0.22} rx={SEAL_R} ry={SEAL_R * 0.96} />
+						<polygon class="wax" points={SEAL} />
+						<circle class="ring" r={SEAL_R * 0.72} />
+						<polygon class="star" points={STAR} />
+						{#if state === 'bad'}<g class="x"><path class="halo" d={CROSS} /><path d={CROSS} /></g>{/if}
 					</g>
-				{/each}
-			</g>
+				</g>
+			{/each}
 		</svg>
 		<div class="vignette"></div>
 		<div class="zoom" bind:offsetHeight={zoomHeight}>
@@ -442,15 +804,18 @@
 
 <style>
 	/* The map fills the window. The question and the controls are on top of it.
-	   The sea is a flat wash. The vignette and the paper grain are above the map. */
+	   Around the globe, the paper of the page shows. The vignette and the paper grain are above the map. */
 	.stage {
 		position: fixed;
 		inset: 0;
 		z-index: 1;
 		overflow: hidden;
-		background: var(--sea);
-		/* Picked land is a little lighter than its wax seal, so the seal shows. */
-		--pick: color-mix(in srgb, var(--wax) 90%, var(--vellum));
+	}
+
+	/* The globe fills the stage. */
+	.globe {
+		position: absolute;
+		inset: 0;
 	}
 
 	/* The screen edges get darker, as on old paper. */
@@ -461,12 +826,11 @@
 		pointer-events: none;
 	}
 
-	/* Under the map (z-index -1), so it never covers land. Bottom left, above the country name. */
+	/* Under the map, so it never covers land. Bottom left, above the country name. */
 	.rose {
 		position: absolute;
 		bottom: 56px;
 		left: 24px;
-		z-index: -1;
 		width: 88px;
 		height: 99px;
 		overflow: visible;
@@ -567,110 +931,17 @@
 		background: var(--card);
 	}
 
-	svg {
-		display: block;
+	.pins {
+		position: absolute;
+		inset: 0;
 		width: 100%;
 		height: 100%;
-		cursor: grab;
-	}
-
-	/* Bevel joins draw much faster than round joins on the long land path (WebKit). */
-	.ripple,
-	.wash,
-	.coast,
-	.border {
-		fill: none;
-		stroke-linejoin: bevel;
+		overflow: visible;
 		pointer-events: none;
-	}
-
-	.ripple {
-		stroke: var(--ink);
-		stroke-opacity: 0.5;
-	}
-
-	.wash {
-		stroke: var(--sea);
-	}
-
-	.coast {
-		stroke: var(--ink);
-	}
-
-	.border {
-		stroke: var(--sepia);
-	}
-
-	.land {
-		fill: var(--vellum);
-		cursor: pointer;
-		transition: fill 0.18s ease-out;
-	}
-
-	.land.none {
-		fill: color-mix(in srgb, var(--sepia) 18%, var(--vellum));
-		cursor: default;
-	}
-
-	.dot {
-		fill: var(--vellum);
-		stroke: var(--ink);
-		stroke-width: 1px;
-		vector-effect: non-scaling-stroke;
-		cursor: pointer;
-		transition: fill 0.18s ease-out;
-	}
-
-	.pip {
-		fill: var(--ink);
-		pointer-events: none;
-	}
-
-	/* A pick is wax red. On the reveal, a wrong pick stays red and its seal gets an ink cross. */
-	.land.picked,
-	.dot.picked,
-	.land.wrong,
-	.dot.wrong {
-		fill: var(--pick);
-	}
-
-	.land.answer,
-	.dot.answer {
-		fill: var(--blue);
-	}
-
-	/* A missed answer stays vellum under its blue hatch. */
-	.land.missed,
-	.dot.missed {
-		fill: var(--vellum);
-	}
-
-	/* The reveal: each right pick turns from wax red to blue-black when its seal stamps. Then the missed answers get their hatch. */
-	.land.answer:not(.missed),
-	.dot.answer:not(.missed) {
-		animation: verify 0.4s ease-out var(--at) both;
-	}
-
-	.hatch {
-		stroke: var(--blue);
-		stroke-width: 1px;
-		vector-effect: non-scaling-stroke;
-		pointer-events: none;
-		animation: show 0.6s ease-out var(--at) both;
-	}
-
-	.hatch-line {
-		stroke: var(--blue);
-	}
-
-	.tap {
-		fill: transparent;
-		cursor: pointer;
 	}
 
 	/* A seal presses into the map when the player adds a pick. The sound plays at 140 ms (PIN_HIT in sound.ts) (spec section 9.4, item 1). */
 	.pin {
-		pointer-events: none;
 		transform-box: fill-box;
 		transform-origin: 50% 50%;
 		animation: press 0.18s ease-out;
@@ -792,12 +1063,6 @@
 	@keyframes stamp {
 		25% {
 			transform: scale(1.3);
-		}
-	}
-
-	@keyframes verify {
-		from {
-			fill: var(--pick);
 		}
 	}
 

@@ -1,19 +1,20 @@
 import { describe, it, expect } from 'vitest';
 import { existsSync, readFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
-import { buildWorld } from './build.js';
+import { buildDetail, buildWorld } from './build.js';
 
-const FILE = 'static/map/world.json';
-
-describe(FILE, () => {
-	const built = JSON.stringify(buildWorld());
+describe.each([
+	{ file: 'static/map/world.json', build: buildWorld, maxKb: 250 },
+	{ file: 'static/map/world-10m.json', build: buildDetail, maxKb: 1100 }
+])('$file', ({ file, build, maxKb }) => {
+	const built = JSON.stringify(build());
 
 	it('is the output of the map build', () => {
-		const file = existsSync(FILE) && readFileSync(FILE, 'utf8');
-		expect(file === built, 'Run npm run map:build').toBe(true);
+		const text = existsSync(file) && readFileSync(file, 'utf8');
+		expect(text === built, 'Run npm run map:build').toBe(true);
 	});
 
-	it('is smaller than 250 KB after gzip', () => {
-		expect(gzipSync(built).length).toBeLessThan(250 * 1024);
+	it(`is smaller than ${maxKb} KB after gzip`, () => {
+		expect(gzipSync(built).length).toBeLessThan(maxKb * 1024);
 	});
 });
