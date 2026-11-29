@@ -704,7 +704,9 @@
 		],
 		"source": "https://en.wikipedia.org/wiki/List_of_flags_by_design",
 		"asOf": false,
-		"risk": "Peru counts for the national flag without arms."
+		"risk": "Peru counts for the national flag without arms.",
+		"batch": 5,
+		"skip": "Overlap 0.80 with flags-red-and-white-only (all 5 answers)."
 	},
 	{
 		"difficulty": 1,
@@ -1183,6 +1185,115 @@
 		"risk": "Azerbaijan counts for Asia. The Philippines: blue on top in peace, red on top in war: the normal flag counts. Israel has a white margin above its top blue stripe, so it is out. Estonia, Greece and Ukraine are in Europe.",
 		"new": "batch 4",
 		"skip": "Overlap 1.0 with flags-asia-blue."
+	},
+	{
+		"difficulty": 1,
+		"family": "4",
+		"topic": "Flags with a green background and no stripes",
+		"test": "The background of the flag is green. A star, sun, cross, triangle or emblem on it is allowed. Stripes and bands are not allowed.",
+		"prompt": "Pick countries whose flag has a green background and no stripes",
+		"items": [],
+		"answers": [
+			"BGD",
+			"BRA",
+			"DMA",
+			"GUY",
+			"SAU"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Flag_of_Brazil",
+		"asOf": false,
+		"risk": "Same test as flags-red-background. Wikipedia calls the field green for all 5. Guyana counts (green field with two triangles). Pakistan (white stripe at the hoist), Mauritania (red bands), Turkmenistan (red carpet stripe) and Zambia (block of stripes) have stripes, so they are out. Without that clause the list has 9 and is arguable.",
+		"new": "batch 5",
+		"batch": 5
+	},
+	{
+		"difficulty": 1,
+		"family": "4",
+		"topic": "Eastern Europe: flags with blue",
+		"test": "The country is in Eastern Europe (UN geoscheme) and its flag has blue.",
+		"prompt": "Pick countries in Eastern Europe whose flag has blue",
+		"items": [],
+		"answers": [
+			"CZE",
+			"MDA",
+			"ROU",
+			"RUS",
+			"SVK",
+			"UKR"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Flag_of_Russia",
+		"asOf": false,
+		"risk": "UN geoscheme Eastern Europe is Belarus, Bulgaria, Czechia, Hungary, Moldova, Poland, Romania, Russia, Slovakia and Ukraine. Belarus, Bulgaria, Hungary and Poland have no blue (checked on Wikipedia). Players may think the Baltic states or the Balkans are Eastern Europe. Overlap is exactly 0.50 with flags-vertical-blue-yellow-red, flags-europe-white-top (batch 4) and flags-europe-red-white-blue.",
+		"new": "batch 5",
+		"batch": 5
+	},
+	{
+		"difficulty": 1,
+		"family": "4",
+		"topic": "Flags with Arabic writing",
+		"test": "The flag shows Arabic letters, on the field or in the emblem or crest.",
+		"prompt": "Pick countries whose flag has Arabic writing",
+		"items": [],
+		"answers": [
+			"AFG",
+			"BRN",
+			"EGY",
+			"IRN",
+			"IRQ",
+			"SAU"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/List_of_flags_with_Arabic-language_text",
+		"asOf": false,
+		"risk": "Saudi Arabia (Shahada), Iraq (Takbir), Iran (Takbir along the edges and in the emblem) and Afghanistan (Shahada on the Taliban flag, script in the arms of the earlier flags) are clear. Brunei (Arabic text in the crest) and Egypt (text on the eagle scroll) are arguable: they are on the Wikipedia list and the inclusive rule puts them in. The Egypt flag article itself does not mention the text. Kuwait, Qatar, UAE and Bangladesh have Arabic text only on old or ceremonial flags, so they are out.",
+		"new": "batch 5",
+		"batch": 5
+	},
+	{
+		"difficulty": 1,
+		"family": "4",
+		"topic": "Africa: flags with only two colours",
+		"test": "The country is in Africa and every part of its flag is one of two colours, and both colours appear.",
+		"prompt": "Pick countries in Africa whose flag has only two colours",
+		"items": [],
+		"answers": [
+			"MAR",
+			"NGA",
+			"SOM",
+			"TUN"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Flag_of_Morocco",
+		"asOf": false,
+		"risk": "Morocco: red and green. Nigeria: green and white. Somalia: blue and white. Tunisia: red and white. I checked the design line of all 54 African flags. Only 4 answers. Overlap is exactly 0.50 with flags-red-background (MAR, TUN) and flags-africa-no-red (NGA, SOM).",
+		"new": "batch 5",
+		"skip": "Same test as a free d2 topic in this list; that topic is used."
+	},
+	{
+		"difficulty": 1,
+		"family": "4",
+		"topic": "Western Africa: flags with white",
+		"test": "The country is in Western Africa (UN geoscheme) and its flag has white.",
+		"prompt": "Pick countries in Western Africa whose flag has white",
+		"items": [],
+		"answers": [
+			"CIV",
+			"CPV",
+			"GMB",
+			"LBR",
+			"NER",
+			"NGA",
+			"SLE",
+			"TGO"
+		],
+		"answersExpected": 8,
+		"source": "https://en.wikipedia.org/wiki/Flag_of_Nigeria",
+		"asOf": false,
+		"risk": "UN geoscheme Western Africa has 16 countries; 8 are answers. Gambia counts for its white fimbriations. Benin, Burkina Faso, Ghana, Guinea, Guinea-Bissau, Mali, Mauritania and Senegal have no white. Overlap is exactly 0.50 with flags-africa-no-red (CIV, NER, NGA, SLE). The region is less known than Asia or Europe, so d2 may fit better.",
+		"new": "batch 5",
+		"skip": "Same test as the free d3 topic \"West Africa white\"; that topic is used."
 	},
 	{
 		"difficulty": 2,
@@ -1919,7 +2030,8 @@
 		],
 		"source": "https://en.wikipedia.org/wiki/List_of_flags_by_color_combination",
 		"asOf": false,
-		"risk": ""
+		"risk": "",
+		"batch": 5
 	},
 	{
 		"difficulty": 2,
@@ -1995,7 +2107,9 @@
 		],
 		"source": "https://en.wikipedia.org/wiki/List_of_flags_by_design",
 		"asOf": false,
-		"risk": ""
+		"risk": "",
+		"batch": 5,
+		"skip": "Overlap 0.71 with flags-three-plain-vertical-stripes."
 	},
 	{
 		"difficulty": 2,
@@ -2018,7 +2132,9 @@
 		],
 		"source": "https://en.wikipedia.org/wiki/List_of_flags_by_design",
 		"asOf": false,
-		"risk": "Bolivia counts for the tricolour. Bahamas, Cuba and Suriname are out."
+		"risk": "Bolivia counts for the tricolour. Bahamas, Cuba and Suriname are out.",
+		"batch": 5,
+		"skip": "Overlap 0.63 with flags-americas-blue-top."
 	},
 	{
 		"difficulty": 2,
@@ -2435,7 +2551,8 @@
 		],
 		"source": "https://en.wikipedia.org/wiki/List_of_flags_by_color_combination",
 		"asOf": false,
-		"risk": "Region follows the UN geoscheme."
+		"risk": "Region follows the UN geoscheme.",
+		"batch": 5
 	},
 	{
 		"difficulty": 3,
@@ -2474,7 +2591,8 @@
 		],
 		"source": "https://en.wikipedia.org/wiki/List_of_flags_by_color_combination",
 		"asOf": false,
-		"risk": "Region follows the UN geoscheme."
+		"risk": "Region follows the UN geoscheme.",
+		"batch": 5
 	},
 	{
 		"difficulty": 3,
@@ -2628,7 +2746,9 @@
 		],
 		"source": "https://en.wikipedia.org/wiki/List_of_flags_by_color_combination",
 		"asOf": false,
-		"risk": "Region follows the UN geoscheme."
+		"risk": "Region follows the UN geoscheme.",
+		"batch": 5,
+		"skip": "7 of the 9 countries are answers."
 	},
 	{
 		"difficulty": 3,
@@ -2751,7 +2871,9 @@
 		],
 		"source": "https://en.wikipedia.org/wiki/List_of_flags_by_color_combination",
 		"asOf": false,
-		"risk": "Region follows the UN geoscheme."
+		"risk": "Region follows the UN geoscheme.",
+		"batch": 5,
+		"skip": "With colours in coats of arms, 11 or more of 16 countries are answers."
 	},
 	{
 		"difficulty": 3,
@@ -2858,7 +2980,9 @@
 		],
 		"source": "https://en.wikipedia.org/wiki/List_of_flags_by_color_combination",
 		"asOf": false,
-		"risk": "Region follows the UN geoscheme."
+		"risk": "Region follows the UN geoscheme.",
+		"batch": 5,
+		"skip": "Overlap 0.60 with culture-nordic-cross-flags."
 	},
 	{
 		"difficulty": 3,

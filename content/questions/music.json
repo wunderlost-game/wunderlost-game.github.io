@@ -2327,5 +2327,442 @@
 				"definition": "A metal band that adds an oud and strings to loud guitars."
 			}
 		]
+	},
+	{
+		"id": "music-home-djs-avicii-tiesto",
+		"category": "music",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of Avicii, Tiësto, David Guetta and Deadmau5",
+		"answers": [
+			"SWE",
+			"NLD",
+			"FRA",
+			"CAN"
+		],
+		"note": "Each DJ was born in the country and has only its nationality. Avicii was born in Stockholm, Sweden. Tiësto was born in Breda, the Netherlands. David Guetta was born in Paris, France. Deadmau5 was born in Niagara Falls, Canada.",
+		"source": "https://en.wikipedia.org/wiki/Avicii",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Avicii",
+				"definition": "A DJ and music producer."
+			},
+			{
+				"term": "Tiësto",
+				"definition": "A DJ and music producer."
+			},
+			{
+				"term": "Deadmau5",
+				"definition": "A DJ and music producer. He wears a large mouse head on stage."
+			}
+		]
+	},
+	{
+		"id": "music-home-bands-fleetwood-doors",
+		"category": "music",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Fleetwood Mac, The Doors, Boney M. and Simple Plan",
+		"answers": [
+			"GBR",
+			"USA",
+			"DEU",
+			"CAN"
+		],
+		"note": "The home of a band is the Origin in its Wikipedia infobox. Fleetwood Mac started in London, but it has American members. The Doors started in Los Angeles. Boney M. started in West Germany, and its members came from the Caribbean. West Germany counts as Germany. Simple Plan started in Montreal.",
+		"source": "https://en.wikipedia.org/wiki/Fleetwood_Mac",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Boney M.",
+				"definition": "A disco group of the 1970s with four singers and dancers."
+			},
+			{
+				"term": "Simple Plan",
+				"definition": "A pop punk band that formed in 1999."
+			}
+		]
+	},
+	{
+		"id": "music-home-bands-rhcp-muse",
+		"category": "music",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Red Hot Chili Peppers, Muse, Sum 41, La Ley and Air",
+		"answers": [
+			"USA",
+			"GBR",
+			"CAN",
+			"CHL",
+			"FRA"
+		],
+		"note": "The home of a band is the Origin in its Wikipedia infobox. Red Hot Chili Peppers started in Los Angeles. Muse started in Teignmouth, England. England counts as the United Kingdom. Sum 41 started in Ajax, Ontario. La Ley started in Santiago. Air started in Versailles.",
+		"source": "https://en.wikipedia.org/wiki/Red_Hot_Chili_Peppers",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Muse",
+				"definition": "A rock band with three members."
+			},
+			{
+				"term": "Sum 41",
+				"definition": "A pop punk and rock band."
+			},
+			{
+				"term": "La Ley",
+				"definition": "A rock band that formed in the 1980s."
+			},
+			{
+				"term": "Air",
+				"definition": "A music duo that makes soft electronic pop songs. It is not the word for the gas."
+			}
+		]
+	},
+	{
+		"id": "music-home-singers-grande-sting",
+		"category": "music",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of Ariana Grande, Sting, Hozier, J Balvin and Adriano Celentano",
+		"answers": [
+			"USA",
+			"GBR",
+			"IRL",
+			"COL",
+			"ITA"
+		],
+		"note": "Each singer was born in the country and has only its nationality. Ariana Grande was born in Boca Raton, Florida. Sting was born in Wallsend, England. England counts as the United Kingdom. Hozier was born in County Wicklow. J Balvin was born in Medellín. Adriano Celentano was born in Milan, in the Kingdom of Italy.",
+		"source": "https://en.wikipedia.org/wiki/Ariana_Grande",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Sting",
+				"definition": "A singer and bass player. He led the band The Police."
+			},
+			{
+				"term": "Hozier",
+				"definition": "A singer and songwriter with a hit song about church."
+			},
+			{
+				"term": "J Balvin",
+				"definition": "A singer of reggaeton music."
+			},
+			{
+				"term": "Adriano Celentano",
+				"definition": "A singer and actor. He also made films."
+			}
+		]
+	},
+	{
+		"id": "music-home-pop-groups-nsync-take-that",
+		"category": "music",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of NSYNC, Take That, RBD and 5 Seconds of Summer",
+		"answers": [
+			"USA",
+			"GBR",
+			"MEX",
+			"AUS"
+		],
+		"note": "The home of a group is the Origin in its Wikipedia infobox. NSYNC started in Orlando. Take That started in Manchester, England. England counts as the United Kingdom. RBD started in Mexico City. 5 Seconds of Summer started in Sydney.",
+		"source": "https://en.wikipedia.org/wiki/NSYNC",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "NSYNC",
+				"definition": "A boy band of the 1990s with five singers."
+			},
+			{
+				"term": "Take That",
+				"definition": "A boy band that started in 1990."
+			},
+			{
+				"term": "RBD",
+				"definition": "A pop group of six young singers. They also acted in a TV show."
+			},
+			{
+				"term": "5 Seconds of Summer",
+				"definition": "A pop rock band of four young men."
+			}
+		]
+	},
+	{
+		"id": "music-home-girl-groups-destinys-child",
+		"category": "music",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Destiny's Child, Little Mix, Las Ketchup and Perfume",
+		"answers": [
+			"USA",
+			"GBR",
+			"ESP",
+			"JPN"
+		],
+		"note": "The home of a group is the Origin in its Wikipedia infobox. Destiny's Child started in Houston. Little Mix started in London, England. England counts as the United Kingdom. Las Ketchup started in Córdoba, Spain. Perfume started in Hiroshima.",
+		"source": "https://en.wikipedia.org/wiki/Destiny%27s_Child",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Little Mix",
+				"definition": "A girl group that won a TV talent show."
+			},
+			{
+				"term": "Las Ketchup",
+				"definition": "A group of three sisters. Their dance song was a world hit in 2002."
+			},
+			{
+				"term": "Perfume",
+				"definition": "A pop group of three women who sing and dance. It is not the word for a nice smell."
+			},
+			{
+				"term": "Destiny's Child",
+				"definition": "A group of women who sing. Its members include a famous solo star."
+			}
+		]
+	},
+	{
+		"id": "music-home-directors-kieslowski-weerasethakul",
+		"category": "music",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of Kieślowski, Mungiu, Švankmajer, Verhoeven and Weerasethakul",
+		"answers": [
+			"POL",
+			"ROU",
+			"CZE",
+			"NLD",
+			"THA"
+		],
+		"note": "Each director was born in the country of the answer and has only its nationality. Krzysztof Kieślowski was born in Warsaw, Poland. Cristian Mungiu was born in Iași, Romania. Jan Švankmajer was born in Prague, Czechoslovakia. Czechoslovakia no longer exists, and Prague is in Czechia today. Paul Verhoeven was born in Amsterdam, the Netherlands. Apichatpong Weerasethakul was born in Bangkok, Thailand.",
+		"source": "https://en.wikipedia.org/wiki/Krzysztof_Kie%C5%9Blowski",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Kieślowski",
+				"definition": "A film director known for a series of ten linked short films."
+			},
+			{
+				"term": "Mungiu",
+				"definition": "A film director who won the top prize at a big film festival in 2007."
+			},
+			{
+				"term": "Švankmajer",
+				"definition": "A film maker and artist. He makes dark films with real objects that move by stop-motion."
+			},
+			{
+				"term": "Weerasethakul",
+				"definition": "A film director and artist. His slow, dreamlike film about a man who recalls past lives won the top prize at a big film festival in 2010."
+			}
+		]
+	},
+	{
+		"id": "music-home-directors-ceylan-sembene",
+		"category": "music",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of Ceylan, Kiarostami, Chahine, Ben Hania and Sembène",
+		"answers": [
+			"TUR",
+			"IRN",
+			"EGY",
+			"TUN",
+			"SEN"
+		],
+		"note": "Each director was born in the country of the answer and has only its nationality. Nuri Bilge Ceylan was born in Istanbul, Turkey. Abbas Kiarostami was born in Tehran, Iran. Youssef Chahine was born in Alexandria, Egypt. Kaouther Ben Hania was born in Sidi Bouzid, Tunisia. Ousmane Sembène was born in Ziguinchor, in French West Africa. Ziguinchor is in Senegal today.",
+		"source": "https://en.wikipedia.org/wiki/Nuri_Bilge_Ceylan",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Kiarostami",
+				"definition": "A film director and poet. His quiet films often use real people and long car journeys."
+			},
+			{
+				"term": "Chahine",
+				"definition": "A film director who made films for more than 50 years."
+			},
+			{
+				"term": "Ben Hania",
+				"definition": "A film director. Her film about an artist who sells his skin won awards."
+			},
+			{
+				"term": "Sembène",
+				"definition": "A writer and film director. He is called the father of African film."
+			}
+		]
+	},
+	{
+		"id": "music-home-singers-gorniak-proeski",
+		"category": "music",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of Edyta Górniak, Inna, Oliver Dragojević and Toše Proeski",
+		"answers": [
+			"POL",
+			"ROU",
+			"HRV",
+			"MKD"
+		],
+		"note": "Each singer was born in the country of the answer and has only its nationality. Edyta Górniak was born in Ziębice, Poland. Inna was born in Mangalia, Romania. Oliver Dragojević was born in Split, Yugoslavia. Split is in Croatia today. Toše Proeski was born in Prilep, Yugoslavia. Prilep is in North Macedonia today. Yugoslavia no longer exists.",
+		"source": "https://en.wikipedia.org/wiki/Edyta_G%C3%B3rniak",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Edyta Górniak",
+				"definition": "A singer and actress. She sang at a big song contest between countries in 1994."
+			},
+			{
+				"term": "Inna",
+				"definition": "A pop and dance singer. Her song \"Hot\" was a big hit in clubs."
+			},
+			{
+				"term": "Oliver Dragojević",
+				"definition": "A singer and composer. He mixed pop with the old folk songs of fishermen."
+			},
+			{
+				"term": "Toše Proeski",
+				"definition": "A singer and songwriter. He died young in a car crash, and many fans still mourn him."
+			}
+		]
+	},
+	{
+		"id": "music-home-bands-mutantes-divididos",
+		"category": "music",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of Os Mutantes, Los Mirlos, Los Shakers, Los Kjarkas and Divididos",
+		"answers": [
+			"BRA",
+			"PER",
+			"URY",
+			"BOL",
+			"ARG"
+		],
+		"note": "The home is the Origin in the infobox of the band article. Os Mutantes started in São Paulo, Brazil. Los Mirlos started in Moyobamba, Peru. Los Shakers started in Montevideo, Uruguay. Los Kjarkas started in Bolivia. Divididos started in Hurlingham, Argentina.",
+		"source": "https://en.wikipedia.org/wiki/Os_Mutantes",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Os Mutantes",
+				"definition": "A rock band of the late 1960s. Its music is psychedelic and playful."
+			},
+			{
+				"term": "Los Mirlos",
+				"definition": "A band that plays dance music with bright electric guitars."
+			},
+			{
+				"term": "Los Kjarkas",
+				"definition": "A folk band. It plays flutes and a small guitar called a charango."
+			},
+			{
+				"term": "Divididos",
+				"definition": "A rock band with a loud, heavy sound. It mixes rock with folk rhythms."
+			}
+		]
+	},
+	{
+		"id": "music-home-singers-diaz-drexler",
+		"category": "music",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of Simón Díaz, Compay Segundo, Julio Jaramillo and Jorge Drexler",
+		"answers": [
+			"VEN",
+			"CUB",
+			"ECU",
+			"URY"
+		],
+		"note": "Each singer was born in the country of the answer and has only its nationality. Simón Díaz was born in Barbacoas, Venezuela. Compay Segundo was born in Siboney, Cuba. Julio Jaramillo was born in Guayaquil, Ecuador. Jorge Drexler was born in Montevideo, Uruguay.",
+		"source": "https://en.wikipedia.org/wiki/Sim%C3%B3n_D%C3%ADaz",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Simón Díaz",
+				"definition": "A singer and TV host. He wrote songs about the life of cattle workers."
+			},
+			{
+				"term": "Compay Segundo",
+				"definition": "A guitarist and singer. He became world famous at the age of 90 after a group album."
+			},
+			{
+				"term": "Julio Jaramillo",
+				"definition": "A singer of slow love songs. He was very popular in the 1950s."
+			},
+			{
+				"term": "Jorge Drexler",
+				"definition": "A singer and doctor. He won an Academy Award for a song."
+			}
+		]
+	},
+	{
+		"id": "music-home-bands-kino-metsatoll",
+		"category": "music",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of Kino, Vopli Vidopliassova, Prāta Vētra, Pesniary and Metsatöll",
+		"answers": [
+			"RUS",
+			"UKR",
+			"LVA",
+			"BLR",
+			"EST"
+		],
+		"note": "The home is the Origin in the infobox of the band article. Many of these bands started in the Soviet Union, which no longer exists. Kino started in Leningrad, which is Saint Petersburg in Russia today. Vopli Vidopliassova started in Kyiv, Ukraine. Prāta Vētra started in Jelgava, Latvia. Its English name is Brainstorm. Pesniary started in Minsk, Belarus. Metsatöll started in Tallinn, Estonia.",
+		"source": "https://en.wikipedia.org/wiki/Kino_(band)",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Kino",
+				"definition": "A rock band of the 1980s. Its leader was a famous singer who died in a car crash in 1990."
+			},
+			{
+				"term": "Vopli Vidopliassova",
+				"definition": "A rock band that mixes rock and roll with old folk music."
+			},
+			{
+				"term": "Pesniary",
+				"definition": "A folk rock band of the 1970s. Its leader was a guitarist."
+			},
+			{
+				"term": "Metsatöll",
+				"definition": "A heavy metal band. It plays old folk instruments."
+			}
+		]
+	},
+	{
+		"id": "music-home-directors-nemes-waititi",
+		"category": "music",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of László Nemes, Östlund, Angelopoulos, Radu Jude and Waititi",
+		"answers": [
+			"HUN",
+			"SWE",
+			"GRC",
+			"ROU",
+			"NZL"
+		],
+		"note": "Each director was born in the country of the answer and has only its nationality. László Nemes was born in Budapest, Hungary. Ruben Östlund was born in Styrsö, Sweden. Theo Angelopoulos was born in Athens, Greece. Radu Jude was born in Bucharest, Romania. Taika Waititi was born in Wellington, New Zealand.",
+		"source": "https://en.wikipedia.org/wiki/L%C3%A1szl%C3%B3_Nemes",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "László Nemes",
+				"definition": "A film director. His first long film won an Academy Award."
+			},
+			{
+				"term": "Östlund",
+				"definition": "A film director known for dark comedy. He won the top prize at a big film festival twice."
+			},
+			{
+				"term": "Angelopoulos",
+				"definition": "A film director known for slow films with very long shots. He won the top prize at a big film festival in 1998."
+			},
+			{
+				"term": "Radu Jude",
+				"definition": "A film director who makes bold comedies about history and society. He won the top prize at a big film festival in 2021."
+			}
+		]
 	}
 ]

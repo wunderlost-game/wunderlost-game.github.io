@@ -2818,5 +2818,415 @@
 				"definition": "A pale beer."
 			}
 		]
+	},
+	{
+		"id": "food-home-sauce-brands",
+		"category": "food",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Heinz, Maggi, Knorr, Kewpie and Lee Kum Kee",
+		"answers": [
+			"USA",
+			"CHE",
+			"DEU",
+			"JPN",
+			"CHN"
+		],
+		"note": "Heinz started in Sharpsburg, Pennsylvania, in 1869. Maggi started in Kemptthal, Switzerland. Its name sounds Italian, but the company started in Switzerland, so Italy is not an answer. Knorr started in Heilbronn, Germany, in 1838. Kewpie mayonnaise started in Japan in 1925. Lee Kum Kee started in Guangdong, China. Its head office is in Hong Kong, which counts as China. A foreign owner today does not change the home of a brand. Nestlé owns Maggi, for example.",
+		"source": "https://en.wikipedia.org/wiki/Heinz",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Maggi",
+				"definition": "A brand of seasoning, instant soup and noodles."
+			},
+			{
+				"term": "Knorr",
+				"definition": "A brand of stock cubes, dried soups and sauces."
+			},
+			{
+				"term": "Kewpie",
+				"definition": "A brand of soft, rich mayonnaise in a squeeze bottle."
+			},
+			{
+				"term": "Lee Kum Kee",
+				"definition": "A family company that makes sauces, for example oyster sauce."
+			}
+		]
+	},
+	{
+		"id": "food-home-ice-cream-brands",
+		"category": "food",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Ben & Jerry's, Cornetto, Mövenpick and Amorino",
+		"answers": [
+			"USA",
+			"ITA",
+			"CHE",
+			"FRA"
+		],
+		"note": "Ben & Jerry's started in Burlington, Vermont, in 1978. Cornetto started in Italy. Mövenpick is a Swiss brand of ice cream. Amorino started in Paris, France, in 2002. Its ice cream follows Italian tradition, but the company started in France. A foreign owner today does not change the home of a brand.",
+		"source": "https://en.wikipedia.org/wiki/Ben_%26_Jerry's",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Cornetto",
+				"definition": "A cone with ice cream inside, sold in many countries under different names."
+			},
+			{
+				"term": "Mövenpick",
+				"definition": "A brand of ice cream. It started as the ice cream of a restaurant group."
+			},
+			{
+				"term": "Amorino",
+				"definition": "A chain of ice cream shops. It serves ice cream in the shape of a flower."
+			}
+		]
+	},
+	{
+		"id": "food-home-coffee-brands-set-2",
+		"category": "food",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Nespresso, Illy, Douwe Egberts and Maxwell House",
+		"answers": [
+			"CHE",
+			"ITA",
+			"NLD",
+			"USA"
+		],
+		"note": "Nespresso started in 1986 as a Nestlé business. Its head office is in Switzerland. Illy started in Trieste in 1933. Douwe Egberts started as a shop in Joure, in the Netherlands. Maxwell House started in Nashville, Tennessee. A foreign owner today does not change the home of a brand.",
+		"source": "https://en.wikipedia.org/wiki/Nespresso",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Nespresso",
+				"definition": "A brand of coffee machines and coffee capsules."
+			},
+			{
+				"term": "Illy",
+				"definition": "A family company that sells ground coffee in metal tins."
+			},
+			{
+				"term": "Douwe Egberts",
+				"definition": "A coffee brand that sells jars of instant coffee and bags of ground coffee."
+			},
+			{
+				"term": "Maxwell House",
+				"definition": "A brand of ground and instant coffee in cans and jars."
+			}
+		]
+	},
+	{
+		"id": "food-home-beer-brands-set-5",
+		"category": "food",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of Amstel, Sapporo, Coors Light, Modelo and Staropramen",
+		"answers": [
+			"NLD",
+			"JPN",
+			"USA",
+			"MEX",
+			"CZE"
+		],
+		"note": "Amstel started in Amsterdam in 1870. Heineken owns it today. Sapporo started in Hokkaido, Japan, in 1876. Coors Light started in Golden, Colorado. Modelo is a Spanish word, but the brand started in Mexico. Grupo Modelo has its head office in Mexico City. Staropramen was first brewed in Prague in 1871. A foreign owner today does not change the home of a brand.",
+		"source": "https://en.wikipedia.org/wiki/Amstel_Brewery",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Amstel",
+				"definition": "A brand of pale lager beer."
+			},
+			{
+				"term": "Sapporo",
+				"definition": "A brand of lager beer and the name of its brewery."
+			},
+			{
+				"term": "Modelo",
+				"definition": "A brewery and its brand of golden beer."
+			},
+			{
+				"term": "Staropramen",
+				"definition": "A brand of pale lager beer from a large brewery."
+			}
+		]
+	},
+	{
+		"id": "food-home-spirit-brands-set-2",
+		"category": "food",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of Hennessy, Bacardi, Suntory, Jim Beam and Glenfiddich",
+		"answers": [
+			"FRA",
+			"CUB",
+			"JPN",
+			"USA",
+			"GBR"
+		],
+		"note": "An Irish man started Hennessy, but the brand started in Cognac, France. The Bacardi founder came from Spain, but the company started in Santiago de Cuba in 1862. Its head office is now in Bermuda, but the start country counts. Suntory is a Japanese company, founded in 1899. Jim Beam is a bourbon from the United States. Suntory owns it today, but the home is the United States. Glenfiddich is from Dufftown in Scotland. Scotland counts as the United Kingdom.",
+		"source": "https://en.wikipedia.org/wiki/Hennessy",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Hennessy",
+				"definition": "A brand of brandy made from grapes."
+			},
+			{
+				"term": "Bacardi",
+				"definition": "A family company and brand of rum."
+			},
+			{
+				"term": "Suntory",
+				"definition": "A company that makes whisky, beer and soft drinks."
+			},
+			{
+				"term": "Glenfiddich",
+				"definition": "A brand of single malt whisky."
+			}
+		]
+	},
+	{
+		"id": "food-home-famous-foods",
+		"category": "food",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of Wagyu, Balsamic vinegar, Vegemite and Xiaolongbao",
+		"answers": [
+			"JPN",
+			"ITA",
+			"AUS",
+			"CHN"
+		],
+		"note": "Wagyu is a group of four Japanese cattle breeds. Other countries raise Wagyu cattle, but the breeds are Japanese. Balsamic vinegar started in Modena and Reggio Emilia in Italy. Vegemite started in 1923 at the company Fred Walker and Co in Australia. Xiaolongbao started in the Shanghai area of China.",
+		"source": "https://en.wikipedia.org/wiki/Wagyu",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Wagyu",
+				"definition": "Beef from cattle with very fine lines of fat in the meat."
+			},
+			{
+				"term": "Balsamic vinegar",
+				"definition": "A dark, sweet vinegar made from cooked grape juice."
+			},
+			{
+				"term": "Vegemite",
+				"definition": "A dark, salty spread made from yeast extract."
+			},
+			{
+				"term": "Xiaolongbao",
+				"definition": "A small steamed bun with meat and hot soup inside."
+			}
+		]
+	},
+	{
+		"id": "food-home-dairy-brands",
+		"category": "food",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Anchor, Babybel, Kerrygold, Lurpak and Amul",
+		"answers": [
+			"NZL",
+			"FRA",
+			"IRL",
+			"DNK",
+			"IND"
+		],
+		"note": "Anchor started in New Zealand in 1886. Anchor butter in the United Kingdom is the same New Zealand brand. Babybel is a brand of Le Groupe Bel, a company with roots in the Jura region of France. Kerrygold is a brand of Ornua, which has its head office in Dublin. It is an Irish brand, although it went on sale first in the United Kingdom. Lurpak is a Danish butter brand. Amul started in Anand, India, in 1946. Other countries only make or sell the brands.",
+		"source": "https://en.wikipedia.org/wiki/Anchor_(brand)",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Babybel",
+				"definition": "A small round cheese in red wax."
+			},
+			{
+				"term": "Kerrygold",
+				"definition": "A brand of butter and cheese. It sells in many countries."
+			},
+			{
+				"term": "Lurpak",
+				"definition": "A brand of butter in silver packs."
+			},
+			{
+				"term": "Amul",
+				"definition": "A brand of milk, butter and cheese. Farmers own it as a co-operative."
+			}
+		]
+	},
+	{
+		"id": "food-home-chocolate-brands-set-2",
+		"category": "food",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Ritter Sport, Guylian, Meiji, Freia and Fazer",
+		"answers": [
+			"DEU",
+			"BEL",
+			"JPN",
+			"NOR",
+			"FIN"
+		],
+		"note": "Ritter Sport started in Stuttgart, Germany, in 1912. Guylian started in Sint-Niklaas, Belgium, in 1958. Meiji started in Tokyo, Japan. Freia is a Norwegian brand from Oslo, started in 1889. Fazer started in Helsinki, Finland, in 1891.",
+		"source": "https://en.wikipedia.org/wiki/Ritter_Sport",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Guylian",
+				"definition": "A brand of chocolate sea shells with a soft centre."
+			},
+			{
+				"term": "Meiji",
+				"definition": "A company that makes chocolate, milk products and other food."
+			},
+			{
+				"term": "Freia",
+				"definition": "A brand of milk chocolate, sweets and desserts."
+			},
+			{
+				"term": "Fazer",
+				"definition": "A brand of chocolate, sweets and bread."
+			}
+		]
+	},
+	{
+		"id": "food-home-north-american-oceanian-dishes",
+		"category": "food",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Gumbo, Butter tart, Chiko Roll and Hāngī",
+		"answers": [
+			"USA",
+			"CAN",
+			"AUS",
+			"NZL"
+		],
+		"note": "The Wikipedia articles give these homes. Gumbo comes from Louisiana in the United States. The butter tart is Canadian. The Chiko Roll comes from Bendigo, Victoria, in Australia. Hāngī is a Māori way to cook food in New Zealand.",
+		"source": "https://en.wikipedia.org/wiki/Gumbo",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Gumbo",
+				"definition": "A thick stew with meat or shellfish. Cooks make it with a dark paste of flour and fat."
+			},
+			{
+				"term": "Butter tart",
+				"definition": "A small pastry with a sweet mix of butter, sugar and egg inside."
+			},
+			{
+				"term": "Chiko Roll",
+				"definition": "A fried snack roll with cabbage, beef and barley in a thick pastry."
+			},
+			{
+				"term": "Hāngī",
+				"definition": "Food that cooks in a pit in the ground, on hot stones."
+			}
+		]
+	},
+	{
+		"id": "food-home-western-european-dishes-set-2",
+		"category": "food",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of Hagelslag, Älplermagronen, Judd mat Gaardebounen and Coddle",
+		"answers": [
+			"NLD",
+			"CHE",
+			"LUX",
+			"IRL"
+		],
+		"note": "The Wikipedia articles give these homes. Hagelslag is a Dutch food. Älplermagronen is a Swiss dish. Judd mat Gaardebounen is a national dish of Luxembourg. Coddle is an Irish dish from Dublin.",
+		"source": "https://en.wikipedia.org/wiki/Hagelslag",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Hagelslag",
+				"definition": "Small pieces of chocolate that people put on bread with butter."
+			},
+			{
+				"term": "Älplermagronen",
+				"definition": "A dish of pasta, potatoes, cream, cheese and onions."
+			},
+			{
+				"term": "Judd mat Gaardebounen",
+				"definition": "A dish of smoked pork neck with broad beans."
+			},
+			{
+				"term": "Coddle",
+				"definition": "A stew of sausages, bacon, potatoes and onions. Cooks use up leftovers."
+			}
+		]
+	},
+	{
+		"id": "food-home-liqueurs-set-2",
+		"category": "food",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Licor 43, Unicum, Metaxa, Chartreuse and Amaretto",
+		"answers": [
+			"ESP",
+			"HUN",
+			"GRC",
+			"FRA",
+			"ITA"
+		],
+		"note": "The Wikipedia articles give these homes. Licor 43 started in 1946 in Cartagena, Spain. Unicum is Hungarian. Metaxa is Greek. Chartreuse is French. Amaretto comes from Saronno in Italy.",
+		"source": "https://en.wikipedia.org/wiki/Licor_43",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Licor 43",
+				"definition": "A sweet, golden drink with vanilla and many other flavours."
+			},
+			{
+				"term": "Unicum",
+				"definition": "A dark, bitter drink made from herbs."
+			},
+			{
+				"term": "Metaxa",
+				"definition": "An amber drink of brandy and wine. Makers age it in oak barrels."
+			},
+			{
+				"term": "Amaretto",
+				"definition": "A sweet drink with an almond flavour."
+			}
+		]
+	},
+	{
+		"id": "food-home-caucasus-central-asian-dishes",
+		"category": "food",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of Bolani, Qurutob, Ghapama and Chakhokhbili",
+		"answers": [
+			"AFG",
+			"TJK",
+			"ARM",
+			"GEO"
+		],
+		"note": "The Wikipedia articles give these homes. Bolani is an Afghan stuffed flatbread. Qurutob is a Tajik dish. Ghapama is an Armenian stuffed pumpkin. Chakhokhbili is a Georgian chicken stew.",
+		"source": "https://en.wikipedia.org/wiki/Bolani",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Bolani",
+				"definition": "A thin flatbread with a stuffing. Cooks fry it."
+			},
+			{
+				"term": "Qurutob",
+				"definition": "A dish of flatbread pieces with dried cheese, onions and vegetables."
+			},
+			{
+				"term": "Ghapama",
+				"definition": "A pumpkin filled with rice, dried fruit and nuts."
+			},
+			{
+				"term": "Chakhokhbili",
+				"definition": "A stew of chicken, tomatoes, onions and fresh herbs."
+			}
+		]
 	}
 ]

@@ -798,6 +798,187 @@
 		"skip": "Doner kebab, Satay and Fajita may have a second home; Fajita is a Mexico trap."
 	},
 	{
+		"difficulty": 1,
+		"family": "5",
+		"topic": "Home of sauce brands",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Heinz, Maggi, Knorr, Kewpie and Lee Kum Kee",
+		"items": [
+			"Heinz",
+			"Maggi",
+			"Knorr",
+			"Kewpie",
+			"Lee Kum Kee"
+		],
+		"answers": [
+			"USA",
+			"CHE",
+			"DEU",
+			"JPN",
+			"CHN"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Heinz",
+		"asOf": false,
+		"risk": "Checked: Heinz (Sharpsburg, US), Maggi (Swiss brand), Knorr (infobox Germany), Kewpie mayonnaise (infobox Japan), Lee Kum Kee (founded in Nanshui, Guangdong, HQ Hong Kong: counts as China). Knorr and Kewpie are less known. Maggi is owned by Nestle, but the article says Swiss.",
+		"new": "batch 5",
+		"batch": 5
+	},
+	{
+		"difficulty": 1,
+		"family": "5",
+		"topic": "Home of ice cream brands",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Ben & Jerry's, Cornetto, Magnum and Wall's",
+		"items": [
+			"Ben & Jerry's",
+			"Cornetto",
+			"Magnum",
+			"Wall's"
+		],
+		"answers": [
+			"USA",
+			"ITA",
+			"DNK",
+			"GBR"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Ben_%26_Jerry's",
+		"asOf": false,
+		"risk": "Checked: Ben & Jerry's (Burlington, US), Cornetto (infobox Italy; sold as Wall's in the UK), Magnum (infobox Denmark; Frisko, Aarhus), Wall's (UK), Mövenpick (Swiss origin). Magnum and Mövenpick homes are not well known. Häagen-Dazs left out on purpose (Danish-sounding, US brand: trap). Screen: Mövenpick out: 4 answers shared with food-home-sweets-brands.",
+		"new": "batch 5",
+		"batch": 5
+	},
+	{
+		"difficulty": 1,
+		"family": "5",
+		"topic": "Home of coffee brands (set 2)",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Nespresso, Illy, Douwe Egberts and Maxwell House",
+		"items": [
+			"Nespresso",
+			"Illy",
+			"Douwe Egberts",
+			"Maxwell House"
+		],
+		"answers": [
+			"CHE",
+			"ITA",
+			"NLD",
+			"USA"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Nespresso",
+		"asOf": false,
+		"risk": "Checked: Nespresso (Vevey, Switzerland), Illy (Trieste), Douwe Egberts (Dutch brand), Maxwell House (US brand), Tchibo (Hamburg). Shares 3 answers (CHE, ITA, USA) with food-home-coffee-brands in batch 4, below the limit of 4. Illy and Tchibo are less known. Screen: Tchibo out: 4 answers shared with food-home-sweets-brands.",
+		"new": "batch 5",
+		"batch": 5
+	},
+	{
+		"difficulty": 1,
+		"family": "5",
+		"topic": "Home of beer brands (set 5)",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Amstel, Sapporo, Coors Light, Modelo and Staropramen",
+		"items": [
+			"Amstel",
+			"Sapporo",
+			"Coors Light",
+			"Modelo",
+			"Staropramen"
+		],
+		"answers": [
+			"NLD",
+			"JPN",
+			"USA",
+			"MEX",
+			"CZE"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Amstel_Brewery",
+		"asOf": false,
+		"risk": "Checked: Amstel (Dutch, Amsterdam; owned by Heineken), Sapporo (Japan), Coors Light (infobox US), Modelo (Grupo Modelo, Mexico City), Pilsner Urquell (Plzen, Czech Republic). Pilsner Urquell is a brand, not the Pilsner style item in the d2 topic. Shares NLD and MEX with the Heineken set (2, below the limit). Screen: Pilsner Urquell to Staropramen (the name points to Pilsen).",
+		"new": "batch 5",
+		"batch": 5
+	},
+	{
+		"difficulty": 1,
+		"family": "K",
+		"topic": "Home of spirit brands (set 2)",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Hennessy, Bacardi, Suntory, Jim Beam and Glenfiddich",
+		"items": [
+			"Hennessy",
+			"Bacardi",
+			"Suntory",
+			"Jim Beam",
+			"Glenfiddich"
+		],
+		"answers": [
+			"FRA",
+			"CUB",
+			"JPN",
+			"USA",
+			"GBR"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Hennessy",
+		"asOf": false,
+		"risk": "Checked: Hennessy (Cognac, France), Bacardi (founded in Santiago de Cuba in 1862; HQ is in Bermuda and most rum is made in Puerto Rico, so use the start country), Suntory (Japan), Jim Beam (Kentucky bourbon; owned by Suntory, but the home is the US), Glenfiddich (Dufftown, Scotland, so the United Kingdom). Shares USA and GBR with food-home-spirit-brands.",
+		"new": "batch 5",
+		"batch": 5
+	},
+	{
+		"difficulty": 1,
+		"family": "5",
+		"topic": "Home of famous foods",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Wagyu, Balsamic vinegar, Fudge and Hot pot",
+		"items": [
+			"Wagyu",
+			"Balsamic vinegar",
+			"Fudge",
+			"Hot pot"
+		],
+		"answers": [
+			"JPN",
+			"ITA",
+			"USA",
+			"CHN"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Wagyu",
+		"asOf": false,
+		"risk": "Checked: Wagyu (four Japanese breeds), Balsamic vinegar (infobox Italy; Modena), Beef Wellington (infobox England, UK), Fudge (infobox US), Hot pot (infobox China; the article also lists local styles in Thailand and Japan, but the origin is China). Needs a term for Wagyu, Fudge and Hot pot in the draft. Screen: Beef Wellington out: Wellington is a capital city (trap).",
+		"new": "batch 5",
+		"batch": 5
+	},
+	{
+		"difficulty": 1,
+		"family": "5",
+		"topic": "Home of cheeses (set 3)",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Camembert, Edam, Gruyère and Monterey Jack",
+		"items": [
+			"Camembert",
+			"Edam",
+			"Gruyère",
+			"Monterey Jack"
+		],
+		"answers": [
+			"FRA",
+			"NLD",
+			"CHE",
+			"USA"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Camembert",
+		"asOf": false,
+		"risk": "Checked: Camembert (Normandy, France), Edam (Netherlands), Gruyère (Swiss), Monterey Jack (California). Only 4 items. Shares FRA, NLD, CHE with food-cheese-homes (3 of 4, below the limit of 4 answers, but 75 percent of this list). Skip if the main session wants a stricter overlap rule.",
+		"new": "batch 5",
+		"skip": "A near repeat of food-cheese-homes (Brie, Gouda, Emmental): the same kind and 3 of the same countries."
+	},
+	{
 		"difficulty": 2,
 		"family": "K",
 		"topic": "Home of cakes",
@@ -1599,7 +1780,8 @@
 		"answersExpected": 4,
 		"source": "https://en.wikipedia.org/wiki/Gumbo",
 		"asOf": false,
-		"risk": ""
+		"risk": "",
+		"batch": 5
 	},
 	{
 		"difficulty": 2,
@@ -1756,6 +1938,60 @@
 		"risk": "None checked. Capri-Sun and Ribena are less known outside Europe.",
 		"new": "batch 4",
 		"batch": 4
+	},
+	{
+		"difficulty": 2,
+		"family": "5",
+		"topic": "Home of dairy brands",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Anchor, Babybel, Kerrygold, Lurpak and Amul",
+		"items": [
+			"Anchor",
+			"Babybel",
+			"Kerrygold",
+			"Lurpak",
+			"Amul"
+		],
+		"answers": [
+			"NZL",
+			"FRA",
+			"IRL",
+			"DNK",
+			"IND"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Philadelphia_(cream_cheese)",
+		"asOf": false,
+		"risk": "Checked: Philadelphia (American brand), Mini Babybel (Bel, Jura, France), Kerrygold (Ornua, Irish), Lurpak (Danish brand), Amul (Anand, India). Philadelphia sounds like the city, but the brand is American in any case. Fame is medium: maybe d2 if the checker doubts that 3 are well known. Screen: Philadelphia (gives a US city) to Anchor butter (New Zealand); difficulty 2 (Lurpak, Amul, Kerrygold homes little known).",
+		"new": "batch 5",
+		"batch": 5
+	},
+	{
+		"difficulty": 2,
+		"family": "K",
+		"topic": "Home of chocolate brands (set 2)",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Ritter Sport, Guylian, Meiji, Marabou and Fazer",
+		"items": [
+			"Ritter Sport",
+			"Guylian",
+			"Meiji",
+			"Marabou",
+			"Fazer"
+		],
+		"answers": [
+			"DEU",
+			"BEL",
+			"JPN",
+			"SWE",
+			"FIN"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Ritter_Sport",
+		"asOf": false,
+		"risk": "Screen: Milka out (Switzerland and Germany in its article), Ghirardelli out (Italian name: trap). Marabou and Fazer not checked yet. Difficulty 2.",
+		"new": "batch 5",
+		"batch": 5
 	},
 	{
 		"difficulty": 3,
@@ -2184,7 +2420,8 @@
 		"answersExpected": 4,
 		"source": "https://en.wikipedia.org/wiki/Tahdig",
 		"asOf": false,
-		"risk": ""
+		"risk": "",
+		"batch": 5
 	},
 	{
 		"difficulty": 3,
@@ -2313,7 +2550,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Advocaat",
 		"asOf": false,
-		"risk": ""
+		"risk": "",
+		"batch": 5
 	},
 	{
 		"difficulty": 3,
@@ -2347,7 +2585,8 @@
 		"answersExpected": 4,
 		"source": "https://en.wikipedia.org/wiki/Hagelslag",
 		"asOf": false,
-		"risk": ""
+		"risk": "",
+		"batch": 5
 	},
 	{
 		"difficulty": 3,

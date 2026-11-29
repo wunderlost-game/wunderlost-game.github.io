@@ -229,3 +229,13 @@ Batch 4 (2026-11-29):
 - The web fact check found 8 note or term defects and no wrong answer. All are fixed.
 - Free topics after batch 4 (difficulty 1/2/3): flags 1/13/32, food 1/22/24, music 6/9/16. Batch 5 has 9 new food topics and 5 new flags topics for difficulty 1.
 - Flags difficulty 1 is nearly used up: most well-known flag traits are in live questions or were dropped for overlap. Flags needs 15 more at difficulty 1.
+
+Batch 5 (2026-11-29):
+
+- 37 topics gave 31 drafts. 31 questions are approved: 8, 12 and 11 (difficulty 1, 2, 3). Flags has 2/2/2, Food 3/7/2 and Music 3/3/7.
+- The reviews moved 9 drafts from difficulty 1 to 2, because most players do not know the homes of their items. Strict difficulty 1 leaves few questions in each batch.
+- Flags: 6 of 12 topics were skipped, because their answers repeat a live question or most countries of the region are answers.
+- People were removed for a crime record, a party candidacy, a political list or a political statement. Trap names were swapped (Wall's, Magnum, Hot pot, Marabou, Brainstorm).
+- An Armenian and an Azerbaijani dish were in one question. A Georgian dish replaced the Azerbaijani one.
+- The web fact check found 2 source defects and no wrong answer. Both are fixed.
+- Free topics after batch 5 (difficulty 1/2/3): flags 0/10/27, food 1/21/21, music 0/6/12. Plan 7 still needs flags 13/26/28, food 16/3/20 and music 11/13/14. All 3 lists need new topics, most of all for difficulty 1.

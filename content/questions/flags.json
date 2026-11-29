@@ -1262,5 +1262,118 @@
 		"asOf": "",
 		"status": "approved",
 		"terms": []
+	},
+	{
+		"id": "flags-green-background",
+		"category": "flags",
+		"difficulty": 1,
+		"prompt": "Pick countries whose flag has a green background and no stripes",
+		"answers": [
+			"BGD",
+			"BRA",
+			"DMA",
+			"GUY",
+			"SAU"
+		],
+		"note": "The background of each flag is green. A star, sun, cross, triangle or emblem on it is allowed. The arms of a cross and the edges of a triangle are not stripes. Brazil counts, because its yellow shape and blue disc sit on a green field. Dominica and Guyana count. Pakistan has a white band at the hoist, so it has a stripe and does not count. Zambia has a block of stripes, so it does not count. Mauritania has red bands, so it does not count. Turkmenistan has a red stripe with carpet designs, so it does not count. The Maldives has a green box on a red field. The background is red, so it does not count.",
+		"source": "https://en.wikipedia.org/wiki/List_of_national_flags_of_sovereign_states",
+		"asOf": "",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "flags-eastern-europe-blue",
+		"category": "flags",
+		"difficulty": 1,
+		"prompt": "Pick countries in Eastern Europe whose flag has blue",
+		"answers": [
+			"CZE",
+			"MDA",
+			"ROU",
+			"RUS",
+			"SVK",
+			"UKR"
+		],
+		"note": "Eastern Europe follows the UN geoscheme: Belarus, Bulgaria, Czechia, Hungary, Moldova, Poland, Romania, Russia, Slovakia and Ukraine. Belarus, Bulgaria, Hungary and Poland have no blue, so they do not count. Czechia counts for its blue triangle. Estonia, Serbia and Greece have blue, but the geoscheme puts them in other regions, so they do not count.",
+		"source": "https://en.wikipedia.org/wiki/List_of_national_flags_of_sovereign_states",
+		"asOf": "",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "flags-arabic-writing",
+		"category": "flags",
+		"difficulty": 2,
+		"prompt": "Pick countries whose flag has Arabic text",
+		"answers": [
+			"AFG",
+			"BRN",
+			"EGY",
+			"IRN",
+			"IRQ",
+			"SAU"
+		],
+		"note": "Arabic letters on the field or in an emblem count, even if the text is small. Saudi Arabia has the Shahada, the Islamic creed. Iraq has the Takbir, the words \"God is greater\". Iran has the Takbir along the edges of its stripes. Afghanistan counts for the flag of its government, which has the Shahada. Brunei and Egypt count, because small text in an emblem counts. The Wikipedia list shows small Arabic text in the crest of Brunei and in the emblem of Egypt.",
+		"source": "https://en.wikipedia.org/wiki/List_of_flags_with_Arabic-language_text",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "flags-africa-two-colours",
+		"category": "flags",
+		"difficulty": 2,
+		"prompt": "Pick countries in Africa whose flag has only two colours",
+		"answers": [
+			"MAR",
+			"NGA",
+			"SOM",
+			"TUN"
+		],
+		"note": "A flag counts if it has exactly two colours. Morocco has red and a green star. Nigeria has green and white. Somalia has blue and a white star. Tunisia has red and white. Colours in a coat of arms count. Egypt has a gold eagle, so it has four colours. Algeria and Libya have three or more colours.",
+		"source": "https://en.wikipedia.org/wiki/List_of_flags_by_color_combination",
+		"asOf": "",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "flags-western-africa-white",
+		"category": "flags",
+		"difficulty": 3,
+		"prompt": "Pick countries in Western Africa whose flag has white",
+		"answers": [
+			"CIV",
+			"CPV",
+			"GMB",
+			"LBR",
+			"NER",
+			"NGA",
+			"SLE",
+			"TGO"
+		],
+		"note": "Western Africa is the UN subregion with 16 countries. A flag counts if it has white in the field, in a stripe or in a symbol. Cape Verde, Côte d'Ivoire, Gambia, Liberia, Niger, Nigeria and Sierra Leone have white stripes. Togo has a white star. The other 8 flags have no white. Only countries count. A territory counts only in the Americas, so Saint Helena does not make the United Kingdom an answer.",
+		"source": "https://en.wikipedia.org/wiki/List_of_flags_by_color_combination",
+		"asOf": "",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "flags-middle-africa-green",
+		"category": "flags",
+		"difficulty": 3,
+		"prompt": "Pick countries in Middle Africa whose flag has green",
+		"answers": [
+			"CAF",
+			"CMR",
+			"COG",
+			"GAB",
+			"GNQ",
+			"STP"
+		],
+		"note": "Middle Africa is the UN subregion with 9 countries. A flag counts if it has green in the field, in a stripe or in a symbol. Equatorial Guinea counts for its green top stripe. The green tree in its coat of arms is a second reason. Angola, Chad and the Democratic Republic of the Congo have no green.",
+		"source": "https://en.wikipedia.org/wiki/List_of_flags_by_color_combination",
+		"asOf": "",
+		"status": "approved",
+		"terms": []
 	}
 ]

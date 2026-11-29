@@ -1057,7 +1057,8 @@
 		"source": "https://en.wikipedia.org/wiki/Avicii",
 		"asOf": false,
 		"risk": "Calvin Harris was born in Scotland (counts as GBR). Kygo dropped: born in Singapore.",
-		"new": "batch 4"
+		"new": "batch 4",
+		"batch": 5
 	},
 	{
 		"difficulty": 1,
@@ -1083,7 +1084,8 @@
 		"source": "https://en.wikipedia.org/wiki/Fleetwood_Mac",
 		"asOf": false,
 		"risk": "Fleetwood Mac has American members, Origin is London. Boney M. Origin is West Germany; members from the Caribbean. Air Supply has English-born members, Origin is Melbourne. Thin Lizzy is the least famous.",
-		"new": "batch 4"
+		"new": "batch 4",
+		"batch": 5
 	},
 	{
 		"difficulty": 1,
@@ -1109,7 +1111,8 @@
 		"source": "https://en.wikipedia.org/wiki/Red_Hot_Chili_Peppers",
 		"asOf": false,
 		"risk": "Muse is the English band (not the word). Silverchair and La Ley are less famous. Fame may be only 3 of 5.",
-		"new": "batch 4"
+		"new": "batch 4",
+		"batch": 5
 	},
 	{
 		"difficulty": 1,
@@ -1135,7 +1138,8 @@
 		"source": "https://en.wikipedia.org/wiki/Eminem",
 		"asOf": false,
 		"risk": "Celentano was born in Milan in the Kingdom of Italy (Italian). Hozier is from Bray, Ireland. Dropped as dual nationals: Avril Lavigne (France), Natalie Imbruglia (UK). Dropped Placido Domingo: Mexican link not checked.",
-		"new": "batch 4"
+		"new": "batch 4",
+		"batch": 5
 	},
 	{
 		"difficulty": 1,
@@ -1161,7 +1165,8 @@
 		"source": "https://en.wikipedia.org/wiki/NSYNC",
 		"asOf": false,
 		"risk": "Group name is written NSYNC or 'N Sync. EXO has Chinese members, Origin is Seoul.",
-		"new": "batch 4"
+		"new": "batch 4",
+		"batch": 5
 	},
 	{
 		"difficulty": 1,
@@ -1187,7 +1192,8 @@
 		"source": "https://en.wikipedia.org/wiki/Destiny%27s_Child",
 		"asOf": false,
 		"risk": "Las Ketchup, 2NE1 and Cascada are less famous. Cascada is a group (Natalie Horler and others).",
-		"new": "batch 4"
+		"new": "batch 4",
+		"batch": 5
 	},
 	{
 		"difficulty": 2,
@@ -1471,7 +1477,8 @@
 		"answersExpected": 6,
 		"source": "https://en.wikipedia.org/wiki/Karel_Gott",
 		"asOf": false,
-		"risk": "Check that birth country and nationality match for each singer. Source link is a search aid: check the article of the first item and then each other item."
+		"risk": "Check that birth country and nationality match for each singer. Source link is a search aid: check the article of the first item and then each other item.",
+		"batch": 5
 	},
 	{
 		"difficulty": 2,
@@ -1735,7 +1742,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Krzysztof_Kie%C5%9Blowski",
 		"asOf": false,
-		"risk": "Check that birth country and nationality match for each director. Source link is a search aid: check the article of the first item and then each other item."
+		"risk": "Check that birth country and nationality match for each director. Source link is a search aid: check the article of the first item and then each other item.",
+		"batch": 5
 	},
 	{
 		"difficulty": 2,
@@ -1753,7 +1761,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Nuri_Bilge_Ceylan",
 		"asOf": false,
-		"risk": "Check that birth country and nationality match for each director. Source link is a search aid: check the article of the first item and then each other item."
+		"risk": "Check that birth country and nationality match for each director. Source link is a search aid: check the article of the first item and then each other item.",
+		"batch": 5
 	},
 	{
 		"difficulty": 2,
@@ -2038,7 +2047,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Los_Van_Van",
 		"asOf": false,
-		"risk": "Check the \"Origin\" field of each band article. Members from other countries do not change the home. Source link is a search aid: check the article of the first item and then each other item."
+		"risk": "Check the \"Origin\" field of each band article. Members from other countries do not change the home. Source link is a search aid: check the article of the first item and then each other item.",
+		"batch": 5
 	},
 	{
 		"difficulty": 3,
@@ -2056,7 +2066,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Kino",
 		"asOf": false,
-		"risk": "Check the \"Origin\" field of each band article. Members from other countries do not change the home. Source link is a search aid: check the article of the first item and then each other item."
+		"risk": "Check the \"Origin\" field of each band article. Members from other countries do not change the home. Source link is a search aid: check the article of the first item and then each other item.",
+		"batch": 5
 	},
 	{
 		"difficulty": 3,
@@ -2205,7 +2216,8 @@
 		"answersExpected": 6,
 		"source": "https://en.wikipedia.org/wiki/Silvio_Rodr%C3%ADguez",
 		"asOf": false,
-		"risk": "Check that birth country and nationality match for each singer. Source link is a search aid: check the article of the first item and then each other item."
+		"risk": "Check that birth country and nationality match for each singer. Source link is a search aid: check the article of the first item and then each other item.",
+		"batch": 5
 	},
 	{
 		"difficulty": 3,
@@ -2481,7 +2493,8 @@
 		"answersExpected": 6,
 		"source": "https://en.wikipedia.org/wiki/L%C3%A1szl%C3%B3_Nemes",
 		"asOf": false,
-		"risk": "Check that birth country and nationality match for each director. Source link is a search aid: check the article of the first item and then each other item."
+		"risk": "Check that birth country and nationality match for each director. Source link is a search aid: check the article of the first item and then each other item.",
+		"batch": 5
 	},
 	{
 		"difficulty": 3,
