@@ -11,8 +11,6 @@
 	/** The picks box is closed. It stays so for the whole visit, also on the next question (owner requests, 2026-11-29: the phone,
 	    then the desktop column too). */
 	let folded = $state(false);
-	/** The height of the picks box when it is open. The globe fits as if the box is open, also while it is closed, so it does not jump. */
-	let openBody = $state(0);
 
 	/** Loads a file of static/map once for the whole visit. */
 	function load<T>(file: 'world.json' | 'world-10m.json'): Promise<T> {
@@ -67,6 +65,10 @@
 
 	/** The deepest zoom (MapLibre zoom, owner decision 2026-11-28). */
 	const MAX_ZOOM = 8;
+	/** The globe moves into the new free part in this time (ms) when the picks box opens or closes. */
+	const FOLD_MS = 300;
+	/** A change of the free part this soon (ms) after a tap on the fold button comes from the fold (the box gets its height later). */
+	const FOLD_WAIT_MS = 1000;
 	/** On the reveal, the globe turns to each pick this many times as large as at the start (owner request, 2026-11-29: zoom in a bit more). */
 	const REVEAL_ZOOM = 1.5;
 	/** One step of the zoom ring makes the globe this many times as large or as small. STEP_ZOOM is that step in MapLibre zoom. */
@@ -161,7 +163,8 @@
 	let headHeight = $state(0);
 	let bodyHeight = $state(0);
 	let foldButton = $state<HTMLButtonElement>();
-	let bodyCard = $state<HTMLDivElement>();
+	/** The time (performance.now) of the last tap that opened or closed the picks box. */
+	let foldAt = -Infinity;
 	let zoomWidth = $state(44);
 	let zoomHeight = $state(44);
 	let dial = $state<ReturnType<typeof ZoomDial>>();
@@ -185,19 +188,12 @@
 	/** With a bar, the picks box can close. */
 	const foldable = $derived(!!bar);
 	const shut = $derived(foldable && folded);
-	// After the DOM update, so the height is of the open box. bodyHeight comes later (ResizeObserver): just after the box opens,
-	// it is still the height of the bar. The effect runs again when the open box changes its height (bodyHeight).
-	$effect(() => {
-		if (bodyHeight && foldable && !folded && bodyCard) openBody = bodyCard.offsetHeight;
-	});
-	/** The height of the picks box for the globe: as open, also while it is closed and in the frame where it opens again. */
-	const fitBody = $derived(foldable && openBody ? openBody : bodyHeight);
-	/** The height of the column for the globe: with the picks box as open (fitBody), and no higher than the screen lets it be (tight). */
-	const fitPanel = $derived(Math.min(panelHeight + fitBody - bodyHeight, boxHeight - zoomHeight - 3 * GAP_PX));
+	/** The height of the column for the globe: no higher than the screen lets it be (tight). */
+	const fitPanel = $derived(Math.min(panelHeight, boxHeight - zoomHeight - 3 * GAP_PX));
 	/** Screen pixels between the bottom of the column and the zoom buttons. */
 	const below = $derived(boxHeight - fitPanel - zoomHeight - 4 * GAP_PX);
-	/** Stacked: screen pixels between the question at the top and the picks at the bottom (the box as open). */
-	const between = $derived(boxHeight - headHeight - fitBody - 4 * GAP_PX);
+	/** Stacked: screen pixels between the question at the top and the picks at the bottom. */
+	const between = $derived(boxHeight - headHeight - bodyHeight - 4 * GAP_PX);
 	/** The column is too high for the screen. It stops above the zoom buttons and scrolls. */
 	const tight = $derived(!stacked && boxHeight > 0 && contentHeight + zoomHeight + 3 * GAP_PX > boxHeight);
 	/** The globe at the start zoom: its diameter and its centre in screen pixels.
@@ -208,7 +204,7 @@
 		const grow = ({ x, y, w, h }: Box) => ({ x: x - GAP_PX, y: y - GAP_PX, w: w + 2 * GAP_PX, h: h + 2 * GAP_PX });
 		const top = stacked ? headHeight + 2 * GAP_PX : GAP_PX;
 		/** The bottom of the free part at the left: above the picks (stacked) or the screen edge. The ring and the sound button sit on it. */
-		const floor = stacked ? boxHeight - fitBody - 2 * GAP_PX : boxHeight - GAP_PX;
+		const floor = stacked ? boxHeight - bodyHeight - 2 * GAP_PX : boxHeight - GAP_PX;
 		const covers = [grow({ x: GAP_PX + DIAL_BOX.x, y: floor - RH + DIAL_BOX.y, w: DIAL_BOX.w, h: DIAL_BOX.h })];
 		if (stacked) covers.push(grow({ x: boxWidth - GAP_PX - zoomWidth, y: floor - zoomHeight, w: zoomWidth, h: zoomHeight }));
 		// The fold button under the column: 44 × 44 px, 14 px of it on the box (.fold).
@@ -1294,6 +1290,10 @@
 
 	/** The zoom limits and the start view follow the free part of the screen. */
 	let fitted: { size: number; distance: number } | undefined;
+	/** The size of the globe at the start zoom for the zoom limit. While the globe moves after a fold, the smaller of the two. */
+	let leastSize = 1;
+	/** While the globe moves after a fold: the zoom factor of the player from before the move. */
+	let folding: { factor: number } | undefined;
 	$effect(() => {
 		if (!map || !fit) return;
 		const globe = map;
@@ -1302,21 +1302,38 @@
 		const latitude = globe.getCenter().lat;
 		const distance = cameraDistance(globe);
 		// The zoom of the player as a factor of the old start zoom at this latitude. It stays the same with the new start zoom.
-		const factor = fitted ? globe.getZoom() - globeZoom(fitted.size, latitude, fitted.distance) : 0;
-		globe.setPadding({
-			left: Math.max(0, 2 * x - w),
-			right: Math.max(0, w - 2 * x),
-			top: Math.max(0, 2 * y - h),
-			bottom: Math.max(0, h - 2 * y)
-		});
+		const factor = folding ? folding.factor : fitted ? globe.getZoom() - globeZoom(fitted.size, latitude, fitted.distance) : 0;
+		const padding = { left: Math.max(0, 2 * x - w), right: Math.max(0, w - 2 * x), top: Math.max(0, 2 * y - h), bottom: Math.max(0, h - 2 * y) };
 		// The globe is never smaller than at the start. MapLibre keeps its size on the screen when the centre moves to another latitude.
 		globe.setTransformConstrain((center, zoom) => {
 			const next = center.wrap();
 			next.lat = Math.max(-MAX_LATITUDE, Math.min(MAX_LATITUDE, next.lat));
-			return { center: next, zoom: Math.max(globeZoom(size, next.lat, cameraDistance(globe)), Math.min(MAX_ZOOM, zoom)) };
+			return { center: next, zoom: Math.max(globeZoom(leastSize, next.lat, cameraDistance(globe)), Math.min(MAX_ZOOM, zoom)) };
 		});
-		if (!fitted) globe.jumpTo({ center: START, zoom: leastZoom(globe, START[1]) });
-		else if (!globe.isMoving()) globe.jumpTo({ zoom: globeZoom(size, latitude, distance) + factor });
+		const zoom = globeZoom(size, latitude, distance) + factor;
+		// After the picks box opens or closes, the globe moves smoothly into the new free part (owner bug, 2026-11-29: with the
+		// box closed, the globe stayed in the small space above the open box, high and to the right).
+		// A second change during the move (the box gets its height later) starts the move again to the new place.
+		if (fitted && performance.now() - foldAt < FOLD_WAIT_MS && !prefersReducedMotion.current && (folding || !globe.isMoving())) {
+			folding = { factor };
+			// The zoom factor of the player stays the same: no clicks and no edge blur (zoomFrame).
+			quietUntil = performance.now() + FOLD_MS + 100;
+			// A move in progress stops here, and its moveend comes at once: so the callback of this move goes on after it.
+			globe.easeTo({ padding, zoom, duration: FOLD_MS });
+			leastSize = Math.min(size, fitted.size);
+			globe.once('moveend', () => {
+				if (fit?.size !== size) return;
+				folding = undefined;
+				leastSize = size;
+				// A finger or the wheel can stop the move half way: the globe gets the padding of the free part.
+				globe.setPadding(padding);
+			});
+		} else {
+			leastSize = size;
+			globe.setPadding(padding);
+			if (!fitted) globe.jumpTo({ center: START, zoom: leastZoom(globe, START[1]) });
+			else if (!globe.isMoving()) globe.jumpTo({ zoom });
+		}
 		fitted = { size, distance };
 		showFeatures(globe);
 	});
@@ -1351,6 +1368,7 @@
 	/** Opens the closed picks box from its bar. The bar goes away, so the focus goes to the fold button. */
 	function unfold() {
 		folded = false;
+		foldAt = performance.now();
 		void settled().then(() => foldButton?.focus());
 	}
 
@@ -1374,7 +1392,7 @@
 	const zoomTicker = ticker();
 	let fx = 0;
 	let fxAt = 0;
-	/** Until this time (performance.now), a zoom from the code runs (a turn of the reveal): it makes no clicks and no edge blur. */
+	/** Until this time (performance.now), a zoom from the code runs (a turn of the reveal, a fold): it makes no clicks and no edge blur. */
 	let quietUntil = 0;
 
 	/** After a move of the globe: the zoom ring shows the zoom, and the frames of the clicks and the edge blur start. */
@@ -1449,9 +1467,14 @@
 	>
 		<div class="cards" bind:offsetHeight={contentHeight}>
 			<div class="card plate" bind:offsetHeight={headHeight}>{@render head()}</div>
-			<div class="card plate" class:foldable bind:this={bodyCard} bind:offsetHeight={bodyHeight}>
+			<div class="card plate" class:foldable bind:offsetHeight={bodyHeight}>
 				{#if foldable}
-					<button class="fold" bind:this={foldButton} aria-label="Picks" aria-expanded={!folded} onclick={() => (folded = !folded)}>
+					<button class="fold" bind:this={foldButton} aria-label="Picks" aria-expanded={!folded}
+						onclick={() => {
+							folded = !folded;
+							foldAt = performance.now();
+						}}
+					>
 						<svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true">
 							<circle cx="14" cy="14" r="13" />
 							<!-- It points to where the box goes: down to close on a phone, up to close in the column at the top. -->
