@@ -1854,5 +1854,244 @@
 				"definition": "A group of five countries. It aims to build trade and political links between its members."
 			}
 		]
+	},
+	{
+		"id": "culture-oecd-asia-oceania",
+		"category": "culture",
+		"difficulty": 2,
+		"prompt": "Pick countries in Asia or Oceania that are OECD members in November 2026",
+		"answers": [
+			"AUS",
+			"ISR",
+			"JPN",
+			"NZL",
+			"KOR",
+			"TUR"
+		],
+		"note": "The OECD has 38 members. Six are in Asia or Oceania. Turkey counts as Asian, but it is also partly in Europe. Indonesia and Thailand are applicants, so they do not count. No country in this region joined or left in 2025 or 2026.",
+		"source": "https://en.wikipedia.org/wiki/OECD",
+		"asOf": "2026-11-29",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "OECD",
+				"definition": "A group of 38 states that share economic data and policy ideas."
+			}
+		]
+	},
+	{
+		"id": "culture-sica-members",
+		"category": "culture",
+		"difficulty": 2,
+		"prompt": "Pick countries in the Central American Integration System in November 2026",
+		"answers": [
+			"BLZ",
+			"CRI",
+			"SLV",
+			"GTM",
+			"HND",
+			"NIC",
+			"PAN",
+			"DOM"
+		],
+		"note": "SICA has 8 full members. Mexico, Chile and other observers do not count. Nicaragua is a member in November 2026. No country joined or left SICA in 2025 or 2026.",
+		"source": "https://en.wikipedia.org/wiki/Central_American_Integration_System",
+		"asOf": "2026-11-29",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Central American Integration System",
+				"definition": "A group of states that work together on trade, security and politics. Its short name is SICA."
+			}
+		]
+	},
+	{
+		"id": "culture-eu-candidates",
+		"category": "culture",
+		"difficulty": 2,
+		"prompt": "Pick countries that are EU candidate countries in November 2026",
+		"answers": [
+			"ALB",
+			"BIH",
+			"GEO",
+			"MDA",
+			"MNE",
+			"MKD",
+			"SRB",
+			"TUR",
+			"UKR"
+		],
+		"note": "Nine countries have candidate status. Talks with Turkey are frozen, and the process for Georgia is stalled, but both keep the status. Kosovo applied but is not a candidate, so it does not count. The sources show no new candidate in 2025 or 2026.",
+		"source": "https://en.wikipedia.org/wiki/Enlargement_of_the_European_Union",
+		"asOf": "2026-11-29",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "EU candidate countries",
+				"definition": "Countries that the EU leaders officially accepted as future members. They must still meet many rules before they can join."
+			}
+		]
+	},
+	{
+		"id": "culture-nobel-literature-americas",
+		"category": "culture",
+		"difficulty": 2,
+		"prompt": "Pick countries in the Americas with a Nobel Literature winner (prizes up to 2026)",
+		"answers": [
+			"CAN",
+			"CHL",
+			"COL",
+			"GTM",
+			"LCA",
+			"MEX",
+			"PER",
+			"TTO",
+			"USA"
+		],
+		"note": "The country is the one that the Wikipedia list of laureates gives for the winner. A row with two flags counts for both countries. Canada counts for Bellow, Munro and Carson (2026). Trinidad and Tobago counts for Naipaul, who is also listed for the United Kingdom. Peru counts for Vargas Llosa, who is also listed for Spain. Saint Lucia counts for Walcott.",
+		"source": "https://en.wikipedia.org/wiki/List_of_Nobel_laureates_in_Literature",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Nobel Literature",
+				"definition": "A yearly prize for a writer. A committee of experts picks the winner."
+			}
+		]
+	},
+	{
+		"id": "culture-cyrillic-to-latin",
+		"category": "culture",
+		"difficulty": 3,
+		"prompt": "Pick countries whose official script changed from Cyrillic to Latin up to 2026",
+		"answers": [
+			"AZE",
+			"TKM",
+			"UZB",
+			"MDA",
+			"ROU",
+			"KAZ"
+		],
+		"note": "Only a national official change counts. Azerbaijan, Turkmenistan and Uzbekistan made Latin official after 1991. Uzbekistan still uses both scripts, but Latin is the official one. Moldova changed in 1989, but Transnistria still uses Cyrillic. Romania replaced Cyrillic with Latin in the 1860s, so it counts. The source says that Kazakhstan changed in 2025. The Kazakh alphabets article says that the change has no deadline since September 2026. So Kazakhstan is arguable, and it counts.",
+		"source": "https://en.wikipedia.org/wiki/Cyrillic_script#Latin_script",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Cyrillic",
+				"definition": "A set of letters, for example Д and Ж, that many languages use."
+			},
+			{
+				"term": "Latin",
+				"definition": "Here, the set of letters from A to Z, with small additions."
+			}
+		]
+	},
+	{
+		"id": "culture-nobel-literature-first-20",
+		"category": "culture",
+		"difficulty": 3,
+		"prompt": "Pick countries with a winner among the first 20 winners of the Nobel Prize in Literature",
+		"answers": [
+			"BEL",
+			"DNK",
+			"FRA",
+			"DEU",
+			"IND",
+			"ITA",
+			"NOR",
+			"POL",
+			"ESP",
+			"SWE",
+			"CHE",
+			"GBR"
+		],
+		"note": "The first 20 winners won from 1901 to 1920. The 1904 and 1917 prizes had 2 winners each. No prize went out in 1914 and 1918. The 20th winner is Hamsun (Norway, 1920). The list gives Tagore as India (British Raj).",
+		"source": "https://en.wikipedia.org/wiki/List_of_Nobel_laureates_in_Literature",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Nobel Prize in Literature",
+				"definition": "A yearly prize for a writer. A committee of experts picks the winner."
+			}
+		]
+	},
+	{
+		"id": "culture-bsec-members",
+		"category": "culture",
+		"difficulty": 3,
+		"prompt": "Pick countries in the Black Sea Economic Cooperation in November 2026",
+		"answers": [
+			"ALB",
+			"ARM",
+			"AZE",
+			"BGR",
+			"GEO",
+			"GRC",
+			"MDA",
+			"MKD",
+			"ROU",
+			"RUS",
+			"SRB",
+			"TUR",
+			"UKR"
+		],
+		"note": "BSEC has 13 member states. Observers such as Austria, Belarus, Germany and Italy do not count. Dialogue partners do not count. The official member page shows no join, exit or status change in 2025 or 2026.",
+		"source": "https://www.bsec-organization.org/member-states",
+		"asOf": "2026-11-29",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Black Sea Economic Cooperation",
+				"definition": "A group of states that work together on trade, transport and energy."
+			}
+		]
+	},
+	{
+		"id": "culture-nobel-literature-africa",
+		"category": "culture",
+		"difficulty": 3,
+		"prompt": "Pick African countries with a Nobel Literature winner (prizes up to 2026)",
+		"answers": [
+			"EGY",
+			"MUS",
+			"NGA",
+			"ZAF",
+			"TZA"
+		],
+		"note": "The country is the one that the Wikipedia list of laureates gives for the winner. A row with two flags counts for both countries. Mahfouz counts for Egypt and Soyinka for Nigeria. Gordimer and Coetzee count for South Africa. Gurnah counts for Tanzania, and Le Clézio counts for Mauritius. Camus is listed only for France.",
+		"source": "https://en.wikipedia.org/wiki/List_of_Nobel_laureates_in_Literature",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Nobel Literature",
+				"definition": "A yearly prize for a writer. A committee of experts picks the winner."
+			}
+		]
+	},
+	{
+		"id": "culture-nordic-council-members",
+		"category": "culture",
+		"difficulty": 1,
+		"prompt": "Pick countries that are members of the Nordic Council in November 2026",
+		"answers": [
+			"DNK",
+			"FIN",
+			"ISL",
+			"NOR",
+			"SWE"
+		],
+		"note": "The council has 5 member countries. The Faroe Islands and Greenland are associate members, and they count for Denmark. Åland is also an associate member, and it counts for Finland. No member joined or left in 2025 or 2026.",
+		"source": "https://en.wikipedia.org/wiki/Nordic_Council",
+		"asOf": "2026-11-29",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Nordic Council",
+				"definition": "A group where members of parliament from several countries work together."
+			}
+		]
 	}
 ]

@@ -207,8 +207,8 @@
 		"answersExpected": 4,
 		"source": "https://en.wikipedia.org/wiki/Mughal_Empire",
 		"asOf": false,
-		"risk": "Infobox: India, Pakistan, Bangladesh, Afghanistan. Kashmir is disputed, but the test is country level.",
-		"batch": 2
+		"risk": "Infobox: India, Pakistan, Bangladesh, Afghanistan. Kashmir is disputed, but the test is country level. Batch 2 dropped it only for an overlap with another kind of question; it is back in batch 6 (round 6b).",
+		"batch": 6
 	},
 	{
 		"difficulty": 2,
@@ -328,8 +328,8 @@
 		"answersExpected": 6,
 		"source": "https://en.wikipedia.org/wiki/Khmer_Empire",
 		"asOf": false,
-		"risk": "Infobox: Cambodia, Laos, Thailand, Vietnam, Myanmar, China. Myanmar and China are hard edges.",
-		"batch": 3
+		"risk": "Infobox: Cambodia, Laos, Thailand, Vietnam, Myanmar, China. Myanmar and China are hard edges. Batch 3 dropped it only for an overlap with another kind of question; it is back in batch 6 (round 6c).",
+		"batch": 6
 	},
 	{
 		"difficulty": 2,
@@ -436,7 +436,8 @@
 		"answersExpected": 6,
 		"source": "https://en.wikipedia.org/wiki/List_of_tallest_statues",
 		"asOf": true,
-		"risk": "Checked: India, China, Myanmar, Japan, Philippines, Thailand. A new statue in a new country would change it."
+		"risk": "Checked: India, China, Myanmar, Japan, Philippines, Thailand. A new statue in a new country would change it.",
+		"batch": 6
 	},
 	{
 		"difficulty": 2,
@@ -783,7 +784,9 @@
 		"answersExpected": 4,
 		"source": "https://en.wikipedia.org/wiki/Kingdom_of_Bohemia",
 		"asOf": false,
-		"risk": "Infobox: Czechia, Germany, Poland, Slovakia."
+		"risk": "Infobox: Czechia, Germany, Poland, Slovakia.",
+		"batch": 6,
+		"skip": "No clear test: its kings also ruled Austria, Styria, Carinthia, Carniola, Friuli, Lusatia and Silesia for a time (batch 6 draft agent)."
 	},
 	{
 		"difficulty": 3,
@@ -826,7 +829,8 @@
 		"answersExpected": 7,
 		"source": "https://en.wikipedia.org/wiki/Ayutthaya_Kingdom",
 		"asOf": false,
-		"risk": "Infobox match: Thailand, Cambodia, Laos, Malaysia, Myanmar, Vietnam, China. Read the full infobox; China and Vietnam are doubtful."
+		"risk": "Infobox match: Thailand, Cambodia, Laos, Malaysia, Myanmar, Vietnam, China. Read the full infobox; China and Vietnam are doubtful.",
+		"skip": "0.86 overlap with landmarks-khmer-empire, which is back in batch 6."
 	},
 	{
 		"difficulty": 3,
@@ -871,7 +875,8 @@
 		"answersExpected": 4,
 		"source": "https://en.wikipedia.org/wiki/Kingdom_of_Romania",
 		"asOf": false,
-		"risk": "Infobox: Romania, Moldova, Ukraine, Bulgaria."
+		"risk": "Infobox: Romania, Moldova, Ukraine, Bulgaria.",
+		"skip": "The name gives an answer country away (batch 6, the rule that dropped the Gulf of Thailand)."
 	},
 	{
 		"difficulty": 3,
@@ -885,7 +890,9 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Spanish_Netherlands",
 		"asOf": false,
-		"risk": "Infobox: Belgium, France, Germany, Netherlands, Luxembourg."
+		"risk": "Infobox: Belgium, France, Germany, Netherlands, Luxembourg.",
+		"batch": 6,
+		"skip": "The name gives an answer country away (batch 6, the rule that dropped the Gulf of Thailand)."
 	},
 	{
 		"difficulty": 3,
@@ -899,7 +906,8 @@
 		"answersExpected": 4,
 		"source": "https://en.wikipedia.org/wiki/Dutch_Republic",
 		"asOf": false,
-		"risk": "Infobox: Netherlands, Belgium, Germany, France."
+		"risk": "Infobox: Netherlands, Belgium, Germany, France.",
+		"skip": "The name gives an answer country away (batch 6 check, the rule that dropped the Gulf of Thailand)."
 	},
 	{
 		"difficulty": 3,
@@ -942,7 +950,9 @@
 		"answersExpected": 10,
 		"source": "https://en.wikipedia.org/wiki/Sultanate_of_Zanzibar",
 		"asOf": false,
-		"risk": "Infobox: Kenya, Tanzania, Mozambique, DR Congo, Uganda, Rwanda, Burundi, Zambia, Madagascar, Comoros. The outer parts are influence zones; inclusive rule."
+		"risk": "Infobox: Kenya, Tanzania, Mozambique, DR Congo, Uganda, Rwanda, Burundi, Zambia, Madagascar, Comoros. The outer parts are influence zones; inclusive rule.",
+		"batch": 6,
+		"skip": "The source text supports only 4 of 11 countries; the rest rest on the infobox alone or on a claim. Dropped in batch 6."
 	},
 	{
 		"difficulty": 3,
@@ -971,7 +981,8 @@
 		"answersExpected": 6,
 		"source": "https://en.wikipedia.org/wiki/German_Kamerun",
 		"asOf": false,
-		"risk": "Infobox: Cameroon, Nigeria, Gabon, Republic of the Congo, Chad, Central African Republic."
+		"risk": "Infobox: Cameroon, Nigeria, Gabon, Republic of the Congo, Chad, Central African Republic.",
+		"skip": "0.83 overlap with landmarks-french-equatorial-africa."
 	},
 	{
 		"difficulty": 3,
@@ -999,7 +1010,8 @@
 		"answersExpected": 4,
 		"source": "https://en.wikipedia.org/wiki/List_of_tallest_bridges",
 		"asOf": true,
-		"risk": "Checked: China, France, Turkey, Russia. New Chinese bridges do not add a country. Russky and Sutong are also in the cable-stayed topic."
+		"risk": "Checked: China, France, Turkey, Russia. New Chinese bridges do not add a country. Russky and Sutong are also in the cable-stayed topic.",
+		"batch": 6
 	},
 	{
 		"difficulty": 3,
@@ -1072,7 +1084,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_South_America",
 		"asOf": true,
-		"risk": "Checked: Chile, Brazil, Argentina, Venezuela, Colombia. New towers can change it before 2028."
+		"risk": "Checked: Chile, Brazil, Argentina, Venezuela, Colombia. New towers can change it before 2028.",
+		"batch": 6
 	},
 	{
 		"difficulty": 3,
@@ -1116,7 +1129,8 @@
 		"answersExpected": 9,
 		"source": "https://en.wikipedia.org/wiki/East_African_campaign_(World_War_I)",
 		"asOf": false,
-		"risk": "Checked: Tanzania, Kenya, Uganda, Mozambique, Zambia, Rwanda, Burundi, DR Congo, Malawi. The East African campaign of the Second World War (existing.json) is a different war."
+		"risk": "Checked: Tanzania, Kenya, Uganda, Mozambique, Zambia, Rwanda, Burundi, DR Congo, Malawi. The East African campaign of the Second World War (existing.json) is a different war.",
+		"batch": 6
 	},
 	{
 		"difficulty": 3,
@@ -1130,7 +1144,8 @@
 		"answersExpected": 4,
 		"source": "https://en.wikipedia.org/wiki/French_invasion_of_Russia",
 		"asOf": false,
-		"risk": "Checked: Russia, Belarus, Lithuania, Latvia. Ukraine and Poland are doubtful. The Napoleon question in existing.json is a different test."
+		"risk": "Checked: Russia, Belarus, Lithuania, Latvia. Ukraine and Poland are doubtful. The Napoleon question in existing.json is a different test.",
+		"skip": "The name gives an answer country away (batch 6 check, the rule that dropped the Gulf of Thailand)."
 	},
 	{
 		"difficulty": 3,
@@ -1144,7 +1159,9 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Polish%E2%80%93Soviet_War",
 		"asOf": false,
-		"risk": "Checked: Poland, Ukraine, Belarus, Lithuania, Latvia."
+		"risk": "Checked: Poland, Ukraine, Belarus, Lithuania, Latvia.",
+		"batch": 6,
+		"skip": "The name gives an answer country away (batch 6, the rule that dropped the Gulf of Thailand)."
 	},
 	{
 		"difficulty": 3,
@@ -1338,7 +1355,8 @@
 		"answersExpected": 4,
 		"source": "https://en.wikipedia.org/wiki/Enlargement_of_NATO",
 		"asOf": false,
-		"risk": "Greece and Turkey (first round), West Germany (second round, counts as Germany), Spain (third round). 4 answers is the minimum. Prompt names no year."
+		"risk": "Greece and Turkey (first round), West Germany (second round, counts as Germany), Spain (third round). 4 answers is the minimum. Prompt names no year.",
+		"batch": 6
 	},
 	{
 		"difficulty": 2,
@@ -1367,7 +1385,8 @@
 		"answersExpected": 4,
 		"source": "https://en.wikipedia.org/wiki/Caribbean_Community",
 		"asOf": false,
-		"risk": "4 answers is the minimum. Later members (for example Belize, Bahamas) do not count. Close to difficulty 3 for many players."
+		"risk": "4 answers is the minimum. Later members (for example Belize, Bahamas) do not count. Close to difficulty 3 for many players.",
+		"batch": 6
 	},
 	{
 		"difficulty": 2,
@@ -1381,7 +1400,8 @@
 		"answersExpected": 9,
 		"source": "https://en.wikipedia.org/wiki/Enlargement_of_the_European_Union",
 		"asOf": false,
-		"risk": "The UK joined in 1973 and left in 2020: it counts because the test is the join. Founders are the 6 of the ECSC. Prompt names no year but the 'largest enlargement' wording matches the batch 3 topic landmarks-eu-largest-enlargement (no shared answers). 13 words, 84 characters."
+		"risk": "The UK joined in 1973 and left in 2020: it counts because the test is the join. Founders are the 6 of the ECSC. Prompt names no year but the 'largest enlargement' wording matches the batch 3 topic landmarks-eu-largest-enlargement (no shared answers). 13 words, 84 characters.",
+		"batch": 6
 	},
 	{
 		"difficulty": 2,
@@ -1395,7 +1415,8 @@
 		"answersExpected": 4,
 		"source": "https://en.wikipedia.org/wiki/Sim%C3%B3n_Bol%C3%ADvar",
 		"asOf": false,
-		"risk": "Venezuela (Carabobo and many more), Colombia (Boyacá, Bomboná), Ecuador (Ibarra), Peru (Junín). Bolivia, Panama and Haiti: no battle of his (Haiti was a base). Ayacucho and Pichincha were Sucre's battles. Fighting stopped before 1960. Check the Ecuador entry in a second source."
+		"risk": "Venezuela (Carabobo and many more), Colombia (Boyacá, Bomboná), Ecuador (Ibarra), Peru (Junín). Bolivia, Panama and Haiti: no battle of his (Haiti was a base). Ayacucho and Pichincha were Sucre's battles. Fighting stopped before 1960. Check the Ecuador entry in a second source.",
+		"batch": 6
 	},
 	{
 		"difficulty": 2,
@@ -1425,7 +1446,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Wonders_of_the_World",
 		"asOf": false,
-		"risk": "The article says there is no single official list: it gives a typical list (Kom el Shoqafa, Colosseum, Great Wall, Hagia Sophia, Leaning Tower of Pisa, Porcelain Tower of Nanjing, Stonehenge). Some lists use the Taj Mahal or Cluny Abbey. Least sure topic: players may check another list."
+		"risk": "The article says there is no single official list: it gives a typical list (Kom el Shoqafa, Colosseum, Great Wall, Hagia Sophia, Leaning Tower of Pisa, Porcelain Tower of Nanjing, Stonehenge). Some lists use the Taj Mahal or Cluny Abbey. Least sure topic: players may check another list.",
+		"batch": 6
 	},
 	{
 		"difficulty": 2,

@@ -1634,5 +1634,259 @@
 				"definition": "A large state with a strong army and a network of roads. Its ruler was called the Sapa Inca."
 			}
 		]
+	},
+	{
+		"id": "landmarks-tallest-bridges",
+		"category": "landmarks",
+		"difficulty": 3,
+		"prompt": "Pick countries with a bridge among the 10 tallest bridges in the world in November 2026",
+		"answers": [
+			"CHN",
+			"FRA",
+			"TUR",
+			"RUS",
+			"JPN"
+		],
+		"note": "The source table ranks completed bridges by structural height. This is the height from the top of the tower to its base. Ranks 1 to 10 are in China, France, China, China, Turkey, Turkey, Russia, China, China and China. Rank 10 is the Xindu Jinsha River Bridge at 297.5 m. It opened on 1 January 2026. No bridges tie at the cut-off. Rank 11 is the Akashi Kaikyo Bridge in Japan at 297 m. Japanese sources give 298.3 m for the tops of its towers above the sea. So Japan is arguable, and it counts. Bridges under construction do not count.",
+		"source": "https://en.wikipedia.org/wiki/List_of_tallest_bridges",
+		"asOf": "2026-11-29",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "tallest bridges",
+				"definition": "Bridges ranked by structural height: the height from the top of a tower to its base."
+			}
+		]
+	},
+	{
+		"id": "landmarks-tallest-buildings-south-america",
+		"category": "landmarks",
+		"difficulty": 3,
+		"prompt": "Pick countries with a building among the 10 tallest in South America in November 2026",
+		"answers": [
+			"CHL",
+			"BRA",
+			"ARG",
+			"VEN",
+			"COL"
+		],
+		"note": "The source table ranks finished buildings by height. The two Yachthouse towers tie at rank 2, so the next rank is 4. Ranks 1 to 10 are in Chile, Brazil, Brazil, Brazil, Brazil, Argentina, Brazil, Venezuela, Colombia and Brazil. Rank 10 is the Epic Tower at 209 m. Rank 11 is the Estelar Hotel in Colombia at 202 m. Colombia already counts.",
+		"source": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_South_America",
+		"asOf": "2026-11-29",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "landmarks-tallest-statues",
+		"category": "landmarks",
+		"difficulty": 2,
+		"prompt": "Pick countries with a statue among the 10 tallest in the world in November 2026",
+		"answers": [
+			"IND",
+			"CHN",
+			"MMR",
+			"JPN",
+			"PHL",
+			"THA",
+			"RUS"
+		],
+		"note": "The list ranks statues by the height of the figure, without the base. Rank 1 is the Statue of Unity in India. Ranks 2 to 10 are in China, Myanmar, India, Japan, China, the Philippines, Thailand, Japan and Japan. Rank 11 is the Motherland Calls in Russia, at 85 m. The 98.15 m of the Mother of All Asia in the Philippines includes its base. If its figure alone is lower than 85 m, Russia enters the first 10. So Russia is arguable, and it counts. The list includes only completed statues.",
+		"source": "https://en.wikipedia.org/wiki/List_of_tallest_statues",
+		"asOf": "2026-11-29",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "landmarks-nato-later-joiners",
+		"category": "landmarks",
+		"difficulty": 2,
+		"prompt": "Pick countries that joined NATO after the founders, before the Cold War ended",
+		"answers": [
+			"GRC",
+			"TUR",
+			"DEU",
+			"ESP"
+		],
+		"note": "Greece and Turkey joined in 1952. West Germany joined in 1955 and counts as Germany. The source says that the reunified Germany is in NATO under the membership of West Germany. Spain joined in 1982. No state joined between 1982 and 1999.",
+		"source": "https://en.wikipedia.org/wiki/Enlargement_of_NATO",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "NATO",
+				"definition": "A military alliance of states. The members promise to defend each other."
+			},
+			{
+				"term": "Cold War",
+				"definition": "A long period of tension between two groups of states after the Second World War."
+			}
+		]
+	},
+	{
+		"id": "landmarks-caricom-founders",
+		"category": "landmarks",
+		"difficulty": 2,
+		"prompt": "Pick countries that founded CARICOM",
+		"answers": [
+			"BRB",
+			"GUY",
+			"JAM",
+			"TTO"
+		],
+		"note": "The leaders of these 4 states signed the Treaty of Chaguaramas on 4 July 1973. Later members, for example Belize and Dominica, do not count.",
+		"source": "https://en.wikipedia.org/wiki/Caribbean_Community",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "CARICOM",
+				"definition": "A group of states that work together on trade and policy. It started in 1973."
+			}
+		]
+	},
+	{
+		"id": "landmarks-eu-joiners-before-2004",
+		"category": "landmarks",
+		"difficulty": 2,
+		"prompt": "Pick countries that joined the EU after the founders, before its largest enlargement",
+		"answers": [
+			"DNK",
+			"IRL",
+			"GBR",
+			"GRC",
+			"ESP",
+			"PRT",
+			"AUT",
+			"FIN",
+			"SWE"
+		],
+		"note": "The largest enlargement was in 2004, when 10 states joined. Before 1993, the EU was the European Communities. Denmark, Ireland and the United Kingdom joined in 1973. Greece joined in 1981, Spain and Portugal in 1986, and Austria, Finland and Sweden in 1995. The United Kingdom counts because the test is the join, not the present membership. The 6 founders do not count. West Germany was a founder. East Germany joined it in 1990, so Germany does not count.",
+		"source": "https://en.wikipedia.org/wiki/Enlargement_of_the_European_Union",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "EU",
+				"definition": "A union of states with a single market and common laws."
+			}
+		]
+	},
+	{
+		"id": "landmarks-bolivar-battles",
+		"category": "landmarks",
+		"difficulty": 2,
+		"prompt": "Pick countries where Simón Bolívar fought a battle on land",
+		"answers": [
+			"VEN",
+			"COL",
+			"ECU",
+			"PER"
+		],
+		"note": "The battles are in Venezuela (for example Carabobo), Colombia (for example Boyacá), Ecuador (Ibarra, 1823) and Peru (Junín). Sucre won the battles of Pichincha and Ayacucho, so they do not count. Bolivia and Panama have no battle of Bolívar.",
+		"source": "https://en.wikipedia.org/wiki/Sim%C3%B3n_Bol%C3%ADvar",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Simón Bolívar",
+				"definition": "A general and political leader. He led armies against colonial rule in the early 1800s."
+			}
+		]
+	},
+	{
+		"id": "landmarks-medieval-wonders",
+		"category": "landmarks",
+		"difficulty": 2,
+		"prompt": "Pick countries with one of the Seven Wonders of the Middle Ages",
+		"answers": [
+			"EGY",
+			"ITA",
+			"CHN",
+			"TUR",
+			"GBR"
+		],
+		"note": "There is no single list. The question uses the typical list in the article. It has Kom el Shoqafa in Egypt and the Colosseum and the Leaning Tower of Pisa in Italy. It has the Great Wall and the Porcelain Tower of Nanjing in China. It also has Hagia Sophia in Turkey and Stonehenge in England. England counts as the United Kingdom. Sites that only some lists add, for example Cluny Abbey in France, do not count.",
+		"source": "https://en.wikipedia.org/wiki/Wonders_of_the_World",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Seven Wonders of the Middle Ages",
+				"definition": "A list of seven famous buildings or sites. Writers made such lists after the Middle Ages."
+			}
+		]
+	},
+	{
+		"id": "landmarks-east-african-campaign-ww1",
+		"category": "landmarks",
+		"difficulty": 3,
+		"prompt": "Pick countries where the East African campaign of the First World War took place",
+		"answers": [
+			"TZA",
+			"KEN",
+			"UGA",
+			"MOZ",
+			"ZMB",
+			"RWA",
+			"BDI",
+			"COD",
+			"MWI"
+		],
+		"note": "The article names 8 of these countries as the location. Malawi is also an answer, because the campaign box lists the battle of Karonga there. Naval fights on lakes add no country. The East African campaign of the Second World War is a different war.",
+		"source": "https://en.wikipedia.org/wiki/East_African_campaign_(World_War_I)",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "East African campaign",
+				"definition": "A series of fights between colonial armies in the First World War."
+			}
+		]
+	},
+	{
+		"id": "landmarks-mughal-empire",
+		"category": "landmarks",
+		"difficulty": 2,
+		"prompt": "Pick countries with land that was part of the Mughal Empire",
+		"answers": [
+			"IND",
+			"PAK",
+			"BGD",
+			"AFG"
+		],
+		"note": "The infobox of the source lists these four countries as the land of the empire today. Nepal, Sri Lanka, Myanmar and Iran are not on the list.",
+		"source": "https://en.wikipedia.org/wiki/Mughal_Empire",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Mughal Empire",
+				"definition": "An old empire ruled by a line of emperors. It gave the world many famous buildings."
+			}
+		]
+	},
+	{
+		"id": "landmarks-khmer-empire",
+		"category": "landmarks",
+		"difficulty": 2,
+		"prompt": "Pick countries with land that was part of the Khmer Empire",
+		"answers": [
+			"KHM",
+			"LAO",
+			"THA",
+			"VNM",
+			"MMR",
+			"CHN"
+		],
+		"note": "Cambodia, Laos, Thailand and Vietnam held Khmer land. The infobox also lists Myanmar and China. The article says Chinese sources record that the Khmer added Pegu, in Myanmar, in 1195. The article also says the empire stretched as far north as southern China. Both countries are arguable, so they count. Malaysia does not count, because the article does not place Khmer land there.",
+		"source": "https://en.wikipedia.org/wiki/Khmer_Empire",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Khmer Empire",
+				"definition": "A large state of the Middle Ages. It built great stone temples."
+			}
+		]
 	}
 ]

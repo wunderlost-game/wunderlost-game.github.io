@@ -164,6 +164,15 @@ Batch 5 (2026-11-29):
 - The inclusive rule added arguable answers. Examples are Spain for the Sixth Coalition, Niger for English in West Africa, and Morocco, Tunisia and Egypt for the oldest universities.
 - The web fact check found 4 note defects in 22 questions. All 4 are fixed.
 
+Batch 6 (2026-11-29):
+
+- Batches 2 and 3 dropped 7 drafts only for an overlap with another kind of question. They come back, because the scheduler keeps such pairs 14 days apart. 3 of them are difficulty 1: the Himalayas, the Mediterranean coast in Africa and the Nordic Council.
+- The overlap script counted dropped drafts as live questions. It now leaves them out.
+- 36 drafts. 4 were dropped: 3 names that give an answer country away (Kingdom of Romania, Spanish Netherlands, Polish-Soviet War) and the Sultanate of Zanzibar (its source text supports only 4 of 11 countries). 32 questions are approved: 3, 17 and 12. Landmarks has 0/8/3, Nature 2/5/5 and Culture 1/4/4.
+- The Seven Wonders of the Middle Ages question uses only the typical list in its source. The sites that only some lists add make the test open.
+- Reviews and fact checks can misread a source. 3 claims that they called missing were in the live wikitext (Khmer Empire, Kaghan Valley, Kazakh alphabets). Check the wikitext before a change.
+- The web fact check found 1 note defect in 32 questions. It is fixed.
+
 ### Notes: flags, food and music
 
 A separate session writes the rest of plan 7 for Flags, Food and drink, and Music and film. Its batch folder has `decisions.md` with every drop and change.

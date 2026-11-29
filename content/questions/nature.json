@@ -1276,5 +1276,254 @@
 				"definition": "A river that starts in the mountains. It ends where it joins a larger river."
 			}
 		]
+	},
+	{
+		"id": "nature-lowest-highest-points-world",
+		"category": "nature",
+		"difficulty": 2,
+		"prompt": "Pick countries whose highest point is lower than 100 m above sea level",
+		"answers": [
+			"TUV",
+			"MDV",
+			"MHL",
+			"NRU",
+			"BHS",
+			"GMB",
+			"VAT",
+			"KIR"
+		],
+		"note": "The cut-off is 100 m. The Wikipedia table of elevation extremes gives the values. Tuvalu has 4.5 m, the Maldives 5.1 m and the Marshall Islands 10 m. The Gambia has 51 m, the Bahamas 63 m, Nauru 65 m, Vatican City 75 m and Kiribati 81 m. Qatar is a near miss with 103 m. Only sovereign countries count. Territories such as Anguilla, Bermuda and the Cayman Islands do not count.",
+		"source": "https://en.wikipedia.org/wiki/List_of_elevation_extremes_by_country",
+		"asOf": "2026-11-29",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "nature-lowest-highest-points-europe",
+		"category": "nature",
+		"difficulty": 2,
+		"prompt": "Pick European countries whose highest point is lower than 500 m",
+		"answers": [
+			"VAT",
+			"MCO",
+			"DNK",
+			"MLT",
+			"LTU",
+			"LVA",
+			"EST",
+			"BLR",
+			"MDA",
+			"NLD"
+		],
+		"note": "The cut-off is 500 m. The Wikipedia table of elevation extremes gives the values. The table row for the Netherlands gives Mount Scenery on Saba (870 m), in the Caribbean. The highest point in the European Netherlands is the Vaalserberg (322.7 m). So the Netherlands is arguable, and it counts. Møllehøj (171 m) is the highest point of Denmark in Europe. Greenland and the Faroe Islands are higher, so Denmark is arguable, and it counts. Near misses are Luxembourg (560 m), Belgium (694 m) and San Marino (739 m).",
+		"source": "https://en.wikipedia.org/wiki/List_of_elevation_extremes_by_country",
+		"asOf": "2026-11-29",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "nature-lowest-highest-points-asia",
+		"category": "nature",
+		"difficulty": 2,
+		"prompt": "Pick Asian countries whose highest point is lower than 300 m",
+		"answers": [
+			"MDV",
+			"QAT",
+			"BHR",
+			"SGP",
+			"KWT"
+		],
+		"note": "The cut-off is 300 m. The Wikipedia table of elevation extremes gives the values. The table gives 291 m for Kuwait, but other sources give 300 m or 306 m. So Kuwait is arguable, and it counts. Qatar has 103 m, Bahrain 134 m and Singapore 164 m. The Maldives have 5.1 m. Macau is part of China and does not count.",
+		"source": "https://en.wikipedia.org/wiki/List_of_elevation_extremes_by_country",
+		"asOf": "2026-11-29",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "nature-amu-darya",
+		"category": "nature",
+		"difficulty": 3,
+		"prompt": "Pick countries that the Amu Darya flows through or borders",
+		"answers": [
+			"AFG",
+			"TJK",
+			"TKM",
+			"UZB"
+		],
+		"note": "The Wikipedia article lists these four countries. The upper river, the Panj, forms the border of Afghanistan and Tajikistan. Below it, the Amu Darya forms the border of Afghanistan with Uzbekistan and Turkmenistan. Kyrgyzstan has a small part of the drainage basin, but the river does not flow through it or border it.",
+		"source": "https://en.wikipedia.org/wiki/Amu_Darya",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Amu Darya",
+				"definition": "A long river that starts in high mountains. Its old name is Oxus."
+			}
+		]
+	},
+	{
+		"id": "nature-gulf-of-aqaba",
+		"category": "nature",
+		"difficulty": 2,
+		"prompt": "Pick countries that have a coast on the Gulf of Aqaba",
+		"answers": [
+			"EGY",
+			"ISR",
+			"JOR",
+			"SAU"
+		],
+		"note": "The Wikipedia article says four countries share the coast. Taba in Egypt, Eilat in Israel and Aqaba in Jordan are at the north end. Egypt counts for the Sinai coast. The Gulf of Suez on the other side of Sinai is a different gulf.",
+		"source": "https://en.wikipedia.org/wiki/Gulf_of_Aqaba",
+		"asOf": "",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "nature-volta-basin",
+		"category": "nature",
+		"difficulty": 3,
+		"prompt": "Pick countries that are in the Volta River basin",
+		"answers": [
+			"BEN",
+			"BFA",
+			"CIV",
+			"GHA",
+			"MLI",
+			"TGO"
+		],
+		"note": "The FAO page on the Volta basin lists six countries. The Wikipedia article on the Volta River names Ghana, Burkina Faso and Ivory Coast in the infobox. The Wikipedia article on the Oti River adds Togo and Benin. Mali has a small part of the basin (0.8 percent of Mali, FAO).",
+		"source": "https://www.fao.org/4/w4347E/w4347e0u.htm",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "basin",
+				"definition": "The land area where all rain and streams flow to the same river."
+			}
+		]
+	},
+	{
+		"id": "nature-sava",
+		"category": "nature",
+		"difficulty": 3,
+		"prompt": "Pick countries that the Sava River flows through or borders",
+		"answers": [
+			"SVN",
+			"HRV",
+			"BIH",
+			"SRB"
+		],
+		"note": "The Wikipedia article lists these four countries. Bosnia and Herzegovina counts for the border stretch of approximately 337 km between the Una and the Drina. Montenegro has part of the basin through the Drina, but the Sava does not touch it.",
+		"source": "https://en.wikipedia.org/wiki/Sava",
+		"asOf": "",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "nature-lake-victoria-basin",
+		"category": "nature",
+		"difficulty": 3,
+		"prompt": "Pick countries that are in the Lake Victoria basin",
+		"answers": [
+			"BDI",
+			"KEN",
+			"RWA",
+			"TZA",
+			"UGA"
+		],
+		"note": "The Wikipedia infobox lists these five countries. Only Kenya, Tanzania and Uganda have a shore on the lake. Rwanda and Burundi have no shore. They count because the infobox lists them.",
+		"source": "https://en.wikipedia.org/wiki/Lake_Victoria",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "basin",
+				"definition": "The land area where all rain and streams flow to the same lake or river."
+			}
+		]
+	},
+	{
+		"id": "nature-himalayas-countries",
+		"category": "nature",
+		"difficulty": 1,
+		"prompt": "Pick countries that the Himalayas run through",
+		"answers": [
+			"BTN",
+			"CHN",
+			"IND",
+			"NPL",
+			"PAK",
+			"AFG",
+			"MMR"
+		],
+		"note": "The Wikipedia article says that the Himalayas span Bhutan, China, India, Nepal and Pakistan. It names the Kaghan Valley and the Margalla Hills in Pakistan as parts of the range. The article on the Himalayan states says that some definitions also include Afghanistan and Myanmar. So Afghanistan and Myanmar are arguable, and they count.",
+		"source": "https://en.wikipedia.org/wiki/Himalayas",
+		"asOf": "",
+		"terms": [
+			{
+				"term": "Himalayas",
+				"definition": "A very long range of high mountains. It has the highest peaks on Earth."
+			}
+		],
+		"status": "approved"
+	},
+	{
+		"id": "nature-mediterranean-coast-africa",
+		"category": "nature",
+		"difficulty": 1,
+		"prompt": "Pick African countries that have a coast on the Mediterranean Sea",
+		"answers": [
+			"DZA",
+			"EGY",
+			"LBY",
+			"MAR",
+			"TUN"
+		],
+		"note": "The Wikipedia article lists Egypt, Libya, Tunisia, Algeria and Morocco on the African coast of the sea. Mauritania does not count, because its coast is on the Atlantic Ocean.",
+		"source": "https://en.wikipedia.org/wiki/Mediterranean_Sea",
+		"asOf": "",
+		"terms": [],
+		"status": "approved"
+	},
+	{
+		"id": "nature-rio-de-la-plata-basin",
+		"category": "nature",
+		"difficulty": 2,
+		"prompt": "Pick countries that are in the Rio de la Plata basin",
+		"answers": [
+			"ARG",
+			"BOL",
+			"BRA",
+			"PRY",
+			"URY"
+		],
+		"note": "The Wikipedia article lists parts of each of these five countries. Paraguay is entirely in the basin.",
+		"source": "https://en.wikipedia.org/wiki/R%C3%ADo_de_la_Plata_Basin",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "basin",
+				"definition": "An area of land where the rivers all flow into one river system."
+			}
+		]
+	},
+	{
+		"id": "nature-tian-shan",
+		"category": "nature",
+		"difficulty": 3,
+		"prompt": "Pick countries that the Tian Shan mountains run through",
+		"answers": [
+			"CHN",
+			"KAZ",
+			"KGZ",
+			"TJK",
+			"UZB"
+		],
+		"note": "The Wikipedia infobox lists these five countries. Tajikistan has only a small part of the range. Mongolia and Pakistan do not count.",
+		"source": "https://en.wikipedia.org/wiki/Tian_Shan",
+		"asOf": "",
+		"status": "approved",
+		"terms": []
 	}
 ]

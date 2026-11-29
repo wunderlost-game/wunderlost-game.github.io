@@ -11,8 +11,8 @@
   "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/Himalayas",
   "asOf": false,
-  "risk": "Draft: Bhutan, China, India, Nepal, Pakistan. Near misses: Afghanistan and Myanmar (Hindu Kush and Patkai edges).",
-  "batch": 2
+  "risk": "Draft: Bhutan, China, India, Nepal, Pakistan. Near misses: Afghanistan and Myanmar (Hindu Kush and Patkai edges). Batch 2 dropped it only for an overlap with another kind of question; it is back in batch 6 (round 6b).",
+  "batch": 6
  },
  {
   "difficulty": 1,
@@ -71,8 +71,8 @@
   "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/Mediterranean_Sea",
   "asOf": false,
-  "risk": "Draft: Algeria, Egypt, Libya, Morocco, Tunisia. All Mediterranean countries together are 21, so the question needs the Africa limit. Near miss: Mauritania.",
-  "batch": 2
+  "risk": "Draft: Algeria, Egypt, Libya, Morocco, Tunisia. All Mediterranean countries together are 21, so the question needs the Africa limit. Near miss: Mauritania. Batch 2 dropped it only for an overlap with another kind of question; it is back in batch 6 (round 6b).",
+  "batch": 6
  },
  {
   "difficulty": 1,
@@ -417,8 +417,8 @@
   "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/La_Plata_Basin",
   "asOf": false,
-  "risk": "Draft: Argentina, Bolivia, Brazil, Paraguay, Uruguay. The prompt says basin.",
-  "batch": 3
+  "risk": "Draft: Argentina, Bolivia, Brazil, Paraguay, Uruguay. The prompt says basin. Batch 3 dropped it only for an overlap with another kind of question; it is back in batch 6 (round 6c).",
+  "batch": 6
  },
  {
   "difficulty": 2,
@@ -671,7 +671,8 @@
   "answersExpected": 4,
   "source": "https://en.wikipedia.org/wiki/Amu_Darya",
   "asOf": false,
-  "risk": "Draft: Afghanistan, Tajikistan, Turkmenistan, Uzbekistan. The river no longer reaches the Aral Sea: the note says so."
+  "risk": "Draft: Afghanistan, Tajikistan, Turkmenistan, Uzbekistan. The river no longer reaches the Aral Sea: the note says so.",
+  "batch": 6
  },
  {
   "difficulty": 3,
@@ -685,7 +686,8 @@
   "answersExpected": 4,
   "source": "https://en.wikipedia.org/wiki/Syr_Darya",
   "asOf": false,
-  "risk": "Draft: Kazakhstan, Kyrgyzstan, Tajikistan, Uzbekistan. Kyrgyzstan counts for the headwaters."
+  "risk": "Draft: Kazakhstan, Kyrgyzstan, Tajikistan, Uzbekistan. Kyrgyzstan counts for the headwaters.",
+  "skip": "0.80 overlap with nature-tian-shan, which is back in batch 6."
  },
  {
   "difficulty": 3,
@@ -699,7 +701,8 @@
   "answersExpected": 6,
   "source": "https://en.wikipedia.org/wiki/Volta_River",
   "asOf": false,
-  "risk": "Draft: Benin, Burkina Faso, Ivory Coast, Ghana, Mali, Togo. Verify the basin list; the Wikipedia article names Ghana, Burkina Faso, Ivory Coast and Togo (Oti). The prompt says basin."
+  "risk": "Draft: Benin, Burkina Faso, Ivory Coast, Ghana, Mali, Togo. Verify the basin list; the Wikipedia article names Ghana, Burkina Faso, Ivory Coast and Togo (Oti). The prompt says basin.",
+  "batch": 6
  },
  {
   "difficulty": 3,
@@ -729,7 +732,8 @@
   "answersExpected": 4,
   "source": "https://en.wikipedia.org/wiki/Sava",
   "asOf": false,
-  "risk": "Draft: Bosnia and Herzegovina, Croatia, Serbia, Slovenia. Bosnia counts for the border stretch."
+  "risk": "Draft: Bosnia and Herzegovina, Croatia, Serbia, Slovenia. Bosnia counts for the border stretch.",
+  "batch": 6
  },
  {
   "difficulty": 3,
@@ -758,7 +762,8 @@
   "answersExpected": 4,
   "source": "https://en.wikipedia.org/wiki/Aras_(river)",
   "asOf": false,
-  "risk": "Draft: Armenia, Azerbaijan, Iran, Turkey. Mostly a border river."
+  "risk": "Draft: Armenia, Azerbaijan, Iran, Turkey. Mostly a border river.",
+  "skip": "0.67 overlap with nature-caucasus-mountains."
  },
  {
   "difficulty": 3,
@@ -787,8 +792,8 @@
   "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/Tian_Shan",
   "asOf": false,
-  "risk": "Draft: China, Kazakhstan, Kyrgyzstan, Tajikistan, Uzbekistan (Wikipedia infobox). Tajikistan is a small edge.",
-  "batch": 3
+  "risk": "Draft: China, Kazakhstan, Kyrgyzstan, Tajikistan, Uzbekistan (Wikipedia infobox). Tajikistan is a small edge. Batch 3 dropped it only for an overlap with another kind of question; it is back in batch 6 (round 6c).",
+  "batch": 6
  },
  {
   "difficulty": 3,
@@ -906,7 +911,9 @@
   "answersExpected": 4,
   "source": "https://en.wikipedia.org/wiki/Syrian_Desert",
   "asOf": false,
-  "risk": "Draft: Iraq, Jordan, Saudi Arabia, Syria (Wikipedia infobox)."
+  "risk": "Draft: Iraq, Jordan, Saudi Arabia, Syria (Wikipedia infobox).",
+  "batch": 6,
+  "skip": "The name \"Syrian\" gives Syria away (batch 6 draft agent)."
  },
  {
   "difficulty": 3,
@@ -920,7 +927,8 @@
   "answersExpected": 4,
   "source": "https://en.wikipedia.org/wiki/Gulf_of_Aqaba",
   "asOf": false,
-  "risk": "Draft: Egypt, Israel, Jordan, Saudi Arabia."
+  "risk": "Draft: Egypt, Israel, Jordan, Saudi Arabia.",
+  "batch": 6
  },
  {
   "difficulty": 3,
@@ -1022,7 +1030,8 @@
   "answersExpected": 4,
   "source": "https://en.wikipedia.org/wiki/Guarani_Aquifer",
   "asOf": false,
-  "risk": "Draft: Argentina, Brazil, Paraguay, Uruguay."
+  "risk": "Draft: Argentina, Brazil, Paraguay, Uruguay.",
+  "skip": "0.80 overlap with nature-rio-de-la-plata-basin, which is back in batch 6."
  },
  {
   "difficulty": 3,
@@ -1224,7 +1233,8 @@
   "answersExpected": 8,
   "source": "https://en.wikipedia.org/wiki/List_of_elevation_extremes_by_country",
   "asOf": false,
-  "risk": "Near miss: Qatar (103 m). Kiribati: 81 m on Banaba. Vatican City: 75 m. Dependent territories (Anguilla, Cayman Islands, Cocos Islands) do not count. Players may not expect the Gambia (51 m)."
+  "risk": "Near miss: Qatar (103 m). Kiribati: 81 m on Banaba. Vatican City: 75 m. Dependent territories (Anguilla, Cayman Islands, Cocos Islands) do not count. Players may not expect the Gambia (51 m).",
+  "batch": 6
  },
  {
   "difficulty": 2,
@@ -1253,7 +1263,8 @@
   "answersExpected": 10,
   "source": "https://en.wikipedia.org/wiki/List_of_elevation_extremes_by_country",
   "asOf": false,
-  "risk": "Netherlands: Vaalserberg 322 m is the European highest point; the Wikipedia row gives Saba (870 m), so the note must settle it (inclusive rule). Denmark: Moellehoej 171 m (Greenland is not counted). Moldova 430 m. Near misses: Luxembourg 560 m, Belgium 694 m, San Marino 749 m."
+  "risk": "Netherlands: Vaalserberg 322 m is the European highest point; the Wikipedia row gives Saba (870 m), so the note must settle it (inclusive rule). Denmark: Moellehoej 171 m (Greenland is not counted). Moldova 430 m. Near misses: Luxembourg 560 m, Belgium 694 m, San Marino 749 m.",
+  "batch": 6
  },
  {
   "difficulty": 2,
@@ -1267,7 +1278,8 @@
   "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/List_of_elevation_extremes_by_country",
   "asOf": false,
-  "risk": "Only 5 answers. Kuwait 291 m is close to the limit. Singapore 164 m (Bukit Timah Hill). Check the table again for Bahrain (134 m)."
+  "risk": "Only 5 answers. Kuwait 291 m is close to the limit. Singapore 164 m (Bukit Timah Hill). Check the table again for Bahrain (134 m).",
+  "batch": 6
  },
  {
   "difficulty": 2,

@@ -41,8 +41,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Nordic_Council",
 		"asOf": true,
-		"risk": "From memory. Faroe Islands, Greenland and Aland have seats but count for Denmark and Finland.",
-		"batch": 3
+		"risk": "From memory. Faroe Islands, Greenland and Aland have seats but count for Denmark and Finland. Batch 3 dropped it only for an overlap with another kind of question; it is back in batch 6 (round 6c).",
+		"batch": 6
 	},
 	{
 		"difficulty": 1,
@@ -924,7 +924,8 @@
 		"answersExpected": 4,
 		"source": "https://en.wikipedia.org/wiki/Cyrillic_script",
 		"asOf": false,
-		"risk": "Count checked on the Wikipedia page in this session. Azerbaijan, Turkmenistan, Moldova (Transnistria excepted), Uzbekistan (both scripts, still in use). Kazakhstan has not finished. Cyrillic is also in the Cyrillic topic: 2 splits of one trait."
+		"risk": "Count checked on the Wikipedia page in this session. Azerbaijan, Turkmenistan, Moldova (Transnistria excepted), Uzbekistan (both scripts, still in use). Kazakhstan has not finished. Cyrillic is also in the Cyrillic topic: 2 splits of one trait.",
+		"batch": 6
 	},
 	{
 		"difficulty": 3,
@@ -1137,7 +1138,8 @@
 		"answersExpected": 12,
 		"source": "https://en.wikipedia.org/wiki/List_of_Nobel_laureates_in_Literature",
 		"asOf": false,
-		"risk": "Count checked on the Wikipedia page in this session. 20 winners (1901 to 1920), 12 countries: France, Germany, Norway, Spain, Poland, Italy, United Kingdom, Sweden, Belgium, India, Denmark, Switzerland. The page gives Tagore as India (British Raj). Fixed list, so no 2027 change."
+		"risk": "Count checked on the Wikipedia page in this session. 20 winners (1901 to 1920), 12 countries: France, Germany, Norway, Spain, Poland, Italy, United Kingdom, Sweden, Belgium, India, Denmark, Switzerland. The page gives Tagore as India (British Raj). Fixed list, so no 2027 change.",
+		"batch": 6
 	},
 	{
 		"difficulty": 3,
@@ -1727,7 +1729,8 @@
 		"answersExpected": 6,
 		"source": "https://en.wikipedia.org/wiki/OECD",
 		"asOf": true,
-		"risk": "Turkey and Israel count as Asian. Turkey is also partly European: the note must say so. Risk: some players call Turkey European."
+		"risk": "Turkey and Israel count as Asian. Turkey is also partly European: the note must say so. Risk: some players call Turkey European.",
+		"batch": 6
 	},
 	{
 		"difficulty": 2,
@@ -1741,7 +1744,8 @@
 		"answersExpected": 8,
 		"source": "https://en.wikipedia.org/wiki/Central_American_Integration_System",
 		"asOf": true,
-		"risk": "Mexico, Chile and others are observers only. Some members asked to expel Nicaragua; the page still lists it. Check sica.int for Nicaragua before use. Overlap 0.55 with nature-caribbean-coast-mainland."
+		"risk": "Mexico, Chile and others are observers only. Some members asked to expel Nicaragua; the page still lists it. Check sica.int for Nicaragua before use. Overlap 0.55 with nature-caribbean-coast-mainland.",
+		"batch": 6
 	},
 	{
 		"difficulty": 2,
@@ -1755,7 +1759,8 @@
 		"answersExpected": 9,
 		"source": "https://en.wikipedia.org/wiki/Enlargement_of_the_European_Union",
 		"asOf": true,
-		"risk": "Kosovo has applied but is not a candidate. Turkey talks are frozen but status stays. Georgia process is stalled but status stays. Divisive-politics risk: Georgia, Ukraine, Turkey. Owner may reject."
+		"risk": "Kosovo has applied but is not a candidate. Turkey talks are frozen but status stays. Georgia process is stalled but status stays. Divisive-politics risk: Georgia, Ukraine, Turkey. Owner may reject.",
+		"batch": 6
 	},
 	{
 		"difficulty": 2,
@@ -1780,7 +1785,8 @@
 		"answersExpected": 8,
 		"source": "https://en.wikipedia.org/wiki/List_of_official_languages_by_country_and_territory",
 		"asOf": false,
-		"risk": "Region is fuzzy: UN Southern Africa has only 5 countries. Malawi, Zambia, Zimbabwe are Eastern Africa in the UN scheme. Risk: weak region test; consider drop. Overlap 0.57 with left-hand traffic Africa."
+		"risk": "Region is fuzzy: UN Southern Africa has only 5 countries. Malawi, Zambia, Zimbabwe are Eastern Africa in the UN scheme. Risk: weak region test; consider drop. Overlap 0.57 with left-hand traffic Africa.",
+		"skip": "No clear test: the region is fuzzy, and the UN Southern Africa region gives all 5 of its countries."
 	},
 	{
 		"difficulty": 2,
@@ -1820,7 +1826,8 @@
 		"answersExpected": 9,
 		"source": "https://en.wikipedia.org/wiki/List_of_Nobel_laureates_in_Literature",
 		"asOf": false,
-		"risk": "Walcott (Saint Lucia), Naipaul (Trinidad and Tobago, also UK), Bellow (Canada and US), Carson 2026 (Canada and Iceland), Vargas Llosa (Peru and Spain). Overlap 0.50 with culture-nobel-literature-spanish. Risk: dual nationalities; drop Trinidad if the owner dislikes it."
+		"risk": "Walcott (Saint Lucia), Naipaul (Trinidad and Tobago, also UK), Bellow (Canada and US), Carson 2026 (Canada and Iceland), Vargas Llosa (Peru and Spain). Overlap 0.50 with culture-nobel-literature-spanish. Risk: dual nationalities; drop Trinidad if the owner dislikes it.",
+		"batch": 6
 	},
 	{
 		"difficulty": 2,
@@ -1907,7 +1914,8 @@
 		"answersExpected": 13,
 		"source": "https://en.wikipedia.org/wiki/Organization_of_the_Black_Sea_Economic_Cooperation",
 		"asOf": true,
-		"risk": "13 members. Observers (Austria, Belarus, Germany, Italy, others) do not count. Overlap 0.46 with nature-black-sea-coast. Russia and Ukraine both members: political risk. Suspensions not checked in the cut part of the page."
+		"risk": "13 members. Observers (Austria, Belarus, Germany, Italy, others) do not count. Overlap 0.46 with nature-black-sea-coast. Russia and Ukraine both members: political risk. Suspensions not checked in the cut part of the page.",
+		"batch": 6
 	},
 	{
 		"difficulty": 3,
@@ -1958,7 +1966,8 @@
 		"answersExpected": 4,
 		"source": "https://en.wikipedia.org/wiki/List_of_Nobel_laureates_in_Literature",
 		"asOf": false,
-		"risk": "Mahfouz (Egypt), Soyinka (Nigeria), Gordimer and Coetzee (South Africa), Gurnah (Tanzania, also UK). Camus counts for France. Risk: Tanzania via Gurnah."
+		"risk": "Mahfouz (Egypt), Soyinka (Nigeria), Gordimer and Coetzee (South Africa), Gurnah (Tanzania, also UK). Camus counts for France. Risk: Tanzania via Gurnah.",
+		"batch": 6
 	},
 	{
 		"difficulty": 1,
