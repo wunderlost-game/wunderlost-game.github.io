@@ -143,6 +143,14 @@ Batch 5 for these 3 categories (2026-11-29):
 - Live questions changed by this rule: Czechia is now an answer of sports-wimbledon-open-era-champion-countries (Kodeš), and Ukraine of sports-olympic-mens-100m-gold-countries (Borzov). The notes of sports-ballon-d-or-winner-countries, sports-australian-open-open-era-champion-countries and sports-olympic-womens-100m-gold-nationalities changed, but not their answers.
 - Sports difficulty 1 is near its limit too. The topic agent found only the Champions League final hosts for batch 6.
 
+Batch 6 for these 3 categories (2026-11-29, finished after the pause with the 43 drafts only):
+- 50 topics gave 43 drafts. 1 was dropped: the ball python overlaps the shea tree by 0.77 after the blind check. 42 questions are approved: 3 at difficulty 1, 16 at difficulty 2 and 23 at difficulty 3. Animals has 0, 3 and 9, Sports 1, 13 and 2, and Tech 2, 0 and 12.
+- Approved totals after batch 6: Animals 84 (14/37/33), Sports 104 (26/49/29) and Tech 127 (40/45/42).
+- The inclusive rule added 7 answers. Examples: Uganda for the bongo (camera traps in 2018), Sweden for the Summer hosts twice (the 1956 horse events in Stockholm) and South Sudan for robusta coffee.
+- The single-athlete rule gives Serbia (Seles) and Czechia (Mandlíková) to the US Open women. A Yugoslav doubles pair in table tennis counts for no country.
+- Tech name hints: Swatch ("Swiss", batch 3 precedent) and Kiwi.com. Items that failed the other rules: Nestlé, Totvs and Dialog Axiata (items of existing questions or groups), Lululemon (a legal base in Delaware), Kelme (a merger with a Chinese company) and JetBrains (a head office in Amsterdam).
+- The web fact check reported 2 note defects in 42 questions. Both are fixed.
+
 ### Notes: landmarks, nature and culture
 
 A separate session writes the rest of plan 7 for Landmarks and history, Nature and landscape, and Culture and language. Its batch folder has `decisions.md` with every drop and change.

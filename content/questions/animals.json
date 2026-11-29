@@ -1939,5 +1939,352 @@
 				"definition": "A tall conifer that loses its needles in autumn."
 			}
 		]
+	},
+	{
+		"id": "animals-bongo-range",
+		"category": "animals",
+		"difficulty": 3,
+		"prompt": "Pick countries where wild bongos live",
+		"answers": [
+			"BEN",
+			"CMR",
+			"CAF",
+			"CIV",
+			"COD",
+			"GNQ",
+			"GAB",
+			"GHA",
+			"GIN",
+			"KEN",
+			"LBR",
+			"COG",
+			"SLE",
+			"SSD",
+			"TGO",
+			"UGA"
+		],
+		"note": "The Mammal Diversity Database (MDD) is the main source. Equatorial Guinea comes from Wikipedia. MDD lists Benin and Togo, so they count. In 2018, Mongabay reported camera trap images of bongos in Semuliki National Park, Uganda, so Uganda counts. The range is in three separate parts: West Africa, Central Africa and the mountains of Kenya.",
+		"source": "https://www.mammaldiversity.org/explore.html#genus=Tragelaphus&species=eurycerus",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "bongos",
+				"definition": "Bongos are large forest antelopes. They have a red-brown coat with white stripes and twisted horns."
+			}
+		]
+	},
+	{
+		"id": "animals-gerenuk-range",
+		"category": "animals",
+		"difficulty": 3,
+		"prompt": "Pick countries where wild gerenuks live",
+		"answers": [
+			"DJI",
+			"ETH",
+			"KEN",
+			"SOM",
+			"TZA"
+		],
+		"note": "The source is the Mammal Diversity Database. Wikipedia gives the same five countries. A gerenuk is an antelope with a long neck.",
+		"source": "https://www.mammaldiversity.org/explore.html#genus=Litocranius&species=walleri",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "gerenuks",
+				"definition": "Gerenuks are slim antelopes with a very long neck. They stand on their back legs to eat leaves."
+			}
+		]
+	},
+	{
+		"id": "animals-nyala-native",
+		"category": "animals",
+		"difficulty": 3,
+		"prompt": "Pick countries where wild nyalas are native",
+		"answers": [
+			"SWZ",
+			"MWI",
+			"MOZ",
+			"ZAF",
+			"ZWE"
+		],
+		"note": "The source is the Mammal Diversity Database. Nyalas also live in Botswana and Namibia, but people brought them there. The mountain nyala is a different species.",
+		"source": "https://www.mammaldiversity.org/explore.html#genus=Tragelaphus&species=angasii",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "nyalas",
+				"definition": "Nyalas are antelopes with spiral horns. The male has a dark coat and a long fringe of hair."
+			}
+		]
+	},
+	{
+		"id": "animals-yellow-baboon-range",
+		"category": "animals",
+		"difficulty": 3,
+		"prompt": "Pick countries where wild yellow baboons live",
+		"answers": [
+			"BWA",
+			"ETH",
+			"KEN",
+			"MWI",
+			"MOZ",
+			"SOM",
+			"TZA",
+			"ZMB",
+			"ZWE"
+		],
+		"note": "The source is the Mammal Diversity Database. Wikipedia also names Botswana and Zimbabwe. They count by the inclusive rule. The baboons of Angola and DR Congo are now a separate species, the kinda baboon. Ethiopia and Somalia are at the edge of the range. The chacma and olive baboons are other species.",
+		"source": "https://www.mammaldiversity.org/explore.html#genus=Papio&species=cynocephalus",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "yellow baboons",
+				"definition": "Yellow baboons are monkeys with a pale yellow-brown coat. They live in groups on open land."
+			}
+		]
+	},
+	{
+		"id": "animals-goitered-gazelle-range",
+		"category": "animals",
+		"difficulty": 3,
+		"prompt": "Pick countries where wild goitered gazelles live",
+		"answers": [
+			"AFG",
+			"AZE",
+			"CHN",
+			"GEO",
+			"IRN",
+			"IRQ",
+			"KAZ",
+			"KGZ",
+			"MNG",
+			"PAK",
+			"TJK",
+			"TKM",
+			"TUR",
+			"UZB",
+			"SYR"
+		],
+		"note": "The Mammal Diversity Database (MDD) is the main source. Turkey comes from Wikipedia and Georgia has a small group. Wikipedia places the Persian gazelle in Syria, so Syria counts. Kyrgyzstan counts: 30 gazelles went back into the wild there in August 2025 (24.kg). The species is extinct in Armenia (Wikipedia list of mammals of Armenia), so Armenia does not count. The Arabian sand gazelle is another species.",
+		"source": "https://www.mammaldiversity.org/explore.html#genus=Gazella&species=subgutturosa",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "goitered gazelles",
+				"definition": "Goitered gazelles are small antelopes of dry open land. The neck of the male becomes bigger when it breeds."
+			}
+		]
+	},
+	{
+		"id": "animals-sulcata-tortoise-native",
+		"category": "animals",
+		"difficulty": 3,
+		"prompt": "Pick countries where wild sulcata tortoises (African spurred tortoises) are native",
+		"answers": [
+			"ETH",
+			"ERI",
+			"SDN",
+			"SSD",
+			"TCD",
+			"NER",
+			"MLI",
+			"MRT",
+			"SEN",
+			"CAF",
+			"CMR",
+			"SAU",
+			"YEM",
+			"BFA",
+			"NGA",
+			"BEN"
+		],
+		"note": "Source: the Reptile Database lists 11 countries. The 2020 account of the IUCN tortoise group (TFTSG) adds Burkina Faso, Nigeria and Benin. It also lists Saudi Arabia and Yemen. Wikipedia lists Burkina Faso, Nigeria, Saudi Arabia and Yemen. These countries count by the inclusive rule. Introduced animals in the United States do not count.",
+		"source": "https://reptile-database.reptarium.cz/species?genus=Centrochelys&species=sulcata",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "sulcata tortoise",
+				"definition": "A very large tortoise. It digs deep holes in dry ground."
+			}
+		]
+	},
+	{
+		"id": "animals-shea-tree-native",
+		"category": "animals",
+		"difficulty": 2,
+		"prompt": "Pick countries where wild shea trees are native",
+		"answers": [
+			"BEN",
+			"BFA",
+			"CMR",
+			"CAF",
+			"TCD",
+			"COD",
+			"ETH",
+			"GHA",
+			"GNB",
+			"GIN",
+			"CIV",
+			"MLI",
+			"MRT",
+			"NGA",
+			"SEN",
+			"SDN",
+			"SSD",
+			"TGO",
+			"UGA"
+		],
+		"note": "The source is the World Checklist of Vascular Plants (WCVP) from Kew, Vitellaria paradoxa. WCVP lists Sudan and South Sudan as one area. Wikipedia says the tree grows wild in both, so both count. Wikipedia also lists Niger and Sierra Leone, but WCVP does not, so they do not count.",
+		"source": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:790034-1",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "shea",
+				"definition": "A tree with large seeds. People make a fat from the seeds for food and skin care."
+			}
+		]
+	},
+	{
+		"id": "animals-robusta-coffee-native",
+		"category": "animals",
+		"difficulty": 2,
+		"prompt": "Pick countries where wild robusta coffee plants (Coffea canephora) are native",
+		"answers": [
+			"AGO",
+			"BEN",
+			"CMR",
+			"CAF",
+			"COG",
+			"COD",
+			"GAB",
+			"GHA",
+			"GNB",
+			"GIN",
+			"CIV",
+			"LBR",
+			"NGA",
+			"TZA",
+			"TGO",
+			"UGA",
+			"SSD"
+		],
+		"note": "The source is the World Checklist of Vascular Plants (WCVP) from Kew. Cabinda is a part of Angola, so Angola counts. WCVP lists Sudan and South Sudan as one area. The Catalogue of Life names South Sudan, so South Sudan counts. Sudan does not count. Vietnam and Brazil grow robusta on farms only. WCVP has no native row for them, so they do not count.",
+		"source": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:747068-1",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "robusta",
+				"definition": "A kind of coffee with a strong taste and much caffeine."
+			}
+		]
+	},
+	{
+		"id": "animals-allspice-native",
+		"category": "animals",
+		"difficulty": 3,
+		"prompt": "Pick countries where wild allspice trees (Pimenta dioica) are native",
+		"answers": [
+			"BHS",
+			"BLZ",
+			"GBR",
+			"CRI",
+			"CUB",
+			"DOM",
+			"GTM",
+			"HND",
+			"JAM",
+			"MEX",
+			"NIC"
+		],
+		"note": "The source is the World Checklist of Vascular Plants (WCVP) from Kew. The United Kingdom counts for the Cayman Islands, a British territory where the tree is native. Mexico counts for its southern and Gulf regions. WCVP has no row for Haiti, so Haiti does not count. Trees in other countries are introduced.",
+		"source": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:196799-2",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "allspice",
+				"definition": "A spice with a taste like clove, cinnamon and nutmeg together. It is the dried berry of a tree."
+			}
+		]
+	},
+	{
+		"id": "animals-yerba-mate-native",
+		"category": "animals",
+		"difficulty": 2,
+		"prompt": "Pick countries where wild yerba mate trees are native",
+		"answers": [
+			"ARG",
+			"BRA",
+			"PRY",
+			"URY"
+		],
+		"note": "The source is the World Checklist of Vascular Plants (WCVP) from Kew. WCVP lists the north-east of Argentina and four regions of Brazil as native. It lists all of Paraguay and Uruguay. Bolivia and Chile are not in the native range.",
+		"source": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:315555-2",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "yerba mate",
+				"definition": "A tea-like drink made from the leaves of a tree. People drink it hot or cold."
+			}
+		]
+	},
+	{
+		"id": "animals-ginseng-native",
+		"category": "animals",
+		"difficulty": 3,
+		"prompt": "Pick countries where wild ginseng (Panax ginseng) is native",
+		"answers": [
+			"RUS",
+			"CHN",
+			"KOR",
+			"PRK"
+		],
+		"note": "The source is the World Checklist of Vascular Plants (WCVP) from Kew. WCVP lists the Russian Far East, Manchuria and Korea. Wikipedia places the plant on the whole Korean Peninsula, so both Koreas count. American ginseng is a different species. Wild plants are now rare.",
+		"source": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:91472-1",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "ginseng",
+				"definition": "A plant with a thick root. People use the root in food and in traditional medicine."
+			}
+		]
+	},
+	{
+		"id": "animals-stone-pine-native",
+		"category": "animals",
+		"difficulty": 3,
+		"prompt": "Pick countries where stone pines (Pinus pinea) are native",
+		"answers": [
+			"ALB",
+			"CYP",
+			"FRA",
+			"GRC",
+			"ITA",
+			"LBN",
+			"PRT",
+			"ESP",
+			"TUR",
+			"SYR"
+		],
+		"note": "The WCVP data (Kew) through GBIF list native rows for Albania, Cyprus, France, Greece, Italy, Portugal, Spain and Türkiye. Island rows count for their country: Corse for France, Baleares for Spain, Sicilia for Italy, and Kriti and the East Aegean Islands for Greece. One WCVP row covers Lebanon and Syria. Wikipedia names Lebanon in the native range and lists Syria where the tree grows. Both countries count by the inclusive rule. Experts debate the native range. People planted the tree in many other countries, for example in North Africa, so those countries do not count.",
+		"source": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:263221-1",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "stone pines",
+				"definition": "A pine tree with a wide, flat top. Its large seeds are called pine nuts."
+			}
+		]
 	}
 ]

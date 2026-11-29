@@ -1329,7 +1329,8 @@
 		"source": "https://en.wikipedia.org/wiki/Women's_Cricket_World_Cup",
 		"asOf": true,
 		"risk": "Australia, England, India, New Zealand, South Africa. West Indies (2013) does not count. Same list as Women's T20 finalists. Next edition 2029. Checked on the Wikipedia article. ",
-		"batch": 6
+		"batch": 6,
+		"skip": "batch 6: 0.80 overlap with the winners question."
 	},
 	{
 		"difficulty": 3,

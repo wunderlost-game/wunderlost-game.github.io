@@ -2355,5 +2355,450 @@
 				"definition": "A fast form of rugby with seven players on each team."
 			}
 		]
+	},
+	{
+		"id": "sports-champions-league-final-hosts",
+		"category": "sports",
+		"difficulty": 1,
+		"prompt": "Pick countries that hosted a European Cup or Champions League final up to 2026",
+		"answers": [
+			"GBR",
+			"ESP",
+			"ITA",
+			"FRA",
+			"DEU",
+			"NLD",
+			"BEL",
+			"AUT",
+			"CHE",
+			"SRB",
+			"GRC",
+			"TUR",
+			"PRT",
+			"RUS",
+			"UKR",
+			"HUN"
+		],
+		"note": "The list covers the finals of 1956 to 2026. Wembley, Hampden Park and the stadium in Cardiff count for the United Kingdom. The 1959 final in Stuttgart counts for Germany. The 1973 final in Belgrade took place in Yugoslavia and counts for Serbia. The 2026 final took place in Budapest.",
+		"source": "https://en.wikipedia.org/wiki/List_of_European_Cup_and_UEFA_Champions_League_finals",
+		"asOf": "2026-11-29",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Champions League",
+				"definition": "A football contest for the best club teams. It takes place each year."
+			},
+			{
+				"term": "European Cup",
+				"definition": "The older name of the Champions League."
+			}
+		]
+	},
+	{
+		"id": "sports-afcon-host-countries",
+		"category": "sports",
+		"difficulty": 2,
+		"prompt": "Pick countries that hosted the Africa Cup of Nations (men's football) up to 2025",
+		"answers": [
+			"SDN",
+			"EGY",
+			"ETH",
+			"GHA",
+			"TUN",
+			"CMR",
+			"NGA",
+			"LBY",
+			"CIV",
+			"MAR",
+			"DZA",
+			"SEN",
+			"ZAF",
+			"BFA",
+			"MLI",
+			"AGO",
+			"GAB",
+			"GNQ"
+		],
+		"note": "Ghana and Nigeria hosted together in 2000. Gabon and Equatorial Guinea hosted together in 2012. Egypt hosted in 1959 in Cairo. Kenya, Tanzania and Uganda will host in 2027, so they do not count.",
+		"source": "https://en.wikipedia.org/wiki/Africa_Cup_of_Nations_records_and_statistics",
+		"asOf": "2026-11-29",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Africa Cup of Nations",
+				"definition": "A football contest between national teams. It takes place every two or four years."
+			}
+		]
+	},
+	{
+		"id": "sports-open-championship-winner-countries",
+		"category": "sports",
+		"difficulty": 2,
+		"prompt": "Pick countries of golfers who won The Open Championship up to 2026",
+		"answers": [
+			"GBR",
+			"USA",
+			"IRL",
+			"AUS",
+			"ZAF",
+			"ZWE",
+			"NZL",
+			"ESP",
+			"ARG",
+			"FRA",
+			"SWE",
+			"ITA"
+		],
+		"note": "The list gives the nationality of each winner. England, Scotland and Northern Ireland count as the United Kingdom. Jim Barnes (1925) is on the list as American. Ryan Fox won in 2026 for New Zealand, and Bob Charles won in 1963.",
+		"source": "https://en.wikipedia.org/wiki/The_Open_Championship",
+		"asOf": "2026-11-29",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "The Open Championship",
+				"definition": "A golf contest that takes place each year. It is one of the four biggest golf events."
+			}
+		]
+	},
+	{
+		"id": "sports-us-open-womens-champion-countries-open-era",
+		"category": "sports",
+		"difficulty": 2,
+		"prompt": "Pick countries of women's singles champions at the US Open in the Open Era up to 2026",
+		"answers": [
+			"USA",
+			"GBR",
+			"AUS",
+			"ARG",
+			"DEU",
+			"ESP",
+			"CHE",
+			"BEL",
+			"RUS",
+			"ITA",
+			"JPN",
+			"CAN",
+			"POL",
+			"KAZ",
+			"BLR",
+			"SRB",
+			"CZE"
+		],
+		"note": "The Open Era starts in 1968. Steffi Graf counts for Germany (West Germany at the time). Hana Mandlikova (1985) played for Czechoslovakia and was born in Prague, so Czechia counts. Monica Seles (1991, 1992) played for Yugoslavia and was born in Novi Sad, so Serbia counts. Aryna Sabalenka (2024, 2025) is on the list with no flag, but she is from Belarus. Elena Rybakina of Kazakhstan won in 2026.",
+		"source": "https://en.wikipedia.org/wiki/List_of_US_Open_women%27s_singles_champions",
+		"asOf": "2026-11-29",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "US Open",
+				"definition": "A big tennis event that takes place each year."
+			},
+			{
+				"term": "Open Era",
+				"definition": "The time since 1968, when professional players could enter the big tennis events."
+			}
+		]
+	},
+	{
+		"id": "sports-summer-and-winter-olympics-hosts",
+		"category": "sports",
+		"difficulty": 2,
+		"prompt": "Pick countries that hosted both the Summer Olympics and the Winter Olympics up to 2026",
+		"answers": [
+			"USA",
+			"FRA",
+			"DEU",
+			"ITA",
+			"JPN",
+			"CAN",
+			"RUS",
+			"KOR",
+			"CHN"
+		],
+		"note": "Only the country of the host city counts. Garmisch-Partenkirchen (1936) and Munich (1972) count for Germany. Moscow (1980) was in the Soviet Union and counts for Russia. Milan Cortina (2026) counts for Italy. Bosnia and Herzegovina (Sarajevo 1984) hosted only the Winter Games. The United Kingdom and Greece hosted only Summer Games.",
+		"source": "https://en.wikipedia.org/wiki/List_of_Olympic_Games_host_cities",
+		"asOf": "2026-11-29",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "sports-world-snooker-championship-winner-countries",
+		"category": "sports",
+		"difficulty": 2,
+		"prompt": "Pick countries of players who won the World Snooker Championship up to 2026",
+		"answers": [
+			"GBR",
+			"IRL",
+			"AUS",
+			"CAN",
+			"BEL",
+			"CHN"
+		],
+		"note": "The list gives the nationality of each winner. England, Scotland, Wales and Northern Ireland count for the United Kingdom. Horace Lindrum (Australia) won in 1952 and Neil Robertson won in 2010. Luca Brecel won in 2023, Zhao Xintong in 2025 and Wu Yize in 2026.",
+		"source": "https://en.wikipedia.org/wiki/List_of_World_Snooker_Championship_winners",
+		"asOf": "2026-11-29",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "World Snooker Championship",
+				"definition": "The main yearly contest of a table game. Players hit coloured balls into pockets with a long stick."
+			}
+		]
+	},
+	{
+		"id": "sports-summer-olympics-hosts-twice",
+		"category": "sports",
+		"difficulty": 2,
+		"prompt": "Pick countries that hosted the Summer Olympics at least twice up to 2024",
+		"answers": [
+			"USA",
+			"GBR",
+			"FRA",
+			"GRC",
+			"DEU",
+			"AUS",
+			"JPN",
+			"SWE"
+		],
+		"note": "The test is two or more Summer Games with a host city in the country. The United States hosted four times, the United Kingdom three times, and France three times. Greece, Germany, Australia and Japan hosted twice. Stockholm hosted the 1912 Games and the horse events of 1956, so Sweden counts by the inclusive rule. Olympedia lists the horse events as an entry of their own. The 2020 Games took place in 2021 and count. The 1906 Games in Athens are not official Games. One 1920 race for small boats took place in Amsterdam, but Antwerp was the host city, so the Netherlands hosted once.",
+		"source": "https://en.wikipedia.org/wiki/List_of_Olympic_Games_host_cities",
+		"asOf": "2026-11-29",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "sports-futsal-world-cup-finalists",
+		"category": "sports",
+		"difficulty": 3,
+		"prompt": "Pick countries that played in a FIFA Futsal World Cup final up to 2024",
+		"answers": [
+			"ARG",
+			"BRA",
+			"ITA",
+			"NLD",
+			"PRT",
+			"RUS",
+			"ESP",
+			"USA"
+		],
+		"note": "Brazil, Spain, Argentina and Portugal won a title. Italy, the Netherlands, Russia and the United States lost a final. Source: the Wikipedia article on the tournament.",
+		"source": "https://en.wikipedia.org/wiki/FIFA_Futsal_World_Cup",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "FIFA Futsal World Cup",
+				"definition": "A world cup for national teams in futsal, a small indoor football game."
+			}
+		]
+	},
+	{
+		"id": "sports-olympic-triathlon-medals",
+		"category": "sports",
+		"difficulty": 2,
+		"prompt": "Pick countries that won a medal in Olympic triathlon up to 2024",
+		"answers": [
+			"AUS",
+			"AUT",
+			"CAN",
+			"CZE",
+			"ESP",
+			"FRA",
+			"GBR",
+			"DEU",
+			"NOR",
+			"NZL",
+			"PRT",
+			"ZAF",
+			"CHE",
+			"SWE",
+			"USA"
+		],
+		"note": "Bermuda counts for the United Kingdom, because Flora Duffy won gold for Bermuda in 2020. The mixed relay medals count. Triathlon joined the Games in 2000.",
+		"source": "https://en.wikipedia.org/wiki/List_of_Olympic_medalists_in_triathlon",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "triathlon",
+				"definition": "A race in which athletes swim, ride a bicycle and run, one after the other."
+			}
+		]
+	},
+	{
+		"id": "sports-olympic-artistic-swimming-gold",
+		"category": "sports",
+		"difficulty": 3,
+		"prompt": "Pick countries that won Olympic gold in \"artistic swimming\" up to 2024",
+		"answers": [
+			"CAN",
+			"CHN",
+			"RUS",
+			"USA"
+		],
+		"note": "The ROC team won gold in 2020. The ROC counts for no country, but Russia has other gold medals. The team, duet and old solo events count.",
+		"source": "https://en.wikipedia.org/wiki/List_of_Olympic_medalists_in_artistic_swimming",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "artistic swimming",
+				"definition": "A water sport. Swimmers do planned moves to music in a pool."
+			}
+		]
+	},
+	{
+		"id": "sports-olympic-artistic-swimming-medals",
+		"category": "sports",
+		"difficulty": 2,
+		"prompt": "Pick countries that won a medal in Olympic \"artistic swimming\" up to 2024",
+		"answers": [
+			"CAN",
+			"CHN",
+			"FRA",
+			"JPN",
+			"NLD",
+			"RUS",
+			"ESP",
+			"UKR",
+			"GBR",
+			"USA"
+		],
+		"note": "The ROC team won medals in 2020. The ROC counts for no country, but Russia has other medals. The team, duet and old solo events count.",
+		"source": "https://en.wikipedia.org/wiki/List_of_Olympic_medalists_in_artistic_swimming",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "artistic swimming",
+				"definition": "A water sport. Swimmers do planned moves to music in a pool."
+			}
+		]
+	},
+	{
+		"id": "sports-olympic-golf-medals",
+		"category": "sports",
+		"difficulty": 2,
+		"prompt": "Pick countries that won a medal in Olympic golf up to 2024",
+		"answers": [
+			"CAN",
+			"CHN",
+			"FRA",
+			"DEU",
+			"JPN",
+			"NZL",
+			"SVK",
+			"KOR",
+			"SWE",
+			"CHE",
+			"TWN",
+			"GBR",
+			"USA"
+		],
+		"note": "Rory Sabbatini won silver for Slovakia in 2020. Pan Cheng-tsung won bronze for Chinese Taipei, which counts as Taiwan. Olympedia lists the 1900 women's silver under Switzerland and the bronze under France. Both golfers were American. Both countries count by the inclusive rule.",
+		"source": "https://en.wikipedia.org/wiki/List_of_Olympic_medalists_in_golf",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "sports-olympic-badminton-medals",
+		"category": "sports",
+		"difficulty": 2,
+		"prompt": "Pick countries that won a medal in Olympic badminton up to 2024",
+		"answers": [
+			"CHN",
+			"DNK",
+			"IND",
+			"IDN",
+			"JPN",
+			"MYS",
+			"NLD",
+			"RUS",
+			"KOR",
+			"ESP",
+			"TWN",
+			"THA",
+			"GBR"
+		],
+		"note": "Chinese Taipei counts as Taiwan. Great Britain counts as the United Kingdom. Russia won bronze once. Spain won gold once.",
+		"source": "https://en.wikipedia.org/wiki/List_of_Olympic_medalists_in_badminton",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "sports-olympic-table-tennis-medals",
+		"category": "sports",
+		"difficulty": 2,
+		"prompt": "Pick countries that won a medal in Olympic table tennis up to 2024",
+		"answers": [
+			"CHN",
+			"DNK",
+			"FRA",
+			"DEU",
+			"JPN",
+			"PRK",
+			"SGP",
+			"KOR",
+			"SWE",
+			"TWN"
+		],
+		"note": "Hong Kong counts for China. Chinese Taipei counts as Taiwan. Yugoslavia won medals in 1988 in doubles. A pair counts for no country. Youth Olympic medals do not count. The team events count.",
+		"source": "https://en.wikipedia.org/wiki/List_of_Olympic_medalists_in_table_tennis",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "sports-olympic-skateboarding-medals",
+		"category": "sports",
+		"difficulty": 2,
+		"prompt": "Pick countries that won a medal in Olympic \"skateboarding\" up to 2024",
+		"answers": [
+			"AUS",
+			"BRA",
+			"JPN",
+			"GBR",
+			"USA"
+		],
+		"note": "Great Britain counts as the United Kingdom. The sport was in the 2020 and 2024 Games only. Men and women compete in park and street events.",
+		"source": "https://en.wikipedia.org/wiki/Skateboarding_at_the_Summer_Olympics",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "sports-olympic-mens-hockey-medals",
+		"category": "sports",
+		"difficulty": 2,
+		"prompt": "Pick countries that won a medal in men's Olympic field hockey up to 2024",
+		"answers": [
+			"ARG",
+			"AUS",
+			"BEL",
+			"DNK",
+			"DEU",
+			"IND",
+			"JPN",
+			"NLD",
+			"NZL",
+			"PAK",
+			"KOR",
+			"ESP",
+			"GBR",
+			"USA",
+			"RUS"
+		],
+		"note": "The Soviet Union won bronze in 1980 and counts as Russia. West Germany and the United Team of Germany count as Germany. Great Britain counts as the United Kingdom. An Ireland team won silver in 1908. The IOC gives the medal to Great Britain, so it counts for the United Kingdom.",
+		"source": "https://en.wikipedia.org/wiki/Field_hockey_at_the_Summer_Olympics",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "field hockey",
+				"definition": "A team game. Players use curved sticks to hit a small, hard ball into a goal."
+			}
+		]
 	}
 ]

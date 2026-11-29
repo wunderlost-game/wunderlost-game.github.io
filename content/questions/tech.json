@@ -3669,5 +3669,474 @@
 				"definition": "A maker of 3D printers for consumers and industry."
 			}
 		]
+	},
+	{
+		"id": "tech-home-brands-disney",
+		"category": "tech",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of Disney, TAG Heuer, Canva, Yamaha and Pandora jewellery",
+		"answers": [
+			"USA",
+			"CHE",
+			"AUS",
+			"JPN",
+			"DNK"
+		],
+		"note": "Disney started in Los Angeles and has its head office in Burbank, California. TAG Heuer started in Saint-Imier in 1860 and has its head office in La Chaux-de-Fonds. Both places are in Switzerland. LVMH owns TAG Heuer, but a foreign owner does not change the home. Canva started in Australia and has its head office in Sydney. Yamaha started in Hamamatsu and has its head office there. Pandora started in Denmark and has its head office in Copenhagen.",
+		"source": "https://en.wikipedia.org/wiki/The_Walt_Disney_Company",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Canva",
+				"definition": "A company that makes an online tool for graphic design. People use it to make posters and slides."
+			},
+			{
+				"term": "Yamaha",
+				"definition": "A company that makes musical instruments and audio equipment."
+			},
+			{
+				"term": "Pandora jewellery",
+				"definition": "A company that makes charm bracelets and other jewellery."
+			},
+			{
+				"term": "TAG Heuer",
+				"definition": "A company that makes luxury watches."
+			}
+		]
+	},
+	{
+		"id": "tech-rail-300kmh",
+		"category": "tech",
+		"difficulty": 1,
+		"prompt": "Pick countries with a 300 km/h or faster passenger railway line in November 2026",
+		"answers": [
+			"BEL",
+			"CHN",
+			"FRA",
+			"DEU",
+			"IDN",
+			"ITA",
+			"JPN",
+			"MAR",
+			"NLD",
+			"SAU",
+			"KOR",
+			"ESP",
+			"TWN",
+			"GBR"
+		],
+		"note": "The source is the column \"Top speed (km/h)\" in the country table of the Wikipedia list, read in November 2026. Each answer has 300 or more there. Lines under construction do not count. Near misses: Turkey and Russia 250, Uzbekistan and the United States 260, Austria 250, Switzerland 230. Hong Kong has 200, but China is an answer. HSL-Zuid in the Netherlands is built for 300 km/h. Faults in ten viaducts limit trains to lower speeds until 2031 (Treinreiziger, May 2025, from ProRail). So the Netherlands counts by the inclusive rule. In the United Kingdom, only Eurostar trains reach 300 km/h on HS1. Taiwan has a line with 300 km/h.",
+		"source": "https://en.wikipedia.org/wiki/List_of_high-speed_railway_lines",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "tech-home-business-software-sage",
+		"category": "tech",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of Sage Group, Visma, Temenos AG and Nemetschek",
+		"answers": [
+			"GBR",
+			"NOR",
+			"CHE",
+			"DEU"
+		],
+		"note": "Sage Group started in England and has its head office in Newcastle upon Tyne. Visma started in Oslo and has its head office there. Temenos AG started in Geneva in 1993 and has its head office there. Nemetschek started in Munich in 1963 and has its head office there.",
+		"source": "https://en.wikipedia.org/wiki/Sage_Group",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Sage Group",
+				"definition": "A company that makes software for accounting and payroll."
+			},
+			{
+				"term": "Visma",
+				"definition": "A company that makes business software for small and large firms."
+			},
+			{
+				"term": "Temenos AG",
+				"definition": "A company that makes software for banks."
+			},
+			{
+				"term": "Nemetschek",
+				"definition": "A company that makes software for architects and builders."
+			}
+		]
+	},
+	{
+		"id": "tech-home-eastern-europe-vinted",
+		"category": "tech",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of Vinted, Bolt (taxi app), MikroTik and Petrof",
+		"answers": [
+			"LTU",
+			"EST",
+			"LVA",
+			"CZE"
+		],
+		"note": "Vinted started and has its head office in Vilnius. Bolt started and has its head office in Tallinn. MikroTik started in Riga in 1996 and has its head office there. Petrof started in Hradec Králové in 1864 and has its head office there.",
+		"source": "https://en.wikipedia.org/wiki/Vinted",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Vinted",
+				"definition": "A website and app where people buy and sell used clothes."
+			},
+			{
+				"term": "MikroTik",
+				"definition": "A maker of network routers and wireless equipment."
+			},
+			{
+				"term": "Petrof",
+				"definition": "A company that makes pianos."
+			}
+		]
+	},
+	{
+		"id": "tech-home-middle-east-wix",
+		"category": "tech",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of Wix.com, Careem, Digikala and Trendyol",
+		"answers": [
+			"ISR",
+			"ARE",
+			"IRN",
+			"TUR"
+		],
+		"note": "Wix.com started in 2006 and has its head office in Tel Aviv. Careem started in 2012 and has its head office in Dubai. Digikala started in 2006 and has its head office in Tehran. Trendyol started in 2010 and has its head office in Istanbul. Alibaba owns Trendyol, but its home does not change.",
+		"source": "https://en.wikipedia.org/wiki/Wix.com",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Wix.com",
+				"definition": "A company with a tool to build websites."
+			},
+			{
+				"term": "Careem",
+				"definition": "A company with an app for taxi rides and delivery."
+			},
+			{
+				"term": "Digikala",
+				"definition": "An online shop."
+			},
+			{
+				"term": "Trendyol",
+				"definition": "An online shop for clothes and other goods."
+			}
+		]
+	},
+	{
+		"id": "tech-home-africa-takealot",
+		"category": "tech",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of Takealot, Interswitch, Safaricom and Elsewedy Electric",
+		"answers": [
+			"ZAF",
+			"NGA",
+			"KEN",
+			"EGY"
+		],
+		"note": "Takealot started in 2011 and has its head office in Cape Town. Naspers owns it, but its home does not change. Interswitch started in 2002 and has its head office in Lagos. Safaricom started in 1997 and has its head office in Nairobi. Vodacom owns most of Safaricom. A foreign owner does not change the home. Elsewedy Electric started in 1938 and has its head office in Cairo.",
+		"source": "https://en.wikipedia.org/wiki/Takealot_Group",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Takealot",
+				"definition": "An online shop."
+			},
+			{
+				"term": "Interswitch",
+				"definition": "A company that runs electronic payment systems."
+			},
+			{
+				"term": "Safaricom",
+				"definition": "A company that runs a mobile phone network."
+			},
+			{
+				"term": "Elsewedy Electric",
+				"definition": "A maker of cables and electrical equipment."
+			}
+		]
+	},
+	{
+		"id": "tech-home-south-asia-tcs",
+		"category": "tech",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of Tata Consultancy Services, bKash, MAS Holdings and Easypaisa",
+		"answers": [
+			"IND",
+			"BGD",
+			"LKA",
+			"PAK"
+		],
+		"note": "Tata Consultancy Services started in 1968 and has its head office in Mumbai. bKash started in 2011 and has its head office in Dhaka. MAS Holdings started in Panadura in 1987 and has its head office in Colombo. Both places are in Sri Lanka. Easypaisa started in Pakistan in 2009 and has its head office in Karachi.",
+		"source": "https://en.wikipedia.org/wiki/Tata_Consultancy_Services",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Tata Consultancy Services",
+				"definition": "A large company that sells software services to other companies."
+			},
+			{
+				"term": "bKash",
+				"definition": "A service to send and pay money with a mobile phone."
+			},
+			{
+				"term": "MAS Holdings",
+				"definition": "A company that makes clothes for other brands."
+			},
+			{
+				"term": "Easypaisa",
+				"definition": "A service to send and pay money with a mobile phone."
+			}
+		]
+	},
+	{
+		"id": "tech-home-central-europe-koncar",
+		"category": "tech",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of Končar, Zetor, Orlen and Sygic",
+		"answers": [
+			"HRV",
+			"CZE",
+			"POL",
+			"SVK"
+		],
+		"note": "Končar started in Zagreb in 1921 and has its head office there. Zetor started in 1946 and has its head office in Brno. Orlen started as Polski Koncern Naftowy in 1999 and has its head office in Płock. Sygic started in 2004 and has its head office in Bratislava.",
+		"source": "https://en.wikipedia.org/wiki/KONČAR_Group",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Končar",
+				"definition": "A maker of electrical equipment, trains and wind turbines."
+			},
+			{
+				"term": "Zetor",
+				"definition": "A maker of farm tractors."
+			},
+			{
+				"term": "Orlen",
+				"definition": "A company that refines and sells oil and fuel."
+			},
+			{
+				"term": "Sygic",
+				"definition": "A company that makes map and navigation apps."
+			}
+		]
+	},
+	{
+		"id": "tech-home-smart-home-netatmo",
+		"category": "tech",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of Netatmo, tado°, Jablotron and Roborock",
+		"answers": [
+			"FRA",
+			"DEU",
+			"CZE",
+			"CHN"
+		],
+		"note": "Netatmo started in Boulogne-Billancourt in 2011 and has its head office there. tado° started in Munich in 2011 and has its head office there. Jablotron started in Czechoslovakia in 1990 and has its head office in Jablonec nad Nisou. Roborock started in Beijing in 2014 and has its head office there.",
+		"source": "https://en.wikipedia.org/wiki/Netatmo",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Netatmo",
+				"definition": "A company that makes smart home devices, for example weather stations and thermostats."
+			},
+			{
+				"term": "tado°",
+				"definition": "A company that makes smart thermostats that control home heat."
+			},
+			{
+				"term": "Jablotron",
+				"definition": "A company that makes alarm systems and home automation devices."
+			},
+			{
+				"term": "Roborock",
+				"definition": "A company that makes robot vacuum cleaners."
+			}
+		]
+	},
+	{
+		"id": "tech-home-utilities-enel",
+		"category": "tech",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of Enel, Vattenfall, Fortum, Statkraft, Eskom and Ørsted",
+		"answers": [
+			"ITA",
+			"SWE",
+			"FIN",
+			"NOR",
+			"ZAF",
+			"DNK"
+		],
+		"note": "Enel started in Italy in 1962 and has its head office in Rome. Vattenfall started in Sweden in 1909 and has its head office in Solna. Fortum started in Finland in 1998 and has its head office in Espoo. Statkraft started in Norway in 1895 and has its head office in Oslo. Eskom started in South Africa in 1923 and has its head office in Sandton. Ørsted started in Denmark in 2006 as DONG Energy and has its head office in Fredericia.",
+		"source": "https://en.wikipedia.org/wiki/Enel",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Enel",
+				"definition": "A company that makes and sells electricity and gas."
+			},
+			{
+				"term": "Fortum",
+				"definition": "A company that sells electricity, heat and energy services."
+			},
+			{
+				"term": "Eskom",
+				"definition": "A company that makes electricity and sends it over power lines."
+			},
+			{
+				"term": "Vattenfall",
+				"definition": "A state-owned company that makes electricity and heat."
+			}
+		]
+	},
+	{
+		"id": "tech-home-oil-sonatrach",
+		"category": "tech",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of Sonatrach, Neste, Repsol, Gazprom and Woodside Energy",
+		"answers": [
+			"DZA",
+			"FIN",
+			"ESP",
+			"RUS",
+			"AUS"
+		],
+		"note": "Sonatrach started in Algeria in 1963 and has its head office in Algiers. Neste started in Finland in 1948 and has its head office in Espoo. Repsol started in Spain in 1986 and has its head office in Madrid. Gazprom started in Russia in 1989 and has its head office in Saint Petersburg. Woodside started in Australia in 1954 and has its head office in Perth.",
+		"source": "https://en.wikipedia.org/wiki/Sonatrach",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Sonatrach",
+				"definition": "A state-owned company that finds and sells oil and gas."
+			},
+			{
+				"term": "Neste",
+				"definition": "A company that makes fuels, also fuels from waste and plants."
+			},
+			{
+				"term": "Woodside Energy",
+				"definition": "A company that finds and sells oil and gas."
+			},
+			{
+				"term": "Gazprom",
+				"definition": "A company that produces and sells natural gas."
+			}
+		]
+	},
+	{
+		"id": "tech-home-cement-holcim",
+		"category": "tech",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of Holcim, UltraTech Cement, Buzzi and Votorantim Cimentos",
+		"answers": [
+			"CHE",
+			"IND",
+			"ITA",
+			"BRA"
+		],
+		"note": "Holcim started in Holderbank in 1912 and has its head office in Zug. Both places are in Switzerland. UltraTech Cement has its head office in Mumbai. Buzzi has its head office in Casale Monferrato. It was Buzzi Unicem before. Votorantim Cimentos has its head office in São Paulo.",
+		"source": "https://en.wikipedia.org/wiki/Holcim",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Holcim",
+				"definition": "A company that makes cement and other materials for houses and roads."
+			},
+			{
+				"term": "UltraTech Cement",
+				"definition": "A company that makes cement and concrete."
+			},
+			{
+				"term": "Votorantim Cimentos",
+				"definition": "A company that makes cement and concrete."
+			},
+			{
+				"term": "Buzzi",
+				"definition": "A company that makes cement and concrete."
+			}
+		]
+	},
+	{
+		"id": "tech-home-fashion-marimekko",
+		"category": "tech",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of Marimekko, Trussardi, Loewe (fashion) and Ganni",
+		"answers": [
+			"FIN",
+			"ITA",
+			"ESP",
+			"DNK"
+		],
+		"note": "Marimekko started in 1951 and has its head office in Helsinki. Trussardi started in Italy in 1911 and has its head office in Milan. Loewe started in 1846 and has its head office in Madrid. LVMH owns Loewe, but this does not change its home. Ganni started in Copenhagen and has its head office there.",
+		"source": "https://en.wikipedia.org/wiki/Marimekko",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Marimekko",
+				"definition": "A company known for bold printed fabrics and clothes."
+			},
+			{
+				"term": "Trussardi",
+				"definition": "A company that makes luxury clothes and leather goods."
+			},
+			{
+				"term": "Loewe",
+				"definition": "A company that makes luxury leather goods and clothes."
+			},
+			{
+				"term": "Ganni",
+				"definition": "A company that makes fashion clothes for women."
+			}
+		]
+	},
+	{
+		"id": "tech-home-sport-babolat",
+		"category": "tech",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of Babolat, Uhlsport, Gray-Nicolls and Select Sport",
+		"answers": [
+			"FRA",
+			"DEU",
+			"GBR",
+			"DNK"
+		],
+		"note": "Babolat started in France in 1875 and has its head office in Lyon. Uhlsport started in Germany in 1948 and has its head office in Balingen. Gray-Nicolls started in England in 1855 and has its head office in Robertsbridge. Grays International owns Gray-Nicolls, but this does not change its home. Select Sport started in Denmark in 1947 and has its head office in Glostrup.",
+		"source": "https://en.wikipedia.org/wiki/Babolat",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Babolat",
+				"definition": "A company that makes tennis rackets and strings."
+			},
+			{
+				"term": "Uhlsport",
+				"definition": "A company that makes goalkeeper gloves and football kit."
+			},
+			{
+				"term": "Gray-Nicolls",
+				"definition": "A company that makes cricket bats and other cricket equipment."
+			},
+			{
+				"term": "Select Sport",
+				"definition": "A company that makes footballs and handballs."
+			}
+		]
 	}
 ]

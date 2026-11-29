@@ -1611,7 +1611,8 @@
 		"source": "https://reptile-database.reptarium.cz/species?genus=Python&species=regius",
 		"asOf": false,
 		"risk": "Highest overlap 0.39 (forest elephant draft). 19 answers. Liberia, Niger, Mali, DR Congo, Uganda and South Sudan are edge rows of the range text; check them against a second source. Rock python (Python sebae) is another species with a wider range. Draft answers: SEN GMB GNB GIN SLE CIV GHA LBR TGO BEN NER BFA NGA CMR CAF COD MLI UGA SSD",
-		"batch": 6
+		"batch": 6,
+		"skip": "batch 6: dropped. With Chad and Sudan in and Liberia out, it overlaps the shea tree by 0.77, and CITES Species+ lists 3 more countries (23)."
 	},
 	{
 		"difficulty": 2,
@@ -2099,7 +2100,8 @@
 		"source": "https://en.wikipedia.org/wiki/Morpho_menelaus",
 		"asOf": false,
 		"risk": "Wikipedia range. Check Mexico.",
-		"batch": 6
+		"batch": 6,
+		"skip": "batch 6: no reliable country list."
 	},
 	{
 		"difficulty": 3,
@@ -2115,7 +2117,8 @@
 		"source": "https://en.wikipedia.org/wiki/Dynastes_hercules",
 		"asOf": false,
 		"risk": "Territories (Guadeloupe, Martinique) count for France. Check each.",
-		"batch": 6
+		"batch": 6,
+		"skip": "batch 6: no reliable country list."
 	},
 	{
 		"difficulty": 3,
@@ -2148,7 +2151,8 @@
 		"source": "https://en.wikipedia.org/wiki/Apis_dorsata",
 		"asOf": false,
 		"risk": "Check Papua New Guinea and the Philippines.",
-		"batch": 6
+		"batch": 6,
+		"skip": "batch 6: no reliable country list."
 	},
 	{
 		"difficulty": 3,
@@ -2196,7 +2200,8 @@
 		"source": "https://powo.science.kew.org/results?q=Abies%20alba",
 		"asOf": false,
 		"risk": "Check each Balkan country.",
-		"batch": 6
+		"batch": 6,
+		"skip": "batch 6: more than 20 answers once the WCVP units are split."
 	},
 	{
 		"difficulty": 3,
@@ -2296,7 +2301,8 @@
 		"source": "https://powo.science.kew.org/results?q=Euterpe%20oleracea",
 		"asOf": false,
 		"risk": "Check Ecuador and Panama.",
-		"batch": 6
+		"batch": 6,
+		"skip": "batch 6: 0.73 overlap with the green anaconda."
 	},
 	{
 		"difficulty": 3,
@@ -2426,7 +2432,8 @@
 		"source": "https://powo.science.kew.org/results?q=Phoenix%20dactylifera",
 		"asOf": true,
 		"risk": "WCVP rows. The native range is uncertain; drop if WCVP gives no clear list.",
-		"batch": 6
+		"batch": 6,
+		"skip": "batch 6: the WCVP Gulf States unit has no source for each country, and 0.89 overlap with nature-persian-gulf-coast."
 	},
 	{
 		"difficulty": 3,
