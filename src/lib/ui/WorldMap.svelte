@@ -48,7 +48,7 @@
 	import { cubicOut, quadOut } from 'svelte/easing';
 	import { prefersReducedMotion } from 'svelte/motion';
 	import { globeZoom, isFacing, landFeatures, middle, screenView, shapeLabel, type MapShape } from '#lib/game/map';
-	import { MARK_GAP_PX, MARK_SPACING } from '#lib/game/marks.js';
+	import { MARK_GAP_PX, MARK_MIN, MARK_SPACING, RIPPLE_FACTORS } from '#lib/game/marks.js';
 	import { TURN_MS, revealAt } from '#lib/game/sound';
 	import SoundToggle from './SoundToggle.svelte';
 
@@ -367,8 +367,9 @@
 							land: { type: 'geojson', data: { type: 'FeatureCollection', features: landFeatures(world) }, promoteId: 'code' },
 							detail: { type: 'geojson', data: empty, promoteId: 'code' },
 							dots: { type: 'geojson', data: dots, promoteId: 'code' },
-							// The features load when the player first zooms near them (loadFeatures).
-							features: { type: 'geojson', data: empty }
+							// The features load when the player first zooms near them, the 10m rivers and lakes with the 10m shapes (loadOnce).
+							features: { type: 'geojson', data: empty },
+							features10: { type: 'geojson', data: empty }
 						},
 						layers: [
 							{ id: 'sea', type: 'background', paint: { 'background-color': sea } },
@@ -419,8 +420,14 @@
 					if (event.originalEvent) stopSteps();
 				});
 				globe.on('moveend', () => {
-					if (globe.getZoom() >= DETAIL_ZOOM - 1) loadDetail(globe, base.under.concat(base.over));
-					if (globe.getZoom() >= featureBase + FEATURE_LOAD) loadFeatures(globe);
+					if (globe.getZoom() >= DETAIL_ZOOM - 1) {
+						loadDetail(globe, base.under.concat(base.over));
+						// When the 10m rivers and lakes are ready, they replace the others from DETAIL_ZOOM.
+						loadOnce(globe, 'features10', () => {
+							for (const { layer } of WATER) globe.setLayerZoomRange(layer.id, 0, DETAIL_ZOOM);
+						});
+					}
+					if (globe.getZoom() >= featureBase + FEATURE_LOAD) loadOnce(globe, 'features');
 				});
 
 				const shapeAt = (event: MapMouseEvent): MapShape | undefined => {
@@ -496,18 +503,47 @@
 		});
 	}
 
-	/** The map features from map/features.json, as symbols with no names. Each kind shows when the globe is `z` times as large as at the start (owner rules). */
-	const FEATURES: { z: number; spacing?: number; layer: FillLayerSpecification | LineLayerSpecification | SymbolLayerSpecification }[] = [
-		{ z: 2, layer: { id: 'lake-2', type: 'fill', source: 'features', filter: kindOf('lake', 2), paint: { 'fill-color': sea, 'fill-outline-color': ink, 'fill-opacity': 0 } } },
-		{ z: 3, layer: { id: 'lake-3', type: 'fill', source: 'features', filter: kindOf('lake', 3), paint: { 'fill-color': sea, 'fill-outline-color': ink, 'fill-opacity': 0 } } },
-		{ z: 2, layer: { id: 'river-2', type: 'line', source: 'features', filter: kindOf('river', 2), layout: { 'line-cap': 'round' }, paint: { 'line-color': blue, 'line-width': 0.9, 'line-opacity': 0 } } },
-		{ z: 3, layer: { id: 'river-3', type: 'line', source: 'features', filter: kindOf('river', 3), layout: { 'line-cap': 'round' }, paint: { 'line-color': blue, 'line-width': 0.6, 'line-opacity': 0 } } },
+	/**
+	 * A map feature layer that shows when the globe is `z` times as large as at the start (owner rules).
+	 * A finer level of marks also has the `spacing` of its marks in degrees and the least `gap` between them in pixels.
+	 */
+	type Feature = { z: number; spacing?: number; gap?: number; layer: FillLayerSpecification | LineLayerSpecification | SymbolLayerSpecification };
+
+	/**
+	 * The lakes and rivers of one source. A lake has the sea colour, a ripple line inside its edge and an ink edge (owner pick,
+	 * 2026-11-29). MapLibre turns each outer ring the same way, so a positive offset puts the ripple line inside the lake.
+	 * The ripple line of a lake waits until the lake is wide enough on the screen (r, features.js): before that, it crosses the edge.
+	 * Each value of r has its own layer, because a change of a paint value that uses the data makes MapLibre load the source again.
+	 */
+	function waterOf(source: 'features' | 'features10', minzoom = 0): Feature[] {
+		const id = (name: string) => (source === 'features' ? name : `${name}-10m`);
+		const lakes = [2, 3].map((z): Feature => ({ z, layer: { id: id(`lake-${z}`), type: 'fill', source, minzoom, filter: kindOf('lake', z), paint: { 'fill-color': sea, 'fill-opacity': 0 } } }));
+		const ripples = RIPPLE_FACTORS.map((r): Feature => ({
+			z: r,
+			layer: { id: id(`lake-ripple-${r}`), type: 'line', source, minzoom, filter: ['all', ['==', ['get', 'k'], 'lake'], ['==', ['get', 'r'], r]], layout: { 'line-join': 'round' }, paint: { 'line-color': mix(sea, ink, 0.45), 'line-width': 0.6, 'line-offset': 2.8, 'line-opacity': 0 } }
+		}));
+		const edges = [2, 3].map((z): Feature => ({ z, layer: { id: id(`lake-edge-${z}`), type: 'line', source, minzoom, filter: kindOf('lake', z), paint: { 'line-color': ink, 'line-width': 0.8, 'line-opacity': 0 } } }));
+		const rivers = [2, 3].map((z): Feature => ({
+			z,
+			layer: { id: id(`river-${z}`), type: 'line', source, minzoom, filter: kindOf('river', z), layout: { 'line-cap': 'round' }, paint: { 'line-color': blue, 'line-width': z === 2 ? 0.9 : 0.6, 'line-opacity': 0 } }
+		}));
+		return [...lakes, ...ripples, ...edges, ...rivers];
+	}
+	/** The rivers and lakes of map/features.json. The 10m rivers and lakes replace them from DETAIL_ZOOM, when they are loaded. */
+	const WATER = waterOf('features');
+
+	/** The map features, as symbols with no names. */
+	const FEATURES: Feature[] = [
+		...WATER,
+		...waterOf('features10', DETAIL_ZOOM),
 		// The mountain ranges and the forests are groups of marks. Each level adds marks between the marks before it (marks.js).
+		// Each forest has a tree kind t (pine, broadleaf or jungle): the name of its image.
 		...(['peak', 'forest'] as const).flatMap((kind) =>
 			MARK_SPACING[kind].map((spacing, level) => ({
 				z: kind === 'peak' ? 2 : 3,
 				spacing: level ? spacing : undefined,
-				layer: markOf(`${kind}-${level}`, kind, ['all', ['==', ['get', 'k'], kind], ['==', ['get', 'l'], level]])
+				gap: MARK_GAP_PX[kind],
+				layer: markOf(`${kind}-${level}`, kind === 'peak' ? 'peak' : ['get', 't'], ['all', ['==', ['get', 'k'], kind], ['==', ['get', 'l'], level]])
 			}))
 		),
 		{ z: 4, layer: markOf('city', 'city', ['==', ['get', 'k'], 'city']) }
@@ -515,27 +551,27 @@
 	function kindOf(kind: string, z: number): ExpressionSpecification {
 		return ['all', ['==', ['get', 'k'], kind], ['==', ['get', 'z'], z]];
 	}
-	/** A layer of marks with the image of its kind (MARK_ART). */
-	function markOf(id: string, kind: string, filter: ExpressionSpecification): SymbolLayerSpecification {
+	/** A layer of marks with an image of MARK_ART. */
+	function markOf(id: string, image: string | ExpressionSpecification, filter: ExpressionSpecification): SymbolLayerSpecification {
 		return {
 			id,
 			type: 'symbol',
 			source: 'features',
 			filter,
-			layout: { 'icon-image': kind, 'icon-allow-overlap': true, 'icon-ignore-placement': true },
+			layout: { 'icon-image': image, 'icon-allow-overlap': true, 'icon-ignore-placement': true },
 			paint: { 'icon-opacity': 0 }
 		};
 	}
 	/** The opacity property of each kind of layer. */
 	const OPACITY = { fill: 'fill-opacity', line: 'line-opacity', symbol: 'icon-opacity' } as const;
-	/** The features file loads when the globe is this much below "zoom 2" (MapLibre zoom), so it is ready when they show. */
-	const FEATURE_LOAD = 0.7;
+	/** The features file loads 0.3 MapLibre zoom before the first features show, so it is ready when they show. */
+	const FEATURE_LOAD = Math.log2(Math.min(...FEATURES.map((f) => f.z))) - 0.3;
 
 	/** The zoom (MapLibre) at which the features at "zoom 1" would show. It changes with the latitude of the centre. */
 	let featureBase = NaN;
 	/**
 	 * Each kind of feature shows when the globe is `z` times as large as at the start zoom.
-	 * A finer level of marks also waits until its marks are MARK_GAP_PX apart on the screen.
+	 * A finer level of marks also waits until its nearest two marks are `gap` pixels apart on the screen.
 	 */
 	function showFeatures(globe: GlobeMap) {
 		const latitude = globe.getCenter().lat;
@@ -544,19 +580,39 @@
 		if (Math.abs(least - featureBase) < 0.02 || !globe.getLayer(FEATURES[0].layer.id)) return;
 		featureBase = least;
 		// On the globe, 1° is 512 · 2^zoom / (360 · cos(latitude of the centre)) pixels.
-		const apart = (spacing: number) => Math.log2((MARK_GAP_PX * 360 * Math.cos((latitude * Math.PI) / 180)) / (512 * spacing));
-		for (const { z, spacing, layer } of FEATURES) {
-			const from = Math.max(least + Math.log2(z), spacing ? apart(spacing) : -Infinity);
+		const apart = (spacing: number, gap: number) => Math.log2((gap * 360 * Math.cos((latitude * Math.PI) / 180)) / (512 * MARK_MIN * spacing));
+		for (const { z, spacing, gap, layer } of FEATURES) {
+			const from = Math.max(least + Math.log2(z), spacing && gap ? apart(spacing, gap) : -Infinity);
 			globe.setPaintProperty(layer.id, OPACITY[layer.type], ['step', ['zoom'], 0, from, 1]);
 		}
 	}
 
-	let featuresState: 'none' | 'loading' = 'none';
-	/** Loads map/features.json once: most players never zoom in that far. */
-	function loadFeatures(globe: GlobeMap) {
-		if (featuresState !== 'none') return;
-		featuresState = 'loading';
-		void globe.getSource<GeoJSONSource>('features')?.setData(asset('map/features.json'));
+	/** The file of each source that loads late: most players never zoom in that far. */
+	const LATE = { features: 'map/features.json', features10: 'map/features-10m.json' } as const;
+	const lateState: Record<keyof typeof LATE, 'none' | 'loading' | 'done'> = { features: 'none', features10: 'none' };
+	/** Loads the file of a source once, then calls `ready`. After an error, the next zoom tries again. */
+	function loadOnce(globe: GlobeMap, id: keyof typeof LATE, ready?: () => void) {
+		if (lateState[id] !== 'none') return;
+		lateState[id] = 'loading';
+		const stop = () => {
+			globe.off('sourcedata', done);
+			globe.off('error', failed);
+		};
+		const done = () => {
+			if (!globe.isSourceLoaded(id)) return;
+			stop();
+			lateState[id] = 'done';
+			ready?.();
+		};
+		const failed = (event: { sourceId?: string; error?: unknown }) => {
+			if (event.sourceId !== id) return;
+			console.error(event.error);
+			stop();
+			lateState[id] = 'none';
+		};
+		globe.on('sourcedata', done);
+		globe.on('error', failed);
+		void globe.getSource<GeoJSONSource>(id)?.setData(asset(LATE[id]));
 	}
 
 	let detailState: 'none' | 'loading' | 'done' = 'none';
@@ -588,36 +644,68 @@
 	 * The owner can choose new art: change one function.
 	 */
 	const MARK_ART: Record<string, { size: [number, number]; draw: (g: CanvasRenderingContext2D) => void }> = {
-		// A hill as on an old map: the left side is light, the right side has ink shade.
+		// Twin peaks (owner pick, 2026-11-29): a tall peak and a small peak behind it on the left. Each has a light left side,
+		// a sepia shade on the right side and an ink edge. The small peak is drawn first.
 		peak: {
-			size: [26, 20],
+			size: [30, 21],
 			draw: (g) => {
-				g.lineJoin = 'round';
-				g.fillStyle = vellum;
-				g.beginPath();
-				g.moveTo(2, 18);
-				g.lineTo(13, 2);
-				g.lineTo(24, 18);
-				g.closePath();
-				g.fill();
-				g.fillStyle = mix(vellum, sepia, 0.55);
-				g.beginPath();
-				g.moveTo(13, 2);
-				g.lineTo(24, 18);
-				g.lineTo(15, 18);
-				g.closePath();
-				g.fill();
-				g.strokeStyle = ink;
-				g.lineWidth = 1.6;
-				g.beginPath();
-				g.moveTo(2, 18);
-				g.lineTo(13, 2);
-				g.lineTo(24, 18);
-				g.stroke();
+				const base = 19.5;
+				const peak = (x: number, top: number, half: number) => {
+					g.fillStyle = vellum;
+					g.beginPath();
+					g.moveTo(x - half, base);
+					g.lineTo(x, top);
+					g.lineTo(x + half, base);
+					g.closePath();
+					g.fill();
+					g.fillStyle = mix(vellum, sepia, 0.55);
+					g.beginPath();
+					g.moveTo(x, top);
+					g.lineTo(x + half, base);
+					g.lineTo(x + 0.2 * half, base);
+					g.closePath();
+					g.fill();
+					g.strokeStyle = ink;
+					g.lineWidth = 1.5;
+					g.lineJoin = 'round';
+					g.beginPath();
+					g.moveTo(x - half, base);
+					g.lineTo(x, top);
+					g.lineTo(x + half, base);
+					g.stroke();
+				};
+				peak(9.3, 7.5, 7.6);
+				peak(18.3, 1.5, 10);
 			}
 		},
-		// Three small trees: a round crown on a short trunk.
-		forest: {
+		// Boreal and mountain forests: a pine tree of two layers on a short trunk.
+		pine: {
+			size: [16, 22],
+			draw: (g) => {
+				g.strokeStyle = ink;
+				g.lineWidth = 1.4;
+				g.lineJoin = 'round';
+				g.beginPath();
+				g.moveTo(8, 17);
+				g.lineTo(8, 21);
+				g.stroke();
+				g.fillStyle = mix(vellum, sepia, 0.35);
+				for (const [half, bottom, top] of [
+					[6.8, 17.4, 7],
+					[5, 11, 1]
+				]) {
+					g.beginPath();
+					g.moveTo(8 - half, bottom);
+					g.lineTo(8, top);
+					g.lineTo(8 + half, bottom);
+					g.closePath();
+					g.fill();
+					g.stroke();
+				}
+			}
+		},
+		// Temperate forests: three small round trees on short trunks.
+		broadleaf: {
 			size: [26, 20],
 			draw: (g) => {
 				g.strokeStyle = ink;
@@ -634,6 +722,39 @@
 					g.fillStyle = mix(vellum, sepia, 0.35);
 					g.beginPath();
 					g.arc(x, y, r, 0, 2 * Math.PI);
+					g.fill();
+					g.stroke();
+				}
+			}
+		},
+		// Tropical forests: a palm with a bent trunk and four wide leaves that arch out and hang down.
+		jungle: {
+			size: [20, 22],
+			draw: (g) => {
+				const [cx, cy] = [10.5, 9.5];
+				g.strokeStyle = ink;
+				g.lineJoin = 'round';
+				g.lineWidth = 1.6;
+				g.beginPath();
+				g.moveTo(9.5, 21);
+				g.quadraticCurveTo(8, 15.5, cx, cy);
+				g.stroke();
+				g.lineWidth = 1.2;
+				g.fillStyle = mix(vellum, sepia, 0.35);
+				// Each leaf goes from the top of the trunk to its tip and arches up by `lift`. The upper leaves are drawn first.
+				for (const [tx, ty, lift] of [
+					[3, 3.5, 2.5],
+					[18, 3.5, 2.5],
+					[1, 13, 5],
+					[19.5, 13, 5]
+				]) {
+					const length = Math.hypot(tx - cx, ty - cy);
+					const [nx, ny] = [(cy - ty) / length, (tx - cx) / length];
+					const [mx, my] = [(cx + tx) / 2, (cy + ty) / 2 - lift];
+					g.beginPath();
+					g.moveTo(cx, cy);
+					g.quadraticCurveTo(mx + 3 * nx, my + 3 * ny, tx, ty);
+					g.quadraticCurveTo(mx - 3 * nx, my - 3 * ny, cx, cy);
 					g.fill();
 					g.stroke();
 				}

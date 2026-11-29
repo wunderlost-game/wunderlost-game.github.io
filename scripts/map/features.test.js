@@ -1,11 +1,12 @@
-import { describe, it, expect } from 'vitest';
+import { beforeAll, describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import { geoDistance } from 'd3-geo';
 import { fillMarks, landTester } from './features.js';
-import { MARK_SPACING } from '../../src/lib/game/marks.js';
+import { MARK_JITTER, MARK_MIN, MARK_SPACING, RIPPLE_FACTORS } from '../../src/lib/game/marks.js';
 
 const FILE = 'static/map/features.json';
+const DETAIL = 'static/map/features-10m.json';
 const text = readFileSync(FILE, 'utf8');
 /** @type {{ type: string, features: { type: string, properties: { k: string, z: number, l?: number }, geometry: any }[] }} */
 const data = JSON.parse(text);
@@ -36,13 +37,27 @@ function nearest(points, cell) {
 	let best = Infinity;
 	for (const p of points) {
 		const [cx, cy] = [Math.floor(p[0] / cell), Math.floor(p[1] / cell)];
-		for (let dx = -2; dx <= 2; dx++)
+		// Near the poles, one cell of distance covers more cells of longitude.
+		const wide = Math.ceil(1 / Math.cos((Math.min(89, Math.abs(p[1]) + cell) * Math.PI) / 180));
+		for (let dx = -wide; dx <= wide; dx++)
 			for (let dy = -1; dy <= 1; dy++) for (const q of grid.get(`${cx + dx},${cy + dy}`) ?? []) best = Math.min(best, degrees(p, q));
 		const key = `${cx},${cy}`;
 		grid.set(key, [...(grid.get(key) ?? []), p]);
 	}
 	return best;
 }
+
+/** True when the point is inside the ring (ray casting on longitude and latitude). */
+function inRing(/** @type {number[]} */ [x, y], /** @type {number[][]} */ ring) {
+	let yes = false;
+	for (let i = 0, j = ring.length - 1; i < ring.length; j = i++)
+		if (ring[i][1] > y !== ring[j][1] > y && x < ((ring[j][0] - ring[i][0]) * (y - ring[i][1])) / (ring[j][1] - ring[i][1]) + ring[i][0]) yes = !yes;
+	return yes;
+}
+
+/** The least distance between the marks of a level and the levels before it: the grid minimum, less the random offset of two marks and the rounding. */
+const leastGap = (/** @type {number[]} */ spacing, /** @type {number} */ level) =>
+	MARK_MIN * spacing[level] - 2 * Math.SQRT2 * MARK_JITTER * spacing[spacing.length - 1] - 0.015;
 
 describe(FILE, () => {
 	it('is a GeoJSON collection with the five kinds', () => {
@@ -52,7 +67,9 @@ describe(FILE, () => {
 
 	it('has no name or text label', () => {
 		for (const f of data.features)
-			expect(Object.keys(f.properties).sort()).toEqual(GROUPS.includes(/** @type {any} */ (f.properties.k)) ? ['k', 'l', 'z'] : ['k', 'z']);
+			expect(Object.keys(f.properties).sort()).toEqual(
+				f.properties.k === 'forest' ? ['k', 'l', 't', 'z'] : f.properties.k === 'peak' ? ['k', 'l', 'z'] : f.properties.k === 'lake' ? ['k', 'r', 'z'] : ['k', 'z']
+			);
 		expect(text).not.toMatch(/"(name|label|code)"/);
 	});
 
@@ -96,16 +113,58 @@ describe(FILE, () => {
 			expect(new Set(marks.map((m) => m.l))).toEqual(new Set(spacing.map((_, l) => l)));
 			spacing.forEach((d, level) => {
 				const points = marks.filter((m) => m.l <= level).map((m) => m.p);
-				expect(nearest(points, d), `${k} level ${level}`).toBeGreaterThanOrEqual(0.75 * d);
+				const gap = nearest(points, d);
+				expect(gap, `${k} level ${level}`).toBeLessThan(d);
+				expect(gap, `${k} level ${level}`).toBeGreaterThanOrEqual(leastGap(spacing, level));
 			});
 		}
 	});
 
-	it('puts no tree in a mountain range', () => {
-		const peaks = marksOf('peak').map((m) => m.p);
-		const forests = marksOf('forest').map((m) => m.p);
-		const near = forests.filter((f) => peaks.some((p) => Math.abs(p[0] - f[0]) < 1 && Math.abs(p[1] - f[1]) < 1 && degrees(p, f) < 0.4));
-		expect(near).toEqual([]);
+	it('shows the ripple line of a lake only when the lake is wide enough, so the line stays inside the lake', () => {
+		/** @param {number[]} point a point in the lake */
+		const rippleAt = (/** @type {number[]} */ point) => {
+			const lake = data.features.find((f) => f.properties.k === 'lake' && f.geometry.coordinates.some((/** @type {number[][][]} */ [ring]) => inRing(point, ring)));
+			return /** @type {any} */ (lake?.properties).r;
+		};
+		for (const { properties: p } of data.features.filter((f) => f.properties.k === 'lake')) {
+			expect(RIPPLE_FACTORS).toContain(/** @type {any} */ (p).r);
+			expect(/** @type {any} */ (p).r).toBeGreaterThanOrEqual(p.z);
+		}
+		expect(rippleAt([33, -1]), 'Lake Victoria: wide').toBeLessThanOrEqual(4);
+		expect(rippleAt([29.6, -6.5]), 'Lake Tanganyika: long and narrow').toBeGreaterThanOrEqual(6);
+		expect(rippleAt([28.5, 61.5]), 'Lake Saimaa: many narrow arms').toBeGreaterThanOrEqual(16);
+	});
+
+	it('puts no mark in a lake of this file or of the 10m file (the country shapes include the lakes)', () => {
+		const detail = JSON.parse(readFileSync(DETAIL, 'utf8'));
+		const lakes = [...data.features, ...detail.features]
+			.filter((f) => f.properties.k === 'lake')
+			.flatMap((f) => f.geometry.coordinates.map((/** @type {number[][][]} */ p) => p[0]));
+		const wet = [...marksOf('peak'), ...marksOf('forest')].filter(({ p }) => lakes.some((ring) => inRing(p, ring)));
+		expect(wet.map(({ p }) => p)).toEqual([]);
+	});
+
+	it('gives each tree point one tree kind', () => {
+		const trees = marksOf('forest').map((m) => m.p.join());
+		expect(new Set(trees).size).toBe(trees.length);
+	});
+
+	it('puts no tree where a mountain mark is: both use one grid, so the ranges keep their marks', () => {
+		const peaks = new Set(marksOf('peak').map((m) => m.p.join()));
+		expect(marksOf('forest').filter((m) => peaks.has(m.p.join()))).toEqual([]);
+	});
+
+	it('gives each forest a tree kind: pine in the north, jungle trees in the tropics, round trees between (owner pick, 2026-11-29)', () => {
+		const forests = data.features.filter((f) => f.properties.k === 'forest');
+		const kindsIn = (/** @type {number[]} */ box) =>
+			new Set(forests.filter((f) => inBox(f.geometry.coordinates.map((/** @type {number[]} */ p) => ({ p })), box).length).map((f) => f.properties.t));
+		expect(new Set(forests.map((f) => f.properties.t))).toEqual(new Set(['pine', 'broadleaf', 'jungle']));
+		expect(kindsIn([60, 55, 120, 66]), 'Siberian taiga').toEqual(new Set(['pine']));
+		expect(kindsIn([-110, 52, -80, 58]), 'Canada').toEqual(new Set(['pine']));
+		expect(kindsIn([-75, -12, -50, 2]), 'Amazon').toEqual(new Set(['jungle']));
+		expect(kindsIn([12, -5, 30, 4]), 'Congo').toEqual(new Set(['jungle']));
+		expect(kindsIn([110, -3, 118, 6]), 'Borneo').toEqual(new Set(['jungle']));
+		expect(kindsIn([-90, 33, -75, 42]), 'eastern United States').toEqual(new Set(['broadleaf']));
 	});
 
 	it('is smaller than 150 KB after gzip', () => {
@@ -128,7 +187,7 @@ describe('fillMarks', () => {
 		});
 	});
 
-	it('gives each point one level, and keeps every point inside the shape', () => {
+	it('gives each point once, and keeps every point inside the shape', () => {
 		expect(new Set(marks.map((m) => m.point.join())).size).toBe(marks.length);
 		expect(marks.every(({ point: [x, y] }) => x >= 10 && x <= 14 && y >= -2 && y <= 2)).toBe(true);
 	});
@@ -138,12 +197,54 @@ describe('fillMarks', () => {
 		const right = [[[12, -2], [14, -2], [14, 2], [12, 2], [12, -2]]];
 		const two = fillMarks([left, right], SPACING, () => true);
 		const d = SPACING[SPACING.length - 1];
-		expect(nearest(two.map((m) => m.point), d)).toBeGreaterThanOrEqual(0.75 * d);
+		expect(nearest(two.map((m) => m.point), d)).toBeGreaterThanOrEqual(MARK_MIN * d - 0.015);
+	});
+
+	it('moves each mark a little off the grid, the same way each time (owner pick: a little random offset)', () => {
+		// A moved point can leave the square, so the grid points come from a larger square.
+		const still = fillMarks([[[[9, -3], [15, -3], [15, 3], [9, 3], [9, -3]]]], SPACING, () => true);
+		const moved = fillMarks([square], SPACING, () => true, MARK_JITTER);
+		expect(fillMarks([square], SPACING, () => true, MARK_JITTER)).toEqual(moved);
+		const d = SPACING[SPACING.length - 1];
+		const shifts = moved.map((m) => Math.min(...still.map((g) => degrees(m.point, g.point))));
+		expect(shifts.filter((x) => x > 0.01).length).toBeGreaterThan(0.8 * shifts.length);
+		expect(Math.max(...shifts)).toBeLessThanOrEqual(Math.SQRT2 * MARK_JITTER * d + 0.015);
+	});
+
+	it('stops when the spacing does not match the grid', () => {
+		expect(() => fillMarks([square], [2, 1, 0.5], () => true)).toThrow(/spacing/);
 	});
 
 	it('leaves out the points that the test rejects', () => {
 		const north = fillMarks([square], SPACING, ([, y]) => y > 0);
 		expect(north.length).toBeGreaterThan(0);
 		expect(north.every(({ point: [, y] }) => y > 0)).toBe(true);
+	});
+});
+
+describe(DETAIL, () => {
+	/** @type {{ features: { properties: { k: string, z: number }, geometry: any }[] }} */
+	let detail = { features: [] };
+	beforeAll(() => {
+		detail = JSON.parse(readFileSync(DETAIL, 'utf8'));
+	});
+	const vertices = (/** @type {{ features: any[] }} */ file, /** @type {string} */ k, /** @type {number} */ z) =>
+		file.features.filter((f) => f.properties.k === k && f.properties.z === z).reduce((n, f) => n + f.geometry.coordinates.flat(f.geometry.type === 'MultiPolygon' ? 2 : 1).length, 0);
+
+	it('has only rivers and lakes, with no names, from the same zooms', () => {
+		expect(new Set(detail.features.map((f) => f.properties.k))).toEqual(new Set(['river', 'lake']));
+		for (const { properties: p } of detail.features) {
+			expect(Object.keys(p).sort()).toEqual(p.k === 'lake' ? ['k', 'r', 'z'] : ['k', 'z']);
+			expect(ZOOMS[/** @type {keyof ZOOMS} */ (p.k)]).toContain(p.z);
+		}
+	});
+
+	it('has more detailed lines than the base file (owner request: more accurate rivers)', () => {
+		for (const [k, z] of /** @type {const} */ ([['river', 2], ['river', 3], ['lake', 2], ['lake', 3]]))
+			expect(vertices(detail, k, z), `${k} ${z}`).toBeGreaterThan(2 * vertices(data, k, z));
+	});
+
+	it('is smaller than 600 KB after gzip', () => {
+		expect(gzipSync(readFileSync(DETAIL)).length).toBeLessThan(600 * 1024);
 	});
 });
