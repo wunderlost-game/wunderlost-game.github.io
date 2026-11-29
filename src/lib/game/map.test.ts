@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { drawStep, globeZoom, inkOf, isFacing, landFeatures, middle, screenView, shapeLabel, unwrap, type World } from './map';
+import { drawStep, globeEdge, globeZoom, inkOf, isFacing, landFeatures, middle, screenView, shapeLabel, unwrap, type World } from './map';
 import world from '../../../static/map/world.json';
 
 describe('shapeLabel', () => {
@@ -85,6 +85,25 @@ describe('globeZoom', () => {
 
 	it('gives a smaller zoom for a centre nearer a pole: MapLibre makes the globe larger there', () => {
 		expect(globeZoom(400, 50, 1200)).toBeLessThan(globeZoom(400, 0, 1200));
+	});
+});
+
+describe('globeEdge', () => {
+	it('gives the distance on the screen from the centre of the globe to its edge, for the outline (owner request, 2026-11-29)', () => {
+		// At latitude 0 and zoom log2(2π·400 / 512), the globe radius is 400 px. The camera sees the edge at 400·√(1200 / 2000).
+		const zoom = Math.log2((2 * Math.PI * 400) / 512);
+		expect(globeEdge(zoom, 0, 1200)).toBeCloseTo(400 * Math.sqrt(0.6), 6);
+		// At 60° the radius is 800 px: MapLibre makes the globe larger when the centre moves toward a pole.
+		expect(globeEdge(zoom, 60, 1200)).toBeCloseTo(800 * Math.sqrt(1200 / 2800), 6);
+	});
+
+	it('is half the size that globeZoom gives the globe', () => {
+		for (const [size, latitude, distance] of [
+			[784, 0, 1200],
+			[374, 22, 1266],
+			[180, -60, 1000]
+		])
+			expect(globeEdge(globeZoom(size, latitude, distance), latitude, distance)).toBeCloseTo(size / 2, 6);
 	});
 });
 

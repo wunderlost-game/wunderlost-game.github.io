@@ -64,6 +64,13 @@ export function globeZoom(size: number, latitude: number, distance: number): num
 	return Math.log2((2 * Math.PI * radius * Math.cos(latitude * RAD)) / 512);
 }
 
+/** The distance in pixels from the centre of the view to the edge of the globe on the screen (the inverse of globeZoom). */
+export function globeEdge(zoom: number, latitude: number, distance: number): number {
+	// The radius of the globe in pixels. MapLibre makes it larger when the centre is nearer a pole, so the globe keeps its size.
+	const radius = (512 * 2 ** zoom) / (2 * Math.PI) / Math.cos(latitude * RAD);
+	return radius * Math.sqrt(distance / (distance + 2 * radius));
+}
+
 /** The point as a unit vector from the centre of the globe. */
 const vector = ([x, y]: Point) => [Math.cos(y * RAD) * Math.cos(x * RAD), Math.cos(y * RAD) * Math.sin(x * RAD), Math.sin(y * RAD)];
 

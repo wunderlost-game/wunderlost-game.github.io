@@ -36,6 +36,7 @@
 	import { onMount, untrack, type Snippet } from 'svelte';
 	import type { FeatureCollection } from 'geojson';
 	import type {
+		CustomLayerInterface,
 		ExpressionSpecification,
 		FillLayerSpecification,
 		GeoJSONSource,
@@ -47,7 +48,7 @@
 	} from 'maplibre-gl';
 	import { cubicOut, quadOut } from 'svelte/easing';
 	import { prefersReducedMotion } from 'svelte/motion';
-	import { drawStep, globeZoom, inkOf, isFacing, landFeatures, middle, screenView, shapeLabel, type MapShape } from '#lib/game/map';
+	import { drawStep, globeEdge, globeZoom, inkOf, isFacing, landFeatures, middle, screenView, shapeLabel, type MapShape } from '#lib/game/map';
 	import { MARK_GAP_PX, MARK_MIN, MARK_SPACING, MARK_STEPS, RIPPLE_FACTORS } from '#lib/game/marks.js';
 	import { TURN_MS, revealAt } from '#lib/game/sound';
 	import SoundToggle from './SoundToggle.svelte';
@@ -187,9 +188,103 @@
 		});
 	});
 
-	/** The distance in pixels from the camera to the centre of the view, as MapLibre computes it. */
-	function cameraDistance(globe: GlobeMap): number {
-		return (0.5 / Math.tan((globe.getVerticalFieldOfView() * Math.PI) / 360)) * globe.getContainer().clientHeight;
+	/** The distance in pixels from the camera to the centre of the view, as MapLibre computes it. `height`: of the map in pixels. */
+	function cameraDistance(globe: GlobeMap, height = globe.getContainer().clientHeight): number {
+		return (0.5 / Math.tan((globe.getVerticalFieldOfView() * Math.PI) / 360)) * height;
+	}
+
+	/** The number of straight pieces of the outline ring. */
+	const EDGE_SEGMENTS = 256;
+	/** The ring: a strip with a point inside and a point outside the edge at each angle. The strip covers the line. */
+	const EDGE_VERTEX = `
+		attribute vec2 a_ring; // angle in radians, -1 inside or 1 outside
+		uniform vec2 u_centre; // device pixels from the bottom left
+		uniform float u_radius;
+		uniform float u_pad;
+		uniform vec2 u_size;
+		void main() {
+			vec2 p = u_centre + (u_radius + a_ring.y * u_pad) * vec2(cos(a_ring.x), sin(a_ring.x));
+			gl_Position = vec4(p / u_size * 2.0 - 1.0, 0.0, 1.0);
+		}`;
+	/** Each pixel gets the part of it that the line covers, from its distance to the edge. */
+	const EDGE_FRAGMENT = `
+		precision highp float;
+		uniform vec2 u_centre;
+		uniform float u_radius;
+		uniform float u_width;
+		uniform vec3 u_colour;
+		void main() {
+			float off = abs(length(gl_FragCoord.xy - u_centre) - u_radius);
+			float a = clamp(u_width / 2.0 + 0.5 - off, 0.0, 1.0);
+			gl_FragColor = vec4(u_colour * a, a);
+		}`;
+
+	/**
+	 * The thin ink outline on the edge of the globe, so the globe stands apart from the paper (owner request, 2026-11-29).
+	 * The map draws it as its last layer, in the same frame as the globe. An SVG circle on the page cost approximately 1 ms
+	 * for each frame on a desktop, because the browser painted it again at each move.
+	 */
+	function edgeLayer(globe: GlobeMap): CustomLayerInterface {
+		let program: WebGLProgram | null = null;
+		let buffer: WebGLBuffer | null = null;
+		const at: Record<string, WebGLUniformLocation | null> = {};
+		const colour = [1, 3, 5].map((i) => parseInt(ink.slice(i, i + 2), 16) / 255);
+		return {
+			id: 'edge',
+			type: 'custom',
+			renderingMode: '2d',
+			onAdd(_map, gl) {
+				const shader = (type: number, source: string) => {
+					const made = gl.createShader(type)!;
+					gl.shaderSource(made, source);
+					gl.compileShader(made);
+					return made;
+				};
+				program = gl.createProgram()!;
+				gl.attachShader(program, shader(gl.VERTEX_SHADER, EDGE_VERTEX));
+				gl.attachShader(program, shader(gl.FRAGMENT_SHADER, EDGE_FRAGMENT));
+				gl.bindAttribLocation(program, 0, 'a_ring');
+				gl.linkProgram(program);
+				if (!gl.getProgramParameter(program, gl.LINK_STATUS)) console.error(gl.getProgramInfoLog(program));
+				for (const name of ['u_centre', 'u_radius', 'u_pad', 'u_size', 'u_width', 'u_colour']) at[name] = gl.getUniformLocation(program, name);
+				const ring = new Float32Array((EDGE_SEGMENTS + 1) * 4);
+				for (let i = 0; i <= EDGE_SEGMENTS; i++) {
+					const angle = (2 * Math.PI * i) / EDGE_SEGMENTS;
+					ring.set([angle, -1, angle, 1], i * 4);
+				}
+				buffer = gl.createBuffer();
+				gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+				gl.bufferData(gl.ARRAY_BUFFER, ring, gl.STATIC_DRAW);
+			},
+			render(gl) {
+				if (!program) return;
+				// MapLibre draws a canvas larger than 4096 px at a lower pixel ratio than the screen: use the ratio of the drawing buffer.
+				const ratio = gl.drawingBufferWidth / parseFloat(globe.getCanvas().style.width);
+				const center = globe.getCenter();
+				const { x, y } = globe.project(center);
+				// The height of the drawing buffer, not of the page element: no layout read in the frame.
+				const radius = globeEdge(globe.getZoom(), center.lat, cameraDistance(globe, gl.drawingBufferHeight / ratio)) * ratio;
+				gl.useProgram(program);
+				gl.uniform2f(at.u_centre, x * ratio, gl.drawingBufferHeight - y * ratio);
+				gl.uniform1f(at.u_radius, radius);
+				// Half the line, one pixel to blend, and the gap between a straight piece of the strip and the circle.
+				gl.uniform1f(at.u_pad, ratio / 2 + 1 + radius * (1 - Math.cos(Math.PI / EDGE_SEGMENTS)));
+				gl.uniform2f(at.u_size, gl.drawingBufferWidth, gl.drawingBufferHeight);
+				gl.uniform1f(at.u_width, ratio);
+				gl.uniform3fv(at.u_colour, colour);
+				// The line lies half on the globe: the depth of the globe must not hide that half. MapLibre sets its state again after this layer.
+				gl.disable(gl.DEPTH_TEST);
+				gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+				gl.enableVertexAttribArray(0);
+				gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+				gl.drawArrays(gl.TRIANGLE_STRIP, 0, (EDGE_SEGMENTS + 1) * 2);
+				gl.disableVertexAttribArray(0);
+			},
+			onRemove(_map, gl) {
+				gl.deleteProgram(program);
+				gl.deleteBuffer(buffer);
+			}
+		};
 	}
 
 	/** The zoom that shows the whole globe in the free part of the screen, with its centre at `latitude`. */
@@ -444,6 +539,10 @@
 					const shape = shapeAt(event);
 					if (shape) label = shapeLabel(shape);
 					globe.getCanvas().style.cursor = shape?.code ? 'pointer' : shape ? 'default' : '';
+				});
+				// After a lost WebGL context, MapLibre loads the style again without custom layers: the outline comes back here.
+				globe.on('style.load', () => {
+					if (!globe.getLayer('edge')) globe.addLayer(edgeLayer(globe));
 				});
 				globe.on('load', () => {
 					ready = true;
