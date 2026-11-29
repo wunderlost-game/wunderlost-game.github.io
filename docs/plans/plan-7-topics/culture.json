@@ -426,7 +426,8 @@
 		"answersExpected": 12,
 		"source": "https://en.wikipedia.org/wiki/Chinese_New_Year",
 		"asOf": true,
-		"risk": "Count checked on the Wikipedia page in this session. Page table: Brunei, China, Indonesia, Malaysia, Myanmar, Philippines, Singapore, South Korea, Suriname, Taiwan, Thailand (some provinces only), Vietnam. Thailand is an edge case."
+		"risk": "Count checked on the Wikipedia page in this session. Page table: Brunei, China, Indonesia, Malaysia, Myanmar, Philippines, Singapore, South Korea, Suriname, Taiwan, Thailand (some provinces only), Vietnam. Thailand is an edge case.",
+		"skip": "Public holidays are an unapproved kind. They wait for the owner."
 	},
 	{
 		"difficulty": 2,
@@ -440,7 +441,8 @@
 		"answersExpected": 12,
 		"source": "https://en.wikipedia.org/wiki/Diwali",
 		"asOf": true,
-		"risk": "Count checked on the Wikipedia page in this session. 12: Fiji, Guyana, India, Malaysia, Mauritius, Myanmar, Nepal, Pakistan, Singapore, Sri Lanka, Suriname, Trinidad and Tobago."
+		"risk": "Count checked on the Wikipedia page in this session. 12: Fiji, Guyana, India, Malaysia, Mauritius, Myanmar, Nepal, Pakistan, Singapore, Sri Lanka, Suriname, Trinidad and Tobago.",
+		"skip": "Public holidays are an unapproved kind. They wait for the owner."
 	},
 	{
 		"difficulty": 2,
@@ -454,7 +456,8 @@
 		"answersExpected": 7,
 		"source": "https://en.wikipedia.org/wiki/UTC%2B07:00",
 		"asOf": true,
-		"risk": "Count checked on the Wikipedia page in this session. Cambodia, Indonesia, Laos, Mongolia (west), Russia, Thailand, Vietnam. Mongolia and Russia are partial."
+		"risk": "Count checked on the Wikipedia page in this session. Cambodia, Indonesia, Laos, Mongolia (west), Russia, Thailand, Vietnam. Mongolia and Russia are partial.",
+		"skip": "Time zones are an unapproved kind. They wait for the owner."
 	},
 	{
 		"difficulty": 2,
@@ -468,7 +471,8 @@
 		"answersExpected": 7,
 		"source": "https://en.wikipedia.org/wiki/List_of_countries_whose_capital_is_not_their_largest_city",
 		"asOf": true,
-		"risk": "Count checked on the Wikipedia page in this session. Page lists for the Americas: Belize, Bolivia, Brazil, Canada, Ecuador, Trinidad and Tobago, United States. The Africa and Americas topics are 2 splits of one trait."
+		"risk": "Count checked on the Wikipedia page in this session. Page lists for the Americas: Belize, Bolivia, Brazil, Canada, Ecuador, Trinidad and Tobago, United States. The Africa and Americas topics are 2 splits of one trait.",
+		"batch": 4
 	},
 	{
 		"difficulty": 2,
@@ -773,7 +777,8 @@
 		"answersExpected": 4,
 		"source": "https://en.wikipedia.org/wiki/Common_Monetary_Area",
 		"asOf": true,
-		"risk": "Count checked on the Wikipedia page in this session. South Africa, Namibia, Lesotho, Eswatini. Botswana left the rand in 1976."
+		"risk": "Count checked on the Wikipedia page in this session. South Africa, Namibia, Lesotho, Eswatini. Botswana left the rand in 1976.",
+		"batch": 4
 	},
 	{
 		"difficulty": 3,
@@ -787,7 +792,8 @@
 		"answersExpected": 15,
 		"source": "https://en.wikipedia.org/wiki/UTC%C2%B100:00",
 		"asOf": true,
-		"risk": "Count checked on the Wikipedia page in this session. Page lists 15: Burkina Faso, Gambia, Ghana, Guinea, Guinea-Bissau, Iceland, Ivory Coast, Liberia, Mali, Mauritania, Morocco, Sao Tome and Principe, Senegal, Sierra Leone, Togo. Morocco is an edge case (UTC+1 except in Ramadan). UK, Ireland and Portugal change clocks, so they do not count."
+		"risk": "Count checked on the Wikipedia page in this session. Page lists 15: Burkina Faso, Gambia, Ghana, Guinea, Guinea-Bissau, Iceland, Ivory Coast, Liberia, Mali, Mauritania, Morocco, Sao Tome and Principe, Senegal, Sierra Leone, Togo. Morocco is an edge case (UTC+1 except in Ramadan). UK, Ireland and Portugal change clocks, so they do not count.",
+		"skip": "Time zones are an unapproved kind. They wait for the owner."
 	},
 	{
 		"difficulty": 3,
@@ -801,7 +807,8 @@
 		"answersExpected": 12,
 		"source": "https://en.wikipedia.org/wiki/UTC%2B01:00",
 		"asOf": true,
-		"risk": "Count checked on the Wikipedia page in this session. Algeria, Angola, Benin, Cameroon, Central African Republic, Chad, Republic of the Congo, Equatorial Guinea, Gabon, Niger, Nigeria, Tunisia. DR Congo (west only) and Morocco are edge cases."
+		"risk": "Count checked on the Wikipedia page in this session. Algeria, Angola, Benin, Cameroon, Central African Republic, Chad, Republic of the Congo, Equatorial Guinea, Gabon, Niger, Nigeria, Tunisia. DR Congo (west only) and Morocco are edge cases.",
+		"skip": "Time zones are an unapproved kind. They wait for the owner."
 	},
 	{
 		"difficulty": 3,
@@ -815,7 +822,8 @@
 		"answersExpected": 9,
 		"source": "https://en.wikipedia.org/wiki/UTC%2B04:00",
 		"asOf": true,
-		"risk": "Count checked on the Wikipedia page in this session. Armenia, Azerbaijan, Georgia, Mauritius, Oman, Seychelles, United Arab Emirates, Russia (Samara), France (Reunion and southern territories). France is an edge case."
+		"risk": "Count checked on the Wikipedia page in this session. Armenia, Azerbaijan, Georgia, Mauritius, Oman, Seychelles, United Arab Emirates, Russia (Samara), France (Reunion and southern territories). France is an edge case.",
+		"skip": "Time zones are an unapproved kind. They wait for the owner."
 	},
 	{
 		"difficulty": 3,
@@ -829,7 +837,8 @@
 		"answersExpected": 7,
 		"source": "https://en.wikipedia.org/wiki/UTC%2B05:00",
 		"asOf": true,
-		"risk": "Count checked on the Wikipedia page in this session. Kazakhstan, Maldives, Pakistan, Russia, Tajikistan, Turkmenistan, Uzbekistan."
+		"risk": "Count checked on the Wikipedia page in this session. Kazakhstan, Maldives, Pakistan, Russia, Tajikistan, Turkmenistan, Uzbekistan.",
+		"skip": "Time zones are an unapproved kind. They wait for the owner."
 	},
 	{
 		"difficulty": 3,
@@ -843,7 +852,8 @@
 		"answersExpected": 8,
 		"source": "https://en.wikipedia.org/wiki/UTC%2B09:00",
 		"asOf": true,
-		"risk": "Count checked on the Wikipedia page in this session. Australia (one station only), Timor-Leste, Indonesia, Japan, North Korea, Palau, Russia, South Korea. Australia is an edge case."
+		"risk": "Count checked on the Wikipedia page in this session. Australia (one station only), Timor-Leste, Indonesia, Japan, North Korea, Palau, Russia, South Korea. Australia is an edge case.",
+		"skip": "Time zones are an unapproved kind. They wait for the owner."
 	},
 	{
 		"difficulty": 3,
@@ -857,7 +867,8 @@
 		"answersExpected": 10,
 		"source": "https://en.wikipedia.org/wiki/List_of_UTC_time_offsets",
 		"asOf": true,
-		"risk": "Page shows (the page text was cut off): Afghanistan, Australia, Canada, France (Marquesas), India, Iran, Myanmar, Nepal, Sri Lanka. New Zealand (Chatham Islands, UTC+12:45) is from memory. 10 answers. France and New Zealand count through territories."
+		"risk": "Page shows (the page text was cut off): Afghanistan, Australia, Canada, France (Marquesas), India, Iran, Myanmar, Nepal, Sri Lanka. New Zealand (Chatham Islands, UTC+12:45) is from memory. 10 answers. France and New Zealand count through territories.",
+		"skip": "Time zones are an unapproved kind. They wait for the owner."
 	},
 	{
 		"difficulty": 3,
@@ -871,7 +882,8 @@
 		"answersExpected": 10,
 		"source": "https://en.wikipedia.org/wiki/UTC%2B08:00",
 		"asOf": true,
-		"risk": "Count checked on the Wikipedia page in this session. Australia, Brunei, China, Indonesia, Malaysia, Mongolia, Philippines, Russia, Singapore, Taiwan."
+		"risk": "Count checked on the Wikipedia page in this session. Australia, Brunei, China, Indonesia, Malaysia, Mongolia, Philippines, Russia, Singapore, Taiwan.",
+		"skip": "Time zones are an unapproved kind. They wait for the owner."
 	},
 	{
 		"difficulty": 3,
@@ -1258,7 +1270,8 @@
 		"answersExpected": 14,
 		"source": "https://en.wikipedia.org/wiki/UTC%2B02:00",
 		"asOf": true,
-		"risk": "Count checked on the Wikipedia page in this session. Botswana, Burundi, Eswatini, Lesotho, Libya, Malawi, Mozambique, Namibia, Rwanda, South Africa, South Sudan, Sudan, Zambia, Zimbabwe. DR Congo (east only) and Egypt (clock changes) do not count. Time offsets are 10 topics: drop some if the coordinator sees this as one trait."
+		"risk": "Count checked on the Wikipedia page in this session. Botswana, Burundi, Eswatini, Lesotho, Libya, Malawi, Mozambique, Namibia, Rwanda, South Africa, South Sudan, Sudan, Zambia, Zimbabwe. DR Congo (east only) and Egypt (clock changes) do not count. Time offsets are 10 topics: drop some if the coordinator sees this as one trait.",
+		"skip": "Time zones are an unapproved kind. They wait for the owner."
 	},
 	{
 		"difficulty": 3,
@@ -1272,7 +1285,8 @@
 		"answersExpected": 9,
 		"source": "https://en.wikipedia.org/wiki/UTC%2B03:00",
 		"asOf": true,
-		"risk": "Count checked on the Wikipedia page in this session. Comoros, Djibouti, Eritrea, Ethiopia, Kenya, Madagascar, Somalia, Tanzania, Uganda. The page also lists South Africa by mistake (Prince Edward Islands only)."
+		"risk": "Count checked on the Wikipedia page in this session. Comoros, Djibouti, Eritrea, Ethiopia, Kenya, Madagascar, Somalia, Tanzania, Uganda. The page also lists South Africa by mistake (Prince Edward Islands only).",
+		"skip": "Time zones are an unapproved kind. They wait for the owner."
 	},
 	{
 		"difficulty": 3,
@@ -1619,5 +1633,305 @@
 		"asOf": false,
 		"risk": "Mexico has no federal law naming Spanish; the existing Spanish question counts it, so keep the same rule. Continent set follows the UN: Central America and the Caribbean belong to North America. Puerto Rico counts for the US, not an answer. Belize is English. Risk: the player can think of South America (no answer).",
 		"batch": 3
+	},
+	{
+		"difficulty": 2,
+		"family": "O",
+		"topic": "CPTPP members",
+		"test": "The country is a party to the CPTPP trade agreement in force in November 2026.",
+		"prompt": "Pick countries that are members of the CPTPP trade agreement in November 2026.",
+		"items": [
+			"CPTPP"
+		],
+		"answersExpected": 12,
+		"source": "https://en.wikipedia.org/wiki/Comprehensive_and_Progressive_Agreement_for_Trans-Pacific_Partnership",
+		"asOf": true,
+		"risk": "12 parties. UK deposited accession Dec 2024; check entry-into-force date. Uruguay, Costa Rica, Indonesia, Philippines, UAE, Cambodia and Argentina are applicants only. Prompt spells out the name: STE may want 'CPTPP' explained in the note.",
+		"batch": 4
+	},
+	{
+		"difficulty": 2,
+		"family": "O",
+		"topic": "APEC member economies",
+		"test": "The country is a member economy of APEC in November 2026.",
+		"prompt": "Pick countries that are members of APEC in November 2026.",
+		"items": [
+			"APEC"
+		],
+		"answersExpected": 20,
+		"source": "https://en.wikipedia.org/wiki/Asia-Pacific_Economic_Cooperation",
+		"asOf": true,
+		"risk": "21 economies. Hong Kong counts for China. Taiwan joins as Chinese Taipei and is an answer (note gives only the fact). 20 answers is the maximum. Political risk: Taiwan, Russia."
+	},
+	{
+		"difficulty": 2,
+		"family": "O",
+		"topic": "OECD members in the Americas",
+		"test": "The country is an OECD member in November 2026 and is in the Americas.",
+		"prompt": "Pick countries in the Americas that are OECD members in November 2026.",
+		"items": [
+			"OECD"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/OECD",
+		"asOf": true,
+		"risk": "Colombia joined 2020, Costa Rica 2021. Brazil, Argentina and Peru are only in accession talks. Pages read showed no joiner in 2025-2026.",
+		"batch": 4
+	},
+	{
+		"difficulty": 2,
+		"family": "O",
+		"topic": "OECD members in Asia and Oceania",
+		"test": "The country is an OECD member in November 2026 and is in Asia or Oceania.",
+		"prompt": "Pick countries in Asia or Oceania that are OECD members in November 2026.",
+		"items": [
+			"OECD"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/OECD",
+		"asOf": true,
+		"risk": "Turkey and Israel count as Asian. Turkey is also partly European: the note must say so. Risk: some players call Turkey European."
+	},
+	{
+		"difficulty": 2,
+		"family": "O",
+		"topic": "SICA members",
+		"test": "The country is a full member of the Central American Integration System in November 2026.",
+		"prompt": "Pick countries in the Central American Integration System in November 2026.",
+		"items": [
+			"SICA"
+		],
+		"answersExpected": 8,
+		"source": "https://en.wikipedia.org/wiki/Central_American_Integration_System",
+		"asOf": true,
+		"risk": "Mexico, Chile and others are observers only. Some members asked to expel Nicaragua; the page still lists it. Check sica.int for Nicaragua before use. Overlap 0.55 with nature-caribbean-coast-mainland."
+	},
+	{
+		"difficulty": 2,
+		"family": "O",
+		"topic": "EU candidate countries",
+		"test": "The country has official EU candidate status in November 2026.",
+		"prompt": "Pick countries that are EU candidate countries in November 2026.",
+		"items": [
+			"EU candidates"
+		],
+		"answersExpected": 9,
+		"source": "https://en.wikipedia.org/wiki/Enlargement_of_the_European_Union",
+		"asOf": true,
+		"risk": "Kosovo has applied but is not a candidate. Turkey talks are frozen but status stays. Georgia process is stalled but status stays. Divisive-politics risk: Georgia, Ukraine, Turkey. Owner may reject."
+	},
+	{
+		"difficulty": 2,
+		"family": "4",
+		"topic": "English in West Africa",
+		"test": "English is an official language at national level and the country is in West Africa.",
+		"prompt": "Pick West African countries where English is an official language.",
+		"items": [],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/List_of_official_languages_by_country_and_territory",
+		"asOf": false,
+		"risk": "Only 5. Cameroon is Central Africa. Cabo Verde and others use French or Portuguese. Overlap 0.42 with ECOWAS. Source page was cut before Sierra Leone and Nigeria; both are well known."
+	},
+	{
+		"difficulty": 2,
+		"family": "4",
+		"topic": "English in Southern Africa",
+		"test": "English is an official language at national level and the country is in Southern Africa (UN geoscheme plus Zambia, Zimbabwe, Malawi).",
+		"prompt": "Pick countries in Southern Africa where English is an official language.",
+		"items": [],
+		"answersExpected": 8,
+		"source": "https://en.wikipedia.org/wiki/List_of_official_languages_by_country_and_territory",
+		"asOf": false,
+		"risk": "Region is fuzzy: UN Southern Africa has only 5 countries. Malawi, Zambia, Zimbabwe are Eastern Africa in the UN scheme. Risk: weak region test; consider drop. Overlap 0.57 with left-hand traffic Africa."
+	},
+	{
+		"difficulty": 2,
+		"family": "O",
+		"topic": "Visegrad Group",
+		"test": "The country is a member of the Visegrad Group in November 2026.",
+		"prompt": "Pick countries that are members of the Visegrad Group in November 2026.",
+		"items": [
+			"Visegrad Group"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Visegr%C3%A1d_Group",
+		"asOf": true,
+		"risk": "4 answers. Czechoslovakia split in 1993. Overlap 0.50 with nature-carpathians-countries.",
+		"batch": 4
+	},
+	{
+		"difficulty": 2,
+		"family": "6",
+		"topic": "Nobel Literature in Asia",
+		"test": "A person with the country as a nationality in the Wikipedia laureate list won the Nobel Prize in Literature, and the country is in Asia.",
+		"prompt": "Pick Asian countries with a Nobel Literature winner (prizes up to 2026).",
+		"items": [],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/List_of_Nobel_laureates_in_Literature",
+		"asOf": false,
+		"risk": "Tagore (India), Agnon (Israel), Kawabata and Oe (Japan), Pamuk (Turkey), Mo Yan (China), Han Kang (South Korea). Gao Xingjian is listed as Taiwan, China, France: do not count Taiwan. Turkey and Israel are Asian by UN scheme. 2026 winner (Anne Carson, Canada and Iceland per the Wikipedia list) has no effect here."
+	},
+	{
+		"difficulty": 2,
+		"family": "6",
+		"topic": "Nobel Literature in the Americas",
+		"test": "The Wikipedia laureate list shows the country for a winner and the country is in the Americas.",
+		"prompt": "Pick countries in the Americas with a Nobel Literature winner (prizes up to 2026).",
+		"items": [],
+		"answersExpected": 9,
+		"source": "https://en.wikipedia.org/wiki/List_of_Nobel_laureates_in_Literature",
+		"asOf": false,
+		"risk": "Walcott (Saint Lucia), Naipaul (Trinidad and Tobago, also UK), Bellow (Canada and US), Carson 2026 (Canada and Iceland), Vargas Llosa (Peru and Spain). Overlap 0.50 with culture-nobel-literature-spanish. Risk: dual nationalities; drop Trinidad if the owner dislikes it."
+	},
+	{
+		"difficulty": 2,
+		"family": "4",
+		"topic": "Austronesian official languages",
+		"test": "An official language at national level is an Austronesian language.",
+		"prompt": "Pick countries where an Austronesian language is an official language.",
+		"items": [],
+		"answersExpected": 17,
+		"source": "https://en.wikipedia.org/wiki/Austronesian_languages",
+		"asOf": false,
+		"risk": "Edge cases: Hiri Motu (PNG), Malay (Singapore), Maori (New Zealand), Tetum (Timor-Leste). Bislama (Vanuatu) is a creole, no. Source page does not list countries by law: a second source (official languages list) is needed. Risk: high, weak source."
+	},
+	{
+		"difficulty": 3,
+		"family": "O",
+		"topic": "Three Seas Initiative",
+		"test": "The country is a participating member state of the Three Seas Initiative in November 2026.",
+		"prompt": "Pick countries in the Three Seas Initiative in November 2026.",
+		"items": [
+			"Three Seas Initiative"
+		],
+		"answersExpected": 13,
+		"source": "https://en.wikipedia.org/wiki/Three_Seas_Initiative",
+		"asOf": true,
+		"risk": "13 participating members. Ukraine, Moldova, Albania and Montenegro are associated participants only. Overlap 0.53 with EU enlargement question. Players may think of partners.",
+		"batch": 4
+	},
+	{
+		"difficulty": 3,
+		"family": "O",
+		"topic": "SACU members",
+		"test": "The country is a member of the Southern African Customs Union in November 2026.",
+		"prompt": "Pick countries in the Southern African Customs Union in November 2026.",
+		"items": [
+			"SACU"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Southern_African_Customs_Union",
+		"asOf": true,
+		"risk": "Overlap 0.50 with animals-meerkat-range.",
+		"skip": "0.80 overlap with Rand and the Common Monetary Area (batch 4)."
+	},
+	{
+		"difficulty": 3,
+		"family": "O",
+		"topic": "Andean Community members",
+		"test": "The country is a full member of the Andean Community in November 2026.",
+		"prompt": "Pick countries in the Andean Community in November 2026.",
+		"items": [
+			"Andean Community"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Andean_Community",
+		"asOf": true,
+		"risk": "Venezuela left in 2006 and Chile in 1976. Overlap 0.57 with nature-andes-countries. Check comunidadandina.org because the page is old."
+	},
+	{
+		"difficulty": 3,
+		"family": "O",
+		"topic": "Indian Ocean Commission",
+		"test": "The country is a member state of the Indian Ocean Commission in November 2026.",
+		"prompt": "Pick countries in the Indian Ocean Commission in November 2026.",
+		"items": [
+			"Indian Ocean Commission"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Indian_Ocean_Commission",
+		"asOf": true,
+		"risk": "France is a member for Reunion. Observers (China, India, Japan and others) do not count.",
+		"batch": 4
+	},
+	{
+		"difficulty": 3,
+		"family": "O",
+		"topic": "Black Sea Economic Cooperation",
+		"test": "The country is a member state of BSEC in November 2026.",
+		"prompt": "Pick countries in the Black Sea Economic Cooperation in November 2026.",
+		"items": [
+			"BSEC"
+		],
+		"answersExpected": 13,
+		"source": "https://en.wikipedia.org/wiki/Organization_of_the_Black_Sea_Economic_Cooperation",
+		"asOf": true,
+		"risk": "13 members. Observers (Austria, Belarus, Germany, Italy, others) do not count. Overlap 0.46 with nature-black-sea-coast. Russia and Ukraine both members: political risk. Suspensions not checked in the cut part of the page."
+	},
+	{
+		"difficulty": 3,
+		"family": "O",
+		"topic": "Mano River Union",
+		"test": "The country is a member state of the Mano River Union in November 2026.",
+		"prompt": "Pick countries in the Mano River Union in November 2026.",
+		"items": [
+			"Mano River Union"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Mano_River_Union",
+		"asOf": true,
+		"risk": "Obscure: few players name any. Overlap 0.33 with ECOWAS."
+	},
+	{
+		"difficulty": 3,
+		"family": "4",
+		"topic": "English and French both official",
+		"test": "Both English and French are official languages at national level.",
+		"prompt": "Pick countries where both English and French are official languages in November 2026.",
+		"items": [],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/List_of_countries_and_territories_where_French_is_an_official_language",
+		"asOf": true,
+		"risk": "Burundi (English since 2014), Rwanda, Seychelles (with Creole), Vanuatu (with Bislama), Cameroon, Canada. Vanuatu not checked on the page read. Mali and Madagascar do not count.",
+		"batch": 4
+	},
+	{
+		"difficulty": 3,
+		"family": "6",
+		"topic": "World Scout Jamboree hosts",
+		"test": "The country held at least one World Scout Jamboree.",
+		"prompt": "Pick countries that hosted a World Scout Jamboree up to 2023.",
+		"items": [],
+		"answersExpected": 17,
+		"source": "https://en.wikipedia.org/wiki/World_Scout_Jamboree",
+		"asOf": true,
+		"risk": "25 jamborees. 2023 was in South Korea. 2027 (Poland) is future. 1941 and 1979 were cancelled. Host country of the place counts (Olympia London = UK)."
+	},
+	{
+		"difficulty": 3,
+		"family": "6",
+		"topic": "Nobel Literature in Africa",
+		"test": "The Wikipedia laureate list shows an African country for a winner.",
+		"prompt": "Pick African countries with a Nobel Literature winner (prizes up to 2026).",
+		"items": [],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/List_of_Nobel_laureates_in_Literature",
+		"asOf": false,
+		"risk": "Mahfouz (Egypt), Soyinka (Nigeria), Gordimer and Coetzee (South Africa), Gurnah (Tanzania, also UK). Camus counts for France. Risk: Tanzania via Gurnah."
+	},
+	{
+		"difficulty": 1,
+		"family": "O",
+		"topic": "Five Eyes",
+		"test": "The country is a member of the Five Eyes intelligence alliance on the date of the check",
+		"prompt": "Pick countries in the Five Eyes alliance in November 2026",
+		"items": [
+			"Five Eyes"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Five_Eyes",
+		"asOf": true,
+		"risk": "Fixed 5 members since 1956. Overlap 0.67 with sports-olympic-golf-gold (other kind). The term must not name a language.",
+		"batch": 4
 	}
 ]

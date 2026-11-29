@@ -916,5 +916,204 @@
 				"definition": "A group of 16 volcanoes that scientists chose for special study. They are near large towns."
 			}
 		]
+	},
+	{
+		"id": "nature-africa-mainland-indian-ocean-coast",
+		"category": "nature",
+		"difficulty": 1,
+		"prompt": "Pick countries on the African mainland that have a coast on the Indian Ocean",
+		"answers": [
+			"DJI",
+			"EGY",
+			"ERI",
+			"KEN",
+			"MOZ",
+			"SOM",
+			"ZAF",
+			"SDN",
+			"TZA"
+		],
+		"note": "The Wikipedia article on the Indian Ocean includes the Red Sea. The article on the Gulf of Aden calls it a gulf of the Indian Ocean. So Djibouti, Egypt, Eritrea and Sudan count. Somalia has coasts on the Gulf of Aden and on the open ocean. Island countries are not on the mainland: Madagascar, Mauritius, Comoros and Seychelles do not count. Mayotte and Réunion are islands, so they add no country.",
+		"source": "https://en.wikipedia.org/wiki/Indian_Ocean",
+		"asOf": "",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "nature-gulf-of-guinea-coast",
+		"category": "nature",
+		"difficulty": 2,
+		"prompt": "Pick countries that have a coast on the Gulf of Guinea",
+		"answers": [
+			"AGO",
+			"BEN",
+			"CMR",
+			"COD",
+			"COG",
+			"CIV",
+			"GNQ",
+			"GAB",
+			"GHA",
+			"LBR",
+			"NGA",
+			"STP",
+			"TGO"
+		],
+		"note": "The official limit of the gulf runs from Cape Palmas in Liberia to Cape Lopez in Gabon. The Wikipedia infobox lists 13 countries. Angola, the Republic of the Congo and DR Congo are south of Cape Lopez. They are arguable, so they count. São Tomé and Príncipe is an island country in the gulf.",
+		"source": "https://en.wikipedia.org/wiki/Gulf_of_Guinea",
+		"asOf": "",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "nature-bay-of-bengal-coast",
+		"category": "nature",
+		"difficulty": 2,
+		"prompt": "Pick countries that have a coast on the Bay of Bengal",
+		"answers": [
+			"BGD",
+			"IND",
+			"IDN",
+			"MMR",
+			"LKA",
+			"THA"
+		],
+		"note": "The Wikipedia infobox lists 6 countries. The official limit of the bay runs along the Andaman Islands, so the Andaman Sea is outside it. Thailand and Indonesia are on the Andaman Sea, but the infobox lists them. They are arguable, so they count. Malaysia is not in the infobox.",
+		"source": "https://en.wikipedia.org/wiki/Bay_of_Bengal",
+		"asOf": "",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "nature-highest-point-above-6000m",
+		"category": "nature",
+		"difficulty": 2,
+		"prompt": "Pick countries whose highest point is higher than 6,000 m above sea level",
+		"answers": [
+			"AFG",
+			"ARG",
+			"BTN",
+			"BOL",
+			"CHN",
+			"CHL",
+			"ECU",
+			"IND",
+			"KAZ",
+			"KGZ",
+			"NPL",
+			"PAK",
+			"PER",
+			"TJK",
+			"USA"
+		],
+		"note": "The source is the Wikipedia list of elevation extremes by country. A peak on a border counts for both countries. Mount Everest counts for China and Nepal. Pakistan has peaks above 6,000 m outside any disputed area, for example Tirich Mir (7,708 m). Near misses: Canada (Mount Logan, 5,959 m), Tanzania (5,895 m), Myanmar (5,881 m) and Colombia (5,775 m).",
+		"source": "https://en.wikipedia.org/wiki/List_of_elevation_extremes_by_country",
+		"asOf": "",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "nature-ten-largest-lakes-shores",
+		"category": "nature",
+		"difficulty": 2,
+		"prompt": "Pick countries with a shore on one of the 10 largest lakes by area",
+		"answers": [
+			"AZE",
+			"BDI",
+			"CAN",
+			"COD",
+			"IRN",
+			"KAZ",
+			"KEN",
+			"MWI",
+			"MOZ",
+			"RUS",
+			"TZA",
+			"TKM",
+			"UGA",
+			"USA",
+			"ZMB"
+		],
+		"note": "The source is the Wikipedia list of lakes by area. The list counts the Caspian Sea as a lake. The 10 lakes are the Caspian Sea, Superior, Victoria, Huron, Michigan, Tanganyika, Baikal, Great Bear, Malawi and Great Slave. The list gives Michigan and Huron as two lakes. Erie is the 11th lake, so it adds no country. Mozambique has a shore on Lake Malawi, which the list also calls Nyasa.",
+		"source": "https://en.wikipedia.org/wiki/List_of_lakes_by_area",
+		"asOf": "",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "nature-altai-mountains",
+		"category": "nature",
+		"difficulty": 3,
+		"prompt": "Pick countries that the Altai Mountains run through",
+		"answers": [
+			"CHN",
+			"KAZ",
+			"MNG",
+			"RUS"
+		],
+		"note": "The Wikipedia article says the range lies where Russia, China, Mongolia and Kazakhstan converge. Belukha, the highest peak, is on the border of Russia and Kazakhstan. Khüiten Peak is on the border of Mongolia and China. The Sayan Mountains and the Tian Shan are different ranges.",
+		"source": "https://en.wikipedia.org/wiki/Altai_Mountains",
+		"asOf": "",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "nature-30th-parallel-south-land",
+		"category": "nature",
+		"difficulty": 3,
+		"prompt": "Pick countries where the 30th parallel south crosses land",
+		"answers": [
+			"ARG",
+			"AUS",
+			"BRA",
+			"CHL",
+			"LSO",
+			"ZAF"
+		],
+		"note": "The source is the table in the Wikipedia article on circles of latitude, in the section on the 30th parallel south. Lesotho is inside South Africa, and the line crosses both. The line passes between islands of the Kermadec chain, which belong to New Zealand, so New Zealand does not count. Uruguay is not on the list.",
+		"source": "https://en.wikipedia.org/wiki/Circles_of_latitude_between_the_25th_parallel_south_and_the_30th_parallel_south#30th_parallel_south",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "30th parallel south",
+				"definition": "An imaginary line around the Earth. All points on it are 30 degrees of latitude south of the equator."
+			}
+		]
+	},
+	{
+		"id": "nature-limpopo-river",
+		"category": "nature",
+		"difficulty": 3,
+		"prompt": "Pick countries that the Limpopo River flows through or borders",
+		"answers": [
+			"BWA",
+			"MOZ",
+			"ZAF",
+			"ZWE"
+		],
+		"note": "The river rises in South Africa and reaches the sea in Mozambique. For approximately 640 km it forms a border. It separates South Africa from Botswana and from Zimbabwe. Botswana and Zimbabwe count as river borders. A country that only has part of the river basin does not count.",
+		"source": "https://en.wikipedia.org/wiki/Limpopo_River",
+		"asOf": "",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "nature-pamir-mountains",
+		"category": "nature",
+		"difficulty": 3,
+		"prompt": "Pick countries that the Pamir Mountains run through",
+		"answers": [
+			"AFG",
+			"CHN",
+			"KGZ",
+			"PAK",
+			"TJK"
+		],
+		"note": "The Wikipedia infobox lists 5 countries. The article text names the Chitral region of Pakistan on the southern edge of the range. So Pakistan is arguable, and it counts.",
+		"source": "https://en.wikipedia.org/wiki/Pamir_Mountains",
+		"asOf": "",
+		"status": "approved",
+		"terms": []
 	}
 ]

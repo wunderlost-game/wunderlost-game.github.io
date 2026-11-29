@@ -267,7 +267,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Federal_Republic_of_Central_America",
 		"asOf": false,
-		"risk": "Checked: Costa Rica, El Salvador, Guatemala, Honduras, Nicaragua. Page does not put Chiapas or Belize in the republic."
+		"risk": "Checked: Costa Rica, El Salvador, Guatemala, Honduras, Nicaragua. Page does not put Chiapas or Belize in the republic.",
+		"batch": 4
 	},
 	{
 		"difficulty": 2,
@@ -619,7 +620,9 @@
 		"answersExpected": 13,
 		"source": "https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_by_year_of_inscription",
 		"asOf": true,
-		"risk": "Name test on the Wikipedia list: Belgium, Chile, Czechia, Germany, France, UK, Indonesia, Japan, Mexico, Norway, Poland, Romania, Sweden. Check for new sites in 2026 or 2027."
+		"risk": "Name test on the Wikipedia list: Belgium, Chile, Czechia, Germany, France, UK, Indonesia, Japan, Mexico, Norway, Poland, Romania, Sweden. Check for new sites in 2026 or 2027.",
+		"batch": 4,
+		"skip": "A test on a word in the site name is arbitrary (Heritage of Mercury). Dropped in batch 4."
 	},
 	{
 		"difficulty": 3,
@@ -678,7 +681,8 @@
 		"answersExpected": 4,
 		"source": "https://en.wikipedia.org/wiki/British_West_Africa",
 		"asOf": false,
-		"risk": "Checked: Gambia, Ghana, Nigeria, Sierra Leone. The infobox flag for Cameroon is not explained; leave it out."
+		"risk": "Checked: Gambia, Ghana, Nigeria, Sierra Leone. The infobox flag for Cameroon is not explained; leave it out.",
+		"batch": 4
 	},
 	{
 		"difficulty": 3,
@@ -692,7 +696,9 @@
 		"answersExpected": 10,
 		"source": "https://en.wikipedia.org/wiki/West_Indies_Federation",
 		"asOf": false,
-		"risk": "Checked: Antigua and Barbuda, Barbados, Dominica, Grenada, Jamaica, Saint Kitts and Nevis, Saint Lucia, Saint Vincent and the Grenadines, Trinidad and Tobago. Montserrat, Anguilla, Cayman and Turks and Caicos count for the United Kingdom (hard edge)."
+		"risk": "Checked: Antigua and Barbuda, Barbados, Dominica, Grenada, Jamaica, Saint Kitts and Nevis, Saint Lucia, Saint Vincent and the Grenadines, Trinidad and Tobago. Montserrat, Anguilla, Cayman and Turks and Caicos count for the United Kingdom (hard edge).",
+		"batch": 4,
+		"skip": "0.70 with culture-east-caribbean-dollar and 0.64 with nature-caribbean-island-countries. Dropped in batch 4."
 	},
 	{
 		"difficulty": 3,
@@ -721,7 +727,9 @@
 		"answersExpected": 6,
 		"source": "https://en.wikipedia.org/wiki/Songhai_Empire",
 		"asOf": false,
-		"risk": "Text: Mali, Niger, Nigeria, Mauritania, Senegal, Algeria. Page says influence reached Cameroon; this does not count."
+		"risk": "Text: Mali, Niger, Nigeria, Mauritania, Senegal, Algeria. Page says influence reached Cameroon; this does not count.",
+		"batch": 4,
+		"skip": "No source lists the present-day countries (batch 4 draft agent)."
 	},
 	{
 		"difficulty": 3,
@@ -777,7 +785,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Crown_of_Aragon",
 		"asOf": false,
-		"risk": "Infobox: Spain, France, Italy, Malta, Greece. Andorra is an edge."
+		"risk": "Infobox: Spain, France, Italy, Malta, Greece. Andorra is an edge.",
+		"batch": 4
 	},
 	{
 		"difficulty": 3,
@@ -931,7 +940,8 @@
 		"answersExpected": 4,
 		"source": "https://en.wikipedia.org/wiki/German_East_Africa",
 		"asOf": false,
-		"risk": "Infobox: Burundi, Rwanda, Tanzania, Mozambique (Kionga)."
+		"risk": "Infobox: Burundi, Rwanda, Tanzania, Mozambique (Kionga).",
+		"batch": 4
 	},
 	{
 		"difficulty": 3,
@@ -1071,7 +1081,9 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Macedonian_front_(World_War_I)",
 		"asOf": false,
-		"risk": "Checked: Greece, North Macedonia, Serbia, Albania, Bulgaria. Montenegro was another campaign."
+		"risk": "Checked: Greece, North Macedonia, Serbia, Albania, Bulgaria. Montenegro was another campaign.",
+		"batch": 4,
+		"skip": "Bulgaria rests on a mutiny and the 1918 advance passed through Kosovo (disputed land). Dropped in batch 4."
 	},
 	{
 		"difficulty": 3,
@@ -1127,7 +1139,8 @@
 		"answersExpected": 13,
 		"source": "https://en.wikipedia.org/wiki/Great_Northern_War",
 		"asOf": false,
-		"risk": "Checked: Denmark, Germany, Sweden, Norway, Finland, Estonia, Latvia, Lithuania, Belarus, Poland, Russia, Ukraine, Romania. Bender (Transnistria) is disputed land, so Moldova is not an answer."
+		"risk": "Checked: Denmark, Germany, Sweden, Norway, Finland, Estonia, Latvia, Lithuania, Belarus, Poland, Russia, Ukraine, Romania. Bender (Transnistria) is disputed land, so Moldova is not an answer.",
+		"skip": "0.77 overlap with landmarks-struve-arc."
 	},
 	{
 		"asOf": false,
@@ -1278,5 +1291,136 @@
 		"asOf": false,
 		"risk": "Fixed history. Later members (Qatar, Libya, Indonesia and others) do not count. Overlap with culture-opec-members is 0.45.",
 		"batch": 3
+	},
+	{
+		"difficulty": 2,
+		"family": "O",
+		"topic": "League of Nations Council, first members",
+		"test": "The country held one of the 8 seats on the first Council of the League of Nations",
+		"prompt": "Pick countries with a seat on the first Council of the League of Nations",
+		"items": [
+			"League of Nations Council"
+		],
+		"answersExpected": 8,
+		"source": "https://en.wikipedia.org/wiki/League_of_Nations",
+		"asOf": false,
+		"risk": "Fixed history. 4 permanent seats (UK, France, Italy, Japan) and 4 elected seats (Belgium, Brazil, Greece, Spain). The US never joined. Later Council members do not count.",
+		"batch": 4
+	},
+	{
+		"difficulty": 2,
+		"family": "O",
+		"topic": "NATO enlargements before 1990",
+		"test": "The country joined NATO after the 12 founders and before the Cold War ended",
+		"prompt": "Pick countries that joined NATO after the founders, before the Cold War ended",
+		"items": [
+			"NATO enlargement"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Enlargement_of_NATO",
+		"asOf": false,
+		"risk": "Greece and Turkey (first round), West Germany (second round, counts as Germany), Spain (third round). 4 answers is the minimum. Prompt names no year."
+	},
+	{
+		"difficulty": 2,
+		"family": "O",
+		"topic": "SEATO members",
+		"test": "The country was one of the 8 members of the Southeast Asia Treaty Organization",
+		"prompt": "Pick countries that were members of SEATO",
+		"items": [
+			"SEATO"
+		],
+		"answersExpected": 8,
+		"source": "https://en.wikipedia.org/wiki/Southeast_Asia_Treaty_Organization",
+		"asOf": false,
+		"risk": "Cambodia, Laos and South Vietnam were protected but were not members. Cold War alliance: keep the note factual. Overlap with sports-grand-slam-hosts is only a coincidence of the set.",
+		"batch": 4
+	},
+	{
+		"difficulty": 2,
+		"family": "O",
+		"topic": "CARICOM founders",
+		"test": "The country signed the Treaty of Chaguaramas of 1973 as a founder of CARICOM",
+		"prompt": "Pick countries that founded CARICOM",
+		"items": [
+			"CARICOM"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Caribbean_Community",
+		"asOf": false,
+		"risk": "4 answers is the minimum. Later members (for example Belize, Bahamas) do not count. Close to difficulty 3 for many players."
+	},
+	{
+		"difficulty": 2,
+		"family": "O",
+		"topic": "EU members joined before the largest enlargement, not founders",
+		"test": "The country joined the European Communities or EU after the 6 founders and before the 2004 enlargement",
+		"prompt": "Pick countries that joined the EU after the founders, before its largest enlargement",
+		"items": [
+			"European Union enlargement"
+		],
+		"answersExpected": 9,
+		"source": "https://en.wikipedia.org/wiki/Enlargement_of_the_European_Union",
+		"asOf": false,
+		"risk": "The UK joined in 1973 and left in 2020: it counts because the test is the join. Founders are the 6 of the ECSC. Prompt names no year but the 'largest enlargement' wording matches the batch 3 topic landmarks-eu-largest-enlargement (no shared answers). 13 words, 84 characters."
+	},
+	{
+		"difficulty": 2,
+		"family": "7",
+		"topic": "Battles of Simón Bolívar",
+		"test": "A land battle or siege that Bolívar fought or commanded took place in the country",
+		"prompt": "Pick countries where Simón Bolívar fought a battle on land",
+		"items": [
+			"Simón Bolívar"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Sim%C3%B3n_Bol%C3%ADvar",
+		"asOf": false,
+		"risk": "Venezuela (Carabobo and many more), Colombia (Boyacá, Bomboná), Ecuador (Ibarra), Peru (Junín). Bolivia, Panama and Haiti: no battle of his (Haiti was a base). Ayacucho and Pichincha were Sucre's battles. Fighting stopped before 1960. Check the Ecuador entry in a second source."
+	},
+	{
+		"difficulty": 2,
+		"family": "3",
+		"topic": "German colonial empire",
+		"test": "The land of the country held a German colony, protectorate or leased territory",
+		"prompt": "Pick countries with land that was part of the German colonial empire",
+		"items": [
+			"German colonial empire"
+		],
+		"answersExpected": 13,
+		"source": "https://en.wikipedia.org/wiki/German_colonial_empire",
+		"asOf": false,
+		"risk": "Core list from the main article. Edge cases to settle: small parts of Kamerun now in Nigeria, Chad, CAR, Congo and Gabon; Togoland part in Ghana; Wituland in Kenya; Solomon Islands (claimed 1886); Tonga (coal station only); Northern Marianas (US territory, not a country). Use a strict rule: only a lasting colony or leased land of a country counts.",
+		"batch": 4,
+		"skip": "More than 20 present-day countries in the source table (batch 4 draft agent)."
+	},
+	{
+		"difficulty": 2,
+		"family": "3",
+		"topic": "Seven Wonders of the Middle Ages",
+		"test": "The country holds a monument on the typical list of the Seven Wonders of the Middle Ages",
+		"prompt": "Pick countries with one of the Seven Wonders of the Middle Ages",
+		"items": [
+			"Seven Wonders of the Middle Ages"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Wonders_of_the_World",
+		"asOf": false,
+		"risk": "The article says there is no single official list: it gives a typical list (Kom el Shoqafa, Colosseum, Great Wall, Hagia Sophia, Leaning Tower of Pisa, Porcelain Tower of Nanjing, Stonehenge). Some lists use the Taj Mahal or Cluny Abbey. Least sure topic: players may check another list."
+	},
+	{
+		"difficulty": 2,
+		"family": "O",
+		"topic": "Warsaw Pact founders",
+		"test": "The country is a present-day state of a founding member of the Warsaw Pact (1955 treaty). East Germany counts as Germany, Czechoslovakia as Czechia and Slovakia, the Soviet Union as Russia.",
+		"prompt": "Pick countries that founded the Warsaw Pact",
+		"items": [
+			"Warsaw Pact"
+		],
+		"answersExpected": 9,
+		"source": "https://en.wikipedia.org/wiki/Warsaw_Pact",
+		"asOf": false,
+		"risk": "BORDERLINE d1, probably d2. Page checked: 8 founders (Albania, Bulgaria, Czechoslovakia, East Germany, Hungary, Poland, Romania, Soviet Union). Players will pick Ukraine, Belarus, the Baltics and Yugoslav successors by mistake. Mapping of 3 former states to present-day countries must be in the note. Mongolia was an observer only.",
+		"batch": 4
 	}
 ]

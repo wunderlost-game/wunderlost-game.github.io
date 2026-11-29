@@ -138,6 +138,13 @@ Batch 3 (2026-11-28):
 - The web fact check found 3 defects in 59 questions. All 3 are fixed.
 - The 3 topic lists have no free difficulty 1 topics after batch 3. Batch 4 needs new difficulty 1 topics first, mainly for Nature and landscape.
 
+Batch 4 (2026-11-29):
+
+- New topic agents looked for strict difficulty 1 topics and found only 2: the Indian Ocean coast of mainland Africa and Five Eyes. The reviews moved Five Eyes to difficulty 2. Other categories must fill most difficulty 1 slots.
+- 28 drafts. 3 were dropped: mine World Heritage Sites (a test on a word in the site name), the West Indies Federation (the same Caribbean map as 2 other questions) and the Macedonian front (Kosovo, which is disputed land). 25 questions are approved: 1, 13 and 11. Landmarks has 0/4/3, Nature 1/4/4 and Culture 0/5/4.
+- The blind check and the fact check settled 3 answers: Cameroon stays in British West Africa (the infobox lists it), Kenya leaves German East Africa (Wituland was a separate area), and Mauritius counts for English and French.
+- A missed arguable answer costs no points, because only a wrong pick costs 5. So the inclusive rule does not make a question harder.
+
 ### Notes: flags, food and music
 
 A separate session writes the rest of plan 7 for Flags, Food and drink, and Music and film. Its batch folder has `decisions.md` with every drop and change.

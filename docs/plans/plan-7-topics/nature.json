@@ -297,7 +297,8 @@
   "answersExpected": 13,
   "source": "https://en.wikipedia.org/wiki/Gulf_of_Guinea",
   "asOf": false,
-  "risk": "Draft: Angola, Benin, Cameroon, Democratic Republic of the Congo, Equatorial Guinea, Gabon, Ghana, Ivory Coast, Liberia, Nigeria, Republic of the Congo, Sao Tome and Principe, Togo. The ends of the coast (Liberia, Angola) are arguable: inclusive rule, note explains. Check the infobox again."
+  "risk": "Draft: Angola, Benin, Cameroon, Democratic Republic of the Congo, Equatorial Guinea, Gabon, Ghana, Ivory Coast, Liberia, Nigeria, Republic of the Congo, Sao Tome and Principe, Togo. The ends of the coast (Liberia, Angola) are arguable: inclusive rule, note explains. Check the infobox again.",
+  "batch": 4
  },
  {
   "difficulty": 1,
@@ -326,7 +327,8 @@
   "answersExpected": 6,
   "source": "https://en.wikipedia.org/wiki/Bay_of_Bengal",
   "asOf": false,
-  "risk": "Draft: Bangladesh, India, Indonesia, Myanmar, Sri Lanka, Thailand. Indonesia and Thailand count through the Andaman Sea limit: arguable, inclusive rule. Overlaps the Andaman Sea topic at difficulty 3: use one first."
+  "risk": "Draft: Bangladesh, India, Indonesia, Myanmar, Sri Lanka, Thailand. Indonesia and Thailand count through the Andaman Sea limit: arguable, inclusive rule. Overlaps the Andaman Sea topic at difficulty 3: use one first.",
+  "batch": 4
  },
  {
   "difficulty": 2,
@@ -524,7 +526,9 @@
   "answersExpected": 8,
   "source": "https://en.wikipedia.org/wiki/60th_parallel_north",
   "asOf": false,
-  "risk": "Draft: Canada, Denmark (Greenland), Finland, Norway, Russia, Sweden, United Kingdom (Shetland), United States (Alaska). Draft list computed from Natural Earth 10 m borders; check tiny islands against the Wikipedia article. Greenland counts for Denmark; Aland counts for Finland. Near miss: Estonia."
+  "risk": "Draft: Canada, Denmark (Greenland), Finland, Norway, Russia, Sweden, United Kingdom (Shetland), United States (Alaska). Draft list computed from Natural Earth 10 m borders; check tiny islands against the Wikipedia article. Greenland counts for Denmark; Aland counts for Finland. Near miss: Estonia.",
+  "batch": 4,
+  "skip": "0.78 overlap with nature-arctic-circle-land (batch 4 draft)."
  },
  {
   "difficulty": 3,
@@ -538,7 +542,8 @@
   "answersExpected": 6,
   "source": "https://en.wikipedia.org/wiki/30th_parallel_south",
   "asOf": false,
-  "risk": "Draft: Argentina, Australia, Brazil, Chile, Lesotho, South Africa. Draft list computed from Natural Earth 10 m borders; check tiny islands against the Wikipedia article. Near miss: Uruguay (north tip about 30.1 S)."
+  "risk": "Draft: Argentina, Australia, Brazil, Chile, Lesotho, South Africa. Draft list computed from Natural Earth 10 m borders; check tiny islands against the Wikipedia article. Near miss: Uruguay (north tip about 30.1 S).",
+  "batch": 4
  },
  {
   "difficulty": 3,
@@ -650,7 +655,8 @@
   "answersExpected": 4,
   "source": "https://en.wikipedia.org/wiki/Limpopo_River",
   "asOf": false,
-  "risk": "Draft: Botswana, Mozambique, South Africa, Zimbabwe. Botswana and Zimbabwe count as river borders."
+  "risk": "Draft: Botswana, Mozambique, South Africa, Zimbabwe. Botswana and Zimbabwe count as river borders.",
+  "batch": 4
  },
  {
   "difficulty": 3,
@@ -762,7 +768,8 @@
   "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/Pamir_Mountains",
   "asOf": false,
-  "risk": "Draft: Afghanistan, China, Kyrgyzstan, Pakistan, Tajikistan (Wikipedia infobox)."
+  "risk": "Draft: Afghanistan, China, Kyrgyzstan, Pakistan, Tajikistan (Wikipedia infobox).",
+  "batch": 4
  },
  {
   "difficulty": 3,
@@ -791,7 +798,8 @@
   "answersExpected": 4,
   "source": "https://en.wikipedia.org/wiki/Altai_Mountains",
   "asOf": false,
-  "risk": "Draft: China, Kazakhstan, Mongolia, Russia."
+  "risk": "Draft: China, Kazakhstan, Mongolia, Russia.",
+  "batch": 4
  },
  {
   "difficulty": 3,
@@ -918,7 +926,8 @@
   "answersExpected": 4,
   "source": "https://en.wikipedia.org/wiki/Gulf_of_Oman",
   "asOf": false,
-  "risk": "Draft: Iran, Oman, Pakistan, United Arab Emirates."
+  "risk": "Draft: Iran, Oman, Pakistan, United Arab Emirates.",
+  "skip": "The name gives Oman away."
  },
  {
   "difficulty": 3,
@@ -1152,5 +1161,152 @@
   "answersExpected": 7,
   "source": "https://en.wikipedia.org/wiki/Atlantic_Ocean",
   "batch": 3
+ },
+ {
+  "difficulty": 2,
+  "family": "2",
+  "topic": "Highest point above 6,000 m",
+  "test": "The highest point of the country is higher than 6,000 m (Wikipedia elevation table)",
+  "prompt": "Pick countries whose highest point is higher than 6,000 m above sea level.",
+  "items": [
+   "highest points"
+  ],
+  "answersExpected": 15,
+  "source": "https://en.wikipedia.org/wiki/List_of_elevation_extremes_by_country",
+  "asOf": false,
+  "risk": "Everest counts for China and Nepal. K2 (Pakistan) is in a disputed area: the table lists it. Kazakhstan: Khan Tengri 7,010 m. Near misses: Canada (Logan 5,959 m), Myanmar (5,881 m), Tanzania (5,895 m), Colombia (5,775 m). Edge: Kangchenjunga as the Indian highest point.",
+  "batch": 4
+ },
+ {
+  "difficulty": 2,
+  "family": "2",
+  "topic": "Largest lakes shores",
+  "test": "The country has a shore on one of the 10 largest lakes by area (Wikipedia list of lakes by area)",
+  "prompt": "Pick countries with a shore on one of the 10 largest lakes by area.",
+  "items": [
+   "Caspian Sea",
+   "Superior",
+   "Victoria",
+   "Huron",
+   "Michigan",
+   "Tanganyika",
+   "Baikal",
+   "Great Bear",
+   "Malawi",
+   "Great Slave"
+  ],
+  "answersExpected": 59,
+  "source": "https://en.wikipedia.org/wiki/List_of_lakes_by_area",
+  "asOf": false,
+  "risk": "The Caspian Sea counts as a lake in this list (the page notes the geology argument). Erie (11th, 25,667 km2) is outside. Lake Malawi: Malawi, Mozambique, Tanzania. The prompt names no lake, so no country is given away.",
+  "batch": 4
+ },
+ {
+  "difficulty": 2,
+  "family": "2",
+  "topic": "Lowest highest points",
+  "test": "The highest point of the country is lower than 100 m (Wikipedia elevation table)",
+  "prompt": "Pick countries whose highest point is lower than 100 m above sea level.",
+  "items": [
+   "highest points"
+  ],
+  "answersExpected": 31,
+  "source": "https://en.wikipedia.org/wiki/List_of_elevation_extremes_by_country",
+  "asOf": false,
+  "risk": "Near miss: Qatar (103 m). Kiribati: 81 m on Banaba. Vatican City: 75 m. Dependent territories (Anguilla, Cayman Islands, Cocos Islands) do not count. Players may not expect the Gambia (51 m)."
+ },
+ {
+  "difficulty": 2,
+  "family": "2",
+  "topic": "African peaks above 4,000 m",
+  "test": "The African country has a highest point higher than 4,000 m (Wikipedia elevation table)",
+  "prompt": "Pick African countries whose highest point is higher than 4,000 m.",
+  "items": [
+   "highest points"
+  ],
+  "answersExpected": 31,
+  "source": "https://en.wikipedia.org/wiki/List_of_elevation_extremes_by_country",
+  "asOf": false,
+  "risk": "Cameroon: Mount Cameroon 4,040 m (close to the limit). DR Congo and Uganda share Mount Stanley (5,109 m). Near misses: Lesotho, South Africa, Eritrea, Sudan (all below 3,500 m)."
+ },
+ {
+  "difficulty": 2,
+  "family": "2",
+  "topic": "Europe lowest highest points",
+  "test": "The European country has a highest point lower than 500 m (Wikipedia elevation table)",
+  "prompt": "Pick European countries whose highest point is lower than 500 m.",
+  "items": [
+   "highest points"
+  ],
+  "answersExpected": 39,
+  "source": "https://en.wikipedia.org/wiki/List_of_elevation_extremes_by_country",
+  "asOf": false,
+  "risk": "Netherlands: Vaalserberg 322 m is the European highest point; the Wikipedia row gives Saba (870 m), so the note must settle it (inclusive rule). Denmark: Moellehoej 171 m (Greenland is not counted). Moldova 430 m. Near misses: Luxembourg 560 m, Belgium 694 m, San Marino 749 m."
+ },
+ {
+  "difficulty": 2,
+  "family": "2",
+  "topic": "Asia lowest highest points",
+  "test": "The Asian country has a highest point lower than 300 m (Wikipedia elevation table)",
+  "prompt": "Pick Asian countries whose highest point is lower than 300 m.",
+  "items": [
+   "highest points"
+  ],
+  "answersExpected": 19,
+  "source": "https://en.wikipedia.org/wiki/List_of_elevation_extremes_by_country",
+  "asOf": false,
+  "risk": "Only 5 answers. Kuwait 291 m is close to the limit. Singapore 164 m (Bukit Timah Hill). Check the table again for Bahrain (134 m)."
+ },
+ {
+  "difficulty": 2,
+  "family": "2",
+  "topic": "Islands ranked 11 to 20",
+  "test": "The country holds land on one of the islands ranked 11 to 20 by area (Wikipedia list of islands by area)",
+  "prompt": "Pick countries with land on an island ranked 11 to 20 by area.",
+  "items": [
+   "Sulawesi",
+   "South Island",
+   "Java",
+   "North Island",
+   "Newfoundland",
+   "Cuba",
+   "Luzon",
+   "Iceland",
+   "Mindanao",
+   "Ireland"
+  ],
+  "answersExpected": 31,
+  "source": "https://en.wikipedia.org/wiki/List_of_islands_by_area",
+  "asOf": false,
+  "risk": "Ireland counts for the Republic of Ireland and the United Kingdom (Northern Ireland). Australia is not an island in the list. Hokkaido is 21st (Japan), so Japan does not count. Prompt names no island. Risk: rank edge cases if the list changes area figures."
+ },
+ {
+  "difficulty": 2,
+  "family": "2",
+  "topic": "Sahel",
+  "test": "The country is in the Wikipedia infobox list of countries of the Sahel",
+  "prompt": "Pick countries that the Sahel crosses.",
+  "items": [
+   "Sahel"
+  ],
+  "answersExpected": 59,
+  "source": "https://en.wikipedia.org/wiki/Sahel",
+  "asOf": false,
+  "risk": "The infobox lists 15 countries but the text does not explain all of them. Weak edges: Algeria, Cameroon, Cape Verde, Central African Republic, South Sudan. Core (Britannica style): Senegal, Mauritania, Mali, Burkina Faso, Niger, Nigeria, Chad, Sudan, Eritrea. Reviewer should decide the final list (inclusive rule). Players with some knowledge name Mali, Niger and Chad."
+ },
+ {
+  "difficulty": 1,
+  "family": "2",
+  "topic": "Indian Ocean coast of mainland Africa",
+  "test": "The country has a coast on the Indian Ocean and is on the African mainland (island countries are not in the test)",
+  "prompt": "Pick countries on the African mainland that have a coast on the Indian Ocean.",
+  "items": [
+   "mainland Africa coasts"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Indian_Ocean",
+  "asOf": false,
+  "risk": "Djibouti and Eritrea sit on the Gulf of Aden and Red Sea, not counted. Somalia has a coast on both the Gulf of Aden and the Indian Ocean. Only 5 answers. Players may add Madagascar (island, not in the test).",
+  "batch": 4
  }
 ]

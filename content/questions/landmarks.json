@@ -1320,5 +1320,173 @@
 				"definition": "An organization of countries that sell oil. Its members agree on how much oil to produce."
 			}
 		]
+	},
+	{
+		"id": "landmarks-crown-of-aragon-lands",
+		"category": "landmarks",
+		"difficulty": 3,
+		"prompt": "Pick countries with land that was part of the Crown of Aragon",
+		"answers": [
+			"ESP",
+			"FRA",
+			"ITA",
+			"GRC",
+			"MLT",
+			"AND",
+			"TUN",
+			"LBY"
+		],
+		"note": "The infobox names Spain, France, Italy, Malta and Greece. Greece counts for the Duchies of Athens and Neopatria. Andorra is arguable, because the Crown had ties to its 2 lords. Tunisia is arguable for the island of Djerba. Libya is arguable for Tripoli, which Spanish forces took in 1510. All 3 count.",
+		"source": "https://en.wikipedia.org/wiki/Crown_of_Aragon",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Crown of Aragon",
+				"definition": "A union of realms under one king in the Middle Ages."
+			}
+		]
+	},
+	{
+		"id": "landmarks-german-east-africa-lands",
+		"category": "landmarks",
+		"difficulty": 3,
+		"prompt": "Pick countries with land that was part of German East Africa",
+		"answers": [
+			"BDI",
+			"RWA",
+			"TZA",
+			"MOZ"
+		],
+		"note": "The article names Burundi, Rwanda, mainland Tanzania and the Kionga Triangle, which is now in Mozambique. Wituland, now in Kenya, was a separate German area, so Kenya does not count.",
+		"source": "https://en.wikipedia.org/wiki/German_East_Africa",
+		"asOf": "",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "landmarks-warsaw-pact-founders",
+		"category": "landmarks",
+		"difficulty": 2,
+		"prompt": "Pick countries that founded the Warsaw Pact",
+		"answers": [
+			"ALB",
+			"BGR",
+			"CZE",
+			"DEU",
+			"HUN",
+			"POL",
+			"ROU",
+			"RUS",
+			"SVK"
+		],
+		"note": "The 8 founders signed in 1955. They were Albania, Bulgaria, Czechoslovakia, East Germany, Hungary, Poland, Romania and the Soviet Union. Czechoslovakia counts as Czechia and Slovakia, and East Germany counts as Germany. Russia took the Soviet seat at the UN in 1991, so the Soviet Union counts as Russia. Ukraine and Belarus were Soviet republics and not separate signers, so they do not count. Mongolia was an observer only.",
+		"source": "https://en.wikipedia.org/wiki/Warsaw_Pact",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Warsaw Pact",
+				"definition": "A military alliance that 8 socialist states signed in 1955. It ended in 1991."
+			}
+		]
+	},
+	{
+		"id": "landmarks-league-of-nations-first-council",
+		"category": "landmarks",
+		"difficulty": 2,
+		"prompt": "Pick countries that held one of the 8 seats of the first League of Nations Council",
+		"answers": [
+			"GBR",
+			"FRA",
+			"ITA",
+			"JPN",
+			"BEL",
+			"BRA",
+			"GRC",
+			"ESP"
+		],
+		"note": "The first Council had 4 permanent seats for the United Kingdom, France, Italy and Japan. It had 4 elected seats for Belgium, Brazil, Greece and Spain. The United States never joined the League, so it never held a seat. Germany and the Soviet Union joined the Council later, so they do not count. Persia (now Iran), Poland and Sweden sat in some 1920 meetings only for their own questions.",
+		"source": "https://en.wikipedia.org/wiki/League_of_Nations",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "League of Nations",
+				"definition": "An organization of states that tried to keep peace after the First World War."
+			},
+			{
+				"term": "Council",
+				"definition": "The small group of the League that led its work."
+			}
+		]
+	},
+	{
+		"id": "landmarks-central-america-federation-states",
+		"category": "landmarks",
+		"difficulty": 2,
+		"prompt": "Pick countries that were states of the Federal Republic of Central America",
+		"answers": [
+			"CRI",
+			"SLV",
+			"GTM",
+			"HND",
+			"NIC"
+		],
+		"note": "The 5 states were Costa Rica, El Salvador, Guatemala, Honduras and Nicaragua. Panama was part of Colombia at that time, so it does not count. Los Altos was a sixth state from 1838 to 1840. Its land is now in Guatemala and in the Soconusco region of Mexico. Mexico was never a state of the republic, so it does not count.",
+		"source": "https://en.wikipedia.org/wiki/Federal_Republic_of_Central_America",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Federal Republic of Central America",
+				"definition": "A union of states that left a larger empire in the 1820s. It ended in 1839 or 1841."
+			}
+		]
+	},
+	{
+		"id": "landmarks-seato-members",
+		"category": "landmarks",
+		"difficulty": 2,
+		"prompt": "Pick countries that were members of SEATO",
+		"answers": [
+			"AUS",
+			"FRA",
+			"NZL",
+			"PAK",
+			"PHL",
+			"THA",
+			"GBR",
+			"USA",
+			"BGD"
+		],
+		"note": "SEATO had 8 members: Australia, France, New Zealand, Pakistan, the Philippines, Thailand, the United Kingdom and the United States. Pakistan included East Pakistan until 1971. Bangladesh is arguable, so it counts. Cambodia, Laos and South Vietnam were not members.",
+		"source": "https://en.wikipedia.org/wiki/Southeast_Asia_Treaty_Organization",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "SEATO",
+				"definition": "A military alliance that existed from 1955 to 1977."
+			}
+		]
+	},
+	{
+		"id": "landmarks-british-west-africa-lands",
+		"category": "landmarks",
+		"difficulty": 3,
+		"prompt": "Pick countries with land that was part of British West Africa",
+		"answers": [
+			"GMB",
+			"GHA",
+			"NGA",
+			"SLE",
+			"CMR"
+		],
+		"note": "British West Africa had the colonies of the Gambia, Sierra Leone, the Gold Coast (now Ghana) and Nigeria. The infobox also lists Cameroon for British Cameroons, so Cameroon counts.",
+		"source": "https://en.wikipedia.org/wiki/British_West_Africa",
+		"asOf": "",
+		"status": "approved",
+		"terms": []
 	}
 ]

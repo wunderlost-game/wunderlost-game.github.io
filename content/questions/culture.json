@@ -1400,5 +1400,220 @@
 				"definition": "A language from one large family of related languages. These languages share an old common ancestor."
 			}
 		]
+	},
+	{
+		"id": "culture-five-eyes",
+		"category": "culture",
+		"difficulty": 2,
+		"prompt": "Pick countries in the Five Eyes alliance in November 2026",
+		"answers": [
+			"AUS",
+			"CAN",
+			"NZL",
+			"GBR",
+			"USA"
+		],
+		"note": "The United States and the United Kingdom started the UKUSA Agreement in 1946. Canada joined in 1948. Australia and New Zealand joined in 1956.",
+		"source": "https://en.wikipedia.org/wiki/Five_Eyes",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Five Eyes",
+				"definition": "A group of 5 states that share secret information about other states."
+			}
+		]
+	},
+	{
+		"id": "culture-capital-not-largest-americas",
+		"category": "culture",
+		"difficulty": 2,
+		"prompt": "Pick countries in the Americas whose capital is not the largest city in November 2026",
+		"answers": [
+			"BLZ",
+			"BOL",
+			"BRA",
+			"CAN",
+			"ECU",
+			"TTO",
+			"USA"
+		],
+		"note": "The source counts the people inside the city limits. Bolivia has 2 capitals, Sucre and La Paz. Santa Cruz de la Sierra is larger than both. Chaguanas is larger than Port of Spain in Trinidad and Tobago. Guayaquil is larger than Quito. New York City is larger than Washington, D.C.",
+		"source": "https://en.wikipedia.org/wiki/List_of_countries_whose_capital_is_not_their_largest_city",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "culture-cptpp-members",
+		"category": "culture",
+		"difficulty": 2,
+		"prompt": "Pick countries in the CPTPP trade agreement in November 2026",
+		"answers": [
+			"AUS",
+			"BRN",
+			"CAN",
+			"CHL",
+			"JPN",
+			"MYS",
+			"MEX",
+			"NZL",
+			"PER",
+			"SGP",
+			"VNM",
+			"GBR"
+		],
+		"note": "The agreement has 12 parties. The United Kingdom joined on 15 December 2024. Costa Rica stopped its plan to join in October 2026. Other applicants do not count: Uruguay, Indonesia, the Philippines and the United Arab Emirates.",
+		"source": "https://en.wikipedia.org/wiki/Comprehensive_and_Progressive_Agreement_for_Trans-Pacific_Partnership",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "CPTPP",
+				"definition": "A trade agreement that cuts taxes on goods between its parties."
+			}
+		]
+	},
+	{
+		"id": "culture-visegrad-members",
+		"category": "culture",
+		"difficulty": 2,
+		"prompt": "Pick countries in the Visegrad Group in November 2026",
+		"answers": [
+			"CZE",
+			"HUN",
+			"POL",
+			"SVK"
+		],
+		"note": "Czechia is the Czech Republic. The page lists 4 members and no change or suspension in 2025 or 2026.",
+		"source": "https://en.wikipedia.org/wiki/Visegr%C3%A1d_Group",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Visegrad Group",
+				"definition": "An alliance of 4 states that work together on shared goals."
+			}
+		]
+	},
+	{
+		"id": "culture-oecd-americas",
+		"category": "culture",
+		"difficulty": 2,
+		"prompt": "Pick countries in the Americas that are OECD members in November 2026",
+		"answers": [
+			"CAN",
+			"CHL",
+			"COL",
+			"CRI",
+			"MEX",
+			"USA"
+		],
+		"note": "Colombia joined in 2020 and Costa Rica joined in 2021. The page lists no new member in 2025 or 2026. Argentina, Brazil and Peru are in talks to join, so they do not count.",
+		"source": "https://en.wikipedia.org/wiki/OECD",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "OECD",
+				"definition": "A group of states that share data and advice on economic policy."
+			}
+		]
+	},
+	{
+		"id": "culture-common-monetary-area",
+		"category": "culture",
+		"difficulty": 3,
+		"prompt": "Pick countries in the Common Monetary Area in November 2026",
+		"answers": [
+			"ZAF",
+			"NAM",
+			"LSO",
+			"SWZ"
+		],
+		"note": "The rand is legal money in all 4 countries. Namibia, Lesotho and Eswatini also print their own money, with the same value as the rand. Botswana uses the pula, so it does not count.",
+		"source": "https://en.wikipedia.org/wiki/Common_Monetary_Area",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Common Monetary Area",
+				"definition": "A group of states whose currencies have a fixed exchange rate with each other."
+			}
+		]
+	},
+	{
+		"id": "culture-three-seas-members",
+		"category": "culture",
+		"difficulty": 3,
+		"prompt": "Pick member countries of the Three Seas Initiative in November 2026",
+		"answers": [
+			"AUT",
+			"BGR",
+			"HRV",
+			"CZE",
+			"EST",
+			"GRC",
+			"HUN",
+			"LVA",
+			"LTU",
+			"POL",
+			"ROU",
+			"SVK",
+			"SVN"
+		],
+		"note": "The initiative has 13 members. Greece joined in 2023. Ukraine, Moldova, Albania and Montenegro are partner-participants, so they do not count. Strategic partners such as Germany and the United States also do not count.",
+		"source": "https://en.wikipedia.org/wiki/Three_Seas_Initiative",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Three Seas Initiative",
+				"definition": "A forum of states that plan roads, gas pipelines and power links between them."
+			}
+		]
+	},
+	{
+		"id": "culture-indian-ocean-commission",
+		"category": "culture",
+		"difficulty": 3,
+		"prompt": "Pick countries in the Indian Ocean Commission in November 2026",
+		"answers": [
+			"COM",
+			"FRA",
+			"MDG",
+			"MUS",
+			"SYC"
+		],
+		"note": "France is a member for Réunion. Mayotte is not a member. Observers do not count: China, India, Japan and South Korea.",
+		"source": "https://en.wikipedia.org/wiki/Indian_Ocean_Commission",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Indian Ocean Commission",
+				"definition": "A group of states that work together on shared goals."
+			}
+		]
+	},
+	{
+		"id": "culture-english-french-both-official",
+		"category": "culture",
+		"difficulty": 3,
+		"prompt": "Pick countries with English and French as national official languages in November 2026",
+		"answers": [
+			"BDI",
+			"CMR",
+			"CAN",
+			"RWA",
+			"SYC",
+			"VUT",
+			"MUS"
+		],
+		"note": "English became official in Burundi in 2014. Mauritius is arguable. Its constitution makes English the language of the National Assembly and allows French there. So Mauritius counts. Madagascar, Djibouti and Haiti have French but not English.",
+		"source": "https://en.wikipedia.org/wiki/List_of_countries_and_territories_where_French_is_an_official_language",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": []
 	}
 ]
