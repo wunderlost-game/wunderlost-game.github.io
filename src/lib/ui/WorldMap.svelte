@@ -8,9 +8,10 @@
 	const files = new Map<string, Promise<unknown>>();
 	/** The ratchet clicks of the zoom: one player for the audio of the page, also when a new map mounts for each question. */
 	let clicks: { audio: AudioContext; play: (click: Click) => void } | undefined;
-	/** Stacked: the picks box is closed. It stays so for the whole visit, also on the next question (owner request, 2026-11-29). */
+	/** The picks box is closed. It stays so for the whole visit, also on the next question (owner requests, 2026-11-29: the phone,
+	    then the desktop column too). */
 	let folded = $state(false);
-	/** Stacked: the height of the picks box when it is open. The globe fits above it also while the box is closed, so it does not jump. */
+	/** The height of the picks box when it is open. The globe fits as if the box is open, also while it is closed, so it does not jump. */
 	let openBody = $state(0);
 
 	/** Loads a file of static/map once for the whole visit. */
@@ -138,7 +139,7 @@
 		/** The second card in the column at the right: the picks or the result. */
 		body: Snippet;
 		/**
-		 * Stacked: the picks box can close to this short bar (the number of picks and Lock in). Its argument opens the box again.
+		 * The picks box can close to this short bar (the number of picks and Lock in). Its argument opens the box again.
 		 * With no bar (the reveal), the box is always open.
 		 */
 		bar?: Snippet<[() => void]>;
@@ -179,8 +180,8 @@
 	let goal: number | undefined;
 
 	const stacked = $derived(boxWidth > 0 && boxWidth < STACK_PX && boxHeight > boxWidth);
-	/** Stacked, with a bar: the picks box can close. */
-	const foldable = $derived(stacked && !!bar);
+	/** With a bar, the picks box can close. */
+	const foldable = $derived(!!bar);
 	const shut = $derived(foldable && folded);
 	// After the DOM update, so the height is of the open box. bodyHeight comes later (ResizeObserver): just after the box opens,
 	// it is still the height of the bar. The effect runs again when the open box changes its height (bodyHeight).
@@ -189,8 +190,10 @@
 	});
 	/** The height of the picks box for the globe: as open, also while it is closed and in the frame where it opens again. */
 	const fitBody = $derived(foldable && openBody ? openBody : bodyHeight);
+	/** The height of the column for the globe: with the picks box as open (fitBody), and no higher than the screen lets it be (tight). */
+	const fitPanel = $derived(Math.min(panelHeight + fitBody - bodyHeight, boxHeight - zoomHeight - 3 * GAP_PX));
 	/** Screen pixels between the bottom of the column and the zoom buttons. */
-	const below = $derived(boxHeight - panelHeight - zoomHeight - 4 * GAP_PX);
+	const below = $derived(boxHeight - fitPanel - zoomHeight - 4 * GAP_PX);
 	/** Stacked: screen pixels between the question at the top and the picks at the bottom (the box as open). */
 	const between = $derived(boxHeight - headHeight - fitBody - 4 * GAP_PX);
 	/** The column is too high for the screen. It stops above the zoom buttons and scrolls. */
@@ -206,12 +209,14 @@
 		const floor = stacked ? boxHeight - fitBody - 2 * GAP_PX : boxHeight - GAP_PX;
 		const covers = [grow({ x: GAP_PX + DIAL_BOX.x, y: floor - RH + DIAL_BOX.y, w: DIAL_BOX.w, h: DIAL_BOX.h })];
 		if (stacked) covers.push(grow({ x: boxWidth - GAP_PX - zoomWidth, y: floor - zoomHeight, w: zoomWidth, h: zoomHeight }));
+		// The fold button under the column: 44 × 44 px, 14 px of it on the box (.fold).
+		else if (foldable) covers.push(grow({ x: boxWidth - GAP_PX - panelWidth / 2 - 22, y: GAP_PX + fitPanel - 14, w: 44, h: 44 }));
 		const { x, y, r } = circleFit(
 			stacked
 				? [{ x: GAP_PX, y: top, w: boxWidth - 2 * GAP_PX, h: between }]
 				: [
 						{ x: GAP_PX, y: GAP_PX, w: boxWidth - panelWidth - 3 * GAP_PX, h: boxHeight - 2 * GAP_PX },
-						{ x: GAP_PX, y: panelHeight + 2 * GAP_PX, w: boxWidth - 2 * GAP_PX, h: below }
+						{ x: GAP_PX, y: fitPanel + 2 * GAP_PX, w: boxWidth - 2 * GAP_PX, h: below }
 					],
 			covers
 		);
@@ -1427,7 +1432,8 @@
 					<button class="fold" bind:this={foldButton} aria-label="Picks" aria-expanded={!folded} onclick={() => (folded = !folded)}>
 						<svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true">
 							<circle cx="14" cy="14" r="13" />
-							<path d={folded ? 'M9 16l5-5 5 5' : 'M9 12l5 5 5-5'} />
+							<!-- It points to where the box goes: down to close on a phone, up to close in the column at the top. -->
+							<path d={folded === stacked ? 'M9 16l5-5 5 5' : 'M9 12l5 5 5-5'} />
 						</svg>
 					</button>
 				{/if}
@@ -1776,13 +1782,22 @@
 		left: 8px;
 		max-width: calc(100% - 72px);
 	}
-	/* The fold button of the picks box: a round tab on its top edge, mostly above it. Its tap area is 44 × 44 px. */
+	/* The fold button of the picks box: a round tab on its edge toward the map, mostly outside the box. Its tap area is 44 × 44 px.
+	   In the column at the top right it is on the bottom edge; stacked, on the top edge. */
+	.card.foldable {
+		padding-bottom: 1rem;
+	}
 	.stacked .card.foldable {
 		padding-top: 1rem;
+		padding-bottom: 0.7rem;
+	}
+	.stacked .fold {
+		top: -30px;
+		bottom: auto;
 	}
 	.fold {
 		position: absolute;
-		top: -30px;
+		bottom: -30px;
 		left: calc(50% - 22px);
 		display: grid;
 		place-items: center;
