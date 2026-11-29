@@ -41,8 +41,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_by_year_of_inscription",
 		"asOf": true,
-		"risk": "My count of the Wikipedia list: Italy 62, China 61, Germany 57, France 56, Spain 50 (India 45, UK 37 with territories). Spain is at the line, so check the UNESCO number. A transboundary site counts once for each country in my count; the note must settle this.",
-		"skip": "The World Heritage Committee adds sites in July 2027, so the answers can change."
+		"risk": "My count of the Wikipedia list: Italy 62, China 61, Germany 57, France 56, Spain 50 (India 45, UK 37 with territories). Spain is at the line, so check the UNESCO number. A transboundary site counts once for each country in my count; the note must settle this. Skip removed in batch 10: The prompt now ends with \"in November 2026\", so a change in July 2027 does not matter.",
+		"batch": 10
 	},
 	{
 		"difficulty": 1,
@@ -769,8 +769,8 @@
 		"answersExpected": 4,
 		"source": "https://en.wikipedia.org/wiki/Visigothic_Kingdom",
 		"asOf": false,
-		"risk": "Infobox: Portugal, Spain, Andorra, France.",
-		"skip": "0.80 overlap with nature-iberian-peninsula."
+		"risk": "Infobox: Portugal, Spain, Andorra, France. Skip removed in batch 10: The overlap is with another category or family, so the 14-day rule of the scheduler is enough.",
+		"batch": 10
 	},
 	{
 		"difficulty": 3,
@@ -845,8 +845,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Konbaung_dynasty",
 		"asOf": false,
-		"risk": "Infobox: Myanmar, Thailand, India, Laos, China.",
-		"skip": "0.71 overlap with animals-tea-plant-native."
+		"risk": "Infobox: Myanmar, Thailand, India, Laos, China. Skip removed in batch 10: The overlap is with another category or family, so the 14-day rule of the scheduler is enough.",
+		"batch": 10
 	},
 	{
 		"difficulty": 3,
@@ -1184,8 +1184,8 @@
 		"answersExpected": 13,
 		"source": "https://en.wikipedia.org/wiki/Great_Northern_War",
 		"asOf": false,
-		"risk": "Checked: Denmark, Germany, Sweden, Norway, Finland, Estonia, Latvia, Lithuania, Belarus, Poland, Russia, Ukraine, Romania. Bender (Transnistria) is disputed land, so Moldova is not an answer.",
-		"skip": "0.77 overlap with landmarks-struve-arc."
+		"risk": "Checked: Denmark, Germany, Sweden, Norway, Finland, Estonia, Latvia, Lithuania, Belarus, Poland, Russia, Ukraine, Romania. Bender (Transnistria) is disputed land, so Moldova is not an answer. Skip removed in batch 10: The overlap is with another category or family, so the 14-day rule of the scheduler is enough.",
+		"batch": 10
 	},
 	{
 		"asOf": false,
@@ -2155,5 +2155,51 @@
 		"asOf": false,
 		"risk": "Lead: non-aggression pact signed by Turkey, Iran, Iraq and Afghanistan in 1937. Saadabad is a palace in Tehran, so the name is a weak hint to Iran. Only 4 answers. Overlap 0.50 with CENTO founders (same family) is under the limit. Expected: TUR IRN IRQ AFG. Overlap: 0.50 landmarks-cento-founders; 0.60 food-home-middle-east-dishes (other category). New in batch 9.",
 		"batch": 9
+	},
+	{
+		"difficulty": 1,
+		"family": "3",
+		"topic": "Scramble for Africa powers",
+		"test": "The country is one of the 7 Western European powers that took part in the Scramble for Africa.",
+		"prompt": "Pick countries that took part in the Scramble for Africa",
+		"items": [
+			"Scramble for Africa"
+		],
+		"answersExpected": 7,
+		"source": "https://en.wikipedia.org/wiki/Scramble_for_Africa",
+		"asOf": false,
+		"risk": "The article names the 7 powers in its first paragraph: Belgium, France, Germany, Italy, Portugal, Spain, United Kingdom. Colonial topic, but the question only asks which states took part. The Netherlands, Denmark and Sweden are tempting wrong answers. Expected: BEL FRA DEU ITA PRT ESP GBR. Overlap: 0.64 sports-cup-winners-cup-winners (other category); 0.56 landmarks-great-spa-towns (other family). New in batch 10.",
+		"batch": 10
+	},
+	{
+		"difficulty": 1,
+		"family": "7",
+		"topic": "Central Powers of the First World War",
+		"test": "The country is the present-day country of a key member of the Central Powers.",
+		"prompt": "Pick countries that were in the Central Powers of the First World War",
+		"items": [
+			"Central Powers"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Central_Powers",
+		"asOf": false,
+		"risk": "Four key members: German Empire, Austria-Hungary, Ottoman Empire, Bulgaria. Austria-Hungary counts as Austria and Hungary only. The inclusive rule may pull in Czechia, Slovakia and other former lands (see landmarks-austria-hungary-lands), so the note must fix this. Ottoman Empire counts as Turkey only. No battlefield is tested, so disputed land does not apply. Italy is a tempting wrong answer (Triple Alliance, but it fought with the Allies). Expected: DEU AUT HUN TUR BGR. Overlap: 0.36 nature-danube-countries (other category); 0.29 landmarks-nato-later-joiners. New in batch 10.",
+		"batch": 10,
+		"skip": "Dropped in batch 10: the family 7 rule forbids a war whose sides were mostly former countries (Austria-Hungary, the Ottoman Empire)."
+	},
+	{
+		"difficulty": 3,
+		"family": "O",
+		"topic": "Metre Convention first signers",
+		"test": "The country, or its successor, was one of the 17 states that signed the Metre Convention in Paris in 1875.",
+		"prompt": "Pick countries that first signed the treaty on the metre",
+		"items": [
+			"Metre Convention"
+		],
+		"answersExpected": 19,
+		"source": "https://en.wikipedia.org/wiki/Metre_Convention",
+		"asOf": false,
+		"risk": "17 signers, 19 codes: Austria-Hungary counts as Austria and Hungary, Sweden-Norway counts as Sweden and Norway, Ottoman Empire as Turkey, German Empire as Germany, Russian Empire as Russia. The inclusive rule may add other Austria-Hungary lands. The BIPM site should be a second source. 19 answers is close to the limit of 20. Expected: ARG AUT HUN BEL BRA DNK FRA DEU ITA PER PRT RUS ESP SWE NOR CHE TUR USA VEN. Overlap: 0.48 tech-iss-partners (other category); 0.46 sports-french-open-open-era-champion-countries. New in batch 10.",
+		"batch": 10
 	}
 ]

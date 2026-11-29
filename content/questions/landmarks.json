@@ -2548,5 +2548,166 @@
 				"definition": "A treaty of 1937. The states that signed it promised not to attack each other."
 			}
 		]
+	},
+	{
+		"id": "landmarks-scramble-for-africa-powers",
+		"category": "landmarks",
+		"difficulty": 1,
+		"prompt": "Pick countries that were one of the 7 powers in the Scramble for Africa",
+		"answers": [
+			"BEL",
+			"FRA",
+			"DEU",
+			"ITA",
+			"PRT",
+			"ESP",
+			"GBR"
+		],
+		"note": "The source names 7 Western European powers: Belgium, France, Germany, Italy, Portugal, Spain and the United Kingdom. The source counts the German Empire as Germany. The source does not name the Netherlands as one of the 7 powers, so it does not count.",
+		"source": "https://en.wikipedia.org/wiki/Scramble_for_Africa",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Scramble for Africa",
+				"definition": "A period of approximately 40 years around 1900. In this period, 7 states took control of most of the land of one continent."
+			}
+		]
+	},
+	{
+		"id": "landmarks-whs-50-or-more",
+		"category": "landmarks",
+		"difficulty": 1,
+		"prompt": "Pick countries with 50 or more World Heritage Sites in November 2026",
+		"answers": [
+			"ITA",
+			"CHN",
+			"FRA",
+			"DEU",
+			"ESP"
+		],
+		"note": "The counts are Italy 62, China 61, France 56, Germany 55 and Spain 50. India is next with 45. A site in several countries counts for each country. Spain is at exactly 50. UNESCO shows 50 for Spain and the Wikipedia list for Spain agrees.",
+		"source": "https://en.wikipedia.org/wiki/World_Heritage_Site",
+		"asOf": "2026-11-29",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "World Heritage Sites",
+				"definition": "Places that an international body lists as valuable for all people. Each place has a special value for culture or nature."
+			}
+		]
+	},
+	{
+		"id": "landmarks-great-northern-war-battles",
+		"category": "landmarks",
+		"difficulty": 3,
+		"prompt": "Pick countries where land battles of the Great Northern War were fought",
+		"answers": [
+			"EST",
+			"LVA",
+			"RUS",
+			"BLR",
+			"UKR",
+			"POL",
+			"DEU",
+			"SWE",
+			"FIN",
+			"NOR",
+			"LTU",
+			"DNK",
+			"ROU"
+		],
+		"note": "Each answer has a land battle or siege of the war. Narva: Estonia. Riga: Latvia. Vilnius and Saločiai: Lithuania. Nöteborg: Russia. Lesnaya: Belarus. Poltava: Ukraine. Fraustadt: Poland. Gadebusch: Germany. Helsingborg: Sweden. Napue: Finland. Fredriksten: Norway. At Humlebæk, troops from Sweden fought on land against troops from Denmark. So Denmark is arguable, and it counts. Wikipedia counts the Russo-Turkish War of 1710 to 1713 as part of this war. Its battle on the Pruth was in Romania, so Romania is arguable, and it counts. Sea battles do not count.",
+		"source": "https://en.wikipedia.org/wiki/Great_Northern_War",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Great Northern War",
+				"definition": "A long war that started in 1700. A group of allied states fought one large state."
+			}
+		]
+	},
+	{
+		"id": "landmarks-visigothic-kingdom-lands",
+		"category": "landmarks",
+		"difficulty": 2,
+		"prompt": "Pick countries with land that was part of the Visigothic Kingdom",
+		"answers": [
+			"ESP",
+			"PRT",
+			"FRA",
+			"AND"
+		],
+		"note": "The source infobox lists Portugal, Spain, Andorra and France as the present-day countries. The kingdom held Iberia and part of Gaul from the 5th to the 8th century. Only the infobox lists Andorra, so Andorra is arguable, and it counts.",
+		"source": "https://en.wikipedia.org/wiki/Visigothic_Kingdom",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Visigothic Kingdom",
+				"definition": "A state that existed more than 1,300 years ago. A people called the Visigoths ruled it."
+			}
+		]
+	},
+	{
+		"id": "landmarks-konbaung-lands",
+		"category": "landmarks",
+		"difficulty": 3,
+		"prompt": "Pick countries with land that was part of the Konbaung kingdom",
+		"answers": [
+			"MMR",
+			"THA",
+			"IND",
+			"LAO",
+			"CHN"
+		],
+		"note": "Myanmar was the core of the kingdom. India: the kingdom took Manipur and Assam. Thailand: the kingdom held Lan Na, and Siam captured it in 1776. Laos: the kingdom made Luang Phrabang and Vientiane its vassals in 1765, so Laos is arguable, and it counts. China: the infobox lists China, and the article on the war with China names a garrison of the kingdom at Kenghung, now Jinghong. So China is arguable, and it counts.",
+		"source": "https://en.wikipedia.org/wiki/Konbaung_dynasty",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Konbaung kingdom",
+				"definition": "A kingdom that lasted from 1752 to 1885. One dynasty of kings ruled it."
+			}
+		]
+	},
+	{
+		"id": "landmarks-metre-convention-first-signers",
+		"category": "landmarks",
+		"difficulty": 2,
+		"prompt": "Pick countries that first signed the Metre Convention",
+		"answers": [
+			"ARG",
+			"AUT",
+			"HUN",
+			"BEL",
+			"BRA",
+			"DNK",
+			"FRA",
+			"DEU",
+			"ITA",
+			"PER",
+			"PRT",
+			"RUS",
+			"ESP",
+			"SWE",
+			"NOR",
+			"CHE",
+			"TUR",
+			"USA",
+			"VEN"
+		],
+		"note": "17 states first signed the treaty in 1875. A former state counts as its present-day successor. German Empire: Germany. Russian Empire: Russia. Ottoman Empire: Turkey. Austria-Hungary: Austria and Hungary. Sweden-Norway: Sweden and Norway. The BIPM list agrees with Wikipedia.",
+		"source": "https://www.bipm.org/en/metre-convention",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Metre Convention",
+				"definition": "A treaty about units of length and mass. The states that signed it share one set of standards."
+			}
+		]
 	}
 ]

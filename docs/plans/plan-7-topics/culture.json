@@ -2438,8 +2438,8 @@
 		"answersExpected": 8,
 		"source": "https://en.wikipedia.org/wiki/List_of_specialized_agencies_of_the_United_Nations",
 		"asOf": true,
-		"risk": "Might rate difficulty 2 (Switzerland, USA, France are easy; Canada, Austria, Spain are not). Table lists FAO and IFAD (Italy), ICAO (Canada), ILO, ITU, UPU, WHO, WIPO, WMO (Switzerland), IMO (UK), IMF and World Bank (USA), UNESCO (France), UNIDO (Austria), UN Tourism (Spain). IAEA (Vienna) is a related body, not a specialized agency, and adds no country. Family O is a stretch: it is a list, not members. Expected: ITA CAN CHE GBR USA FRA AUT ESP. Overlap: 0.56 food-cheese-homes (other category). New in batch 9.",
-		"skip": "A new kind (the seat of an institution) that waits for the owner."
+		"risk": "Might rate difficulty 2 (Switzerland, USA, France are easy; Canada, Austria, Spain are not). Table lists FAO and IFAD (Italy), ICAO (Canada), ILO, ITU, UPU, WHO, WIPO, WMO (Switzerland), IMO (UK), IMF and World Bank (USA), UNESCO (France), UNIDO (Austria), UN Tourism (Spain). IAEA (Vienna) is a related body, not a specialized agency, and adds no country. Family O is a stretch: it is a list, not members. Expected: ITA CAN CHE GBR USA FRA AUT ESP. Overlap: 0.56 food-cheese-homes (other category). New in batch 9. Skip removed in batch 10: The owner approved the seat kind on 2026-11-29.",
+		"batch": 10
 	},
 	{
 		"difficulty": 1,
@@ -2453,8 +2453,8 @@
 		"answersExpected": 4,
 		"source": "https://en.wikipedia.org/wiki/Institutions_of_the_European_Union",
 		"asOf": true,
-		"risk": "Might rate difficulty 2 (Luxembourg and the ECB in Germany are less known). The source names four seat cities: Brussels, Luxembourg, Strasbourg, Frankfurt. Strasbourg is the official seat of the Parliament. 4 answers is the minimum. Netherlands (Europol, Eurojust) is an agency, not an institution, so it does not count. Expected: BEL LUX FRA DEU. Overlap: 1.00 nature-ardennes (other category); 0.50 culture-french-official-europe. New in batch 9.",
-		"skip": "A new kind (the seat of an institution) that waits for the owner."
+		"risk": "Might rate difficulty 2 (Luxembourg and the ECB in Germany are less known). The source names four seat cities: Brussels, Luxembourg, Strasbourg, Frankfurt. Strasbourg is the official seat of the Parliament. 4 answers is the minimum. Netherlands (Europol, Eurojust) is an agency, not an institution, so it does not count. Expected: BEL LUX FRA DEU. Overlap: 1.00 nature-ardennes (other category); 0.50 culture-french-official-europe. New in batch 9. Skip removed in batch 10: The owner approved the seat kind on 2026-11-29.",
+		"batch": 10
 	},
 	{
 		"difficulty": 3,
@@ -2603,7 +2603,127 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/United_Nations_Economic_and_Social_Council",
 		"asOf": true,
-		"risk": "ECE in Geneva, ECA in Addis Ababa, ESCAP in Bangkok, ECLAC in Santiago, ESCWA in Beirut (each commission article gives the seat). Family O is a stretch: it is a list of five seats, not members. Expected: CHE ETH THA CHL LBN. Overlap: 0.25 food-dish-homes-famous. New in batch 9.",
-		"skip": "A new kind (the seat of an institution) that waits for the owner."
+		"risk": "ECE in Geneva, ECA in Addis Ababa, ESCAP in Bangkok, ECLAC in Santiago, ESCWA in Beirut (each commission article gives the seat). Family O is a stretch: it is a list of five seats, not members. Expected: CHE ETH THA CHL LBN. Overlap: 0.25 food-dish-homes-famous. New in batch 9. Skip removed in batch 10: The owner approved the seat kind on 2026-11-29.",
+		"batch": 10
+	},
+	{
+		"difficulty": 3,
+		"family": "O",
+		"topic": "CGIAR research centre headquarters (seat)",
+		"test": "The country has the main headquarters of a CGIAR research centre in November 2026",
+		"prompt": "Pick countries with the headquarters of a CGIAR research centre in November 2026",
+		"items": [
+			"Africa Rice Center",
+			"Alliance Bioversity-CIAT",
+			"CIFOR",
+			"ICARDA",
+			"ICRISAT",
+			"IFPRI",
+			"IITA",
+			"ILRI",
+			"CIMMYT",
+			"CIP",
+			"IRRI",
+			"IWMI",
+			"World Agroforestry",
+			"WorldFish"
+		],
+		"answersExpected": 14,
+		"source": "https://en.wikipedia.org/wiki/CGIAR",
+		"asOf": true,
+		"risk": "Seat kind (owner approved 2026-11-29). Alliance of Bioversity and CIAT has 2 official seats (Italy and Colombia): both count. CIFOR and ICRAF merged as CIFOR-ICRAF (Bogor, Indonesia; Nairobi): Kenya still counts through ILRI. Wikipedia table is the list; check on cgiar.org before drafting. 14 answers, near the cap. Expected: CIV ITA COL IDN LBN IND USA NGA KEN MEX PER PHL LKA MYS. Overlap: 0.35 nature-megadiverse-countries (other category). New in batch 10."
+	},
+	{
+		"difficulty": 3,
+		"family": "O",
+		"topic": "Main multilateral development bank headquarters (seat)",
+		"test": "The country has the main headquarters of a bank on the Wikipedia list of main multilateral development banks in November 2026",
+		"prompt": "Pick countries with the headquarters of a main multilateral development bank in November 2026",
+		"items": [
+			"World Bank",
+			"European Investment Bank",
+			"Islamic Development Bank",
+			"Asian Development Bank",
+			"EBRD",
+			"Inter-American Development Bank",
+			"African Development Bank",
+			"New Development Bank",
+			"AIIB",
+			"North American Development Bank"
+		],
+		"answersExpected": 7,
+		"source": "https://en.wikipedia.org/wiki/International_financial_institutions",
+		"asOf": true,
+		"risk": "Seat kind. Source lists the 10 main MDBs (list page for HQ is each bank article): US (World Bank, IDB, Nadbank in San Antonio), Luxembourg, Saudi Arabia (Jeddah), Philippines, UK, Cote d'Ivoire (AfDB back in Abidjan since 2014), China (AIIB Beijing, NDB Shanghai). Several players know US, UK, China, so d3 may be a little high. Expected: USA LUX SAU PHL GBR CIV CHN. Overlap: 0.38 food-home-fast-food-chains (other category). New in batch 10."
+	},
+	{
+		"difficulty": 3,
+		"family": "O",
+		"topic": "EU Strategy for the Adriatic and Ionian Region (EUSAIR)",
+		"test": "The country takes part in EUSAIR in November 2026",
+		"prompt": "Pick countries in the EU Strategy for the Adriatic and Ionian Region in November 2026",
+		"items": [
+			"EUSAIR"
+		],
+		"answersExpected": 10,
+		"source": "https://www.adriatic-ionian.eu/about-eusair/",
+		"asOf": true,
+		"risk": "Official site says 10 participating countries (4 EU, 5 candidates, San Marino). Wikipedia page is old (9 countries, no San Marino). Prompt has 'Adriatic' and 'Ionian' (seas, not country names) but 'Adriatic' may point to Adriatic coast. Overlap is with another category only (nature-adriatic-sea-coast 0.70, 14-day rule). Expected: ALB BIH HRV GRC ITA MNE MKD SRB SVN SMR. Overlap: 0.70 nature-adriatic-sea-coast (other category); 0.42 culture-cei-members. New in batch 10."
+	},
+	{
+		"difficulty": 3,
+		"family": 6,
+		"topic": "UN Biodiversity Conference (CBD COP) hosts",
+		"test": "The country hosted a meeting of the Conference of the Parties to the Convention on Biological Diversity",
+		"prompt": "Pick countries that hosted a UN biodiversity conference up to 2026",
+		"items": [
+			"CBD COP 1 to COP 17"
+		],
+		"answersExpected": 17,
+		"source": "https://en.wikipedia.org/wiki/Convention_on_Biological_Diversity",
+		"asOf": false,
+		"risk": "COP17 in Yerevan was set for 19-30 Oct 2026: check that it took place before using Armenia. COP15 part 1 was in Kunming (China chaired) but the table lists Canada (Montreal): China excluded, note it. Climate COP is a different event (already used); a player may mix them up. Expected: BHS IDN ARG SVK KEN NLD MYS BRA DEU JPN IND KOR MEX EGY CAN COL ARM. Overlap: 0.33 culture-g20-members. New in batch 10."
+	},
+	{
+		"difficulty": 3,
+		"family": 6,
+		"topic": "UNCTAD conference hosts",
+		"test": "The country hosted a quadrennial session of UNCTAD",
+		"prompt": "Pick countries that hosted a UNCTAD conference up to 2025",
+		"items": [
+			"UNCTAD I to XVI"
+		],
+		"answersExpected": 13,
+		"source": "https://en.wikipedia.org/wiki/United_Nations_Conference_on_Trade_and_Development",
+		"asOf": false,
+		"risk": "Belgrade 1983 was in Yugoslavia: counts for Serbia (host city rule). UNCTAD XV (2021) was virtual, hosted by Barbados: decide if it counts. UNCTAD XVI (Oct 2025) was in Geneva (Switzerland already an answer): confirm from unctad.org. Wikipedia list ends at XV. Expected: CHE IND CHL KEN PHL SRB COL ZAF THA BRA GHA QAT BRB. Overlap: 0.22 culture-cairns-group-members. New in batch 10."
+	},
+	{
+		"difficulty": 3,
+		"family": 4,
+		"topic": "Capital city built after the Second World War",
+		"test": "The country's capital city, or a capital it moved to, is a purpose-built planned city made after 1945 on the Wikipedia list of purpose-built national capitals",
+		"prompt": "Pick countries whose capital is a purpose-built city made after the Second World War",
+		"items": [
+			"purpose-built capital"
+		],
+		"answersExpected": 13,
+		"source": "https://en.wikipedia.org/wiki/List_of_purpose-built_national_capitals",
+		"asOf": true,
+		"risk": "Fuzzy test: needs a firm date rule from the list (1946 or later). Edge cases: Putrajaya (Malaysia keeps Kuala Lumpur, exclude), Dodoma (moved, only partly built), Nouakchott 1958 (before independence), Ciudad de la Paz (capital since Jan 2026), Gaborone 1964. Best as a note-heavy d3; drop if the reviewer wants a harder rule. Expected: NGA KAZ BLZ BRA GNQ TZA BWA PAK MMR PLW MRT FSM CIV. Overlap: 0.21 flags-africa-no-red. New in batch 10."
+	},
+	{
+		"difficulty": 3,
+		"family": "O",
+		"topic": "West African Monetary Zone members",
+		"test": "The country is a member of the WAMZ in November 2026",
+		"prompt": "Pick countries in the West African Monetary Zone in November 2026",
+		"items": [
+			"WAMZ"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/ECOWAS#West_African_Monetary_Zone",
+		"asOf": true,
+		"risk": "Guinea was suspended from ECOWAS (2021) and its status changed since: WAMZ itself is separate, check. 0.63 with english-official-west-africa is another family (4), allowed by the 14-day rule. Body is quiet, source is one Wikipedia section. Expected: GMB GHA GIN LBR NGA SLE. Overlap: 0.63 culture-english-official-west-africa (family 4); 0.50 culture-ecowas-members. New in batch 10."
 	}
 ]

@@ -2196,5 +2196,175 @@
 		"source": "https://en.wikipedia.org/wiki/List_of_longest_caves",
 		"asOf": "2026-11-29",
 		"status": "approved"
+	},
+	{
+		"id": "nature-east-asia",
+		"category": "nature",
+		"difficulty": 1,
+		"prompt": "Pick countries in East Asia",
+		"answers": [
+			"CHN",
+			"JPN",
+			"MNG",
+			"PRK",
+			"KOR",
+			"TWN"
+		],
+		"note": "The lead of the source names China, Japan, Mongolia, North Korea, South Korea and Taiwan. Hong Kong and Macau count for China.",
+		"source": "https://en.wikipedia.org/wiki/East_Asia",
+		"asOf": "",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "nature-southeast-asia",
+		"category": "nature",
+		"difficulty": 1,
+		"prompt": "Pick countries in Southeast Asia",
+		"answers": [
+			"BRN",
+			"KHM",
+			"TLS",
+			"IDN",
+			"LAO",
+			"MYS",
+			"MMR",
+			"PHL",
+			"SGP",
+			"THA",
+			"VNM",
+			"IND"
+		],
+		"note": "The source lists 11 countries. Timor-Leste is one of them. The source also puts the Andaman and Nicobar Islands of India in the region. So India is arguable, and it counts. Papua New Guinea does not count, because the source does not list it.",
+		"source": "https://en.wikipedia.org/wiki/Southeast_Asia",
+		"asOf": "",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "nature-greater-antilles",
+		"category": "nature",
+		"difficulty": 2,
+		"prompt": "Pick countries with land on the Greater Antilles",
+		"answers": [
+			"CUB",
+			"DOM",
+			"HTI",
+			"JAM",
+			"USA",
+			"GBR"
+		],
+		"note": "The source lists Cuba, Hispaniola (Haiti and the Dominican Republic), Jamaica, Puerto Rico and the Cayman Islands. Puerto Rico is a US territory. The Cayman Islands are a British territory. The United States and the United Kingdom count for them. The source does not list the Bahamas.",
+		"source": "https://en.wikipedia.org/wiki/Greater_Antilles",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Greater Antilles",
+				"definition": "A group of the largest islands in a warm sea."
+			}
+		]
+	},
+	{
+		"id": "nature-andaman-sea-coast",
+		"category": "nature",
+		"difficulty": 3,
+		"prompt": "Pick countries that have a coast on the Andaman Sea",
+		"answers": [
+			"IND",
+			"IDN",
+			"MYS",
+			"MMR",
+			"THA"
+		],
+		"note": "The source lists India, Indonesia, Malaysia, Myanmar and Thailand. India counts for the Andaman and Nicobar Islands. Indonesia counts for the north end of Sumatra. The infobox lists Malaysia, but the limits of the International Hydrographic Organization leave it out. So Malaysia is arguable, and it counts. The source does not list Bangladesh or Sri Lanka.",
+		"source": "https://en.wikipedia.org/wiki/Andaman_Sea",
+		"asOf": "",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "nature-kaza-conservation-area",
+		"category": "nature",
+		"difficulty": 3,
+		"prompt": "Pick countries in the Kavango-Zambezi Transfrontier Conservation Area",
+		"answers": [
+			"AGO",
+			"BWA",
+			"NAM",
+			"ZMB",
+			"ZWE"
+		],
+		"note": "The source says the area spans five countries: Angola, Botswana, Namibia, Zambia and Zimbabwe. Mozambique is a near miss. It is not part of the area.",
+		"source": "https://en.wikipedia.org/wiki/Kavango%E2%80%93Zambezi_Transfrontier_Conservation_Area",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Kavango-Zambezi Transfrontier Conservation Area",
+				"definition": "A very large nature park that crosses national borders. Several countries manage it together."
+			}
+		]
+	},
+	{
+		"id": "nature-altiplano",
+		"category": "nature",
+		"difficulty": 3,
+		"prompt": "Pick countries that have a part of the Altiplano",
+		"answers": [
+			"ARG",
+			"BOL",
+			"CHL",
+			"PER"
+		],
+		"note": "The source says most of the plateau is in Bolivia, the north is in Peru and the south-west edge is in Chile. It also says the plateau extends into Argentina. Some sources call the part in Argentina the Puna de Atacama. So Argentina is arguable, and it counts. Ecuador is a near miss. The source does not list it.",
+		"source": "https://en.wikipedia.org/wiki/Altiplano",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Altiplano",
+				"definition": "A high, wide and flat area of land between mountain ranges."
+			}
+		]
+	},
+	{
+		"id": "nature-mesoamerican-barrier-reef",
+		"category": "nature",
+		"difficulty": 3,
+		"prompt": "Pick countries with part of the Mesoamerican Barrier Reef on their coast",
+		"answers": [
+			"MEX",
+			"BLZ",
+			"GTM",
+			"HND"
+		],
+		"note": "The source says the reef stretches more than 1,126 km along the coasts of four countries: Mexico, Belize, Guatemala and Honduras. The source lists no other country.",
+		"source": "https://en.wikipedia.org/wiki/Mesoamerican_Barrier_Reef_System",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Mesoamerican Barrier Reef",
+				"definition": "A long line of coral reef near a coast."
+			}
+		]
+	},
+	{
+		"id": "nature-africa-glaciers",
+		"category": "nature",
+		"difficulty": 3,
+		"prompt": "Pick countries in Africa that have a glacier in November 2026",
+		"answers": [
+			"TZA",
+			"KEN",
+			"UGA",
+			"COD"
+		],
+		"note": "A 2024 study of satellite images from 2021 and 2022 found glacier ice on Kilimanjaro, Mount Kenya and the Rwenzori Mountains. The Wikipedia article on glacier retreat reports a drone survey of the Mount Stanley glacier in 2024. Kilimanjaro is in Tanzania. Mount Stanley is in the Rwenzori Mountains, in Uganda, on the border with DR Congo. The study does not split the Rwenzori ice by country, so DR Congo is arguable, and it counts. Mount Kenya had very little ice left, so Kenya is arguable, and it counts.",
+		"source": "https://iopscience.iop.org/article/10.1088/2752-5295/ad1fd7",
+		"asOf": "2026-11-29",
+		"status": "approved",
+		"terms": []
 	}
 ]

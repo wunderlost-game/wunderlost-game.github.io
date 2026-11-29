@@ -213,6 +213,17 @@ Batch 9 (2026-11-29):
 - A new Culture kind waits for the owner: countries with the seat of an organization, for example the headquarters of UN agencies.
 - The web fact checks found 2 note defects in 24 questions. Both are fixed.
 
+Batch 10 (2026-11-29):
+
+- The owner paused question work on 29 November 2026. Then the owner asked for questions from the 18 topics that were already picked. Batch 11 does not start.
+- The owner approved a new Culture kind: the country of the main headquarters of each body in one named group. Branch offices do not count. A body with 2 official seats counts both. The 3 samples are UN specialized agencies, EU institutions and UN regional commissions.
+- 18 drafts. 1 was dropped: the Central Powers (the family 7 rule forbids a war whose sides were mostly former countries). 17 questions are approved: 6, 3 and 8. Landmarks has 2/2/2, Nature 2/1/5 and Culture 2/0/1.
+- Old skips came back when the overlap was with another category or family. They are KAZA, the Altiplano, the Mesoamerican Barrier Reef, the Great Northern War, the Visigothic Kingdom and the Konbaung kingdom. The 50 World Heritage Sites question came back with "in November 2026".
+- The inclusive rule added arguable answers. Examples are India for Southeast Asia and China for the Konbaung kingdom. The Greater Antilles add the United States and the United Kingdom for their territories.
+- Disputed land kept 2 arguable countries out of the answers. The notes do not discuss it.
+- The web fact checks found 1 note defect in 17 questions. It is fixed.
+- The gaps after batch 10 at difficulty 1, 2 and 3 are: Landmarks 25/0/9, Nature 24/4/11 and Culture 10/0/9.
+
 ### Notes: flags, food and music
 
 A separate session writes the rest of plan 7 for Flags, Food and drink, and Music and film. Its batch folder has `decisions.md` with every drop and change.

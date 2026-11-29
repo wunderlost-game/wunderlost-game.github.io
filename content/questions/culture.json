@@ -2886,5 +2886,76 @@
 			}
 		],
 		"status": "approved"
+	},
+	{
+		"id": "culture-un-specialized-agency-hq",
+		"category": "culture",
+		"difficulty": 1,
+		"prompt": "Pick countries that host the headquarters of a UN specialized agency in November 2026",
+		"answers": [
+			"ITA",
+			"CAN",
+			"CHE",
+			"GBR",
+			"USA",
+			"FRA",
+			"AUT",
+			"ESP"
+		],
+		"note": "The source lists 15 agencies. Italy has FAO and IFAD. Canada has ICAO. Switzerland has ILO, ITU, UPU, WHO, WIPO and WMO. The United Kingdom has IMO. The United States has IMF and the World Bank Group. France has UNESCO. Austria has UNIDO. Spain has UN Tourism. Related organizations do not count, for example the IAEA, the WTO and the OPCW. The OPCW is in the Netherlands, so the Netherlands does not count.",
+		"source": "https://en.wikipedia.org/wiki/List_of_specialized_agencies_of_the_United_Nations",
+		"asOf": "2026-11-29",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "UN specialized agency",
+				"definition": "A separate international organization that works with the UN on one subject, for example health or labour."
+			}
+		]
+	},
+	{
+		"id": "culture-eu-institution-seats",
+		"category": "culture",
+		"difficulty": 1,
+		"prompt": "Pick countries with the headquarters of an EU institution in November 2026",
+		"answers": [
+			"BEL",
+			"LUX",
+			"FRA",
+			"DEU"
+		],
+		"note": "The source names 7 EU institutions. The Commission, the Council of the EU and the European Council are in Brussels. The Court of Justice and the Court of Auditors are in Luxembourg. The European Central Bank is in Frankfurt. The European Parliament has its official seat in Strasbourg. It also works in Brussels and in Luxembourg. EU agencies do not count, for example Europol in the Netherlands.",
+		"source": "https://en.wikipedia.org/wiki/Institutions_of_the_European_Union",
+		"asOf": "2026-11-29",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "EU institution",
+				"definition": "One of the 7 main bodies of the EU, for example the Commission or the central bank."
+			}
+		]
+	},
+	{
+		"id": "culture-un-regional-commission-hq",
+		"category": "culture",
+		"difficulty": 3,
+		"prompt": "Pick countries that host the headquarters of a UN regional commission in November 2026",
+		"answers": [
+			"CHE",
+			"ETH",
+			"THA",
+			"CHL",
+			"LBN"
+		],
+		"note": "The source lists 5 commissions. Their pages give the headquarters: ECE in Geneva, ECA in Addis Ababa, ESCAP in Bangkok, ECLAC in Santiago and ESCWA in Beirut. Subregional offices do not count, for example the ECA office in Kigali.",
+		"source": "https://en.wikipedia.org/wiki/United_Nations_Economic_and_Social_Council",
+		"asOf": "2026-11-29",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "UN regional commission",
+				"definition": "A UN body that helps the countries of one world region work together on economic and social matters."
+			}
+		]
 	}
 ]

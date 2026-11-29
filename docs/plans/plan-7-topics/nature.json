@@ -846,8 +846,8 @@
   "answersExpected": 4,
   "source": "https://en.wikipedia.org/wiki/Altiplano",
   "asOf": false,
-  "risk": "Draft: Argentina, Bolivia, Chile, Peru. Argentina and Chile are edges: the article says it extends into them.",
-  "skip": "1.00 overlap with animals-andean-flamingo-range and animals-vicuna-range."
+  "risk": "Draft: Argentina, Bolivia, Chile, Peru. Argentina and Chile are edges: the article says it extends into them. Skip removed in batch 10: The overlap is with another category or family, so the 14-day rule of the scheduler is enough.",
+  "batch": 10
  },
  {
   "difficulty": 3,
@@ -968,7 +968,8 @@
   "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/Andaman_Sea",
   "asOf": false,
-  "risk": "Draft: India (Andaman Islands), Indonesia, Malaysia, Myanmar, Thailand. India, Indonesia and Malaysia are edges: inclusive rule. Overlaps the Bay of Bengal topic: use one first."
+  "risk": "Draft: India (Andaman Islands), Indonesia, Malaysia, Myanmar, Thailand. India, Indonesia and Malaysia are edges: inclusive rule. Overlaps the Bay of Bengal topic: use one first.",
+  "batch": 10
  },
  {
   "difficulty": 3,
@@ -1074,8 +1075,8 @@
   "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/Kavango–Zambezi_Transfrontier_Conservation_Area",
   "asOf": false,
-  "risk": "Draft: Angola, Botswana, Namibia, Zambia, Zimbabwe.",
-  "skip": "0.83 overlap with the Zambezi topic (batch 3)."
+  "risk": "Draft: Angola, Botswana, Namibia, Zambia, Zimbabwe. Skip removed in batch 10: The overlap is with another category or family, so the 14-day rule of the scheduler is enough.",
+  "batch": 10
  },
  {
   "difficulty": 3,
@@ -1104,8 +1105,8 @@
   "answersExpected": 4,
   "source": "https://en.wikipedia.org/wiki/Mesoamerican_Barrier_Reef",
   "asOf": false,
-  "risk": "Draft: Belize, Guatemala, Honduras, Mexico.",
-  "skip": "0.8 overlap with landmarks-maya-civilization."
+  "risk": "Draft: Belize, Guatemala, Honduras, Mexico. Skip removed in batch 10: The overlap is with another category or family, so the 14-day rule of the scheduler is enough.",
+  "batch": 10
  },
  {
   "difficulty": 3,
@@ -1851,5 +1852,95 @@
   "asOf": false,
   "risk": "Values: Tanzania 5,895 (Kilimanjaro); Kenya 5,199; Uganda and DR Congo 5,109 (Margherita Peak on the border, Rwenzori). Next is Ethiopia 4,550. Only 4 answers, the minimum. Overlap 0.50 with nature-africa-highest-point-4000m (same family, below the 0.6 limit). Uganda and DR Congo are the hard part, so d2. Expected: TZA KEN UGA COD. Overlap: 0.50 nature-africa-highest-point-4000m. New in batch 9.",
   "skip": "All 4 answers are in nature-africa-highest-point-4000m, the same kind."
+ },
+ {
+  "difficulty": 1,
+  "family": "2",
+  "topic": "East Asia",
+  "test": "The Wikipedia article on East Asia names the country in its lead sentence",
+  "prompt": "Pick countries in East Asia.",
+  "items": [
+   "East Asia"
+  ],
+  "answersExpected": 6,
+  "source": "https://en.wikipedia.org/wiki/East_Asia",
+  "asOf": false,
+  "risk": "Taiwan is in the lead sentence of the article. Counts like Kosovo (the note gives only the fact). Hong Kong and Macau count for China. Region, not a physical feature, like the Sahel and the Indian subcontinent used before. Expected: CHN JPN MNG PRK KOR TWN. Overlap: 0.83 culture-yuan-yen-won-currencies (other category); no nature question above 0.5. New in batch 10.",
+  "batch": 10
+ },
+ {
+  "difficulty": 1,
+  "family": "2",
+  "topic": "Southeast Asia",
+  "test": "The country is one of the 11 countries of Southeast Asia in the Wikipedia infobox",
+  "prompt": "Pick countries in Southeast Asia.",
+  "items": [
+   "Southeast Asia"
+  ],
+  "answersExpected": 11,
+  "source": "https://en.wikipedia.org/wiki/Southeast_Asia",
+  "asOf": false,
+  "risk": "Timor-Leste is the 11th country (infobox says 11 countries). Region, not a physical feature. Some players may think of Papua New Guinea (not in the list). Expected: BRN KHM TLS IDN LAO MYS MMR PHL SGP THA VNM. Overlap: 1.00 culture-asean-members (other category); nature max 0.57 (Bay of Bengal not in top), Mekong 0.42. New in batch 10.",
+  "batch": 10
+ },
+ {
+  "difficulty": 2,
+  "family": "2",
+  "topic": "Greater Antilles",
+  "test": "The country has land on the Greater Antilles (Wikipedia list of countries and dependencies)",
+  "prompt": "Pick countries with land on the Greater Antilles.",
+  "items": [
+   "Greater Antilles"
+  ],
+  "answersExpected": 4,
+  "source": "https://en.wikipedia.org/wiki/Greater_Antilles",
+  "asOf": false,
+  "risk": "Article lists 4 sovereign countries. Puerto Rico and Navassa (US) and the Cayman Islands (UK) are territories: by the territory rule they could add USA and GBR, so the factcheck must decide. Recommend only the 4, as the article does. Bahamas is not in the group. Expected: CUB DOM HTI JAM. Overlap: 0.80 food-home-caribbean-dishes (other category); 0.31 nature-caribbean-island-countries. New in batch 10.",
+  "batch": 10
+ },
+ {
+  "difficulty": 2,
+  "family": "2",
+  "topic": "Eurasian Steppe",
+  "test": "The country is named in the lead sentence of the Wikipedia article on the Eurasian Steppe",
+  "prompt": "Pick countries that the Eurasian Steppe crosses.",
+  "items": [
+   "Eurasian Steppe"
+  ],
+  "answersExpected": 8,
+  "source": "https://en.wikipedia.org/wiki/Eurasian_Steppe",
+  "asOf": false,
+  "risk": "Lead names Manchuria and Xinjiang (China), Mongolia, Kazakhstan, Russia, Ukraine, Moldova, Romania, Hungary. The article adds the Pannonian Steppe (Hungary, Serbia, Austria edges) and Bulgaria in body text: check the body before use. Name 'Eurasian' points to no answer country. Expected: MNG CHN KAZ RUS UKR MDA ROU HUN. Overlap: 0.50 nature-altai-mountains; 0.31 nature-50th-parallel-north-land. New in batch 10.",
+  "skip": "The edges are loose. The body of the source adds the Pannonian Steppe and Bulgaria to the 8 countries in the lead."
+ },
+ {
+  "difficulty": 3,
+  "family": "3",
+  "topic": "Glaciers in Africa",
+  "test": "The country has a glacier on Kilimanjaro, Mount Kenya or the Rwenzori Mountains (Wikipedia, Retreat of glaciers since 1850)",
+  "prompt": "Pick countries in Africa that have a glacier in November 2026",
+  "items": [
+   "Africa"
+  ],
+  "answersExpected": 4,
+  "source": "https://en.wikipedia.org/wiki/Retreat_of_glaciers_since_1850",
+  "asOf": true,
+  "risk": "Africa has glaciers only on these 3 mountains. Rwenzori is on the border of Uganda and the DR Congo, and both countries hold glaciers. The 'Retreat' article text says 'two isolated ranges and the Ruwenzori Range': check Mount Kenya in the main article. Prompt names no mountain, so no name gives an answer away. Kilimanjaro snow may end by 2040, so the fact can change: consider 'in November 2026'. Expected: TZA KEN UGA COD. Overlap: 0.60 culture-swahili-official, 0.60 culture-shilling-currencies (other category); 0.50 nature-africa-highest-point-4000m. New in batch 10.",
+  "batch": 10
+ },
+ {
+  "difficulty": 3,
+  "family": "2",
+  "topic": "North European Plain",
+  "test": "The country is named in the lead of the Wikipedia article on the North European Plain",
+  "prompt": "Pick countries that the North European Plain covers.",
+  "items": [
+   "North European Plain"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/North_European_Plain",
+  "asOf": false,
+  "risk": "Lead: all or parts of Belgium, the Netherlands, Germany, Denmark and Poland. The article also says it touches Czechia and Sweden, and that France (Flanders) and England can count: these are edge cases, so the answer list may need a check. 'Plain' is a physical test but borders are loose. Expected: BEL NLD DEU DNK POL. Overlap: 0.50 nature-north-sea-coast; 0.56 landmarks-german-empire (other category). New in batch 10.",
+  "skip": "The edges are loose. The source adds Czechia, Sweden, France and England to the 5 countries in the lead."
  }
 ]
