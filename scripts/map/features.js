@@ -1,5 +1,6 @@
 // Builds static/map/features.json: rivers, lakes, cities, mountains, forests and deserts for the zoomed globe.
-// Also builds static/map/features-10m.json: more detailed rivers and lakes for the 10m country shapes (MapLibre zoom 4 and more).
+// Also builds static/map/features-10m.json: more detailed rivers and lakes for the 10m country shapes (MapLibre zoom 4 and more),
+// and static/map/start.json: the faint mountain marks of the start zoom (START_TOP).
 // The game draws them as symbols. The data has no names.
 // Usage: node scripts/map/features.js <folder of the Natural Earth files>
 // The folder must hold these public domain files from Natural Earth (version 5, 50 m scale):
@@ -22,9 +23,9 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import { pathToFileURL } from 'node:url';
 import { feature } from 'topojson-client';
-import { geoBounds, geoContains } from 'd3-geo';
+import { geoBounds, geoContains, geoDistance } from 'd3-geo';
 import { MARK_JITTER, MARK_SPACING, MARK_STEPS, RIPPLE_FACTORS } from '../../src/lib/game/marks.js';
-import { desertTester, mountainTester, parseAsciiGrid, parseLandCover, treeTester } from './terrain.js';
+import { desertTester, highTester, mountainTester, parseAsciiGrid, parseLandCover, treeTester } from './terrain.js';
 
 /** On a phone, one degree is approximately this many pixels at the start zoom (zoom factor 1). */
 const PHONE_PX = 3;
@@ -44,6 +45,15 @@ const TOLERANCE_10M = 0.005;
 const TOLERANCE_10M_LAKE = 0.0125;
 /** A group of marks with fewer marks than this does not show (owner request, 2026-11-29: no single marks). */
 export const MIN_GROUP = 3;
+/**
+ * The start marks (owner request, 2026-11-29): faint mountain marks of the highest and biggest ranges at the start zoom,
+ * from static/map/start.json. A start mark needs land at least START_TOP metres high near it.
+ */
+const START_TOP = 2500;
+/** The start marks are at least this far apart, in degrees (approximately 12 pixels on a phone at the start zoom). */
+export const START_GAP = 4;
+/** A group of start marks smaller than this does not show, so only the biggest ranges show. */
+export const START_GROUP = 6;
 /** A desert keeps this part of the dunes of the finest level, at random, so it is open land with no grid at deep zoom. */
 const DUNE_FINE = 1 / 3;
 /** No mark goes south of this latitude: Antarctica is plain land (owner decision, 2026-11-29). */
@@ -231,9 +241,10 @@ const WORLD = [[[-180, -90], [180, -90], [180, 90], [-180, 90], [-180, -90]]];
  * @template {{ point: number[], level: number }} M
  * @param {M[]} marks
  * @param {number[]} spacing the spacing of each level in degrees
+ * @param {number} least the smallest group that shows
  * @returns {M[]}
  */
-export function grouped(marks, spacing) {
+export function grouped(marks, spacing, least = MIN_GROUP) {
 	let out = marks;
 	for (let level = spacing.length - 1; level >= 0; level--) {
 		const near = 1.5 * spacing[level];
@@ -264,7 +275,7 @@ export function grouped(marks, spacing) {
 		/** @type {Map<number, number>} */
 		const sizes = new Map();
 		shown.forEach((_, i) => sizes.set(find(i), (sizes.get(find(i)) ?? 0) + 1));
-		const small = new Set(shown.filter((_, i) => /** @type {number} */ (sizes.get(find(i))) < MIN_GROUP));
+		const small = new Set(shown.filter((_, i) => /** @type {number} */ (sizes.get(find(i))) < least));
 		out = out.flatMap((m) => (!small.has(m) ? [m] : level + 1 < spacing.length ? [{ ...m, level: level + 1 }] : []));
 	}
 	return out;
@@ -434,7 +445,7 @@ export function buildDetail(folder) {
 }
 
 /**
- * Builds the content of static/map/features.json.
+ * Builds the content of static/map/features.json (features) and of static/map/start.json (start).
  * @param {string} folder the folder with the Natural Earth files
  * @param {{ features: any[] }} detail the content of static/map/features-10m.json: no mark goes in its lakes either
  */
@@ -485,6 +496,14 @@ export function buildFeatures(folder, detail = buildDetail(folder)) {
 			}
 		});
 	addMarks(peaks, /** @type {const} */ ({ k: 'peak', z: 2 }));
+	// The start marks: the high mountain marks, the coarse levels first, each at least START_GAP from the marks before it.
+	const isHigh = highTester(elevation, START_TOP);
+	/** @type {typeof peaks} */
+	const picked = [];
+	for (const m of [...peaks].sort((a, b) => a.level - b.level || a.seed - b.seed))
+		if (isHigh(/** @type {[number, number]} */ (m.point)) && picked.every((p) => (geoDistance(/** @type {[number, number]} */ (p.point), /** @type {[number, number]} */ (m.point)) * 180) / Math.PI >= START_GAP))
+			picked.push(m);
+	const start = grouped(picked.map((m) => ({ ...m, level: 0 })), [START_GAP], START_GROUP).map((m) => m.point);
 	// All trees make the groups together. Each tree has the kind of the forest at its place.
 	const treeKind = treeTester(cover);
 	/** @type {Map<string, string>} */
@@ -509,7 +528,10 @@ export function buildFeatures(folder, detail = buildDetail(folder)) {
 		MARK_SPACING.dune
 	);
 	addMarks(dunes, /** @type {const} */ ({ k: 'dune', z: 3 }));
-	return { type: 'FeatureCollection', features: out };
+	return {
+		features: { type: 'FeatureCollection', features: out },
+		start: { type: 'FeatureCollection', features: [{ type: 'Feature', properties: { k: 'peak' }, geometry: { type: 'MultiPoint', coordinates: start } }] }
+	};
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
@@ -517,9 +539,11 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
 	if (!folder) throw new Error('Give the folder of the Natural Earth files as the first argument.');
 	mkdirSync('static/map', { recursive: true });
 	const detail = buildDetail(folder);
+	const { features, start } = buildFeatures(folder, detail);
 	for (const [file, content] of [
-		['static/map/features.json', buildFeatures(folder, detail)],
-		['static/map/features-10m.json', detail]
+		['static/map/features.json', features],
+		['static/map/features-10m.json', detail],
+		['static/map/start.json', start]
 	]) {
 		const json = JSON.stringify(content);
 		writeFileSync(file, json);

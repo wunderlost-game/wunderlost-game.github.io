@@ -186,3 +186,13 @@ export function desertTester(cover, elevation) {
 		return land.length > 0 && land.filter((c) => c === BARREN).length >= DESERT_SHARE * land.length;
 	};
 }
+
+/**
+ * A test for high land: true when the land near the point (RADIUS) is at least `top` metres high at one place.
+ * @param {Grid} elevation the elevation in metres
+ * @param {number} top
+ * @returns {(point: [number, number]) => boolean}
+ */
+export function highTester(elevation, top) {
+	return (point) => Math.max(...around(elevation, point)) >= top;
+}

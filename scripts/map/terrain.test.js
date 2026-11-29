@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { deflateSync } from 'node:zlib';
-import { desertTester, mountainTester, parseAsciiGrid, parseLandCover, treeTester } from './terrain.js';
+import { desertTester, highTester, mountainTester, parseAsciiGrid, parseLandCover, treeTester } from './terrain.js';
 
 /** A grid of 0.1° cells around the point [10, lat]: `fill` gives the value of each cell from its centre [longitude, latitude]. */
 function grid(/** @type {(x: number, y: number) => number} */ fill, lat = 0) {
@@ -169,5 +169,13 @@ describe('desertTester', () => {
 	it('does not count the water near a mark on the shore', () => {
 		expect(desertTester(grid((x) => (x > 10.05 ? 17 : 16)), low)([10, 0])).toBe(true);
 		expect(desertTester(grid(() => 17), low)([10, 0])).toBe(false);
+	});
+});
+
+describe('highTester', () => {
+	it('keeps a point with land at least this high near it, in metres', () => {
+		expect(highTester(grid((x) => (x > 10.15 ? 2600 : 900)), 2500)([10, 0])).toBe(true);
+		expect(highTester(grid((x) => (x > 10.35 ? 2600 : 900)), 2500)([10, 0]), 'the high land is too far').toBe(false);
+		expect(highTester(grid(() => 2400), 2500)([10, 0])).toBe(false);
 	});
 });

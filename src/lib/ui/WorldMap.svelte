@@ -484,7 +484,9 @@
 							shown: { type: 'geojson', data: dotsOf(true), promoteId: 'code' },
 							// The features load when the player first zooms near them, the 10m rivers and lakes with the 10m shapes (loadOnce).
 							features: { type: 'geojson', data: empty },
-							features10: { type: 'geojson', data: empty }
+							features10: { type: 'geojson', data: empty },
+							// The faint mountain marks of the start zoom: a small file, so it loads with the globe.
+							start: { type: 'geojson', data: asset('map/start.json') }
 						},
 						layers: [
 							{ id: 'sea', type: 'background', paint: { 'background-color': sea } },
@@ -648,7 +650,17 @@
 	 * A finer level of marks also has the `spacing` of its marks in degrees and the least `gap` between them in pixels.
 	 * A step of marks shows `delay` MapLibre zoom levels after the start of its level.
 	 */
-	type Feature = { z: number; spacing?: number; gap?: number; delay?: number; layer: FillLayerSpecification | LineLayerSpecification | SymbolLayerSpecification };
+	type Feature = {
+		z: number;
+		/** The layer goes away again when the globe is this many times as large as at the start zoom. */
+		until?: number;
+		spacing?: number;
+		gap?: number;
+		delay?: number;
+		/** The opacity of a layer of marks when it shows. */
+		opacity?: number;
+		layer: FillLayerSpecification | LineLayerSpecification | SymbolLayerSpecification;
+	};
 
 	/**
 	 * The lakes and rivers of one source. A lake has the sea colour, a ripple line inside its edge and an ink edge (owner pick,
@@ -677,6 +689,9 @@
 	const FEATURES: Feature[] = [
 		...WATER,
 		...waterOf('features10', DETAIL_ZOOM),
+		// The highest and biggest ranges have faint, small mountain marks at the start zoom (owner request, 2026-11-29: the start
+		// view had no marks). They go when the mountain marks of features.json start to show.
+		{ z: 0.5, until: 2, opacity: 0.55, layer: markOf('peak-start', 'peak', ['==', ['get', 'k'], 'peak'], 0.75, 'start') },
 		// The mountain ranges, the forests and the deserts are groups of marks. Each level adds marks between the marks before it
 		// (marks.js). A level shows in MARK_STEPS steps over one zoom level, so the density changes smoothly.
 		// Each forest has a tree kind t (pine, broadleaf or jungle): the name of its image.
@@ -705,11 +720,11 @@
 	 * A layer of marks with the image of MARK_ART `art`. Each layer has its own images (`art:id`), because they show how much
 	 * of the layer is drawn (drawMarks). The marks show at `size` times the size of their image.
 	 */
-	function markOf(id: string, art: string | ExpressionSpecification, filter: ExpressionSpecification, size = 1): SymbolLayerSpecification {
+	function markOf(id: string, art: string | ExpressionSpecification, filter: ExpressionSpecification, size = 1, source = 'features'): SymbolLayerSpecification {
 		return {
 			id,
 			type: 'symbol',
-			source: 'features',
+			source,
 			filter,
 			layout: { 'icon-image': typeof art === 'string' ? `${art}:${id}` : ['concat', art, `:${id}`], 'icon-size': size, 'icon-allow-overlap': true, 'icon-ignore-placement': true },
 			paint: { 'icon-opacity': 0, 'icon-opacity-transition': { duration: 0 } }
@@ -720,7 +735,7 @@
 	/** The tree kinds t of features.json: the arts of a layer of forest marks. */
 	const TREES = ['pine', 'broadleaf', 'jungle'];
 	/** The features file loads 0.3 MapLibre zoom before the first features show, so it is ready when they show. */
-	const FEATURE_LOAD = Math.log2(Math.min(...FEATURES.map((f) => f.z))) - 0.3;
+	const FEATURE_LOAD = Math.log2(Math.min(...FEATURES.filter((f) => f.layer.source === 'features').map((f) => f.z))) - 0.3;
 
 	/** The zoom (MapLibre) at which the features at "zoom 1" would show. It changes with the latitude of the centre. */
 	let featureBase = NaN;
@@ -740,14 +755,15 @@
 		featureBase = leastZoom(globe, latitude);
 		// On the globe, 1° is 512 · 2^zoom / (360 · cos(latitude of the centre)) pixels.
 		const apart = (spacing: number, gap: number) => Math.log2((gap * 360 * Math.cos((latitude * Math.PI) / 180)) / (512 * MARK_MIN * spacing));
-		for (const { z, spacing, gap, delay = 0, layer } of FEATURES) {
-			const on = zoom >= Math.max(featureBase + Math.log2(z), spacing && gap ? apart(spacing, gap) : -Infinity) + delay;
+		for (const { z, until = Infinity, spacing, gap, delay = 0, opacity = 1, layer } of FEATURES) {
+			const on =
+				zoom >= Math.max(featureBase + Math.log2(z), spacing && gap ? apart(spacing, gap) : -Infinity) + delay && zoom < featureBase + Math.log2(until);
 			if (on === shown.has(layer.id)) continue;
 			if (on) shown.add(layer.id);
 			else shown.delete(layer.id);
 			if (layer.type !== 'symbol') globe.setPaintProperty(layer.id, OPACITY[layer.type], on ? 1 : 0);
 			else {
-				if (on) globe.setPaintProperty(layer.id, 'icon-opacity', 1);
+				if (on) globe.setPaintProperty(layer.id, 'icon-opacity', opacity);
 				drawMarks(globe);
 			}
 		}

@@ -2,11 +2,12 @@ import { beforeAll, describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import { geoDistance } from 'd3-geo';
-import { MIN_GROUP, fillMarks, landTester } from './features.js';
+import { MIN_GROUP, START_GAP, START_GROUP, fillMarks, landTester } from './features.js';
 import { MARK_JITTER, MARK_MIN, MARK_SPACING, MARK_STEPS, RIPPLE_FACTORS } from '../../src/lib/game/marks.js';
 
 const FILE = 'static/map/features.json';
 const DETAIL = 'static/map/features-10m.json';
+const START = 'static/map/start.json';
 const text = readFileSync(FILE, 'utf8');
 /** @type {{ type: string, features: { type: string, properties: { k: string, z: number, l?: number }, geometry: any }[] }} */
 const data = JSON.parse(text);
@@ -397,6 +398,45 @@ describe('fillMarks', () => {
 		const north = fillMarks([square], SPACING, ([, y]) => y > 0);
 		expect(north.length).toBeGreaterThan(0);
 		expect(north.every(({ point: [, y] }) => y > 0)).toBe(true);
+	});
+});
+
+describe(START, () => {
+	const text = readFileSync(START, 'utf8');
+	const start = JSON.parse(text);
+	/** @type {number[][]} */
+	const points = start.features.flatMap((/** @type {any} */ f) => f.geometry.coordinates);
+	const marks = points.map((p) => ({ p }));
+
+	it('shows faint mountain marks of the highest and biggest ranges at the start zoom (owner request, 2026-11-29)', () => {
+		expect(start.features.map((/** @type {any} */ f) => f.properties)).toEqual([{ k: 'peak' }]);
+		expect(inBox(marks, [72, 26, 97, 36.5]).length, 'Himalayas').toBeGreaterThanOrEqual(4);
+		expect(inBox(marks, [-81, -56, -62, 11]).length, 'Andes').toBeGreaterThanOrEqual(8);
+		expect(inBox(marks, [-125, 35, -100, 60]).length, 'Rockies').toBeGreaterThanOrEqual(5);
+		// The lower ranges wait for their marks of features.json.
+		expect(inBox(marks, [55, 50, 62, 68]).length, 'Urals').toBe(0);
+		expect(inBox(marks, [-85, 33, -70, 47]).length, 'Appalachians').toBe(0);
+		expect(inBox(marks, [5, 58, 20, 70]).length, 'Scandes').toBe(0);
+		expect(points.length).toBeLessThanOrEqual(100);
+	});
+
+	it('puts each start mark on a mountain mark of features.json, at least START_GAP degrees from the others', () => {
+		const peaks = new Set(marksOf('peak').map((m) => m.p.join()));
+		expect(points.filter((p) => !peaks.has(p.join()))).toEqual([]);
+		expect(nearest(points, START_GAP)).toBeGreaterThanOrEqual(START_GAP - 0.01);
+	});
+
+	it('shows no group of fewer than START_GROUP start marks: only the biggest ranges', () => {
+		const group = points.map((_, i) => i);
+		const find = (/** @type {number} */ i) => (group[i] === i ? i : (group[i] = find(group[i])));
+		points.forEach((p, i) => points.forEach((q, j) => j > i && degrees(p, q) < 1.5 * START_GAP && (group[find(j)] = find(i))));
+		const sizes = new Map();
+		points.forEach((_, i) => sizes.set(find(i), (sizes.get(find(i)) ?? 0) + 1));
+		expect([...sizes.values()].filter((n) => n < START_GROUP)).toEqual([]);
+	});
+
+	it('is small, because it loads with the start view: less than 4 KB', () => {
+		expect(text.length).toBeLessThan(4 * 1024);
 	});
 });
 
