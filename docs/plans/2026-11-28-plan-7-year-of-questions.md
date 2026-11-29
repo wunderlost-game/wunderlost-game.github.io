@@ -120,8 +120,18 @@ Batch 3 for these 3 categories (2026-11-28):
 - The blind check found the same answers for all drafts except one. The inclusive rule added Brazil and France to the American flamingo.
 - 4 drafts repeat questions of other categories, so they were dropped. These are the Arctic fox, the Mekong giant catfish, the Alpine marmot and the Amazon river dolphin. They repeat the Arctic Circle, the Mekong, the Alps and the Amazon rainforest. Batch 1 dropped the Arctic fox and the Alpine ibex for the same reason.
 - Tech rule: a move inside one country, or two head offices in one country, does not change the home. Items that failed: Rolex, ABB, Lenovo, Dr. Martens, Chanel, Spotify, Klarna, Orange, General Electric, Iberdrola, TK Elevator, Hyundai Elevator, Rockstar and Dacia.
-- Sports rule: a former country counts for no country if the organizer gives it to none. So Kodeš (Czechoslovakia) at Wimbledon and the Soviet, Yugoslav, East German and Czechoslovak Olympic football golds add no answer. Each note says so.
+- Sports rule: a former country counts for no country if the organizer gives it to none. So Kodeš (Czechoslovakia) at Wimbledon and the Soviet, Yugoslav, East German and Czechoslovak Olympic football golds add no answer. Each note says so. (Changed in batch 4: the Soviet Union now counts as Russia.)
 - Difficulty 1 topics are short in all 3 categories. New topic agents found 5 for animals, 6 for sports and 5 for tech. Batch 4 takes these, and more difficulty 2 and 3 topics.
+
+Batch 4 for these 3 categories (2026-11-29):
+- 77 topics gave 67 drafts. The reviews dropped 1: the Japanese camellia shares 5 of 6 answers with the mandarin duck. 66 questions are approved: 14 at difficulty 1, 26 at difficulty 2 and 26 at difficulty 3. Animals has 2, 5 and 4, Sports 6, 5 and 10, and Tech 6, 16 and 12.
+- The blind check found 2 answer differences. Congo DR is now a rhino answer (a herd came back in 2023). Czechia is now a French Open answer, because the organizer shows Kodeš as Czech.
+- The web fact check reported 10 defects in 70 questions. 7 are fixed. 3 stay by rule: the IUCN source link of family 1, and the weak name hints Sasol and PZL.
+- Owner decisions: the sports award variant is approved, with the Ballon d'Or as the sample. In all sports questions, the Soviet Union counts as Russia, its successor state. Czechoslovakia, Yugoslavia and East Germany keep the organizer rule.
+- Live questions changed by the Soviet rule: Russia is now an answer of sports-ballon-d-or-winner-countries (now approved) and sports-olympic-mens-football-gold-countries. The notes of sports-olympic-basketball-medals and sports-olympic-volleyball-gold changed, but not their answers.
+- Animals difficulty 1 is near its limit. Most famous large mammals live in more than 20 countries (moose, cheetah, lion, hippo, giraffes). Others share 70% or more of their answers with an existing question. Birds of South America and South-East Asia fail the overlap rule for the same reason.
+- Tech rule: two items of one company group must not be in one question. Items that failed: Kenworth (Paccar, like DAF), Wedgwood and Waterford (Fiskars, like Iittala), Kverneland (Kubota), Aleph Alpha (Cohere) and PZL-Świdnik (Leonardo).
+- Tech items that failed the home rule: GSK, Sega, Hummel, Check Point, Cohere, Sukhoi, Antonov, Brainly, Frogwares and Villeroy & Boch. Name hints: IndiGo, Helibras, Turkcell, COMAC and Russian Helicopters.
 
 ### Notes: landmarks, nature and culture
 

@@ -1162,5 +1162,315 @@
 		"asOf": "2026-11-28",
 		"status": "approved",
 		"terms": []
+	},
+	{
+		"id": "animals-grey-parrot-native",
+		"category": "animals",
+		"difficulty": 2,
+		"prompt": "Pick countries where wild grey parrots are native",
+		"answers": [
+			"AGO",
+			"BDI",
+			"CMR",
+			"CAF",
+			"COG",
+			"COD",
+			"CIV",
+			"GNQ",
+			"GAB",
+			"GHA",
+			"KEN",
+			"NGA",
+			"RWA",
+			"STP",
+			"TZA",
+			"UGA"
+		],
+		"note": "The species is Psittacus erithacus. BirdLife lists 16 native countries. The Timneh parrot is a separate species. BirdLife lists Benin and Togo as places where the birds are now extinct, so they do not count. Escaped grey parrots live wild in other countries, but they are not native.",
+		"source": "https://www.iucnredlist.org/search?query=Psittacus%20erithacus&searchType=species",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "grey parrots",
+				"definition": "Large grey birds of the parrot family. They can copy human speech."
+			}
+		]
+	},
+	{
+		"id": "animals-mandarin-duck-native",
+		"category": "animals",
+		"difficulty": 2,
+		"prompt": "Pick countries where wild mandarin ducks are native",
+		"answers": [
+			"CHN",
+			"JPN",
+			"KOR",
+			"PRK",
+			"RUS",
+			"TWN"
+		],
+		"note": "BirdLife lists 6 native countries. BirdLife lists Taiwan as native: the ducks live there in winter but do not breed. Mandarin ducks also live wild in the United Kingdom, Germany, France and other countries, but BirdLife lists them as introduced. Other countries have only vagrants.",
+		"source": "https://www.iucnredlist.org/search?query=Aix%20galericulata&searchType=species",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "mandarin ducks",
+				"definition": "Small ducks. The male has orange, blue and green feathers."
+			}
+		]
+	},
+	{
+		"id": "animals-rockhopper-penguin-range",
+		"category": "animals",
+		"difficulty": 3,
+		"prompt": "Pick countries where wild rockhopper penguins live",
+		"answers": [
+			"ARG",
+			"AUS",
+			"CHL",
+			"FRA",
+			"GBR",
+			"NZL",
+			"ZAF"
+		],
+		"note": "The question covers all rockhopper penguins: the southern, eastern and northern forms. BirdLife lists the southern rockhopper penguin in all 7 countries. Its table includes the eastern form. The northern form breeds on Tristan da Cunha and on Amsterdam Island. Tristan da Cunha counts for the United Kingdom, and Amsterdam Island counts for France. The Falkland Islands count for the United Kingdom, the French Southern Territories for France, and Heard Island and McDonald Islands for Australia. Antarctica is not a country.",
+		"source": "https://www.iucnredlist.org/search?query=Eudyptes%20chrysocome&searchType=species",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "rockhopper penguins",
+				"definition": "Small penguins with yellow feathers above the eyes. They hop between rocks on the shore."
+			}
+		]
+	},
+	{
+		"id": "animals-shoebill-range",
+		"category": "animals",
+		"difficulty": 3,
+		"prompt": "Pick countries where wild shoebills live",
+		"answers": [
+			"CAF",
+			"COD",
+			"RWA",
+			"SSD",
+			"SDN",
+			"TZA",
+			"UGA",
+			"ZMB"
+		],
+		"note": "BirdLife lists 8 native countries. Ethiopia has only vagrants, so it does not count. Kenya and Malawi are not on the BirdLife list.",
+		"source": "https://www.iucnredlist.org/search?query=Balaeniceps%20rex&searchType=species",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "shoebills",
+				"definition": "Tall grey water birds with a very large, wide beak."
+			}
+		]
+	},
+	{
+		"id": "animals-rhino-range",
+		"category": "animals",
+		"difficulty": 1,
+		"prompt": "Pick countries where wild rhinos live",
+		"answers": [
+			"AGO",
+			"BWA",
+			"TCD",
+			"COD",
+			"SWZ",
+			"IND",
+			"IDN",
+			"KEN",
+			"MWI",
+			"MOZ",
+			"NAM",
+			"NPL",
+			"RWA",
+			"ZAF",
+			"TZA",
+			"UGA",
+			"ZMB",
+			"ZWE"
+		],
+		"note": "All 5 species count: the white, black, Indian, Javan and Sumatran rhinoceros. The Mammal Diversity Database gives the country lists. In 2023, 16 southern white rhinos went to Garamba National Park, so Congo DR counts. The northern white rhino is possibly extinct in the wild, so South Sudan does not count. A reintroduced herd counts, as in Uganda. Eswatini, Rwanda, Malawi, Zambia and Chad also have reintroduced herds. Angola counts because the database lists it, but sightings there are rare. Malaysia lost its Sumatran rhinos in 2019. Vietnam lost its Javan rhinos in 2011.",
+		"source": "https://www.iucnredlist.org/search?query=rhinoceros&searchType=species",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "animals-harbour-seal-range",
+		"category": "animals",
+		"difficulty": 1,
+		"prompt": "Pick countries where wild harbour seals live",
+		"answers": [
+			"BEL",
+			"CAN",
+			"DNK",
+			"FIN",
+			"FRA",
+			"DEU",
+			"ISL",
+			"IRL",
+			"JPN",
+			"MEX",
+			"NLD",
+			"NOR",
+			"PRT",
+			"RUS",
+			"ESP",
+			"SWE",
+			"GBR",
+			"USA"
+		],
+		"note": "The Mammal Diversity Database lists these 18 countries. Greenland counts as Denmark. Finland is on the database list, so it counts. IUCN lists Portugal and Spain only for seals that stray there. They count by the inclusive rule, because the database lists them. Poland and the Baltic states are not on the list, so they do not count.",
+		"source": "https://www.iucnredlist.org/search?query=Phoca%20vitulina&searchType=species",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "harbour seals",
+				"definition": "Sea animals with a round body and short front limbs. They rest on beaches and rocks."
+			}
+		]
+	},
+	{
+		"id": "animals-wapiti-native",
+		"category": "animals",
+		"difficulty": 2,
+		"prompt": "Pick countries where wild wapiti are native",
+		"answers": [
+			"BTN",
+			"CAN",
+			"CHN",
+			"KAZ",
+			"KGZ",
+			"MNG",
+			"PRK",
+			"RUS",
+			"USA"
+		],
+		"note": "The Mammal Diversity Database lists 8 countries. Bhutan counts for the Tibetan red deer, a subspecies that lives in the north of Bhutan. Kazakhstan counts for the Tian Shan wapiti in the southeast. North Korea is the 9th country. The Wikipedia page on the Manchurian wapiti puts the deer in North Korea, so it counts by the inclusive rule. Herds in New Zealand and Argentina are introduced, so they do not count.",
+		"source": "https://www.iucnredlist.org/search?query=Cervus%20canadensis&searchType=species",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "wapiti",
+				"definition": "A large deer. The males have big antlers."
+			}
+		]
+	},
+	{
+		"id": "animals-asian-black-bear-range",
+		"category": "animals",
+		"difficulty": 2,
+		"prompt": "Pick countries where wild Asian black bears live",
+		"answers": [
+			"AFG",
+			"BGD",
+			"BTN",
+			"KHM",
+			"CHN",
+			"IND",
+			"IRN",
+			"JPN",
+			"LAO",
+			"MMR",
+			"NPL",
+			"PRK",
+			"PAK",
+			"RUS",
+			"KOR",
+			"TWN",
+			"THA",
+			"VNM"
+		],
+		"note": "The Mammal Diversity Database lists these 18 countries. Taiwan has the Formosan black bear. Japan counts for Honshu and Shikoku, but the bear is extinct on Kyushu. South Korea counts because bears live again in Jirisan National Park. Bangladesh has very small populations, so it counts. Cambodia is on the database list, but Wikipedia does not confirm it. Malaysia does not count.",
+		"source": "https://www.iucnredlist.org/search?query=Ursus%20thibetanus&searchType=species",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Asian black bears",
+				"definition": "Bears with black fur and a pale mark on the chest. They live in forests and mountains."
+			}
+		]
+	},
+	{
+		"id": "animals-coelacanth-range",
+		"category": "animals",
+		"difficulty": 3,
+		"prompt": "Pick countries where wild coelacanths live",
+		"answers": [
+			"COM",
+			"IDN",
+			"KEN",
+			"MDG",
+			"MOZ",
+			"TZA",
+			"ZAF"
+		],
+		"note": "The source is FishBase, native records only. FishBase lists the West Indian Ocean coelacanth off 6 African countries: Comoros, Kenya, Madagascar, Mozambique, South Africa and Tanzania. FishBase lists the Indonesian coelacanth north of Sulawesi, so Indonesia counts.",
+		"source": "https://www.iucnredlist.org/search?query=Latimeria&searchType=species",
+		"asOf": "2026-11-28",
+		"terms": [
+			{
+				"term": "coelacanths",
+				"definition": "A large sea fish with thick, fleshy fins. Scientists once thought it was extinct."
+			}
+		],
+		"status": "approved"
+	},
+	{
+		"id": "animals-leopard-gecko-range",
+		"category": "animals",
+		"difficulty": 3,
+		"prompt": "Pick countries where wild leopard geckos (Eublepharis macularius) live",
+		"answers": [
+			"AFG",
+			"IND",
+			"IRN",
+			"NPL",
+			"PAK"
+		],
+		"note": "The source is The Reptile Database. It lists Afghanistan, India, Nepal, Pakistan and Iran. The database notes that Iran has no confirmed records. Iran counts because the database lists it.",
+		"source": "https://www.iucnredlist.org/search?query=Eublepharis%20macularius&searchType=species",
+		"asOf": "2026-11-28",
+		"terms": [
+			{
+				"term": "leopard geckos",
+				"definition": "Leopard geckos are small lizards with spots on their skin. Many people keep them as pets."
+			}
+		],
+		"status": "approved"
+	},
+	{
+		"id": "animals-arapaima-range",
+		"category": "animals",
+		"difficulty": 2,
+		"prompt": "Pick countries where wild arapaima (Arapaima gigas) are native",
+		"answers": [
+			"BRA",
+			"COL",
+			"ECU",
+			"GUY",
+			"PER"
+		],
+		"note": "The source is FishBase. It lists Brazil, Colombia, Ecuador and Peru as native. It lists Guyana as questionable, so Guyana counts as an arguable answer. FishBase lists Thailand as introduced, so Thailand does not count.",
+		"source": "https://www.iucnredlist.org/search?query=Arapaima%20gigas&searchType=species",
+		"asOf": "2026-11-28",
+		"terms": [
+			{
+				"term": "arapaima",
+				"definition": "The arapaima is a very large freshwater fish with big scales. It can breathe air."
+			}
+		],
+		"status": "approved"
 	}
 ]

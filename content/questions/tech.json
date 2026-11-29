@@ -1681,5 +1681,1115 @@
 				"definition": "A company that makes wind turbines."
 			}
 		]
+	},
+	{
+		"id": "tech-home-airlines-delta",
+		"category": "tech",
+		"difficulty": 1,
+		"prompt": "Pick home countries of Delta Air Lines, Aeroflot, SpiceJet, Pegasus Airlines and easyJet",
+		"answers": [
+			"USA",
+			"RUS",
+			"IND",
+			"TUR",
+			"GBR"
+		],
+		"note": "Delta has its head office in Atlanta. Aeroflot has its head office in Moscow. SpiceJet has its head office in Gurgaon. Pegasus has its head office in Istanbul. easyJet has its head office at Luton Airport. Each airline has its own Wikipedia article.",
+		"source": "https://en.wikipedia.org/wiki/Delta_Air_Lines",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "SpiceJet",
+				"definition": "A low-cost airline. It sells cheap tickets."
+			},
+			{
+				"term": "Pegasus Airlines",
+				"definition": "A low-cost airline. It sells cheap tickets."
+			},
+			{
+				"term": "Aeroflot",
+				"definition": "An airline that is also the flag carrier of its country."
+			}
+		]
+	},
+	{
+		"id": "tech-home-oil-bp",
+		"category": "tech",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of BP, ExxonMobil, Petronas, Lukoil and Eni",
+		"answers": [
+			"GBR",
+			"USA",
+			"MYS",
+			"RUS",
+			"ITA"
+		],
+		"note": "BP has its head office in London. ExxonMobil has its head office near Houston, in Texas. Petronas is a state-owned company with its head office in Kuala Lumpur. Lukoil has its head office in Moscow. Eni has its head office in Rome. Each company has its own Wikipedia article.",
+		"source": "https://en.wikipedia.org/wiki/BP",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Petronas",
+				"definition": "An oil and gas company that the state owns."
+			},
+			{
+				"term": "Lukoil",
+				"definition": "An oil company. It finds oil, moves it and sells fuel."
+			},
+			{
+				"term": "Eni",
+				"definition": "An energy company that sells oil, gas and electricity."
+			}
+		]
+	},
+	{
+		"id": "tech-home-pharma-bayer",
+		"category": "tech",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of Bayer, Roche, Teva and Johnson & Johnson",
+		"answers": [
+			"DEU",
+			"CHE",
+			"ISR",
+			"USA"
+		],
+		"note": "Bayer has its head office in Leverkusen. Roche has its head office in Basel. Teva has its head office in Tel Aviv. Johnson & Johnson started in New Brunswick, New Jersey, and its head office is still there. GSK is not used. It formed in 2000 from a merger of two firms.",
+		"source": "https://en.wikipedia.org/wiki/Bayer",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Roche",
+				"definition": "A large company that makes drugs and tests for diseases."
+			},
+			{
+				"term": "Teva",
+				"definition": "A company that mostly makes generic drugs. A generic drug is a copy of a drug whose patent ended."
+			}
+		]
+	},
+	{
+		"id": "tech-home-social-facebook",
+		"category": "tech",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Facebook, VK, KakaoTalk and Weibo",
+		"answers": [
+			"USA",
+			"RUS",
+			"KOR",
+			"CHN"
+		],
+		"note": "Meta owns Facebook. Meta has its head office in Menlo Park, California. VK started in Saint Petersburg. Kakao runs KakaoTalk and has its head office in Jeju City. Sina launched Weibo, and Weibo Corporation has its head office in Beijing.",
+		"source": "https://en.wikipedia.org/wiki/Facebook",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "VK",
+				"definition": "A social network. Users send messages and share images and video."
+			},
+			{
+				"term": "KakaoTalk",
+				"definition": "An app for phones and computers. Users send messages and make calls."
+			},
+			{
+				"term": "Weibo",
+				"definition": "A social network for short public posts."
+			}
+		]
+	},
+	{
+		"id": "tech-home-toys-mattel",
+		"category": "tech",
+		"difficulty": 2,
+		"prompt": "Pick home countries of Mattel, Ravensburger, Takara Tomy, Games Workshop and Spin Master",
+		"answers": [
+			"USA",
+			"DEU",
+			"JPN",
+			"GBR",
+			"CAN"
+		],
+		"note": "Mattel has its head office in El Segundo, California. Ravensburger has its head office in Ravensburg. Takara Tomy has its head office in Tokyo. Games Workshop started in London and has its head office in Nottingham. Spin Master has its head office in Toronto.",
+		"source": "https://en.wikipedia.org/wiki/Mattel",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Ravensburger",
+				"definition": "A maker of jigsaw puzzles, board games and toys."
+			},
+			{
+				"term": "Takara Tomy",
+				"definition": "A maker of toys."
+			},
+			{
+				"term": "Games Workshop",
+				"definition": "A maker of miniature figures for war games."
+			},
+			{
+				"term": "Spin Master",
+				"definition": "A maker of toys and children's entertainment."
+			}
+		]
+	},
+	{
+		"id": "tech-home-cars-seat",
+		"category": "tech",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of Seat, Dodge, Geely and Daihatsu",
+		"answers": [
+			"ESP",
+			"USA",
+			"CHN",
+			"JPN"
+		],
+		"note": "Seat has its head office in Martorell. Dodge has its head office in Auburn Hills, Michigan. Geely has its head office in Hangzhou. Daihatsu has its head office in Ikeda. Volkswagen owns Seat, Stellantis owns Dodge and Toyota owns Daihatsu. The home does not change.",
+		"source": "https://en.wikipedia.org/wiki/SEAT",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Seat",
+				"definition": "A car brand that belongs to a large car group."
+			},
+			{
+				"term": "Geely",
+				"definition": "A car maker. It owns several car brands."
+			},
+			{
+				"term": "Daihatsu",
+				"definition": "A maker of small cars."
+			}
+		]
+	},
+	{
+		"id": "tech-home-supermarkets-costco",
+		"category": "tech",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of Costco, Lidl, Sainsbury's, Coles and Migros",
+		"answers": [
+			"USA",
+			"DEU",
+			"GBR",
+			"AUS",
+			"CHE"
+		],
+		"note": "Costco has its head office in Issaquah, Washington. Lidl belongs to the Schwarz Group, and its head office is in Neckarsulm. Sainsbury's has its head office in London. Coles has its head office in Melbourne. Migros has its head office in Zurich.",
+		"source": "https://en.wikipedia.org/wiki/Costco",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Costco",
+				"definition": "A chain of large stores. Members pay a fee to buy there."
+			},
+			{
+				"term": "Lidl",
+				"definition": "A chain of discount supermarkets."
+			},
+			{
+				"term": "Coles",
+				"definition": "A chain of supermarkets."
+			},
+			{
+				"term": "Migros",
+				"definition": "A chain of supermarkets that a federation of cooperatives owns."
+			}
+		]
+	},
+	{
+		"id": "tech-home-banks-bnp",
+		"category": "tech",
+		"difficulty": 2,
+		"prompt": "Pick home countries of BNP Paribas, Goldman Sachs, Sberbank, Itaú Unibanco and UniCredit",
+		"answers": [
+			"FRA",
+			"USA",
+			"RUS",
+			"BRA",
+			"ITA"
+		],
+		"note": "BNP Paribas has its head office in Paris. Goldman Sachs has its head office in New York City. Sberbank has its head office in Moscow. Itaú Unibanco has its head office in São Paulo. UniCredit has its head office in Milan.",
+		"source": "https://en.wikipedia.org/wiki/BNP_Paribas",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Sberbank",
+				"definition": "A large bank. The state owns most of it."
+			},
+			{
+				"term": "Itaú Unibanco",
+				"definition": "A large bank. It formed when two banks joined."
+			},
+			{
+				"term": "UniCredit",
+				"definition": "A large bank group with many branches."
+			}
+		]
+	},
+	{
+		"id": "tech-home-games-konami",
+		"category": "tech",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Konami, Epic Games, Krafton and NetEase",
+		"answers": [
+			"JPN",
+			"USA",
+			"KOR",
+			"CHN"
+		],
+		"note": "Konami has its head office in Tokyo. Epic Games has its head office in Cary, North Carolina. Tencent owns a share of Epic Games, but the home does not change. Krafton has its head office in Seoul. NetEase has its head office in Hangzhou.",
+		"source": "https://en.wikipedia.org/wiki/Konami",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Konami",
+				"definition": "A company that makes video games and cards that players trade."
+			},
+			{
+				"term": "Krafton",
+				"definition": "A company that makes and publishes video games."
+			},
+			{
+				"term": "NetEase",
+				"definition": "An internet company with a large video game business."
+			}
+		]
+	},
+	{
+		"id": "tech-mars-orbiters-landers",
+		"category": "tech",
+		"difficulty": 1,
+		"prompt": "Pick countries whose spacecraft went into orbit around Mars or landed on Mars up to 2021",
+		"answers": [
+			"USA",
+			"RUS",
+			"IND",
+			"CHN",
+			"ARE",
+			"GBR"
+		],
+		"note": "Russia counts for the Soviet Mars 2 and Mars 3 orbiters. Mars 3 landed softly. The United States, India, China and the United Arab Emirates each put a spacecraft into Mars orbit. Beagle 2 was a British lander on the ESA Mars Express. Images in 2015 showed that it landed safely, but it did not work. It counts for the United Kingdom. ESA missions add no country. A flyby does not count, for example Japan Nozomi. Japan has no spacecraft at Mars yet, so it does not count.",
+		"source": "https://en.wikipedia.org/wiki/List_of_missions_to_Mars",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "tech-home-ai-openai",
+		"category": "tech",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of OpenAI, DeepSeek, Mistral AI, Stability AI and AI21 Labs",
+		"answers": [
+			"USA",
+			"CHN",
+			"FRA",
+			"GBR",
+			"ISR"
+		],
+		"note": "OpenAI has its head office in San Francisco. DeepSeek has its head office in Hangzhou. Mistral AI has its head office in Paris. Stability AI started in 2019 and has its head office in London. England counts as the United Kingdom. AI21 Labs started in 2017 in Tel Aviv and has its head office there.",
+		"source": "https://en.wikipedia.org/wiki/OpenAI",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "DeepSeek",
+				"definition": "A company that makes large language models. Its models are open for all to use."
+			},
+			{
+				"term": "Mistral AI",
+				"definition": "A company that makes large language models and a chat app."
+			},
+			{
+				"term": "Stability AI",
+				"definition": "A company that makes AI models. One model turns text into images."
+			},
+			{
+				"term": "AI21 Labs",
+				"definition": "A company that makes large language models for business."
+			}
+		]
+	},
+	{
+		"id": "tech-home-hotels-hilton",
+		"category": "tech",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Hilton, Accor, Meliá Hotels, Four Seasons and OYO",
+		"answers": [
+			"USA",
+			"FRA",
+			"ESP",
+			"CAN",
+			"IND"
+		],
+		"note": "Hilton started in Cisco, Texas, and has its head office in Tysons, Virginia. Both places are in the United States. Accor has its head office in Issy-les-Moulineaux. Meliá started in Palma de Mallorca and has its head office there. Four Seasons has its head office in Toronto. OYO has its head office in Gurgaon.",
+		"source": "https://en.wikipedia.org/wiki/Hilton_Worldwide",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Accor",
+				"definition": "A large group of hotels. It owns brands such as Sofitel and Novotel."
+			},
+			{
+				"term": "Meliá Hotels",
+				"definition": "A large group of hotels and holiday resorts. It was once called Sol Meliá."
+			},
+			{
+				"term": "Four Seasons",
+				"definition": "A company with luxury hotels and resorts."
+			},
+			{
+				"term": "OYO",
+				"definition": "A company that runs cheap hotels and rooms to rent."
+			}
+		]
+	},
+	{
+		"id": "tech-home-sport-new-balance",
+		"category": "tech",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of New Balance, Umbro, Li-Ning, Yonex and Joma",
+		"answers": [
+			"USA",
+			"GBR",
+			"CHN",
+			"JPN",
+			"ESP"
+		],
+		"note": "New Balance started in Boston and has its head office there. Umbro started in Wilmslow, England, and is based in Manchester. England counts as the United Kingdom. Li-Ning has its global head office in Beijing. Its legal base is in the Cayman Islands. Yonex is a Japanese company with its head office in Bunkyo, Tokyo. Joma has its head office in Portillo de Toledo.",
+		"source": "https://en.wikipedia.org/wiki/New_Balance",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Umbro",
+				"definition": "A company that makes sports clothes, mainly for football."
+			},
+			{
+				"term": "Li-Ning",
+				"definition": "A company that makes sports clothes and shoes. A famous gymnast started it."
+			},
+			{
+				"term": "Yonex",
+				"definition": "A company that makes rackets, balls and clothes for badminton, tennis and golf."
+			},
+			{
+				"term": "Joma",
+				"definition": "A company that makes sports clothes and shoes."
+			}
+		]
+	},
+	{
+		"id": "tech-home-beauty-nivea",
+		"category": "tech",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Nivea, Natura, Amorepacific, Yves Rocher and Revlon",
+		"answers": [
+			"DEU",
+			"BRA",
+			"KOR",
+			"FRA",
+			"USA"
+		],
+		"note": "Nivea is a brand of Beiersdorf, which has its head office in Hamburg. Natura has its head office in São Paulo. Amorepacific has its head office in Seoul. Yves Rocher started in La Gacilly and has its head office in Rennes. Both places are in France. Revlon started in New York City and has its head office there.",
+		"source": "https://en.wikipedia.org/wiki/Nivea",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Nivea",
+				"definition": "A brand of skin care creams. It belongs to a large company."
+			},
+			{
+				"term": "Natura",
+				"definition": "A large group that makes cosmetics and personal care goods."
+			},
+			{
+				"term": "Amorepacific",
+				"definition": "A large group with many beauty brands, such as Laneige and Innisfree."
+			},
+			{
+				"term": "Yves Rocher",
+				"definition": "A company that makes skin care goods and perfume. It has more than 3,000 shops."
+			}
+		]
+	},
+	{
+		"id": "tech-home-streaming-netflix",
+		"category": "tech",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Netflix, iQiyi, Viaplay and Canal+",
+		"answers": [
+			"USA",
+			"CHN",
+			"SWE",
+			"FRA"
+		],
+		"note": "Netflix started in Scotts Valley, California, and has its head office in Los Gatos, California. Both places are in the United States. iQiyi has its head office in Beijing. Viaplay is a service of Viaplay Group, which has its head office in Stockholm. Canal+ S.A. has its head office in Issy-les-Moulineaux. Canal+ owns 29% of Viaplay Group, but this does not change the home of Viaplay.",
+		"source": "https://en.wikipedia.org/wiki/Netflix",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "iQiyi",
+				"definition": "A service to watch films and television series on the internet."
+			},
+			{
+				"term": "Viaplay",
+				"definition": "A service to watch films, series and sport on the internet."
+			},
+			{
+				"term": "Canal+",
+				"definition": "A company with a pay television service and a service to watch films on the internet."
+			}
+		]
+	},
+	{
+		"id": "tech-home-ride-uber",
+		"category": "tech",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Uber, Didi, Ola and Cabify",
+		"answers": [
+			"USA",
+			"CHN",
+			"IND",
+			"ESP"
+		],
+		"note": "Uber has its head office in San Francisco. Didi has its head office in Beijing. Ola has its head office in Bangalore. Cabify started in 2011 and has its head office in Madrid.",
+		"source": "https://en.wikipedia.org/wiki/Uber",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Didi",
+				"definition": "A company with an app to call a taxi or a car with a driver."
+			},
+			{
+				"term": "Ola",
+				"definition": "A company with an app to call a taxi or a car with a driver."
+			},
+			{
+				"term": "Cabify",
+				"definition": "A company with an app to call a car with a driver."
+			}
+		]
+	},
+	{
+		"id": "tech-home-shops-ebay",
+		"category": "tech",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of eBay, Zalando, Ozon and JD.com",
+		"answers": [
+			"USA",
+			"DEU",
+			"RUS",
+			"CHN"
+		],
+		"note": "eBay started in 1995 and has its head office in San Jose, California. Zalando has its head office in Berlin. Ozon started in 1998 as an online bookstore and has its head office in Moscow. JD.com has its head office in Beijing.",
+		"source": "https://en.wikipedia.org/wiki/EBay",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Zalando",
+				"definition": "An online shop for clothes, shoes and beauty goods."
+			},
+			{
+				"term": "Ozon",
+				"definition": "An online shop that started as a shop for books."
+			},
+			{
+				"term": "JD.com",
+				"definition": "A very large online shop. It also runs its own delivery network."
+			}
+		]
+	},
+	{
+		"id": "tech-home-farm-john-deere",
+		"category": "tech",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of John Deere, Kubota, Claas, Valtra and Landini",
+		"answers": [
+			"USA",
+			"JPN",
+			"DEU",
+			"FIN",
+			"ITA"
+		],
+		"note": "John Deere started in Grand Detour, Illinois, and has its head office in Moline, Illinois. Kubota started in Osaka and has its head office there. Claas has its head office in Harsewinkel. Valtra has its head office in Äänekoski. AGCO, a US company, owns Valtra, but this does not change its home. Landini started in 1884 in Fabbrico and has its head office there.",
+		"source": "https://en.wikipedia.org/wiki/John_Deere",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Kubota",
+				"definition": "A company that makes tractors, engines and other machines for farms."
+			},
+			{
+				"term": "Claas",
+				"definition": "A family company that makes combine harvesters and other farm machines."
+			},
+			{
+				"term": "Valtra",
+				"definition": "A company that makes tractors and other farm machines."
+			},
+			{
+				"term": "Landini",
+				"definition": "A company that makes tractors."
+			}
+		]
+	},
+	{
+		"id": "tech-home-construction-caterpillar",
+		"category": "tech",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Caterpillar, Komatsu, JCB and Sandvik",
+		"answers": [
+			"USA",
+			"JPN",
+			"GBR",
+			"SWE"
+		],
+		"note": "Caterpillar started in California in 1925. Its head office is now in Irving, Texas. Both places are in the United States. Komatsu started in Komatsu, Ishikawa, and has its head office in Tokyo. JCB has its head office in Rocester, England. England counts as the United Kingdom. Sandvik started in Gävleborg County and has its head office in Stockholm.",
+		"source": "https://en.wikipedia.org/wiki/Caterpillar_Inc.",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Komatsu",
+				"definition": "A company that makes large machines for construction and for mines."
+			},
+			{
+				"term": "JCB",
+				"definition": "A private company that makes machines for construction and farms."
+			},
+			{
+				"term": "Sandvik",
+				"definition": "A company that makes tools and machines for mines and for work on metal."
+			}
+		]
+	},
+	{
+		"id": "tech-home-trucks-scania",
+		"category": "tech",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Scania, DAF, Freightliner, Tatra, Hino and KamAZ",
+		"answers": [
+			"SWE",
+			"NLD",
+			"USA",
+			"CZE",
+			"JPN",
+			"RUS"
+		],
+		"note": "Scania has its head office in Södertälje. DAF has its head office in Eindhoven. Paccar, a US company, owns DAF, but this does not change its home. Freightliner started in Portland, Oregon, and has its head office there. Daimler Truck, a German company, owns it, but this does not change its home. Tatra has its head office in Kopřivnice. Hino has its head office in Hino, Tokyo. KamAZ has its head office in Naberezhnye Chelny.",
+		"source": "https://en.wikipedia.org/wiki/Scania_AB",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "DAF",
+				"definition": "A company that makes trucks."
+			},
+			{
+				"term": "Freightliner",
+				"definition": "A company that makes large trucks."
+			},
+			{
+				"term": "Tatra",
+				"definition": "A company that makes heavy trucks."
+			},
+			{
+				"term": "KamAZ",
+				"definition": "A company that makes trucks and buses. Its trucks won a famous desert race many times."
+			}
+		]
+	},
+	{
+		"id": "tech-home-phones-motorola",
+		"category": "tech",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Motorola, HTC, Fairphone, Nothing and Oppo",
+		"answers": [
+			"USA",
+			"TWN",
+			"NLD",
+			"GBR",
+			"CHN"
+		],
+		"note": "Motorola started in Chicago in 1928. Motorola Mobility has its head office in Chicago. Lenovo owns it, but this does not change its home. The Wikipedia infobox gives Taoyuan as the head office of HTC. Fairphone has its head office in Amsterdam. Nothing has its head office in London. England counts as the United Kingdom. The Wikipedia infobox gives Shenzhen as the head office of Oppo.",
+		"source": "https://en.wikipedia.org/wiki/Motorola_Mobility",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "HTC",
+				"definition": "A company that makes smartphones."
+			},
+			{
+				"term": "Fairphone",
+				"definition": "A company that makes smartphones. A user can repair the phones with ease."
+			},
+			{
+				"term": "Nothing",
+				"definition": "A company that makes smartphones and earbuds with a clear design."
+			},
+			{
+				"term": "Oppo",
+				"definition": "A company that makes smartphones and other small devices."
+			}
+		]
+	},
+	{
+		"id": "tech-iss-partners",
+		"category": "tech",
+		"difficulty": 2,
+		"prompt": "Pick partner countries of the International Space Station programme in November 2026",
+		"answers": [
+			"BEL",
+			"CAN",
+			"DNK",
+			"FRA",
+			"DEU",
+			"ITA",
+			"JPN",
+			"NLD",
+			"NOR",
+			"RUS",
+			"ESP",
+			"SWE",
+			"CHE",
+			"GBR",
+			"USA"
+		],
+		"note": "The Wikipedia article lists Canada, Japan, Russia, the United States and 11 countries of the European Space Agency (ESA). Not all ESA members take part. Brazil was invited to take part, but it left the programme in 2007. The 11 ESA countries take part under their own names.",
+		"source": "https://en.wikipedia.org/wiki/International_Space_Station",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "International Space Station",
+				"definition": "A large laboratory in orbit around Earth where astronauts live and work."
+			}
+		]
+	},
+	{
+		"id": "tech-home-telecom-telenor",
+		"category": "tech",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of Telenor, MTN Group, Ooredoo, Globacom and Zain Group",
+		"answers": [
+			"NOR",
+			"ZAF",
+			"QAT",
+			"NGA",
+			"KWT"
+		],
+		"note": "Each company started in its home country and still has its head office there. Telenor has its head office in Fornebu, near Oslo. MTN Group has its head office in Johannesburg. Ooredoo started in 1987 in Doha and has its head office there. Globacom started in 2003 and has its head office in Lagos. Zain started in 1983 in Kuwait and has its head office in Kuwait City. Source: the Wikipedia article on each company.",
+		"source": "https://en.wikipedia.org/wiki/Telenor",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "MTN Group",
+				"definition": "A company that runs mobile phone networks in many countries."
+			},
+			{
+				"term": "Ooredoo",
+				"definition": "A company that runs mobile phone and internet networks in several countries."
+			},
+			{
+				"term": "Globacom",
+				"definition": "A company that runs a mobile phone network."
+			},
+			{
+				"term": "Zain Group",
+				"definition": "A company that runs mobile phone networks in several countries."
+			}
+		]
+	},
+	{
+		"id": "tech-home-mining-vale",
+		"category": "tech",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of Vale, Codelco, Boliden, Outokumpu and Sasol",
+		"answers": [
+			"BRA",
+			"CHL",
+			"SWE",
+			"FIN",
+			"ZAF"
+		],
+		"note": "Each company started in its home country and still has its head office there. Vale has its head office in Rio de Janeiro. Codelco is a state company with its head office in Santiago. Boliden started in 1924 and has its head office in Stockholm. Outokumpu started in 1914 and has its head office in Helsinki. Sasol is an energy and chemical company based in Sandton, South Africa. Source: the Wikipedia article on each company.",
+		"source": "https://en.wikipedia.org/wiki/Vale_S.A.",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Codelco",
+				"definition": "A company that mines copper. The state owns it."
+			},
+			{
+				"term": "Boliden",
+				"definition": "A company that mines and melts metals such as zinc and copper."
+			},
+			{
+				"term": "Outokumpu",
+				"definition": "A company that makes stainless steel."
+			},
+			{
+				"term": "Sasol",
+				"definition": "A company in the energy and chemical business."
+			}
+		]
+	},
+	{
+		"id": "tech-home-aircraft-pilatus",
+		"category": "tech",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of Pilatus, Ilyushin, Diamond Aircraft, Pipistrel and Tecnam",
+		"answers": [
+			"CHE",
+			"RUS",
+			"AUT",
+			"SVN",
+			"ITA"
+		],
+		"note": "Each company started in its home country and still has its head office there. Pilatus Aircraft is in Stans. Ilyushin started in 1933 under the Soviet Union and has its head office in Moscow. Diamond Aircraft started in 1981 and has its head office in Wiener Neustadt. A Chinese company owns it, but the owner does not change the home. Pipistrel is in Ajdovščina and has a US owner. Tecnam is in Capua. Source: the Wikipedia article on each company.",
+		"source": "https://en.wikipedia.org/wiki/Pilatus_Aircraft",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Ilyushin",
+				"definition": "A company that designs and makes large aircraft."
+			},
+			{
+				"term": "Diamond Aircraft",
+				"definition": "A company that makes small aircraft and motor gliders."
+			},
+			{
+				"term": "Pipistrel",
+				"definition": "A company that makes light aircraft."
+			},
+			{
+				"term": "Tecnam",
+				"definition": "A company that makes light aircraft."
+			}
+		]
+	},
+	{
+		"id": "tech-home-helicopters-bell",
+		"category": "tech",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of Bell, Leonardo, Kamov, PZL Mielec and Guimbal",
+		"answers": [
+			"USA",
+			"ITA",
+			"RUS",
+			"POL",
+			"FRA"
+		],
+		"note": "Each company started in its home country and still has its head office there. Bell has its head office in Fort Worth, Texas. It also builds helicopters in Canada, but Canada is not its home. Leonardo has its head office in Rome. Kamov is based in Lyubertsy and started in 1940. Russian Helicopters decided to merge the Mil and Kamov design bureaus into one National Helicopter Centre. PZL Mielec started in 1939 in Mielec. Lockheed Martin owns it, but the owner does not change the home. Guimbal started in 2000 and has its head office at Marseille Provence Airport in Marignane. It makes small helicopters. Source: the Wikipedia article on each company.",
+		"source": "https://en.wikipedia.org/wiki/Bell_Textron",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Leonardo",
+				"definition": "A large company that makes aircraft, helicopters and defence equipment."
+			},
+			{
+				"term": "Kamov",
+				"definition": "A company that makes helicopters."
+			},
+			{
+				"term": "PZL Mielec",
+				"definition": "A company that makes aircraft and helicopters."
+			},
+			{
+				"term": "Guimbal",
+				"definition": "A company that makes small helicopters."
+			}
+		]
+	},
+	{
+		"id": "tech-home-trains-alstom",
+		"category": "tech",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of Alstom, Stadler Rail, CAF, Wabtec, Pesa and Transmashholding",
+		"answers": [
+			"FRA",
+			"CHE",
+			"ESP",
+			"USA",
+			"POL",
+			"RUS"
+		],
+		"note": "Each company started in its home country and still has its head office there. Alstom started in 1928 and has its head office in Saint-Ouen-sur-Seine. Stadler Rail is based in Bussnang. CAF is based in Beasain, in the Basque Country. Wabtec is an American company with its head office in Pittsburgh. Pesa is based in Bydgoszcz. Transmashholding started in 2002 and has its head office in Moscow. Source: the Wikipedia article on each company.",
+		"source": "https://en.wikipedia.org/wiki/Alstom",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Stadler Rail",
+				"definition": "A company that makes trains and trams."
+			},
+			{
+				"term": "CAF",
+				"definition": "A company that makes trains and buses."
+			},
+			{
+				"term": "Wabtec",
+				"definition": "A company that makes equipment for railways."
+			},
+			{
+				"term": "Pesa",
+				"definition": "A company that makes trains and trams."
+			}
+		]
+	},
+	{
+		"id": "tech-home-shipbuilders-fincantieri",
+		"category": "tech",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of Fincantieri, Hanwha Ocean, Meyer Werft, Damen and Navantia",
+		"answers": [
+			"ITA",
+			"KOR",
+			"DEU",
+			"NLD",
+			"ESP"
+		],
+		"note": "Each company started in its home country and still has its head office there. Fincantieri is based in Trieste. Hanwha Ocean was \"Daewoo Shipbuilding & Marine Engineering\" before it changed its name. It is based in Geoje. Meyer Werft started in 1795 and is based in Papenburg. The Wikipedia article on Damen Group covers Damen. Damen is based in Gorinchem. Navantia started in 2005 and has its head office in Madrid. Source: the Wikipedia article on each company.",
+		"source": "https://en.wikipedia.org/wiki/Fincantieri",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Fincantieri",
+				"definition": "A company that builds ships."
+			},
+			{
+				"term": "Hanwha Ocean",
+				"definition": "A company that builds large ships."
+			},
+			{
+				"term": "Meyer Werft",
+				"definition": "A company that builds ships."
+			},
+			{
+				"term": "Navantia",
+				"definition": "A company that builds ships for civil and military use."
+			}
+		]
+	},
+	{
+		"id": "tech-home-cybersecurity-eset",
+		"category": "tech",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of ESET, Bitdefender, G Data, F-Secure and Sophos",
+		"answers": [
+			"SVK",
+			"ROU",
+			"DEU",
+			"FIN",
+			"GBR"
+		],
+		"note": "Each company started in its home country and still has its head office there. ESET started in 1992 and has its head office in Bratislava. Bitdefender started in 2001 and has its head office in Bucharest. G Data started in 1985 and has its head office in Bochum. F-Secure has its head office in Helsinki. Sophos started in 1985 and is based in Abingdon, England. England counts as the United Kingdom. Source: the Wikipedia article on each company.",
+		"source": "https://en.wikipedia.org/wiki/ESET",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "ESET",
+				"definition": "A company that makes antivirus software."
+			},
+			{
+				"term": "Bitdefender",
+				"definition": "A company that makes antivirus software."
+			},
+			{
+				"term": "G Data",
+				"definition": "A company that makes antivirus software."
+			},
+			{
+				"term": "F-Secure",
+				"definition": "A company that makes antivirus and privacy software."
+			}
+		]
+	},
+	{
+		"id": "tech-home-skis-atomic",
+		"category": "tech",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of Atomic, Rossignol, Elan, K2 Sports and Tecnica",
+		"answers": [
+			"AUT",
+			"FRA",
+			"SVN",
+			"USA",
+			"ITA"
+		],
+		"note": "Each company started in its home country and still has its head office there. Atomic has its head office in Altenmarkt im Pongau. Rossignol started in 1907 and is based in Saint-Jean-de-Moirans. Elan started in 1945 and is based in Begunje na Gorenjskem. K2 Sports is an American company in Seattle. Tecnica Group started in 1960 in Giavera del Montello and also makes boots. Source: the Wikipedia article on each company.",
+		"source": "https://en.wikipedia.org/wiki/Atomic_Skis",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Atomic",
+				"definition": "A company that makes skis and other winter sports equipment."
+			},
+			{
+				"term": "Elan",
+				"definition": "A company that makes skis and snowboards."
+			},
+			{
+				"term": "Tecnica",
+				"definition": "A company that makes footwear and winter sports equipment."
+			}
+		]
+	},
+	{
+		"id": "tech-home-glass-noritake",
+		"category": "tech",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of Noritake, Denby, Iittala, Kosta Boda, Moser and Rosenthal",
+		"answers": [
+			"JPN",
+			"GBR",
+			"FIN",
+			"SWE",
+			"CZE",
+			"DEU"
+		],
+		"note": "Each brand started in its home country and still has its home there. A foreign owner does not change the home. Noritake is based in Nagoya. Denby started in 1809 in Denby, Derbyshire. The Wikipedia infobox gives Denby as its head office. England counts as the United Kingdom. Iittala started in 1881. Kosta Boda started in 1742 and is based in Kosta. Moser started in 1857 and is based in Karlovy Vary. Rosenthal started in 1879 and is based in Selb. An Italian company owns Rosenthal, but this does not change its home. Source: the Wikipedia article on each brand.",
+		"source": "https://en.wikipedia.org/wiki/Noritake",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Noritake",
+				"definition": "A company that makes fine porcelain tableware."
+			},
+			{
+				"term": "Iittala",
+				"definition": "A brand of glass, tableware and design objects."
+			},
+			{
+				"term": "Kosta Boda",
+				"definition": "A company that makes art glass and tableware."
+			},
+			{
+				"term": "Moser",
+				"definition": "A company that makes luxury glass."
+			}
+		]
+	},
+	{
+		"id": "tech-home-medical-cochlear",
+		"category": "tech",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of Cochlear, Oticon, Össur, Sonova and Elekta",
+		"answers": [
+			"AUS",
+			"DNK",
+			"ISL",
+			"CHE",
+			"SWE"
+		],
+		"note": "Each company started in its home country and still has its head office there. Cochlear is based in Sydney. Oticon started in 1904 and is based near Copenhagen. Össur started in 1971 and is based in Reykjavík. Sonova is based in Stäfa. Elekta is based in Stockholm. Source: the Wikipedia article on each company.",
+		"source": "https://en.wikipedia.org/wiki/Cochlear_Limited",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Cochlear",
+				"definition": "A company that makes implants for people who cannot hear well."
+			},
+			{
+				"term": "Oticon",
+				"definition": "A company that makes aids for people who cannot hear well."
+			},
+			{
+				"term": "Össur",
+				"definition": "A company that makes braces and artificial limbs."
+			},
+			{
+				"term": "Elekta",
+				"definition": "A company that makes equipment for radiation treatment of cancer."
+			}
+		]
+	},
+	{
+		"id": "tech-home-studios-remedy",
+		"category": "tech",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of Remedy, Larian, IO Interactive, Nordeus and Warhorse Studios",
+		"answers": [
+			"FIN",
+			"BEL",
+			"DNK",
+			"SRB",
+			"CZE"
+		],
+		"note": "Each studio started in its home country and still has its head office there. Remedy Entertainment started in 1995 and is based in Espoo. Larian Studios started in 1996 and is based in Ghent. IO Interactive started in 1998 and is based in Copenhagen. Nordeus started in 2010 and is based in Belgrade. Warhorse Studios started in 2011 and is based in Prague. Source: the Wikipedia article on each studio.",
+		"source": "https://en.wikipedia.org/wiki/Remedy_Entertainment",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Remedy",
+				"definition": "A company that makes video games."
+			},
+			{
+				"term": "Larian",
+				"definition": "A company that makes video games."
+			},
+			{
+				"term": "Nordeus",
+				"definition": "A company that makes mobile games."
+			},
+			{
+				"term": "Warhorse Studios",
+				"definition": "A company that makes video games."
+			}
+		]
+	},
+	{
+		"id": "tech-home-learning-duolingo",
+		"category": "tech",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of Duolingo, Babbel, Lingvist and Mondly",
+		"answers": [
+			"USA",
+			"DEU",
+			"EST",
+			"ROU"
+		],
+		"note": "Each company started in its home country and still has its head office there. Duolingo started in 2011 and is based in Pittsburgh. Babbel is based in Berlin. Lingvist started in 2013 and is based in Tallinn. Mondly released its first app in 2014 and is based in Brașov. Source: the Wikipedia article on each company.",
+		"source": "https://en.wikipedia.org/wiki/Duolingo",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Babbel",
+				"definition": "An app to learn languages."
+			},
+			{
+				"term": "Lingvist",
+				"definition": "An app to learn languages."
+			},
+			{
+				"term": "Mondly",
+				"definition": "An app to learn languages."
+			}
+		]
 	}
 ]

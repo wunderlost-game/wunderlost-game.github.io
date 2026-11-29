@@ -228,6 +228,112 @@
 		"batch": 3
 	},
 	{
+		"difficulty": 1,
+		"family": "6",
+		"topic": "Winners of the French Open men's singles in the Open Era",
+		"test": "Nationality of a man who won the French Open men's singles title in 1968 or later",
+		"prompt": "Pick countries of men's singles champions at the French Open in the Open Era up to 2026",
+		"items": [
+			"French Open men's singles"
+		],
+		"answersExpected": 15,
+		"source": "https://en.wikipedia.org/wiki/List_of_French_Open_men%27s_singles_champions",
+		"asOf": true,
+		"risk": "Jan Kodes (1970, 1971) and Ivan Lendl (1984, 1986, 1987) are listed as Czechoslovakia, so they count for no country. Zverev won in 2026 for Germany. The Open Era starts in 1968. Answers share 8 of 18 with Wimbledon and 10 of 17 with the Australian Open topic.",
+		"batch": 4
+	},
+	{
+		"difficulty": 1,
+		"family": "6",
+		"topic": "Winners of the Australian Open men's singles in the Open Era",
+		"test": "Nationality of a man who won the Australian Open men's singles title in 1968 or later",
+		"prompt": "Pick countries of Australian Open men's singles champions in the Open Era up to 2026",
+		"items": [
+			"Australian Open men's singles"
+		],
+		"answersExpected": 12,
+		"source": "https://en.wikipedia.org/wiki/List_of_Australian_Open_men%27s_singles_champions",
+		"asOf": true,
+		"risk": "Lendl (1989, 1990) is listed as Czechoslovakia, so he counts for no country. Petr Korda won in 1998 for Czechia. Johan Kriek won in 1981 for South Africa (and in 1982 for the United States). Becker 1991 and 1996 count as Germany. Alcaraz won in 2026. Overlap: 10 of 17 with the French Open topic, 8 of 15 with Wimbledon.",
+		"batch": 4
+	},
+	{
+		"difficulty": 1,
+		"family": "I",
+		"topic": "Olympic men's 100 m gold",
+		"test": "Nationality of a man who won gold in the Olympic men's 100 m",
+		"prompt": "Pick countries of athletes who won Olympic gold in the men's 100 m up to 2024",
+		"items": [
+			"Olympic men's 100 m"
+		],
+		"answersExpected": 7,
+		"source": "https://en.wikipedia.org/wiki/100_metres_at_the_Olympics",
+		"asOf": true,
+		"risk": "Great Britain counts as the United Kingdom (Abrahams 1924, Wells 1980, Christie 1992). Borzov (1972) won for the Soviet Union and Hary (1960) for the United Team of Germany. Both count for no country, as the IOC table lists them apart. Next Games 2028.",
+		"batch": 4
+	},
+	{
+		"difficulty": 1,
+		"family": "I",
+		"topic": "Winners of the Premier League Golden Boot",
+		"test": "Nationality of a player who won the Premier League Golden Boot (top scorer of a season), alone or shared",
+		"prompt": "Pick countries of players who won the Premier League Golden Boot up to 2026",
+		"items": [
+			"Premier League Golden Boot"
+		],
+		"answersExpected": 14,
+		"source": "https://en.wikipedia.org/wiki/Premier_League_Golden_Boot",
+		"asOf": true,
+		"risk": "Shared awards count for each winner. England counts as the United Kingdom. Season 2025-26: Haaland (Norway). Examples: Yorke (Trinidad and Tobago, 1998-99), Berbatov (Bulgaria, 2010-11), Aubameyang (Gabon, 2018-19), Mane (Senegal, 2021-22). Overlap with Ballon d'Or topic: 6 of 24.",
+		"batch": 4
+	},
+	{
+		"difficulty": 1,
+		"family": "I",
+		"topic": "Winners of the Laureus World Sportsman of the Year",
+		"test": "Nationality of a man who won the Laureus World Sports Award for Sportsman of the Year",
+		"prompt": "Pick countries of athletes who won the Laureus World Sportsman of the Year award up to 2026",
+		"items": [
+			"Laureus Sportsman of the Year"
+		],
+		"answersExpected": 10,
+		"source": "https://en.wikipedia.org/wiki/Laureus_World_Sports_Award_for_Sportsman_of_the_Year",
+		"asOf": true,
+		"risk": "Lewis Hamilton (UK) and Messi (Argentina) shared the 2020 award. Lance Armstrong's 2003 award was rescinded but Tiger Woods won for the United States in 2000 and 2001. Alcaraz won in 2026 for Spain. Overlap: 8 of 13 with the Wimbledon topic (0.62, closest), 5 of 21 with Ballon d'Or.",
+		"batch": 4
+	},
+	{
+		"difficulty": 1,
+		"family": "6",
+		"topic": "Winners of the US Open men's singles in the Open Era",
+		"test": "Nationality of a man who won the US Open men's singles title in 1968 or later",
+		"prompt": "Pick countries of men's singles champions at the US Open in the Open Era up to 2026",
+		"items": [
+			"US Open men's singles"
+		],
+		"answersExpected": 14,
+		"source": "https://en.wikipedia.org/wiki/List_of_US_Open_men%27s_singles_champions",
+		"asOf": true,
+		"risk": "Check the overlap with the Wimbledon, French Open and Australian Open questions. Lendl won for Czechoslovakia: check how the organizer counts it.",
+		"batch": 4,
+		"skip": "0.706 overlap with the French Open question"
+	},
+	{
+		"difficulty": 1,
+		"family": "3",
+		"topic": "Teams in the Six Nations and The Rugby Championship",
+		"test": "The country has a men's team in the Six Nations Championship or The Rugby Championship (England, Scotland and Wales count as the UK; the Ireland team counts for Ireland)",
+		"prompt": "Pick countries with a men's team in the Six Nations or The Rugby Championship in November 2026",
+		"items": [
+			"Six Nations and The Rugby Championship"
+		],
+		"answersExpected": 8,
+		"source": "https://en.wikipedia.org/wiki/Six_Nations_Championship",
+		"asOf": true,
+		"risk": "8 answers: GBR IRL FRA ITA NZL AUS ZAF ARG. The Ireland team also plays for Northern Ireland; the UK is in the answers anyway. Check the overlap with the Rugby World Cup hosts and winners.",
+		"batch": 4
+	},
+	{
 		"difficulty": 2,
 		"family": "6",
 		"topic": "Hosts of the Summer Paralympic Games",
@@ -495,7 +601,9 @@
 		"answersExpected": 8,
 		"source": "https://en.wikipedia.org/wiki/UEFA_Women%27s_Championship",
 		"asOf": false,
-		"risk": "England, Denmark, Germany, Italy, Netherlands, Norway, Spain, Sweden. West Germany counts for Germany. Next edition 2029. Checked on the Wikipedia article. "
+		"risk": "England, Denmark, Germany, Italy, Netherlands, Norway, Spain, Sweden. West Germany counts for Germany. Next edition 2029. Checked on the Wikipedia article. ",
+		"batch": 4,
+		"skip": "0.70 overlap with the Women's Euro hosts"
 	},
 	{
 		"difficulty": 2,
@@ -524,7 +632,8 @@
 		"answersExpected": 13,
 		"source": "https://en.wikipedia.org/wiki/FIFA_Confederations_Cup",
 		"asOf": false,
-		"risk": "Argentina, Australia, Brazil, Cameroon, Chile, Denmark, France, Germany, Japan, Mexico, Saudi Arabia, Spain, United States. Checked on the Wikipedia article. "
+		"risk": "Argentina, Australia, Brazil, Cameroon, Chile, Denmark, France, Germany, Japan, Mexico, Saudi Arabia, Spain, United States. Checked on the Wikipedia article. ",
+		"batch": 4
 	},
 	{
 		"difficulty": 2,
@@ -538,7 +647,8 @@
 		"answersExpected": 14,
 		"source": "https://en.wikipedia.org/wiki/FIFA_Club_World_Cup",
 		"asOf": true,
-		"risk": "Argentina, Brazil, DR Congo, Ecuador, England, France, Germany, Italy, Japan, Mexico, Morocco, Saudi Arabia, Spain, United Arab Emirates. England counts as the United Kingdom. Next edition 2029. Checked on the Wikipedia article. "
+		"risk": "Argentina, Brazil, DR Congo, Ecuador, England, France, Germany, Italy, Japan, Mexico, Morocco, Saudi Arabia, Spain, United Arab Emirates. England counts as the United Kingdom. Next edition 2029. Checked on the Wikipedia article. ",
+		"batch": 4
 	},
 	{
 		"difficulty": 2,
@@ -647,6 +757,67 @@
 		"batch": 3
 	},
 	{
+		"difficulty": 2,
+		"family": "6",
+		"topic": "Hosts of the men's T20 World Cup",
+		"test": "Country where matches of the men's T20 World Cup took place",
+		"prompt": "Pick countries that hosted matches of the men's T20 World Cup up to 2026",
+		"items": [
+			"Men's T20 World Cup"
+		],
+		"answersExpected": 15,
+		"source": "https://en.wikipedia.org/wiki/Men%27s_T20_World_Cup",
+		"asOf": true,
+		"risk": "2024 had matches in 6 West Indies countries and 3 US cities. 2010 matches (Guyana, Barbados, St Lucia) add nothing new. 2021 in the UAE and Oman. 2026 in India and Sri Lanka. Pakistan, Ireland and Scotland did not host (2030 is later). Overlap with Cricket World Cup hosts topic: 11 of 24.",
+		"batch": 4
+	},
+	{
+		"difficulty": 2,
+		"family": "6",
+		"topic": "Winners of the Giro d'Italia",
+		"test": "Nationality of a rider who won the overall title of the Giro d'Italia",
+		"prompt": "Pick countries of riders who won the Giro d'Italia overall title up to 2026",
+		"items": [
+			"Giro d'Italia"
+		],
+		"answersExpected": 18,
+		"source": "https://en.wikipedia.org/wiki/List_of_Giro_d%27Italia_general_classification_winners",
+		"asOf": true,
+		"risk": "Check the 2026 winner. Check the overlap with the Tour de France question (15 answers).",
+		"batch": 4,
+		"skip": "0.74 overlap with the Tour de France winners"
+	},
+	{
+		"difficulty": 2,
+		"family": "6",
+		"topic": "Winners of the men's World Handball Championship",
+		"test": "Country that won the men's World Handball Championship",
+		"prompt": "Pick countries that won the men's World Handball Championship up to 2025",
+		"items": [
+			"World Men's Handball Championship"
+		],
+		"answersExpected": 8,
+		"source": "https://en.wikipedia.org/wiki/IHF_World_Men%27s_Handball_Championship",
+		"asOf": true,
+		"risk": "West Germany counts as Germany. Czechoslovakia, Yugoslavia, the Soviet Union and East Germany count only as the IHF lists them. Check the 2027 tournament is not before the asOf date. Check the overlap with Olympic handball gold.",
+		"batch": 4
+	},
+	{
+		"difficulty": 2,
+		"family": "I",
+		"topic": "Olympic women's 100 m gold",
+		"test": "Nationality of a woman who won gold in the Olympic women's 100 m",
+		"prompt": "Pick countries of athletes who won Olympic gold in the women's 100 m up to 2024",
+		"items": [
+			"Olympic women's 100 m"
+		],
+		"answersExpected": 9,
+		"source": "https://en.wikipedia.org/wiki/100_metres_at_the_Olympics",
+		"asOf": true,
+		"risk": "East Germany and the Soviet Union count only as the IOC lists them. Check the overlap with the men's 100 m question.",
+		"batch": 4
+	},
+	{
 		"difficulty": 3,
 		"family": "6",
 		"topic": "Hosts of the Winter Paralympic Games",
@@ -718,7 +889,8 @@
 		"answersExpected": 15,
 		"source": "https://en.wikipedia.org/wiki/World_Aquatics_Championships",
 		"asOf": true,
-		"risk": "Checked: Belgrade 1973 counts for Serbia. 2027 is Budapest, 2029 Beijing."
+		"risk": "Checked: Belgrade 1973 counts for Serbia. 2027 is Budapest, 2029 Beijing.",
+		"batch": 4
 	},
 	{
 		"difficulty": 3,
@@ -732,7 +904,8 @@
 		"answersExpected": 7,
 		"source": "https://en.wikipedia.org/wiki/Women's_Rugby_World_Cup",
 		"asOf": false,
-		"risk": "Wales, Scotland and England count as the United Kingdom. 2029 in Australia is later."
+		"risk": "Wales, Scotland and England count as the United Kingdom. 2029 in Australia is later.",
+		"batch": 4
 	},
 	{
 		"difficulty": 3,
@@ -746,7 +919,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Presidents_Cup_(golf)",
 		"asOf": true,
-		"risk": "Australia, Canada, South Korea, South Africa, United States. Held in even years."
+		"risk": "Australia, Canada, South Korea, South Africa, United States. Held in even years.",
+		"batch": 4
 	},
 	{
 		"difficulty": 3,
@@ -760,7 +934,8 @@
 		"answersExpected": 6,
 		"source": "https://en.wikipedia.org/wiki/Women's_Cricket_World_Cup",
 		"asOf": true,
-		"risk": "Same competition as the winners topic: use only one of the two."
+		"risk": "Same competition as the winners topic: use only one of the two.",
+		"batch": 4
 	},
 	{
 		"difficulty": 3,
@@ -803,7 +978,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Inter-Cities_Fairs_Cup",
 		"asOf": false,
-		"risk": "Croatia (Dinamo Zagreb), England, Hungary, Italy, Spain."
+		"risk": "Croatia (Dinamo Zagreb), England, Hungary, Italy, Spain.",
+		"batch": 4
 	},
 	{
 		"difficulty": 3,
@@ -877,7 +1053,8 @@
 		"answersExpected": 4,
 		"source": "https://en.wikipedia.org/wiki/Table_tennis_at_the_Summer_Olympics",
 		"asOf": false,
-		"risk": "China, Japan, South Korea, Sweden. Verify."
+		"risk": "China, Japan, South Korea, Sweden. Verify.",
+		"batch": 4
 	},
 	{
 		"difficulty": 3,
@@ -891,7 +1068,8 @@
 		"answersExpected": 4,
 		"source": "https://en.wikipedia.org/wiki/Rugby_sevens_at_the_Summer_Olympics",
 		"asOf": false,
-		"risk": "Australia, Fiji, France, New Zealand. Verify."
+		"risk": "Australia, Fiji, France, New Zealand. Verify.",
+		"batch": 4
 	},
 	{
 		"difficulty": 3,
@@ -949,7 +1127,8 @@
 		"answersExpected": 8,
 		"source": "https://en.wikipedia.org/wiki/ICC_Champions_Trophy",
 		"asOf": true,
-		"risk": "Bangladesh, Kenya, Sri Lanka, United Kingdom, India, South Africa, Pakistan, United Arab Emirates (2025 final in Dubai). Next edition 2029 in India (already a host). Checked on the Wikipedia article. "
+		"risk": "Bangladesh, Kenya, Sri Lanka, United Kingdom, India, South Africa, Pakistan, United Arab Emirates (2025 final in Dubai). Next edition 2029 in India (already a host). Checked on the Wikipedia article. ",
+		"batch": 4
 	},
 	{
 		"difficulty": 3,
@@ -1033,7 +1212,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Handball_at_the_Summer_Olympics",
 		"asOf": false,
-		"risk": "Croatia, Denmark, France, Germany, Russia. USSR, Yugoslavia and the Unified Team count for no country. Checked on the Wikipedia article. "
+		"risk": "Croatia, Denmark, France, Germany, Russia. USSR, Yugoslavia and the Unified Team count for no country. Checked on the Wikipedia article. ",
+		"batch": 4
 	},
 	{
 		"difficulty": 3,
@@ -1047,7 +1227,8 @@
 		"answersExpected": 6,
 		"source": "https://en.wikipedia.org/wiki/Volleyball_at_the_Summer_Olympics",
 		"asOf": false,
-		"risk": "Brazil, China, Cuba, Italy, Japan, United States. USSR counts for no country. Checked on the Wikipedia article. "
+		"risk": "Brazil, China, Cuba, Italy, Japan, United States. USSR counts for no country. Checked on the Wikipedia article. ",
+		"batch": 4
 	},
 	{
 		"difficulty": 3,

@@ -686,7 +686,7 @@
 		"id": "sports-olympic-basketball-medals",
 		"category": "sports",
 		"difficulty": 2,
-		"prompt": "Pick countries that won a medal in men's Olympic basketball up to 2026",
+		"prompt": "Pick countries that won a medal in men's Olympic basketball up to 2024",
 		"answers": [
 			"USA",
 			"CAN",
@@ -704,7 +704,7 @@
 			"SRB",
 			"AUS"
 		],
-		"note": "The source says no team carried on the records of the Soviet Union or Yugoslavia. Their medals add no other country. Russia won bronze in 2012. Serbia won silver in 2016 and bronze in 2024. Croatia won silver in 1992. Lithuania won bronze in 1992, 1996 and 2000. Slovenia and Germany finished fourth, so they do not count.",
+		"note": "The Soviet Union counts as Russia, its successor state. The source says no team carried on the records of Yugoslavia, so its medals add no country. Russia won bronze in 2012. Serbia won silver in 2016 and bronze in 2024. Croatia won silver in 1992. Lithuania won bronze in 1992, 1996 and 2000. Slovenia and Germany finished fourth, so they do not count.",
 		"source": "https://en.wikipedia.org/wiki/Basketball_at_the_Summer_Olympics",
 		"asOf": "2026-11-28",
 		"status": "approved",
@@ -714,7 +714,7 @@
 		"id": "sports-olympic-volleyball-gold",
 		"category": "sports",
 		"difficulty": 2,
-		"prompt": "Pick countries that won Olympic gold in men's volleyball up to 2026",
+		"prompt": "Pick countries that won Olympic gold in men's volleyball up to 2024",
 		"answers": [
 			"BRA",
 			"FRA",
@@ -725,7 +725,7 @@
 			"SRB",
 			"USA"
 		],
-		"note": "The Soviet Union won in 1964, 1968 and 1980. Russia also won in 2012, so Russia counts. Yugoslavia won in 2000. The Serbian team page counts this gold for Serbia, so Serbia counts.",
+		"note": "The Soviet Union won in 1964, 1968 and 1980. It counts as Russia, its successor state. Russia also won in 2012. Yugoslavia won in 2000. The Serbian team page counts this gold for Serbia, so Serbia counts.",
 		"source": "https://en.wikipedia.org/wiki/Volleyball_at_the_Summer_Olympics",
 		"asOf": "2026-11-28",
 		"status": "approved",
@@ -909,12 +909,13 @@
 			"CZE",
 			"UKR",
 			"ARG",
-			"HRV"
+			"HRV",
+			"RUS"
 		],
-		"note": "The list shows Blokhin and Belanov as Soviet Union and Masopust as Czechoslovakia. They count for no country. Russia is a near miss. Yashin won in 1963 for the Soviet Union, which counts for no country. Stanley Matthews, Law, Best and Kane count as the United Kingdom. The list shows Di Stéfano as Spain and Sívori as Italy, but Messi gives Argentina. Kane won in 2026.",
+		"note": "The list shows Yashin (1963), Blokhin (1975) and Belanov (1986) as Soviet Union. They count for Russia, because Russia is the successor state of the Soviet Union. The list shows Masopust as Czechoslovakia, which counts for no country. Stanley Matthews, Law, Best and Kane count as the United Kingdom. The list shows Di Stéfano as Spain and Sívori as Italy, but Messi gives Argentina. Kane won in 2026.",
 		"source": "https://en.wikipedia.org/wiki/Ballon_d%27Or",
 		"asOf": "2026-11-28",
-		"status": "draft",
+		"status": "approved",
 		"terms": [
 			{
 				"term": "Ballon d'Or",
@@ -1036,9 +1037,10 @@
 			"CMR",
 			"ARG",
 			"MEX",
-			"BRA"
+			"BRA",
+			"RUS"
 		],
-		"note": "Great Britain won in 1900, 1908 and 1912 and counts as the United Kingdom. The Soviet Union, Yugoslavia, East Germany and Czechoslovakia also won gold. They count for no country. The all-time Olympic medal table does not combine former countries with their successors. Canada counts for 1904. The club Galt FC played for Canada, and the IOC counts the tournament. Denmark won in 1906, but the IOC does not count the 1906 Games, so Denmark does not count.",
+		"note": "Great Britain won in 1900, 1908 and 1912 and counts as the United Kingdom. The Soviet Union won in 1956 and 1988. It counts as Russia, its successor state. Yugoslavia, East Germany and Czechoslovakia also won gold. They count for no country, because the IOC medal table does not give their medals to another country. Canada counts for 1904. The club Galt FC played for Canada, and the IOC counts the tournament. Denmark won in 1906, but the IOC does not count the 1906 Games, so Denmark does not count.",
 		"source": "https://en.wikipedia.org/wiki/Football_at_the_Summer_Olympics",
 		"asOf": "2026-11-28",
 		"status": "approved",
@@ -1372,6 +1374,564 @@
 			{
 				"term": "FIFA Futsal World Cup",
 				"definition": "A world tournament for national teams in futsal. Futsal is a form of indoor football with five players on each side."
+			}
+		]
+	},
+	{
+		"id": "sports-french-open-open-era-champion-countries",
+		"category": "sports",
+		"difficulty": 1,
+		"prompt": "Pick countries of men's singles champions at the French Open in the Open Era up to 2026",
+		"answers": [
+			"AUS",
+			"ESP",
+			"ROU",
+			"SWE",
+			"ITA",
+			"ARG",
+			"FRA",
+			"USA",
+			"ECU",
+			"AUT",
+			"RUS",
+			"BRA",
+			"CHE",
+			"SRB",
+			"DEU",
+			"CZE"
+		],
+		"note": "The Roland-Garros champions page shows Jan Kodeš (1970, 1971) with the Czech flag, so he counts for Czechia. It shows Ivan Lendl as USA. The Wikipedia list shows both men as Czechoslovakia. Zverev won in 2026 and counts for Germany. The Open Era starts in 1968.",
+		"source": "https://en.wikipedia.org/wiki/List_of_French_Open_men%27s_singles_champions",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "French Open",
+				"definition": "A big tennis tournament. Players play on clay courts."
+			},
+			{
+				"term": "Open Era",
+				"definition": "The time since 1968. In this time, professional players can enter the big tennis tournaments."
+			}
+		]
+	},
+	{
+		"id": "sports-australian-open-open-era-champion-countries",
+		"category": "sports",
+		"difficulty": 1,
+		"prompt": "Pick countries of Australian Open men's singles champions in the Open Era up to 2026",
+		"answers": [
+			"AUS",
+			"USA",
+			"ARG",
+			"ZAF",
+			"SWE",
+			"DEU",
+			"CZE",
+			"RUS",
+			"CHE",
+			"SRB",
+			"ESP",
+			"ITA"
+		],
+		"note": "The Wikipedia list shows Ivan Lendl as Czechoslovakia in 1989 and 1990. He counts for no country. Petr Korda won in 1998 for Czechia. Johan Kriek won in 1981 for South Africa and in 1982 for the United States. Boris Becker won in 1991 and 1996 for Germany. Alcaraz won in 2026.",
+		"source": "https://en.wikipedia.org/wiki/List_of_Australian_Open_men%27s_singles_champions",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Australian Open",
+				"definition": "A big tennis tournament. Players play on hard courts."
+			},
+			{
+				"term": "Open Era",
+				"definition": "The time since 1968. In this time, professional players can enter the big tennis tournaments."
+			}
+		]
+	},
+	{
+		"id": "sports-olympic-mens-100m-gold-countries",
+		"category": "sports",
+		"difficulty": 1,
+		"prompt": "Pick countries of athletes who won Olympic gold in the men's 100 m up to 2024",
+		"answers": [
+			"USA",
+			"GBR",
+			"JAM",
+			"CAN",
+			"TTO",
+			"ITA",
+			"ZAF",
+			"RUS",
+			"DEU"
+		],
+		"note": "Great Britain counts as the United Kingdom. Borzov won in 1972 for the Soviet Union, which counts as Russia, its successor state. Olympedia lists Hary, who won in 1960 for the United Team of Germany, as Germany. The IOC does not count the 1906 Games. Reggie Walker won in 1908 for South Africa.",
+		"source": "https://en.wikipedia.org/wiki/100_metres_at_the_Olympics",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "sports-premier-league-golden-boot-countries",
+		"category": "sports",
+		"difficulty": 1,
+		"prompt": "Pick countries of players who won the Premier League Golden Boot up to 2026",
+		"answers": [
+			"GBR",
+			"ARG",
+			"BGR",
+			"EGY",
+			"FRA",
+			"GAB",
+			"CIV",
+			"NLD",
+			"NOR",
+			"PRT",
+			"SEN",
+			"KOR",
+			"TTO",
+			"URY"
+		],
+		"note": "A shared award counts for each winner. England counts as the United Kingdom. Haaland of Norway won the 2025-26 award.",
+		"source": "https://en.wikipedia.org/wiki/Premier_League_Golden_Boot",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Premier League",
+				"definition": "The top men's football league of one country. Twenty clubs play in it each season."
+			},
+			{
+				"term": "Golden Boot",
+				"definition": "A yearly award for the player who scores the most goals in the league season."
+			}
+		]
+	},
+	{
+		"id": "sports-six-nations-rugby-championship-countries",
+		"category": "sports",
+		"difficulty": 1,
+		"prompt": "Pick countries with a men's team in the 2025 Six Nations or the 2025 Rugby Championship",
+		"answers": [
+			"GBR",
+			"IRL",
+			"FRA",
+			"ITA",
+			"NZL",
+			"AUS",
+			"ZAF",
+			"ARG"
+		],
+		"note": "England, Scotland and Wales count as the United Kingdom. Ireland and the United Kingdom are both answers. The Rugby Championship did not take place in 2026.",
+		"source": "https://en.wikipedia.org/wiki/Six_Nations_Championship",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Six Nations",
+				"definition": "A yearly rugby union tournament between six national men's teams."
+			},
+			{
+				"term": "Rugby Championship",
+				"definition": "A yearly rugby union tournament between four national men's teams."
+			}
+		]
+	},
+	{
+		"id": "sports-laureus-sportsman-of-the-year-countries",
+		"category": "sports",
+		"difficulty": 1,
+		"prompt": "Pick countries of athletes who won the Laureus World Sportsman of the Year up to 2026",
+		"answers": [
+			"USA",
+			"DEU",
+			"CHE",
+			"JAM",
+			"ESP",
+			"SRB",
+			"GBR",
+			"ARG",
+			"NLD",
+			"SWE"
+		],
+		"note": "Lewis Hamilton and Lionel Messi shared the 2020 award. Both count. Tiger Woods won for the United States in 2000 and 2001.",
+		"source": "https://en.wikipedia.org/wiki/Laureus_World_Sports_Award_for_Sportsman_of_the_Year",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Laureus World Sportsman of the Year",
+				"definition": "A yearly sport award for one male athlete. The athlete can come from any sport."
+			}
+		]
+	},
+	{
+		"id": "sports-t20-world-cup-hosts",
+		"category": "sports",
+		"difficulty": 2,
+		"prompt": "Pick countries that hosted matches of the men's T20 World Cup up to 2026",
+		"answers": [
+			"ZAF",
+			"GBR",
+			"GUY",
+			"BRB",
+			"LCA",
+			"LKA",
+			"BGD",
+			"IND",
+			"ARE",
+			"OMN",
+			"AUS",
+			"USA",
+			"ATG",
+			"VCT",
+			"TTO"
+		],
+		"note": "Each country with at least one match counts. Caribbean countries count one by one. The 2010 matches took place in Guyana, Barbados and Saint Lucia. The 2024 matches took place in six Caribbean countries and the United States. The 2009 matches took place in England, which counts as the United Kingdom. The 2021 matches took place in the United Arab Emirates and Oman. The 2026 matches took place in India and Sri Lanka. The next edition is in 2028.",
+		"source": "https://en.wikipedia.org/wiki/Men%27s_T20_World_Cup",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "T20 World Cup",
+				"definition": "A cricket competition for national teams. In each match, each team bats for 20 overs."
+			}
+		]
+	},
+	{
+		"id": "sports-confederations-cup-finalists",
+		"category": "sports",
+		"difficulty": 2,
+		"prompt": "Pick countries that played in a FIFA Confederations Cup final up to 2017",
+		"answers": [
+			"ARG",
+			"AUS",
+			"BRA",
+			"CMR",
+			"CHL",
+			"DNK",
+			"FRA",
+			"DEU",
+			"JPN",
+			"MEX",
+			"SAU",
+			"ESP",
+			"USA"
+		],
+		"note": "Both teams of each final count, the winner and the runner-up. FIFA counts the King Fahd Cup editions of 1992 and 1995 as Confederations Cups. FIFA ended the tournament, and the 2017 edition was the last.",
+		"source": "https://en.wikipedia.org/wiki/FIFA_Confederations_Cup",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "FIFA Confederations Cup",
+				"definition": "A football competition for national teams. FIFA held it between 1992 and 2017."
+			}
+		]
+	},
+	{
+		"id": "sports-club-world-cup-finalists",
+		"category": "sports",
+		"difficulty": 2,
+		"prompt": "Pick countries of clubs that played in a FIFA Club World Cup final up to 2025",
+		"answers": [
+			"ARG",
+			"BRA",
+			"COD",
+			"ECU",
+			"GBR",
+			"FRA",
+			"DEU",
+			"ITA",
+			"JPN",
+			"MEX",
+			"MAR",
+			"SAU",
+			"ESP",
+			"ARE"
+		],
+		"note": "The club of the winner and the club of the runner-up both count, for the final of each edition from 2000 to 2025. The country of the club counts. English clubs count as the United Kingdom. The next edition is in 2029.",
+		"source": "https://en.wikipedia.org/wiki/FIFA_Club_World_Cup",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "FIFA Club World Cup",
+				"definition": "A football competition between top clubs from different parts of the world."
+			}
+		]
+	},
+	{
+		"id": "sports-mens-handball-world-championship-winners",
+		"category": "sports",
+		"difficulty": 2,
+		"prompt": "Pick countries that won the men's World Handball Championship up to 2025",
+		"answers": [
+			"DEU",
+			"SWE",
+			"ROU",
+			"RUS",
+			"FRA",
+			"HRV",
+			"ESP",
+			"DNK"
+		],
+		"note": "West Germany won in 1978 and counts as Germany. The Soviet Union won in 1982 and counts as Russia, its successor state. The IHF lists Yugoslavia and Czechoslovakia as separate teams, so their wins count for no country. Russia won in 1993 and 1997. The next edition is in 2027.",
+		"source": "https://en.wikipedia.org/wiki/IHF_World_Men%27s_Handball_Championship",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "sports-olympic-womens-100m-gold-nationalities",
+		"category": "sports",
+		"difficulty": 2,
+		"prompt": "Pick countries of athletes who won Olympic gold in the women's 100 m up to 2024",
+		"answers": [
+			"USA",
+			"POL",
+			"NLD",
+			"AUS",
+			"DEU",
+			"BLR",
+			"JAM",
+			"LCA",
+			"RUS"
+		],
+		"note": "Nationality is the country the athlete competed for. West Germany won in 1976 and counts as Germany. The Soviet Union won in 1980 and counts as Russia, its successor state. East Germany won in 1972. Olympedia lists it as a separate team, so it counts for no country. The 2000 gold was vacated.",
+		"source": "https://www.olympedia.org/event_names/95",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "sports-aquatics-worlds-hosts",
+		"category": "sports",
+		"difficulty": 3,
+		"prompt": "Pick countries that hosted the World Aquatics Championships up to 2025",
+		"answers": [
+			"COL",
+			"DEU",
+			"ECU",
+			"ESP",
+			"AUS",
+			"ITA",
+			"JPN",
+			"CAN",
+			"CHN",
+			"RUS",
+			"HUN",
+			"KOR",
+			"QAT",
+			"SGP",
+			"SRB"
+		],
+		"note": "The first edition in 1973 took place in Belgrade, Yugoslavia. Belgrade is in Serbia today, so Serbia counts. The 1978 edition took place in West Berlin. West Germany counts as Germany. The 2027 edition in Budapest and the 2029 edition in Beijing are in the future, so they do not add a country.",
+		"source": "https://en.wikipedia.org/wiki/World_Aquatics_Championships",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "World Aquatics Championships",
+				"definition": "A contest for the best swimmers, divers and other water sport athletes. It takes place every one or two years."
+			}
+		]
+	},
+	{
+		"id": "sports-womens-rugby-world-cup-hosts",
+		"category": "sports",
+		"difficulty": 3,
+		"prompt": "Pick countries that hosted the Women's Rugby World Cup up to 2025",
+		"answers": [
+			"GBR",
+			"NLD",
+			"ESP",
+			"CAN",
+			"FRA",
+			"IRL",
+			"NZL"
+		],
+		"note": "Wales (1991), Scotland (1994) and England (2010 and 2025) count as the United Kingdom. The 2021 edition took place in New Zealand in 2022. The 2029 edition in Australia is in the future, so Australia does not count.",
+		"source": "https://en.wikipedia.org/wiki/Women's_Rugby_World_Cup",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Women's Rugby World Cup",
+				"definition": "A contest between national women's teams in a sport with an oval ball. It takes place every four years."
+			}
+		]
+	},
+	{
+		"id": "sports-presidents-cup-hosts",
+		"category": "sports",
+		"difficulty": 3,
+		"prompt": "Pick countries that hosted the Presidents Cup in golf up to 2026",
+		"answers": [
+			"USA",
+			"AUS",
+			"CAN",
+			"KOR",
+			"ZAF"
+		],
+		"note": "The United States, Australia, Canada, South Korea and South Africa hosted an edition. The 2028 edition in Australia is in the future.",
+		"source": "https://en.wikipedia.org/wiki/Presidents_Cup",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Presidents Cup",
+				"definition": "A golf contest between two teams of top players. It takes place every two years."
+			}
+		]
+	},
+	{
+		"id": "sports-womens-cricket-world-cup-match-hosts",
+		"category": "sports",
+		"difficulty": 3,
+		"prompt": "Pick countries that hosted matches of the Women's Cricket World Cup up to 2025",
+		"answers": [
+			"GBR",
+			"IND",
+			"NZL",
+			"AUS",
+			"ZAF",
+			"LKA"
+		],
+		"note": "England and Wales count as the United Kingdom. India was the official host in 2025, but Sri Lanka hosted all matches of Pakistan and a few other matches. The 2029 edition is in the future.",
+		"source": "https://en.wikipedia.org/wiki/Women's_Cricket_World_Cup",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Women's Cricket World Cup",
+				"definition": "A contest between national women's teams in a bat and ball sport. It takes place every few years."
+			}
+		]
+	},
+	{
+		"id": "sports-icc-champions-trophy-hosts",
+		"category": "sports",
+		"difficulty": 3,
+		"prompt": "Pick countries that hosted matches of the ICC Champions Trophy in cricket up to 2025",
+		"answers": [
+			"BGD",
+			"KEN",
+			"LKA",
+			"GBR",
+			"IND",
+			"ZAF",
+			"PAK",
+			"ARE"
+		],
+		"note": "England and Wales count as the United Kingdom. The 2009 edition moved to South Africa from Pakistan. Pakistan and the United Arab Emirates hosted matches in 2025. India played its matches in the United Arab Emirates. The ICC KnockOut Trophy of 1998 in Bangladesh and of 2000 in Kenya counts as the first two editions. The 2029 edition in India is in the future, but India already counts for 2006.",
+		"source": "https://en.wikipedia.org/wiki/ICC_Champions_Trophy",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "ICC Champions Trophy",
+				"definition": "A contest between the best national men's teams in a bat and ball sport. The International Cricket Council runs it."
+			}
+		]
+	},
+	{
+		"id": "sports-olympic-table-tennis-gold",
+		"category": "sports",
+		"difficulty": 3,
+		"prompt": "Pick countries that won Olympic gold in table tennis up to 2024",
+		"answers": [
+			"CHN",
+			"KOR",
+			"JPN",
+			"SWE"
+		],
+		"note": "The medal table of the article shows gold medals for only four countries.",
+		"source": "https://en.wikipedia.org/wiki/Table_tennis_at_the_Summer_Olympics",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "sports-olympic-rugby-sevens-gold",
+		"category": "sports",
+		"difficulty": 3,
+		"prompt": "Pick countries that won Olympic gold in rugby sevens up to 2024",
+		"answers": [
+			"AUS",
+			"FJI",
+			"FRA",
+			"NZL"
+		],
+		"note": "Fiji won the men's event in 2016 and 2020, and France won it in 2024. Australia won the women's event in 2016, and New Zealand won it in 2020 and 2024.",
+		"source": "https://en.wikipedia.org/wiki/Rugby_sevens_at_the_Summer_Olympics",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "rugby sevens",
+				"definition": "A form of rugby with seven players on each team. A match is short."
+			}
+		]
+	},
+	{
+		"id": "sports-olympic-mens-handball-gold",
+		"category": "sports",
+		"difficulty": 3,
+		"prompt": "Pick countries that won Olympic gold in men's handball up to 2024",
+		"answers": [
+			"HRV",
+			"DNK",
+			"FRA",
+			"DEU",
+			"RUS"
+		],
+		"note": "Germany counts only for the 1936 title. That title was in field handball, played on grass. It counts by the inclusive rule. The Soviet Union won in 1976 and 1988 and counts as Russia, its successor state. Yugoslavia, East Germany and the Unified Team of 1992 count for no country. The medal table of the article lists each of them separately.",
+		"source": "https://en.wikipedia.org/wiki/Handball_at_the_Summer_Olympics",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "sports-olympic-womens-volleyball-gold",
+		"category": "sports",
+		"difficulty": 3,
+		"prompt": "Pick countries that won Olympic gold in women's indoor volleyball up to 2024",
+		"answers": [
+			"BRA",
+			"CHN",
+			"CUB",
+			"ITA",
+			"JPN",
+			"USA",
+			"RUS"
+		],
+		"note": "The Soviet Union won four times (1968, 1972, 1980 and 1988). It counts as Russia, its successor state. Japan won in 1964 and 1976, and Cuba won in 1992, 1996 and 2000.",
+		"source": "https://en.wikipedia.org/wiki/Volleyball_at_the_Summer_Olympics",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "sports-inter-cities-fairs-cup-winners",
+		"category": "sports",
+		"difficulty": 3,
+		"prompt": "Pick countries of clubs that won the Inter-Cities Fairs Cup up to 1971",
+		"answers": [
+			"ESP",
+			"ITA",
+			"HUN",
+			"HRV",
+			"GBR"
+		],
+		"note": "Dinamo Zagreb won in 1967. Zagreb is in Croatia today, so Croatia counts. A club counts for the country of its city today. Leeds United, Newcastle United and Arsenal count as the United Kingdom. The cup ended in 1971.",
+		"source": "https://en.wikipedia.org/wiki/Inter-Cities_Fairs_Cup",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Inter-Cities Fairs Cup",
+				"definition": "A football contest between clubs from several cities. It took place from 1955 to 1971."
 			}
 		]
 	}

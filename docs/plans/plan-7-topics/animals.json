@@ -581,6 +581,61 @@
 		"batch": 3
 	},
 	{
+		"difficulty": 1,
+		"family": "1",
+		"topic": "Where it lives: rhinoceroses",
+		"test": "The species is native and extant in the country",
+		"prompt": "Pick countries where wild rhinos live",
+		"items": [
+			"Rhinocerotidae",
+			"rhinos",
+			"white rhinoceros",
+			"black rhinoceros",
+			"Indian rhinoceros",
+			"Javan rhinoceros",
+			"Sumatran rhinoceros"
+		],
+		"answersExpected": 16,
+		"source": "https://www.iucnredlist.org/search?query=rhinoceros&searchType=species",
+		"asOf": true,
+		"risk": "All 5 species together. MDD: white 11 (Congo DR and South Sudan doubtful, the northern white is extinct in the wild), black 12, Indian IND NPL, Javan and Sumatran IDN. 16 answers. Reintroduced populations count. Overlap 0.65 with plains zebra.",
+		"batch": 4
+	},
+	{
+		"difficulty": 1,
+		"family": "1",
+		"topic": "Where it lives: giraffes",
+		"test": "The species is native and extant in the country",
+		"prompt": "Pick countries where wild giraffes live",
+		"items": [
+			"Giraffa",
+			"giraffes"
+		],
+		"answersExpected": 18,
+		"source": "https://www.iucnredlist.org/search?query=Giraffa&searchType=species",
+		"asOf": true,
+		"risk": "MDD splits 4 species: northern 9, southern 6, Maasai 3, reticulated 3. 18 answers together. Check reintroduced herds (Rwanda, Senegal, Eswatini, Malawi). Overlap 0.59 with plains zebra.",
+		"batch": 4,
+		"skip": "22 countries with reintroduced herds, and 0.77 overlap with plains zebra"
+	},
+	{
+		"difficulty": 1,
+		"family": "1",
+		"topic": "Where it lives: harbour seals",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild harbour seals live",
+		"items": [
+			"Phoca vitulina",
+			"harbour seals",
+			"common seals"
+		],
+		"answersExpected": 18,
+		"source": "https://www.iucnredlist.org/search?query=Phoca%20vitulina&searchType=species",
+		"asOf": false,
+		"risk": "MDD lists 18 countries. Check Finland (Baltic) and the edges (Mexico, Portugal, Japan).",
+		"batch": 4
+	},
+	{
 		"difficulty": 2,
 		"family": "1",
 		"topic": "Where it lives: harp seals",
@@ -788,7 +843,8 @@
 		"answersExpected": 7,
 		"source": "https://www.iucnredlist.org/search?query=Pharomachrus%20mocinno&searchType=species",
 		"asOf": false,
-		"risk": "Mexico to Panama. Check El Salvador."
+		"risk": "Mexico to Panama. Check El Salvador.",
+		"skip": "0.70 overlap with coyote"
 	},
 	{
 		"difficulty": 2,
@@ -819,7 +875,9 @@
 		"answersExpected": 5,
 		"source": "https://www.iucnredlist.org/search?query=Antigone%20canadensis&searchType=species",
 		"asOf": false,
-		"risk": "Breeding and resident countries only. Settle with IUCN."
+		"risk": "Breeding and resident countries only. Settle with IUCN.",
+		"batch": 4,
+		"skip": "0.71 overlap with sea otter"
 	},
 	{
 		"difficulty": 2,
@@ -834,7 +892,8 @@
 		"answersExpected": 17,
 		"source": "https://www.iucnredlist.org/search?query=Jabiru%20mycteria&searchType=species",
 		"asOf": false,
-		"risk": "Check Peru and Uruguay."
+		"risk": "Check Peru and Uruguay.",
+		"skip": "0.85 overlap with jaguar"
 	},
 	{
 		"difficulty": 2,
@@ -913,7 +972,8 @@
 		"answersExpected": 10,
 		"source": "https://www.iucnredlist.org/search?query=Python%20bivittatus&searchType=species",
 		"asOf": false,
-		"risk": "Introduced in Florida, so the prompt says native."
+		"risk": "Introduced in Florida, so the prompt says native.",
+		"skip": "0.85 overlap with Asian elephant"
 	},
 	{
 		"difficulty": 2,
@@ -928,7 +988,8 @@
 		"answersExpected": 6,
 		"source": "https://www.iucnredlist.org/search?query=Arapaima%20gigas&searchType=species",
 		"asOf": false,
-		"risk": "Introduced in Asia and elsewhere. The genus has several species."
+		"risk": "Introduced in Asia and elsewhere. The genus has several species.",
+		"batch": 4
 	},
 	{
 		"difficulty": 2,
@@ -943,7 +1004,8 @@
 		"answersExpected": 8,
 		"source": "https://www.iucnredlist.org/search?query=Electrophorus%20electricus&searchType=species",
 		"asOf": false,
-		"risk": "Species split in 2019. Settle the range with the Red List."
+		"risk": "Species split in 2019. Settle the range with the Red List.",
+		"skip": "FishBase lists only 3 native countries"
 	},
 	{
 		"difficulty": 2,
@@ -1212,7 +1274,8 @@
 		"answersExpected": 6,
 		"source": "https://www.iucnredlist.org/search?query=Grus%20japonensis&searchType=species",
 		"asOf": false,
-		"risk": "Resident and breeding countries only."
+		"risk": "Resident and breeding countries only.",
+		"skip": "0.71 overlap with the mandarin duck question"
 	},
 	{
 		"difficulty": 2,
@@ -1242,7 +1305,8 @@
 		"answersExpected": 11,
 		"source": "https://www.iucnredlist.org/search?query=Buceros%20bicornis&searchType=species",
 		"asOf": false,
-		"risk": "Check Bhutan and Cambodia."
+		"risk": "Check Bhutan and Cambodia.",
+		"skip": "0.92 overlap with an existing question"
 	},
 	{
 		"difficulty": 2,
@@ -1257,7 +1321,9 @@
 		"answersExpected": 17,
 		"source": "https://www.iucnredlist.org/search?query=Dendroaspis%20polylepis&searchType=species",
 		"asOf": false,
-		"risk": "Check Chad and Ethiopia."
+		"risk": "Check Chad and Ethiopia.",
+		"batch": 4,
+		"skip": "The Reptile Database lists 25 countries"
 	},
 	{
 		"difficulty": 2,
@@ -1287,7 +1353,8 @@
 		"answersExpected": 6,
 		"source": "https://www.iucnredlist.org/search?query=Latimeria%20chalumnae&searchType=species",
 		"asOf": false,
-		"risk": "West Indian Ocean species only. Indonesian coelacanth is another species."
+		"risk": "West Indian Ocean species only. Indonesian coelacanth is another species.",
+		"batch": 4
 	},
 	{
 		"difficulty": 2,
@@ -1317,7 +1384,8 @@
 		"answersExpected": 18,
 		"source": "https://www.iucnredlist.org/search?query=Ursus%20thibetanus&searchType=species",
 		"asOf": false,
-		"risk": "Check Pakistan and Afghanistan."
+		"risk": "Check Pakistan and Afghanistan.",
+		"batch": 4
 	},
 	{
 		"difficulty": 2,
@@ -1366,6 +1434,73 @@
 		"asOf": true,
 		"risk": "Dutch and British Caribbean territories count for their countries.",
 		"batch": 3
+	},
+	{
+		"difficulty": 2,
+		"family": "1",
+		"topic": "Where it lives: grey parrots (African grey)",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild grey parrots are native",
+		"items": [
+			"Psittacus erithacus",
+			"grey parrots",
+			"African grey parrots"
+		],
+		"answersExpected": 16,
+		"source": "https://www.iucnredlist.org/search?query=Psittacus%20erithacus&searchType=species",
+		"asOf": false,
+		"risk": "Source is BirdLife. Native extant rows only: Benin and Togo are extinct introductions. Sao Tome and Principe and Kenya are edge answers. The Timneh parrot is a separate species. Overlap with gorilla 0.63 and chimpanzee 0.57.",
+		"batch": 4
+	},
+	{
+		"difficulty": 2,
+		"family": "1",
+		"topic": "Where it lives: wapiti (elk)",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild wapiti are native",
+		"items": [
+			"Cervus canadensis",
+			"wapiti",
+			"elk"
+		],
+		"answersExpected": 8,
+		"source": "https://www.iucnredlist.org/search?query=Cervus%20canadensis&searchType=species",
+		"asOf": false,
+		"risk": "Source is MDD. Risk: the name elk means moose in Europe. Check Bhutan, Kyrgyzstan and Kazakhstan on the IUCN page. Introduced herds elsewhere (New Zealand, Argentina) do not count.",
+		"batch": 4
+	},
+	{
+		"difficulty": 2,
+		"family": "1",
+		"topic": "Where it lives: mandarin ducks",
+		"test": "The IUCN Red List range lists the species as native and extant in the country",
+		"prompt": "Pick countries where wild mandarin ducks are native",
+		"items": [
+			"Aix galericulata",
+			"mandarin ducks"
+		],
+		"answersExpected": 6,
+		"source": "https://www.iucnredlist.org/search?query=Aix%20galericulata&searchType=species",
+		"asOf": false,
+		"risk": "Source is BirdLife. Introduced birds in Europe do not count (they live wild in Britain, Germany, France). Overlap 0.71 with the difficulty 2 topic red-crowned cranes (CHN JPN KOR MNG PRK RUS) and 0.71 with sika deer. Keep only one of them. BirdLife: native CHN JPN KOR PRK RUS TWN (Hong Kong counts for China). Overlap 0.71 with the free red-crowned crane topic: keep one.",
+		"batch": 4
+	},
+	{
+		"difficulty": 2,
+		"family": "D",
+		"topic": "Plant range: Japanese camellias (Camellia japonica)",
+		"test": "The Plants of the World Online (Kew) native range includes the country",
+		"prompt": "Pick countries where wild Japanese camellias (Camellia japonica) are native",
+		"items": [
+			"Camellia japonica",
+			"Japanese camellia"
+		],
+		"answersExpected": 5,
+		"source": "https://powo.science.kew.org/results?q=Camellia%20japonica",
+		"asOf": false,
+		"risk": "Weakest topic. WCVP region Korea covers both Korean states. Nansei-shoto counts for Japan. Fame is more difficulty 2 than 1.",
+		"batch": 4,
+		"skip": "0.83 overlap with the mandarin duck question"
 	},
 	{
 		"difficulty": 3,
@@ -1477,7 +1612,9 @@
 		"answersExpected": 8,
 		"source": "https://www.iucnredlist.org/search?query=Monachus%20monachus&searchType=species",
 		"asOf": false,
-		"risk": "Greece, Turkey, Cyprus, Mauritania, Morocco, Portugal, Spain, Western Sahara. Check each."
+		"risk": "Greece, Turkey, Cyprus, Mauritania, Morocco, Portugal, Spain, Western Sahara. Check each.",
+		"batch": 4,
+		"skip": "MDD marks 11 of 20 countries as doubtful; no reliable country list"
 	},
 	{
 		"difficulty": 3,
@@ -1540,7 +1677,9 @@
 		"answersExpected": 11,
 		"source": "https://www.iucnredlist.org/search?query=Neofelis%20nebulosa&searchType=species",
 		"asOf": false,
-		"risk": "Check Bangladesh and Vietnam."
+		"risk": "Check Bangladesh and Vietnam.",
+		"batch": 4,
+		"skip": "0.85 overlap with Asian elephant"
 	},
 	{
 		"difficulty": 3,
@@ -1571,7 +1710,9 @@
 		"answersExpected": 9,
 		"source": "https://www.iucnredlist.org/search?query=Opisthocomus%20hoazin&searchType=species",
 		"asOf": false,
-		"risk": "Check Trinidad."
+		"risk": "Check Trinidad.",
+		"batch": 4,
+		"skip": "0.82 overlap with green anaconda"
 	},
 	{
 		"difficulty": 3,
@@ -1586,7 +1727,9 @@
 		"answersExpected": 9,
 		"source": "https://www.iucnredlist.org/search?query=Sula%20nebouxii&searchType=species",
 		"asOf": false,
-		"risk": "Breeding countries only."
+		"risk": "Breeding countries only.",
+		"batch": 4,
+		"skip": "0.73 overlap with Baird's tapir"
 	},
 	{
 		"difficulty": 3,
@@ -1616,7 +1759,8 @@
 		"answersExpected": 5,
 		"source": "https://www.iucnredlist.org/search?query=Eudyptes%20chrysocome&searchType=species",
 		"asOf": false,
-		"risk": "Breeding countries. Territories count for their country."
+		"risk": "Breeding countries. Territories count for their country.",
+		"batch": 4
 	},
 	{
 		"difficulty": 3,
@@ -1631,7 +1775,8 @@
 		"answersExpected": 5,
 		"source": "https://www.iucnredlist.org/search?query=Aptenodytes%20patagonicus&searchType=species",
 		"asOf": false,
-		"risk": "Breeding on sub-Antarctic islands. Territories count (Falklands, South Georgia, Crozet, Marion, Macquarie)."
+		"risk": "Breeding on sub-Antarctic islands. Territories count (Falklands, South Georgia, Crozet, Marion, Macquarie).",
+		"skip": "the rockhopper penguin question has 6 of its 7 countries"
 	},
 	{
 		"difficulty": 3,
@@ -1646,7 +1791,8 @@
 		"answersExpected": 9,
 		"source": "https://www.iucnredlist.org/search?query=Balaeniceps%20rex&searchType=species",
 		"asOf": false,
-		"risk": "Check Kenya and Malawi."
+		"risk": "Check Kenya and Malawi.",
+		"batch": 4
 	},
 	{
 		"difficulty": 3,
@@ -1707,7 +1853,8 @@
 		"answersExpected": 4,
 		"source": "https://www.iucnredlist.org/search?query=Eublepharis%20macularius&searchType=species",
 		"asOf": false,
-		"risk": "Check Iran and Afghanistan."
+		"risk": "Check Iran and Afghanistan.",
+		"batch": 4
 	},
 	{
 		"difficulty": 3,
@@ -1996,6 +2143,8 @@
 		"answersExpected": 17,
 		"source": "https://powo.science.kew.org/results?q=Leontopodium%20nivale",
 		"asOf": false,
-		"risk": "POWO range lists many mountain countries. Check the subspecies alpinum."
+		"risk": "POWO range lists many mountain countries. Check the subspecies alpinum.",
+		"batch": 4,
+		"skip": "approximately 21 countries, because the WCVP region NW Balkan Peninsula covers 7 countries"
 	}
 ]

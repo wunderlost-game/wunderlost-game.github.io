@@ -455,7 +455,8 @@
   "answersExpected": 4,
   "source": "https://en.wikipedia.org/wiki/Google",
   "asOf": false,
-  "risk": "The note names the articles of WeChat, Line, KakaoTalk."
+  "risk": "The note names the articles of WeChat, Line, KakaoTalk.",
+  "skip": "Google is in a batch 3 question; WeChat belongs to Tencent (existing). Replaced by the social networks topic."
  },
  {
   "difficulty": 1,
@@ -551,7 +552,8 @@
   "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/Mattel",
   "asOf": false,
-  "risk": "The note names the articles of Ravensburger, Tomy, BRIO, Games Workshop."
+  "risk": "The note names the articles of Ravensburger, Tomy, BRIO, Games Workshop.",
+  "skip": "BRIO belongs to Ravensburger. Replaced by the toy makers topic."
  },
  {
   "difficulty": 1,
@@ -587,7 +589,8 @@
   "answersExpected": 4,
   "source": "https://en.wikipedia.org/wiki/Baidu",
   "asOf": false,
-  "risk": "Yandex split its Russian and Dutch parts in 2024. Settle this in the note. The note names the articles of Yandex, Naver, Seznam."
+  "risk": "Yandex split its Russian and Dutch parts in 2024. Settle this in the note. The note names the articles of Yandex, Naver, Seznam.",
+  "skip": "Baidu and Naver are in a batch 3 question; Yandex split in 2024."
  },
  {
   "difficulty": 1,
@@ -747,6 +750,202 @@
   "asOf": true,
   "risk": "Check that each started where its head office is now.",
   "batch": 3
+ },
+ {
+  "difficulty": 1,
+  "family": "5",
+  "topic": "Home of airlines: Delta, Aeroflot and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Delta Air Lines, Aeroflot, IndiGo, Pegasus Airlines and easyJet",
+  "items": [
+   "Delta Air Lines",
+   "Aeroflot",
+   "IndiGo",
+   "Pegasus Airlines",
+   "easyJet"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Delta_Air_Lines",
+  "asOf": false,
+  "risk": "Players know Delta, Aeroflot and easyJet. IndiGo is the head office at Gurugram; Pegasus at Istanbul. Conflict: none (new items; airline topics exist with other items).",
+  "batch": 4
+ },
+ {
+  "difficulty": 1,
+  "family": "5",
+  "topic": "Home of oil companies: BP, ExxonMobil and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of BP, ExxonMobil, Petronas, Lukoil and Eni",
+  "items": [
+   "BP",
+   "ExxonMobil",
+   "Petronas",
+   "Lukoil",
+   "Eni"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/BP",
+  "asOf": false,
+  "risk": "Eni and Petronas are the least known. Shell is left out on purpose (two homes). Players may not know Eni and Lukoil. Petronas is state-owned in Malaysia.",
+  "batch": 4
+ },
+ {
+  "difficulty": 1,
+  "family": "5",
+  "topic": "Home of drug and health companies: Bayer, Roche and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Bayer, Roche, GSK and Johnson & Johnson",
+  "items": [
+   "Bayer",
+   "Roche",
+   "GSK",
+   "Johnson & Johnson"
+  ],
+  "answersExpected": 4,
+  "source": "https://en.wikipedia.org/wiki/Bayer",
+  "asOf": false,
+  "risk": "AstraZeneca left out (UK and Sweden). Answer set is 80% like the food question on sweets brands (other category) and 60% like the lab equipment topic; both under 70%.",
+  "batch": 4
+ },
+ {
+  "difficulty": 1,
+  "family": "5",
+  "topic": "Home of social networks: Facebook, VK and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Facebook, VK, KakaoTalk and Weibo",
+  "items": [
+   "Facebook",
+   "VK",
+   "KakaoTalk",
+   "Weibo"
+  ],
+  "answersExpected": 4,
+  "source": "https://en.wikipedia.org/wiki/Facebook",
+  "asOf": false,
+  "risk": "WeChat belongs to Tencent and Line to Naver, both in existing questions. The note names the articles of VK, KakaoTalk, Weibo.",
+  "batch": 4
+ },
+ {
+  "difficulty": 1,
+  "family": "5",
+  "topic": "Home of toy makers: Mattel, Ravensburger and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Mattel, Ravensburger, Takara Tomy, Games Workshop and Spin Master",
+  "items": [
+   "Mattel",
+   "Ravensburger",
+   "Takara Tomy",
+   "Games Workshop",
+   "Spin Master"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Mattel",
+  "asOf": false,
+  "risk": "BRIO belongs to Ravensburger, so it is not used. The note names the articles of Ravensburger, Takara Tomy, Games Workshop, Spin Master.",
+  "batch": 4
+ },
+ {
+  "difficulty": 1,
+  "family": "5",
+  "topic": "Home of car brands: Seat, Dodge and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Seat, Dodge, Geely, Daihatsu and VinFast",
+  "items": [
+   "Seat",
+   "Dodge",
+   "Geely",
+   "Daihatsu",
+   "VinFast"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Seat",
+  "asOf": false,
+  "risk": "Seat belongs to Volkswagen and Daihatsu to Toyota; the home does not change. The note names the articles of Dodge, Geely, Daihatsu, VinFast.",
+  "batch": 4
+ },
+ {
+  "difficulty": 1,
+  "family": "5",
+  "topic": "Home of supermarket chains: Costco, Lidl and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Costco, Lidl, Sainsbury's, Coles and Migros",
+  "items": [
+   "Costco",
+   "Lidl",
+   "Sainsbury's",
+   "Coles",
+   "Migros"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Costco",
+  "asOf": false,
+  "risk": "The note names the articles of Lidl, Sainsbury's, Coles, Migros.",
+  "batch": 4
+ },
+ {
+  "difficulty": 1,
+  "family": "5",
+  "topic": "Home of banks: BNP Paribas, Goldman Sachs and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of BNP Paribas, Goldman Sachs, Sberbank, Itaú Unibanco and UniCredit",
+  "items": [
+   "BNP Paribas",
+   "Goldman Sachs",
+   "Sberbank",
+   "Itaú Unibanco",
+   "UniCredit"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/BNP_Paribas",
+  "asOf": false,
+  "risk": "The note names the articles of Goldman Sachs, Sberbank, Itaú Unibanco, UniCredit.",
+  "batch": 4
+ },
+ {
+  "difficulty": 1,
+  "family": "5",
+  "topic": "Home of video game companies: Sega, Epic Games and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Sega, Epic Games, Krafton and NetEase",
+  "items": [
+   "Sega",
+   "Epic Games",
+   "Krafton",
+   "NetEase"
+  ],
+  "answersExpected": 4,
+  "source": "https://en.wikipedia.org/wiki/Sega",
+  "asOf": false,
+  "risk": "Tencent owns part of Epic Games; the home does not change. The note names the articles of Epic Games, Krafton, NetEase.",
+  "batch": 4
+ },
+ {
+  "difficulty": 1,
+  "family": "3",
+  "topic": "Countries whose spacecraft reached Mars orbit or landed on Mars",
+  "test": "A spacecraft of the country went into orbit around Mars or landed on Mars (Soviet missions count for Russia, as in the Moon question; ESA missions count for no country)",
+  "prompt": "Pick countries whose spacecraft went into orbit around Mars or landed on Mars up to 2026",
+  "items": [
+   "Mars"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/List_of_missions_to_Mars",
+  "asOf": true,
+  "risk": "5 answers: USA RUS IND CHN ARE. Overlap with tech-moon-landers is 0.67. Japan Nozomi did not reach orbit. Check missions launched in 2026.",
+  "batch": 4
+ },
+ {
+  "difficulty": 1,
+  "family": "3",
+  "topic": "Countries that have carried out a nuclear explosion test",
+  "test": "The country has carried out at least one nuclear explosive test (UN/CTBTO and Wikipedia list of nuclear weapons tests)",
+  "prompt": "Pick countries that have carried out a nuclear explosive test up to 2026",
+  "items": [],
+  "answersExpected": 8,
+  "source": "https://en.wikipedia.org/wiki/List_of_nuclear_weapons_tests",
+  "asOf": true,
+  "risk": "Russia counts for the Soviet tests. Israel (Vela incident 1979) and South Africa never confirmed a test, so they do not count. Fixed list; North Korea last tested in 2017. Overlap with moon-lander and navigation topics 44%.",
+  "skip": "Sensitive subject; not used."
  },
  {
   "difficulty": 2,
@@ -1059,7 +1258,8 @@
   "answersExpected": 4,
   "source": "https://en.wikipedia.org/wiki/Netflix",
   "asOf": false,
-  "risk": "The note names the articles of iQiyi, Viaplay, Canal+."
+  "risk": "The note names the articles of iQiyi, Viaplay, Canal+.",
+  "batch": 4
  },
  {
   "difficulty": 2,
@@ -1095,7 +1295,8 @@
   "answersExpected": 4,
   "source": "https://en.wikipedia.org/wiki/Uber",
   "asOf": false,
-  "risk": "The note names the articles of Didi, Ola, Cabify."
+  "risk": "The note names the articles of Didi, Ola, Cabify.",
+  "batch": 4
  },
  {
   "difficulty": 2,
@@ -1112,7 +1313,8 @@
   "answersExpected": 4,
   "source": "https://en.wikipedia.org/wiki/eBay",
   "asOf": false,
-  "risk": "The note names the articles of Zalando, Ozon, JD.com."
+  "risk": "The note names the articles of Zalando, Ozon, JD.com.",
+  "batch": 4
  },
  {
   "difficulty": 2,
@@ -1156,18 +1358,19 @@
   "family": "5",
   "topic": "Home of farm machine makers: John Deere, Kubota and others",
   "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
-  "prompt": "Pick the home countries of John Deere, Kubota, Claas, Mahindra and Valtra.",
+  "prompt": "Pick the home countries of John Deere, Kubota, Claas, Valtra and Kverneland",
   "items": [
    "John Deere",
    "Kubota",
    "Claas",
-   "Mahindra",
-   "Valtra"
+   "Valtra",
+   "Kverneland"
   ],
   "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/John_Deere",
   "asOf": false,
-  "risk": "The note names the articles of Kubota, Claas, Mahindra, Valtra."
+  "risk": "Mahindra is in an existing question, so Kverneland replaces it. The note names the articles of Kubota, Claas, Valtra, Kverneland.",
+  "batch": 4
  },
  {
   "difficulty": 2,
@@ -1184,7 +1387,8 @@
   "answersExpected": 4,
   "source": "https://en.wikipedia.org/wiki/Caterpillar_Inc.",
   "asOf": false,
-  "risk": "The note names the articles of Komatsu, JCB, Sandvik."
+  "risk": "The note names the articles of Komatsu, JCB, Sandvik.",
+  "batch": 4
  },
  {
   "difficulty": 2,
@@ -1222,7 +1426,8 @@
   "answersExpected": 6,
   "source": "https://en.wikipedia.org/wiki/Scania_AB",
   "asOf": false,
-  "risk": "The note names the articles of DAF, Kenworth, Tatra, Hino, KamAZ."
+  "risk": "The note names the articles of DAF, Kenworth, Tatra, Hino, KamAZ.",
+  "batch": 4
  },
  {
   "difficulty": 2,
@@ -1259,17 +1464,18 @@
   "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/Lada",
   "asOf": false,
-  "risk": "Dacia belongs to Renault. Its own office is in Romania. Settle this in the note. The note names the articles of Tata Motors, Seat, Dacia, Geely."
+  "risk": "Dacia belongs to Renault. Its own office is in Romania. Settle this in the note. The note names the articles of Tata Motors, Seat, Dacia, Geely.",
+  "skip": "Lada is in a batch 3 question, Seat and Geely in batch 4, and the name Dacia suggests Romania."
  },
  {
   "difficulty": 2,
   "family": "5",
   "topic": "Home of phone makers: Motorola, BlackBerry and others",
   "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
-  "prompt": "Pick the home countries of Motorola, BlackBerry, Fairphone, Nothing and Oppo.",
+  "prompt": "Pick the home countries of Motorola, HTC, Fairphone, Nothing and Oppo",
   "items": [
    "Motorola",
-   "BlackBerry",
+   "HTC",
    "Fairphone",
    "Nothing",
    "Oppo"
@@ -1277,7 +1483,8 @@
   "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/Motorola_Mobility",
   "asOf": false,
-  "risk": "The note names the articles of BlackBerry, Fairphone, Nothing, Oppo."
+  "risk": "BlackBerry is in a batch 3 question, so HTC replaces it. The note names the articles of HTC, Fairphone, Nothing, Oppo.",
+  "batch": 4
  },
  {
   "difficulty": 2,
@@ -1492,7 +1699,8 @@
   "answersExpected": 15,
   "source": "https://en.wikipedia.org/wiki/International_Space_Station",
   "asOf": true,
-  "risk": "15 answers: Belgium, Canada, Denmark, France, Germany, Italy, Japan, Netherlands, Norway, Russia, Spain, Sweden, Switzerland, United Kingdom, United States. ESA members that do not take part do not count. Brazil has a NASA contract only and does not count."
+  "risk": "15 answers: Belgium, Canada, Denmark, France, Germany, Italy, Japan, Netherlands, Norway, Russia, Spain, Sweden, Switzerland, United Kingdom, United States. ESA members that do not take part do not count. Brazil has a NASA contract only and does not count.",
+  "batch": 4
  },
  {
   "difficulty": 2,
@@ -1530,6 +1738,82 @@
   "asOf": true,
   "risk": "Pfizer was started in New York by two German immigrants: the home is the United States.",
   "batch": 3
+ },
+ {
+  "difficulty": 2,
+  "family": "5",
+  "topic": "Home of AI companies: OpenAI, DeepSeek and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of OpenAI, DeepSeek, Mistral AI, Cohere and Aleph Alpha",
+  "items": [
+   "OpenAI",
+   "DeepSeek",
+   "Mistral AI",
+   "Cohere",
+   "Aleph Alpha"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/OpenAI",
+  "asOf": false,
+  "risk": "The note names the articles of DeepSeek, Mistral AI, Cohere, Aleph Alpha.",
+  "batch": 4
+ },
+ {
+  "difficulty": 2,
+  "family": "5",
+  "topic": "Home of hotel chains: Hilton, Accor and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Hilton, Accor, Meliá Hotels, Four Seasons and OYO",
+  "items": [
+   "Hilton",
+   "Accor",
+   "Meliá Hotels",
+   "Four Seasons",
+   "OYO"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Hilton",
+  "asOf": false,
+  "risk": "The note names the articles of Accor, Meliá Hotels, Four Seasons, OYO.",
+  "batch": 4
+ },
+ {
+  "difficulty": 2,
+  "family": "5",
+  "topic": "Home of sports brands: New Balance, Umbro and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of New Balance, Umbro, Li-Ning, Hummel and Joma",
+  "items": [
+   "New Balance",
+   "Umbro",
+   "Li-Ning",
+   "Hummel",
+   "Joma"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/New_Balance",
+  "asOf": false,
+  "risk": "Umbro belongs to a US company; check its headquarters. The note names the articles of Umbro, Li-Ning, Hummel, Joma.",
+  "batch": 4
+ },
+ {
+  "difficulty": 2,
+  "family": "5",
+  "topic": "Home of beauty brands: Nivea, Natura and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Nivea, Natura, Amorepacific, Yves Rocher and Revlon",
+  "items": [
+   "Nivea",
+   "Natura",
+   "Amorepacific",
+   "Yves Rocher",
+   "Revlon"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Nivea",
+  "asOf": false,
+  "risk": "Nivea belongs to Beiersdorf. The note names the articles of Natura, Amorepacific, Yves Rocher, Revlon.",
+  "batch": 4
  },
  {
   "difficulty": 3,
@@ -1623,7 +1907,8 @@
   "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/Telenor",
   "asOf": false,
-  "risk": "The note names the articles of MTN Group, e&, Turkcell, Zain Group."
+  "risk": "The note names the articles of MTN Group, e&, Turkcell, Zain Group.",
+  "batch": 4
  },
  {
   "difficulty": 3,
@@ -1641,7 +1926,8 @@
   "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/Vale_(mining_company)",
   "asOf": false,
-  "risk": "The note names the articles of Codelco, Norsk Hydro, Outokumpu, Sasol."
+  "risk": "The note names the articles of Codelco, Norsk Hydro, Outokumpu, Sasol.",
+  "batch": 4
  },
  {
   "difficulty": 3,
@@ -1697,25 +1983,27 @@
   "answersExpected": 6,
   "source": "https://en.wikipedia.org/wiki/Pilatus_Aircraft",
   "asOf": false,
-  "risk": "The note names the articles of Antonov, Sukhoi, COMAC, Diamond Aircraft, Pipistrel."
+  "risk": "The note names the articles of Antonov, Sukhoi, COMAC, Diamond Aircraft, Pipistrel.",
+  "batch": 4
  },
  {
   "difficulty": 3,
   "family": "5",
   "topic": "Home of helicopter makers: Bell, Leonardo and others",
   "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
-  "prompt": "Pick the home countries of Bell, Leonardo, Russian Helicopters, PZL-Świdnik and Hindustan Aeronautics.",
+  "prompt": "Pick the home countries of Bell, Leonardo, Kamov, PZL-Świdnik and Robinson Helicopter",
   "items": [
    "Bell",
    "Leonardo",
-   "Russian Helicopters",
+   "Kamov",
    "PZL-Świdnik",
-   "Hindustan Aeronautics"
+   "Robinson Helicopter"
   ],
   "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/Bell_Textron",
   "asOf": false,
-  "risk": "The note names the articles of Leonardo, Russian Helicopters, PZL-Świdnik, Hindustan Aeronautics."
+  "risk": "\"Russian Helicopters\" and \"Hindustan Aeronautics\" give the country away. Bell and Robinson are both from the United States. The note names the articles of Leonardo, Kamov, PZL-Świdnik, Robinson Helicopter.",
+  "batch": 4
  },
  {
   "difficulty": 3,
@@ -1741,29 +2029,30 @@
   "family": "5",
   "topic": "Home of train makers: Alstom, Stadler Rail and others",
   "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
-  "prompt": "Pick the home countries of Alstom, Stadler Rail, CAF, CRRC, Hyundai Rotem and Wabtec.",
+  "prompt": "Pick the home countries of Alstom, Stadler Rail, CAF, CRRC, Wabtec and Pesa",
   "items": [
    "Alstom",
    "Stadler Rail",
    "CAF",
    "CRRC",
-   "Hyundai Rotem",
-   "Wabtec"
+   "Wabtec",
+   "Pesa"
   ],
   "answersExpected": 6,
   "source": "https://en.wikipedia.org/wiki/Alstom",
   "asOf": false,
-  "risk": "The note names the articles of Stadler Rail, CAF, CRRC, Hyundai Rotem, Wabtec."
+  "risk": "Hyundai is in an existing question, so Pesa replaces Hyundai Rotem. The note names the articles of Stadler Rail, CAF, CRRC, Wabtec, Pesa.",
+  "batch": 4
  },
  {
   "difficulty": 3,
   "family": "5",
   "topic": "Home of shipbuilders: Fincantieri, HD Hyundai Heavy Industries and others",
   "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
-  "prompt": "Pick the home countries of Fincantieri, HD Hyundai Heavy Industries, Meyer Werft, Damen Shipyards and Navantia.",
+  "prompt": "Pick the home countries of Fincantieri, Hanwha Ocean, Meyer Werft, Damen Shipyards and Navantia",
   "items": [
    "Fincantieri",
-   "HD Hyundai Heavy Industries",
+   "Hanwha Ocean",
    "Meyer Werft",
    "Damen Shipyards",
    "Navantia"
@@ -1771,7 +2060,8 @@
   "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/Fincantieri",
   "asOf": false,
-  "risk": "The note names the articles of HD Hyundai Heavy Industries, Meyer Werft, Damen Shipyards, Navantia."
+  "risk": "Hyundai is in an existing question, so Hanwha Ocean replaces HD Hyundai Heavy Industries. The note names the articles of Hanwha Ocean, Meyer Werft, Damen Shipyards, Navantia.",
+  "batch": 4
  },
  {
   "difficulty": 3,
@@ -1789,7 +2079,8 @@
   "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/Kaspersky_Lab",
   "asOf": false,
-  "risk": "The note names the articles of ESET, Bitdefender, Check Point, F-Secure."
+  "risk": "The note names the articles of ESET, Bitdefender, Check Point, F-Secure.",
+  "batch": 4
  },
  {
   "difficulty": 3,
@@ -1971,7 +2262,8 @@
   "answersExpected": 6,
   "source": "https://en.wikipedia.org/wiki/Atomic_Skis",
   "asOf": false,
-  "risk": "The note names the articles of Rossignol, Elan, Völkl, K2 Sports, Tecnica."
+  "risk": "The note names the articles of Rossignol, Elan, Völkl, K2 Sports, Tecnica.",
+  "batch": 4
  },
  {
   "difficulty": 3,
@@ -2007,7 +2299,8 @@
   "answersExpected": 6,
   "source": "https://en.wikipedia.org/wiki/Villeroy_&_Boch",
   "asOf": false,
-  "risk": "The note names the articles of Wedgwood, Iittala, Orrefors, Moser, Waterford Crystal."
+  "risk": "The note names the articles of Wedgwood, Iittala, Orrefors, Moser, Waterford Crystal.",
+  "batch": 4
  },
  {
   "difficulty": 3,
@@ -2043,7 +2336,8 @@
   "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/Cochlear_Limited",
   "asOf": false,
-  "risk": "The note names the articles of Oticon, Össur, Sonova, Elekta."
+  "risk": "The note names the articles of Oticon, Össur, Sonova, Elekta.",
+  "batch": 4
  },
  {
   "difficulty": 3,
@@ -2062,7 +2356,8 @@
   "answersExpected": 6,
   "source": "https://en.wikipedia.org/wiki/Remedy_Entertainment",
   "asOf": false,
-  "risk": "The note names the articles of Larian Studios, IO Interactive, Nordeus, Bohemia Interactive, Frogwares."
+  "risk": "The note names the articles of Larian Studios, IO Interactive, Nordeus, Bohemia Interactive, Frogwares.",
+  "batch": 4
  },
  {
   "difficulty": 3,
@@ -2157,18 +2452,18 @@
   "family": "5",
   "topic": "Home of learning app companies: Duolingo, Babbel and others",
   "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
-  "prompt": "Pick the home countries of Duolingo, Babbel, Busuu, Brainly and Photomath.",
+  "prompt": "Pick the home countries of Duolingo, Babbel, Busuu and Brainly",
   "items": [
    "Duolingo",
    "Babbel",
    "Busuu",
-   "Brainly",
-   "Photomath"
+   "Brainly"
   ],
   "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/Duolingo",
   "asOf": false,
-  "risk": "The note names the articles of Babbel, Busuu, Brainly, Photomath."
+  "risk": "Photomath belongs to Google (existing item), so it is not used. The note names the articles of Babbel, Busuu, Brainly.",
+  "batch": 4
  },
  {
   "difficulty": 3,
