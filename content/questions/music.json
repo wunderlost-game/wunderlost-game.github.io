@@ -2093,5 +2093,239 @@
 				"definition": "A film with almost no talk. It shows life in a village."
 			}
 		]
+	},
+	{
+		"id": "music-home-singers-tarja-brel",
+		"category": "music",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Tarja, Brel, Mouskouri, Ofra Haza and Fairuz",
+		"answers": [
+			"FIN",
+			"BEL",
+			"GRC",
+			"ISR",
+			"LBN"
+		],
+		"note": "Tarja Turunen was born in Kitee, Finland. Jacques Brel was born in Schaerbeek, Belgium. Nana Mouskouri was born in Chania, Greece. Ofra Haza was born in Tel Aviv, Israel. Fairuz was born in Beirut, Lebanon.",
+		"source": "https://en.wikipedia.org/wiki/Tarja_Turunen",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Tarja",
+				"definition": "A singer with a trained, high voice. She was the first singer of a symphonic metal band."
+			},
+			{
+				"term": "Mouskouri",
+				"definition": "A singer who always wears large glasses. She sang in many languages."
+			},
+			{
+				"term": "Ofra Haza",
+				"definition": "A singer who mixed pop music with old folk music."
+			},
+			{
+				"term": "Fairuz",
+				"definition": "A singer with a deep, calm voice. Many people hear her songs in the morning."
+			}
+		]
+	},
+	{
+		"id": "music-home-singers-gainsbourg-groenemeyer",
+		"category": "music",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Gainsbourg, Grönemeyer, Amália Rodrigues and Paco de Lucía",
+		"answers": [
+			"FRA",
+			"DEU",
+			"PRT",
+			"ESP"
+		],
+		"note": "Serge Gainsbourg was born in Paris, France. Herbert Grönemeyer was born in Göttingen, Germany. Amália Rodrigues was born in Lisbon, Portugal. Paco de Lucía was born in Algeciras, Spain.",
+		"source": "https://en.wikipedia.org/wiki/Serge_Gainsbourg",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Grönemeyer",
+				"definition": "A rock singer with a rough voice. He also works as an actor."
+			},
+			{
+				"term": "Amália Rodrigues",
+				"definition": "A singer of a sad folk style. People call her \"the Queen\" of this style."
+			},
+			{
+				"term": "Paco de Lucía",
+				"definition": "A guitar player who changed the sound of a fast, rhythmic guitar style."
+			}
+		]
+	},
+	{
+		"id": "music-home-singers-arjona-blades",
+		"category": "music",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Arjona, Blades, Gilberto Gil, Mercedes Sosa and Carlos Vives",
+		"answers": [
+			"GTM",
+			"PAN",
+			"BRA",
+			"ARG",
+			"COL"
+		],
+		"note": "Ricardo Arjona was born in Jocotenango, Guatemala. Rubén Blades was born in Panama City, Panama. Gilberto Gil was born in Salvador, Brazil. Mercedes Sosa was born in San Miguel de Tucumán, Argentina. Carlos Vives was born in Santa Marta, Colombia.",
+		"source": "https://en.wikipedia.org/wiki/Ricardo_Arjona",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Arjona",
+				"definition": "A singer-songwriter. His songs often tell stories about daily life and love."
+			},
+			{
+				"term": "Blades",
+				"definition": "A singer and actor who also studied law. His songs tell stories about daily life."
+			},
+			{
+				"term": "Gilberto Gil",
+				"definition": "A singer and guitar player. He also worked as a government minister."
+			},
+			{
+				"term": "Carlos Vives",
+				"definition": "A singer who mixes pop and rock with folk music from his region."
+			}
+		]
+	},
+	{
+		"id": "music-home-singers-lykke-li-aurora",
+		"category": "music",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of Lykke Li, Ásgeir, Agnes Obel, Anouk and Selah Sue",
+		"answers": [
+			"SWE",
+			"ISL",
+			"DNK",
+			"NLD",
+			"BEL"
+		],
+		"note": "Lykke Li was born in Stockholm, Sweden. Ásgeir was born in Laugarbakki, Iceland. Agnes Obel was born in Copenhagen, Denmark. She lives in Berlin, but she has Danish nationality. Anouk was born in The Hague, Netherlands. Selah Sue was born in Leefdaal, Belgium.",
+		"source": "https://en.wikipedia.org/wiki/Lykke_Li",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Lykke Li",
+				"definition": "A singer of moody pop songs."
+			},
+			{
+				"term": "Ásgeir",
+				"definition": "A singer-songwriter with a light, high voice. He writes calm folk and pop songs."
+			},
+			{
+				"term": "Anouk",
+				"definition": "A rock singer with a husky voice."
+			},
+			{
+				"term": "Selah Sue",
+				"definition": "A singer who mixes soul, funk and pop."
+			}
+		]
+	},
+	{
+		"id": "music-home-singers-googoosh-abdu",
+		"category": "music",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of Googoosh, Umm Kulthum, Mohammed Abdu and Shreya Ghoshal",
+		"answers": [
+			"IRN",
+			"EGY",
+			"SAU",
+			"IND"
+		],
+		"note": "Googoosh was born in Tehran, Iran. Umm Kulthum was born in Tamay ez-Zahayra, Egypt. Mohammed Abdu was born in Al Darb, Saudi Arabia. Shreya Ghoshal was born in Berhampore, India.",
+		"source": "https://en.wikipedia.org/wiki/Googoosh",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Googoosh",
+				"definition": "A pop singer and actress. She was a star of the 1970s."
+			},
+			{
+				"term": "Mohammed Abdu",
+				"definition": "A singer and oud player."
+			},
+			{
+				"term": "Shreya Ghoshal",
+				"definition": "A singer with a clear, sweet voice. She won many awards."
+			}
+		]
+	},
+	{
+		"id": "music-home-directors-oliveira-abrahamson",
+		"category": "music",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of Manoel de Oliveira, Béla Tarr, Susanne Bier and Roy Andersson",
+		"answers": [
+			"PRT",
+			"HUN",
+			"DNK",
+			"SWE"
+		],
+		"note": "Manoel de Oliveira was born in Porto, Portugal. Béla Tarr was born in Pécs, Hungary. Susanne Bier was born in Copenhagen, Denmark. Roy Andersson was born in Uddevalla, Sweden.",
+		"source": "https://en.wikipedia.org/wiki/Manoel_de_Oliveira",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Manoel de Oliveira",
+				"definition": "A film director who still made films after the age of 100."
+			},
+			{
+				"term": "Béla Tarr",
+				"definition": "A film director who makes slow films in black and white."
+			},
+			{
+				"term": "Susanne Bier",
+				"definition": "A film director who won a big award for a drama."
+			},
+			{
+				"term": "Roy Andersson",
+				"definition": "A film director who films still scenes with pale colours and dark humour."
+			}
+		]
+	},
+	{
+		"id": "music-home-bands-korpiklaani-eluveitie",
+		"category": "music",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of Korpiklaani, Eluveitie, Wardruna, Behemoth and Orphaned Land",
+		"answers": [
+			"FIN",
+			"CHE",
+			"NOR",
+			"POL",
+			"ISR"
+		],
+		"note": "Korpiklaani formed in Lahti, Finland. Eluveitie formed in Winterthur, Switzerland. Wardruna formed in Bergen, Norway. Behemoth formed in Gdańsk, Poland. Orphaned Land formed in Petah Tikva, Israel.",
+		"source": "https://en.wikipedia.org/wiki/Korpiklaani",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Korpiklaani",
+				"definition": "A band that plays folk metal with a violin and an accordion."
+			},
+			{
+				"term": "Eluveitie",
+				"definition": "A folk metal band with a hurdy-gurdy and a flute. It sings in an old language."
+			},
+			{
+				"term": "Wardruna",
+				"definition": "A group that plays old-style music with drums and horns. It uses ancient symbols."
+			},
+			{
+				"term": "Orphaned Land",
+				"definition": "A metal band that adds an oud and strings to loud guitars."
+			}
+		]
 	}
 ]

@@ -2276,5 +2276,547 @@
 				"definition": "A contest for wine experts. The experts taste wine, serve it and answer questions."
 			}
 		]
+	},
+	{
+		"id": "food-home-coffee-brands",
+		"category": "food",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of Starbucks, Lavazza, Tim Hortons and Juan Valdez",
+		"answers": [
+			"USA",
+			"ITA",
+			"CAN",
+			"COL"
+		],
+		"note": "Starbucks started in Seattle in the United States. Lavazza started in Turin, Italy. Tim Hortons is a Canadian chain with its head office in Toronto. Juan Valdez is a Colombian chain that started in Bogotá. The owner of a brand today does not change its home.",
+		"source": "https://en.wikipedia.org/wiki/Starbucks",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Lavazza",
+				"definition": "A brand of coffee beans and ground coffee."
+			},
+			{
+				"term": "Tim Hortons",
+				"definition": "A chain of coffee shops that also sells doughnuts."
+			},
+			{
+				"term": "Juan Valdez",
+				"definition": "A chain of coffee shops."
+			}
+		]
+	},
+	{
+		"id": "food-home-beer-brands-set-3",
+		"category": "food",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of Brahma, Foster's, Kingfisher, Leffe and Kirin",
+		"answers": [
+			"BRA",
+			"AUS",
+			"IND",
+			"BEL",
+			"JPN"
+		],
+		"note": "Brahma started in Brazil. Foster's started in Melbourne, Australia. Two American brothers made it first. Kingfisher is an Indian beer from Bangalore. Leffe is a Belgian beer. Kirin started in Japan as the Japan Brewery Company. Owners today do not change the home. For example, a Japanese group owns Foster's.",
+		"source": "https://en.wikipedia.org/wiki/Brahma_(beer)",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Brahma",
+				"definition": "A brand of beer."
+			},
+			{
+				"term": "Kingfisher",
+				"definition": "A brand of beer."
+			},
+			{
+				"term": "Leffe",
+				"definition": "A brand of beer."
+			},
+			{
+				"term": "Kirin",
+				"definition": "A brand of beer."
+			}
+		]
+	},
+	{
+		"id": "food-home-spirit-brands",
+		"category": "food",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of Jack Daniel's, Absolut, Crown Royal, Jose Cuervo and Campari",
+		"answers": [
+			"USA",
+			"SWE",
+			"CAN",
+			"MEX",
+			"ITA"
+		],
+		"note": "Jack Daniel's started in Lynchburg, Tennessee, in the United States. Absolut is a Swedish vodka that a Swedish company launched. Crown Royal is a Canadian whisky. Its distillery is in Manitoba, Canada. Jose Cuervo is a Mexican brand. Campari is an Italian liqueur. Owners today do not change the home. For example, a French group owns Absolut.",
+		"source": "https://en.wikipedia.org/wiki/Jack_Daniel%27s",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Absolut",
+				"definition": "A brand of vodka."
+			},
+			{
+				"term": "Crown Royal",
+				"definition": "A brand of whisky."
+			},
+			{
+				"term": "Jose Cuervo",
+				"definition": "A brand of strong drink."
+			},
+			{
+				"term": "Campari",
+				"definition": "A bitter red drink with herbs. People often drink it before a meal."
+			}
+		]
+	},
+	{
+		"id": "food-home-food-brands",
+		"category": "food",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of Nestlé, Kellogg's, Barilla, Kikkoman and Bimbo",
+		"answers": [
+			"CHE",
+			"USA",
+			"ITA",
+			"JPN",
+			"MEX"
+		],
+		"note": "Nestlé is a Swiss company with its head office in Vevey. Kellogg's started in 1906 in Battle Creek, Michigan, in the United States. Barilla is an Italian company that started in 1877. Kikkoman is a Japanese company with its head office in Noda. Bimbo started in 1945 in Mexico City, Mexico.",
+		"source": "https://en.wikipedia.org/wiki/Nestl%C3%A9",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Kellogg's",
+				"definition": "A company that makes breakfast cereal."
+			},
+			{
+				"term": "Barilla",
+				"definition": "A company that makes pasta and pasta sauce."
+			},
+			{
+				"term": "Kikkoman",
+				"definition": "A company that makes soy sauce."
+			},
+			{
+				"term": "Bimbo",
+				"definition": "A large company that makes bread and cakes."
+			}
+		]
+	},
+	{
+		"id": "food-home-fast-food-chains",
+		"category": "food",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of McDonald's, Jollibee, Mos Burger and Greggs",
+		"answers": [
+			"USA",
+			"PHL",
+			"JPN",
+			"GBR"
+		],
+		"note": "McDonald's started in San Bernardino, California, in the United States. Jollibee is a Filipino chain. Mos Burger is a Japanese chain that started in Tokyo. Greggs started in 1939 in Newcastle upon Tyne, England. England counts as the United Kingdom.",
+		"source": "https://en.wikipedia.org/wiki/McDonald%27s",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Jollibee",
+				"definition": "A chain of fast food restaurants."
+			},
+			{
+				"term": "Mos Burger",
+				"definition": "A chain of fast food restaurants that sells burgers."
+			},
+			{
+				"term": "Greggs",
+				"definition": "A chain of shops that sells bread, pastries and sausage rolls."
+			}
+		]
+	},
+	{
+		"id": "food-home-drink-brands",
+		"category": "food",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Pepsi, San Pellegrino, Ribena and Pocari Sweat",
+		"answers": [
+			"USA",
+			"ITA",
+			"GBR",
+			"JPN"
+		],
+		"note": "Pepsi started in 1893 in New Bern, North Carolina, in the United States. San Pellegrino started in 1899 at San Pellegrino Terme in Italy. Ribena started in Bristol, England. England counts as the United Kingdom. Pocari Sweat is a Japanese sports drink. The owner of a brand today does not change its home.",
+		"source": "https://en.wikipedia.org/wiki/Pepsi",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "San Pellegrino",
+				"definition": "A brand of mineral water with bubbles."
+			},
+			{
+				"term": "Ribena",
+				"definition": "A soft drink that people make from blackcurrants."
+			},
+			{
+				"term": "Pocari Sweat",
+				"definition": "A mild sports drink that has no bubbles."
+			}
+		]
+	},
+	{
+		"id": "food-home-snack-brands",
+		"category": "food",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of Pringles, Walkers, Bamba, Takis and Calbee",
+		"answers": [
+			"USA",
+			"GBR",
+			"ISR",
+			"MEX",
+			"JPN"
+		],
+		"note": "Pringles started in the United States. Walkers started in England, which counts as the United Kingdom. Bamba is an Israeli snack from the company Osem. Takis started in Mexico. Calbee started in Japan.",
+		"source": "https://en.wikipedia.org/wiki/Pringles",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Walkers",
+				"definition": "A brand of potato chips and other snacks."
+			},
+			{
+				"term": "Bamba",
+				"definition": "A light snack of puffed maize with a peanut flavour."
+			},
+			{
+				"term": "Takis",
+				"definition": "A snack of rolled maize chips with a hot flavour."
+			},
+			{
+				"term": "Calbee",
+				"definition": "A company that makes snacks, for example potato chips."
+			}
+		]
+	},
+	{
+		"id": "food-home-noodle-dishes-set-2",
+		"category": "food",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Dan dan noodles, Pancit, Bún chả, Mie goreng and Cacio e pepe",
+		"answers": [
+			"CHN",
+			"PHL",
+			"VNM",
+			"IDN",
+			"ITA"
+		],
+		"note": "Each Wikipedia article gives one home. Dan dan noodles are from Sichuan, China. Pancit is Filipino. Bún chả is from Hanoi, Vietnam. Mie goreng is Indonesian. Cacio e pepe is from Lazio, Italy. Other countries also eat Mie goreng, but they do not count.",
+		"source": "https://en.wikipedia.org/wiki/Dandan_noodles",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Dan dan noodles",
+				"definition": "Noodles in a spicy sauce with minced meat."
+			},
+			{
+				"term": "Pancit",
+				"definition": "A general name for a group of noodle dishes."
+			},
+			{
+				"term": "Bún chả",
+				"definition": "A dish of grilled pork patties and rice noodles in a sweet and sour sauce."
+			},
+			{
+				"term": "Cacio e pepe",
+				"definition": "A pasta dish with hard cheese and black pepper."
+			}
+		]
+	},
+	{
+		"id": "food-home-drinks-aperol",
+		"category": "food",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of Aperol, Pimm's, Fernet con coca, Caesar cocktail and Becherovka",
+		"answers": [
+			"ITA",
+			"GBR",
+			"ARG",
+			"CAN",
+			"CZE"
+		],
+		"note": "Aperol started in Padua, Italy. Pimm's is an English brand, and England counts as the United Kingdom. Fernet con coca is of Argentine origin. The Caesar cocktail is Canadian. Becherovka is from Karlovy Vary, Czechia.",
+		"source": "https://en.wikipedia.org/wiki/Aperol",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Pimm's",
+				"definition": "A drink with a flavour of herbs and fruit. People mix it with lemonade and fruit."
+			},
+			{
+				"term": "Fernet con coca",
+				"definition": "A long drink of a dark herbal bitter drink and cola."
+			},
+			{
+				"term": "Caesar cocktail",
+				"definition": "A cocktail of vodka, clam and tomato juice, and spices."
+			},
+			{
+				"term": "Becherovka",
+				"definition": "A herbal bitter drink with a strong flavour of spices."
+			}
+		]
+	},
+	{
+		"id": "food-home-candy-brands",
+		"category": "food",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Chupa Chups, Pez, Mentos, Ricola and M&M's",
+		"answers": [
+			"ESP",
+			"AUT",
+			"NLD",
+			"CHE",
+			"USA"
+		],
+		"note": "Chupa Chups started in Spain. Pez is an Austrian brand. Mentos started in the Netherlands. Ricola is a Swiss company. M&M's started in 1941 in New Jersey, in the United States. The owner of a brand today does not change its home.",
+		"source": "https://en.wikipedia.org/wiki/Chupa_Chups",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Chupa Chups",
+				"definition": "A sweet on a stick."
+			},
+			{
+				"term": "Pez",
+				"definition": "A sweet in small blocks. A plastic holder pushes each block out."
+			},
+			{
+				"term": "Ricola",
+				"definition": "A brand of herbal sweets for the throat."
+			},
+			{
+				"term": "M&M's",
+				"definition": "Small chocolate buttons with a hard, coloured shell."
+			}
+		]
+	},
+	{
+		"id": "food-home-central-american-dishes",
+		"category": "food",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of Vigorón, Pepián, Casado and Gallo en chicha",
+		"answers": [
+			"NIC",
+			"GTM",
+			"CRI",
+			"SLV"
+		],
+		"note": "Vigorón is a Nicaraguan dish. Pepián is a Guatemalan stew. Casado is a Costa Rican meal. Gallo en chicha is a dish from El Salvador. People also eat it in Guatemala, which is an answer for Pepián.",
+		"source": "https://en.wikipedia.org/wiki/Vigor%C3%B3n",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Vigorón",
+				"definition": "A dish of cabbage salad, boiled root vegetable and fried pork skin on a leaf."
+			},
+			{
+				"term": "Pepián",
+				"definition": "A thick stew of meat with ground seeds and spices."
+			},
+			{
+				"term": "Casado",
+				"definition": "A plate of rice, black beans, fried plantain, salad and meat."
+			},
+			{
+				"term": "Gallo en chicha",
+				"definition": "A stew of rooster cooked in a sweet, fermented drink."
+			}
+		]
+	},
+	{
+		"id": "food-home-southeast-asian-dishes-set-2",
+		"category": "food",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of Khao piak sen, Ohn no khao swè, Gudeg and Kuy teav",
+		"answers": [
+			"LAO",
+			"MMR",
+			"IDN",
+			"KHM"
+		],
+		"note": "Khao piak sen is a Lao soup. Ohn no khao swè is a Burmese dish. Gudeg is a dish from Yogyakarta, Indonesia. Kuy teav is a Cambodian soup.",
+		"source": "https://en.wikipedia.org/wiki/Khao_piak_sen",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Khao piak sen",
+				"definition": "A soup of thick rice noodles in a clear broth."
+			},
+			{
+				"term": "Ohn no khao swè",
+				"definition": "A soup of wheat noodles in a curry broth with coconut milk."
+			},
+			{
+				"term": "Gudeg",
+				"definition": "A stew of young jackfruit and coconut milk. People eat it with rice."
+			},
+			{
+				"term": "Kuy teav",
+				"definition": "A noodle soup with rice noodles and pork broth."
+			}
+		]
+	},
+	{
+		"id": "food-home-cheeses-set-3",
+		"category": "food",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of Cabrales, Reblochon, Esrom, Leipäjuusto and Serra da Estrela",
+		"answers": [
+			"ESP",
+			"FRA",
+			"DNK",
+			"FIN",
+			"PRT"
+		],
+		"note": "Cabrales is from Asturias, Spain. Reblochon is a French cheese. Esrom is a Danish cheese. Leipäjuusto, called bread cheese in English, is Finnish. Serra da Estrela cheese is from Portugal.",
+		"source": "https://en.wikipedia.org/wiki/Cabrales_cheese",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Cabrales",
+				"definition": "A strong blue cheese made from cow milk, often mixed with goat or sheep milk."
+			},
+			{
+				"term": "Esrom",
+				"definition": "A semi-soft cheese with a strong smell."
+			},
+			{
+				"term": "Leipäjuusto",
+				"definition": "A fresh cheese that people bake or fry until it has brown marks."
+			},
+			{
+				"term": "Serra da Estrela",
+				"definition": "A soft cheese made from sheep milk."
+			}
+		]
+	},
+	{
+		"id": "food-home-soft-drinks-set-2",
+		"category": "food",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of Almdudler, Vimto, Appletiser, L&P and Calpis",
+		"answers": [
+			"AUT",
+			"GBR",
+			"ZAF",
+			"NZL",
+			"JPN"
+		],
+		"note": "Almdudler is an Austrian drink. Vimto started in England, which counts as the United Kingdom. Appletiser started in South Africa. L&P, or Lemon & Paeroa, is from New Zealand. Calpis is Japanese.",
+		"source": "https://en.wikipedia.org/wiki/Almdudler",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Almdudler",
+				"definition": "A fizzy soft drink with a herbal flavour."
+			},
+			{
+				"term": "Vimto",
+				"definition": "A fizzy soft drink with a mixed fruit flavour."
+			},
+			{
+				"term": "Appletiser",
+				"definition": "A fizzy drink made from apple juice."
+			},
+			{
+				"term": "L&P",
+				"definition": "A sweet, fizzy soft drink with a lemon flavour."
+			}
+		]
+	},
+	{
+		"id": "food-home-nordic-dishes-set-2",
+		"category": "food",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of Smalahove, Janssons frestelse, Mämmi and Flæskesteg",
+		"answers": [
+			"NOR",
+			"SWE",
+			"FIN",
+			"DNK"
+		],
+		"note": "Smalahove is a Norwegian dish. Janssons frestelse is a Swedish casserole. Mämmi is a Finnish Easter dessert. Flæskesteg is a Danish roast pork.",
+		"source": "https://en.wikipedia.org/wiki/Smalahove",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Smalahove",
+				"definition": "A dish made from a sheep head."
+			},
+			{
+				"term": "Janssons frestelse",
+				"definition": "A baked dish of potatoes, onions, small fish and cream."
+			},
+			{
+				"term": "Mämmi",
+				"definition": "A dark, sweet dessert made from rye and malt."
+			},
+			{
+				"term": "Flæskesteg",
+				"definition": "Roast pork with a crisp, salted skin."
+			}
+		]
+	},
+	{
+		"id": "food-home-beer-brands-set-4",
+		"category": "food",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of Singha, Tiger Beer, Baltika, Quilmes and Castle Lager",
+		"answers": [
+			"THA",
+			"SGP",
+			"RUS",
+			"ARG",
+			"ZAF"
+		],
+		"note": "Singha is a Thai beer. Tiger Beer is a Singaporean beer. Baltika is a Russian brewery that started in Saint Petersburg. Quilmes is an Argentine company. Castle Lager is a South African beer.",
+		"source": "https://en.wikipedia.org/wiki/Singha",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Singha",
+				"definition": "A brand of pale beer."
+			},
+			{
+				"term": "Baltika",
+				"definition": "A brand of beer."
+			},
+			{
+				"term": "Quilmes",
+				"definition": "A pale beer with a mild, light taste."
+			},
+			{
+				"term": "Castle Lager",
+				"definition": "A pale beer."
+			}
+		]
 	}
 ]

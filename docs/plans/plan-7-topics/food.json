@@ -590,6 +590,214 @@
 		"new": "batch 3"
 	},
 	{
+		"difficulty": 1,
+		"family": "K",
+		"topic": "Home of coffee brands",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Starbucks, Nescafé, Lavazza, Tim Hortons and Costa Coffee",
+		"items": [
+			"Starbucks",
+			"Nescafé",
+			"Lavazza",
+			"Tim Hortons",
+			"Costa Coffee"
+		],
+		"answers": [
+			"USA",
+			"CHE",
+			"ITA",
+			"CAN",
+			"GBR"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Starbucks",
+		"asOf": false,
+		"risk": "Nescafé is a Nestlé brand, Switzerland in infobox. Costa: England counts as GBR.",
+		"new": "batch 4",
+		"batch": 4
+	},
+	{
+		"difficulty": 1,
+		"family": "K",
+		"topic": "Home of more beer brands",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Brahma, Foster's, Kingfisher, Leffe and Kirin",
+		"items": [
+			"Brahma",
+			"Foster's",
+			"Kingfisher",
+			"Leffe",
+			"Kirin"
+		],
+		"answers": [
+			"BRA",
+			"AUS",
+			"IND",
+			"BEL",
+			"JPN"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Budweiser",
+		"asOf": false,
+		"risk": "Budweiser may be confused with Czech Budvar; article says United States. Owners are foreign; home is where the brand started. Fourth beer topic: overlap risk. Swap: Budweiser to Brahma.",
+		"new": "batch 4",
+		"batch": 4
+	},
+	{
+		"difficulty": 1,
+		"family": "K",
+		"topic": "Home of spirit brands",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Jack Daniel's, Absolut, Johnnie Walker, Jose Cuervo and Campari",
+		"items": [
+			"Jack Daniel's",
+			"Absolut",
+			"Johnnie Walker",
+			"Jose Cuervo",
+			"Campari"
+		],
+		"answers": [
+			"USA",
+			"SWE",
+			"GBR",
+			"MEX",
+			"ITA"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Jack_Daniel%27s",
+		"asOf": false,
+		"risk": "Johnnie Walker is Scottish: Scotland counts as GBR. Jack Daniel's and Jose Cuervo checked; Absolut, Johnnie Walker, Campari not checked.",
+		"new": "batch 4",
+		"batch": 4
+	},
+	{
+		"difficulty": 1,
+		"family": "K",
+		"topic": "Home of famous cocktails (set 2)",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Daiquiri, Negroni, Cosmopolitan and Margarita",
+		"items": [
+			"Daiquiri",
+			"Negroni",
+			"Cosmopolitan",
+			"Margarita"
+		],
+		"answers": [
+			"CUB",
+			"ITA",
+			"USA",
+			"MEX"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Daiquiri",
+		"asOf": false,
+		"risk": "Daiquiri infobox says Cuba. Negroni article says Italian. Cosmopolitan and Mimosa: check article text. Fame of homes is medium. Swap: Mimosa to Margarita.",
+		"new": "batch 4",
+		"batch": 4
+	},
+	{
+		"difficulty": 1,
+		"family": "K",
+		"topic": "Home of sweet brands (set 2)",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Snickers, Haribo, Twix and Côte d'Or",
+		"items": [
+			"Snickers",
+			"Haribo",
+			"Twix",
+			"Côte d'Or"
+		],
+		"answers": [
+			"USA",
+			"DEU",
+			"GBR",
+			"BEL"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Snickers",
+		"asOf": false,
+		"risk": "Snickers, Haribo, Twix checked. Côte d'Or not checked. Only Snickers and Haribo are sure to be known.",
+		"new": "batch 4",
+		"skip": "Twix started in the UK and Côte d'Or sounds French but is Belgian: two traps."
+	},
+	{
+		"difficulty": 1,
+		"family": "K",
+		"topic": "Home of food brands",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Nestlé, Kellogg's, Barilla, Kikkoman and Indomie",
+		"items": [
+			"Nestlé",
+			"Kellogg's",
+			"Barilla",
+			"Kikkoman",
+			"Indomie"
+		],
+		"answers": [
+			"CHE",
+			"USA",
+			"ITA",
+			"JPN",
+			"IDN"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Nestl%C3%A9",
+		"asOf": false,
+		"risk": "Company start country. None checked. Indomie is less known. Swap: Danone to Barilla.",
+		"new": "batch 4",
+		"batch": 4
+	},
+	{
+		"difficulty": 1,
+		"family": "K",
+		"topic": "Home of condiments",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Soy sauce, Wasabi, Chimichurri and HP Sauce",
+		"items": [
+			"Soy sauce",
+			"Wasabi",
+			"Chimichurri",
+			"HP Sauce"
+		],
+		"answers": [
+			"CHN",
+			"JPN",
+			"ARG",
+			"GBR"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Soy_sauce",
+		"asOf": false,
+		"risk": "Chimichurri article may name Uruguay too: check. None checked.",
+		"new": "batch 4",
+		"skip": "Chimichurri also names Uruguay, and no safe fourth condiment is free."
+	},
+	{
+		"difficulty": 1,
+		"family": "5",
+		"topic": "Home of street and grill dishes",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Doner kebab, Satay, Fajita and Ratatouille",
+		"items": [
+			"Doner kebab",
+			"Satay",
+			"Fajita",
+			"Ratatouille"
+		],
+		"answers": [
+			"TUR",
+			"IDN",
+			"USA",
+			"FRA"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Doner_kebab",
+		"asOf": false,
+		"risk": "Doner kebab: Berlin variant may give a second home. Satay: check Java only. Fajita: Tex-Mex, check. None checked; may be dropped.",
+		"new": "batch 4",
+		"skip": "Doner kebab, Satay and Fajita may have a second home; Fajita is a Mexico trap."
+	},
+	{
 		"difficulty": 2,
 		"family": "K",
 		"topic": "Home of cakes",
@@ -1169,7 +1377,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Chupa_Chups",
 		"asOf": false,
-		"risk": ""
+		"risk": "",
+		"batch": 4
 	},
 	{
 		"difficulty": 2,
@@ -1243,7 +1452,8 @@
 		"answersExpected": 6,
 		"source": "https://en.wikipedia.org/wiki/Udon",
 		"asOf": false,
-		"risk": ""
+		"risk": "",
+		"batch": 4
 	},
 	{
 		"difficulty": 2,
@@ -1280,7 +1490,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Aperol",
 		"asOf": false,
-		"risk": ""
+		"risk": "",
+		"batch": 4
 	},
 	{
 		"difficulty": 2,
@@ -1352,7 +1563,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Pringles",
 		"asOf": false,
-		"risk": ""
+		"risk": "",
+		"batch": 4
 	},
 	{
 		"difficulty": 2,
@@ -1494,6 +1706,56 @@
 		"source": "https://en.wikipedia.org/wiki/Gelato",
 		"asOf": false,
 		"risk": ""
+	},
+	{
+		"difficulty": 2,
+		"family": "K",
+		"topic": "Home of fast food chains",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of McDonald's, Jollibee, Nando's and Pret A Manger",
+		"items": [
+			"McDonald's",
+			"Jollibee",
+			"Nando's",
+			"Pret A Manger"
+		],
+		"answers": [
+			"USA",
+			"PHL",
+			"ZAF",
+			"GBR"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/McDonald%27s",
+		"asOf": false,
+		"risk": "McDonald's and Jollibee checked. Nando's and Pret not checked. Only McDonald's is certain to be known: weak at difficulty 1.",
+		"new": "batch 4",
+		"batch": 4
+	},
+	{
+		"difficulty": 2,
+		"family": "K",
+		"topic": "Home of drink brands",
+		"test": "The Wikipedia article on the item names this country as its home",
+		"prompt": "Pick the home countries of Pepsi, Capri-Sun, Ribena and Perrier",
+		"items": [
+			"Pepsi",
+			"Capri-Sun",
+			"Ribena",
+			"Perrier"
+		],
+		"answers": [
+			"USA",
+			"DEU",
+			"GBR",
+			"FRA"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Pepsi",
+		"asOf": false,
+		"risk": "None checked. Capri-Sun and Ribena are less known outside Europe.",
+		"new": "batch 4",
+		"batch": 4
 	},
 	{
 		"difficulty": 3,
@@ -1665,7 +1927,8 @@
 		"answersExpected": 4,
 		"source": "https://en.wikipedia.org/wiki/Baleada",
 		"asOf": false,
-		"risk": ""
+		"risk": "Already used in an existing prompt: Baleada. Replace with an item of the same kind and fame.",
+		"batch": 4
 	},
 	{
 		"difficulty": 3,
@@ -1702,7 +1965,8 @@
 		"answersExpected": 6,
 		"source": "https://en.wikipedia.org/wiki/Singha",
 		"asOf": false,
-		"risk": ""
+		"risk": "",
+		"batch": 4
 	},
 	{
 		"difficulty": 3,
@@ -1831,7 +2095,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Ambuyat",
 		"asOf": false,
-		"risk": ""
+		"risk": "",
+		"batch": 4
 	},
 	{
 		"difficulty": 3,
@@ -1882,7 +2147,8 @@
 		"answersExpected": 4,
 		"source": "https://en.wikipedia.org/wiki/Smalahove",
 		"asOf": false,
-		"risk": ""
+		"risk": "",
+		"batch": 4
 	},
 	{
 		"difficulty": 3,
@@ -1974,7 +2240,8 @@
 		"answersExpected": 6,
 		"source": "https://en.wikipedia.org/wiki/Taleggio_cheese",
 		"asOf": false,
-		"risk": ""
+		"risk": "",
+		"batch": 4
 	},
 	{
 		"difficulty": 3,
@@ -2010,7 +2277,8 @@
 		"answersExpected": 6,
 		"source": "https://en.wikipedia.org/wiki/Almdudler",
 		"asOf": false,
-		"risk": ""
+		"risk": "",
+		"batch": 4
 	},
 	{
 		"difficulty": 3,

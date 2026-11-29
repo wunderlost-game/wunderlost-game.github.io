@@ -863,6 +863,328 @@
 		"skip": "batch 3: 21 answers when coat of arms colours count"
 	},
 	{
+		"difficulty": 1,
+		"family": "4",
+		"topic": "Europe: red top stripe",
+		"test": "The flag of a country in Europe has horizontal stripes and the top stripe is red.",
+		"prompt": "Pick countries in Europe whose flag has a red top stripe",
+		"items": [],
+		"answers": [
+			"AUT",
+			"BLR",
+			"ESP",
+			"HRV",
+			"HUN",
+			"LUX",
+			"LVA",
+			"MCO",
+			"NLD",
+			"SRB"
+		],
+		"answersExpected": 10,
+		"source": "https://en.wikipedia.org/wiki/Flag_of_Austria",
+		"asOf": false,
+		"risk": "Latvia: the stripes are carmine (dark red), counted as red. Armenia has a red top stripe and is in Western Asia, so it is left out of Europe. Belarus: red top band, green bottom band. Spain, Croatia and Serbia have arms on the stripes, which do not change the top stripe. Georgia, Poland and Russia have no red top stripe.",
+		"new": "batch 4",
+		"batch": 4
+	},
+	{
+		"difficulty": 1,
+		"family": "4",
+		"topic": "Europe: white top stripe",
+		"test": "The flag of a country in Europe has horizontal stripes and the top stripe is white.",
+		"prompt": "Pick countries in Europe whose flag has a white top stripe",
+		"items": [],
+		"answers": [
+			"BGR",
+			"CZE",
+			"POL",
+			"RUS",
+			"SVK",
+			"SVN"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Flag_of_Bulgaria",
+		"asOf": false,
+		"risk": "Czechia: the top band is white and the blue triangle sits at the hoist. Russia counts for Europe (land in Europe and Asia). Slovakia and Slovenia have arms on the stripes. Plain white-field flags (Finland, Georgia) have no stripes. Austria has a white middle stripe, not top. San Marino has a white top stripe on the civil flag (white over light blue, no arms) but the national flag has arms: arguable, the inclusive rule puts it in only if the owner accepts civil flags.",
+		"new": "batch 4",
+		"batch": 4
+	},
+	{
+		"difficulty": 1,
+		"family": "4",
+		"topic": "Europe: blue top stripe",
+		"test": "The flag of a country in Europe has horizontal stripes and the top stripe is blue.",
+		"prompt": "Pick countries in Europe whose flag has a blue top stripe",
+		"items": [],
+		"answers": [
+			"EST",
+			"GRC",
+			"LIE",
+			"UKR",
+			"AZE"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Flag_of_Estonia",
+		"asOf": false,
+		"risk": "Azerbaijan has land in Europe and Asia (blue top stripe), so it counts by the inclusive rule. Greece: top of nine stripes is blue (canton is also blue). Luxembourg has a light-blue BOTTOM stripe, so it does not count. San Marino: white over light blue, so no. Armenia is not in Europe.",
+		"new": "batch 4",
+		"skip": "Overlap 0.60 with flags-europe-no-red."
+	},
+	{
+		"difficulty": 1,
+		"family": "4",
+		"topic": "Europe: three stripes and a coat of arms",
+		"test": "The flag of a country in Europe has three horizontal stripes and a coat of arms or emblem on them.",
+		"prompt": "Pick countries in Europe whose flag has three stripes and a coat of arms",
+		"items": [],
+		"answers": [
+			"ESP",
+			"HRV",
+			"SRB",
+			"SVK",
+			"SVN"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Flag_of_Slovenia",
+		"asOf": false,
+		"risk": "The national flag counts. Serbia and Spain also have a plain civil flag, but the national flag has arms (the plain-stripe question flags-three-plain-stripes does not list them). Hungary, Austria and the Baltic states: civil and national flags have no arms. Lithuania, Estonia and Bulgaria have a plain flag, so they are out.",
+		"new": "batch 4",
+		"skip": "Overlap 0.60 with the Europe red top stripe question."
+	},
+	{
+		"difficulty": 1,
+		"family": "4",
+		"topic": "Green, white and red only",
+		"test": "The flag has only green, white and red. All three appear. Colours in a coat of arms count.",
+		"prompt": "Pick countries whose flag has only green, white and red",
+		"items": [],
+		"answers": [
+			"ITA",
+			"HUN",
+			"BGR",
+			"IRN",
+			"MDG",
+			"LBN",
+			"DZA",
+			"MDV",
+			"OMN",
+			"BDI",
+			"BLR"
+		],
+		"answersExpected": 11,
+		"source": "https://en.wikipedia.org/wiki/Flag_of_Italy",
+		"asOf": false,
+		"risk": "Mexico is NOT an answer: its arms add brown, blue and gold. Lebanon: the cedar is green (trunk shown brown in some images): arguable, the inclusive rule puts it in. Oman: emblem is white and red. Belarus: ornament is red on white. Maldives: crescent is white. Pakistan, Nigeria and Saudi Arabia have no red. Tajikistan has a yellow crown. Iran: emblem is red.",
+		"new": "batch 4",
+		"batch": 4
+	},
+	{
+		"difficulty": 1,
+		"family": "4",
+		"topic": "Asia: triangle at the hoist",
+		"test": "The flag of a country in Asia has a triangle at the hoist (left) side. A pennant counts as a triangle.",
+		"prompt": "Pick countries in Asia whose flag has a triangle",
+		"items": [],
+		"answers": [
+			"JOR",
+			"NPL",
+			"PHL",
+			"PSE",
+			"TLS"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Flag_of_Jordan",
+		"asOf": false,
+		"risk": "Nepal: two stacked pennants, counted as triangles (arguable). Palestine counts like Taiwan and Kosovo. Kuwait has a trapezoid, not a triangle: out. Czechia has a triangle but is in Europe. Qatar and Bahrain have a serrated edge, not a triangle.",
+		"new": "batch 4",
+		"skip": "Overlap 0.60 with flags-asia-star."
+	},
+	{
+		"difficulty": 1,
+		"family": "4",
+		"topic": "Asia: red top stripe",
+		"test": "The flag of a country in Asia has horizontal stripes and the top stripe is red.",
+		"prompt": "Pick countries in Asia whose flag has a red top stripe",
+		"items": [],
+		"answers": [
+			"ARM",
+			"IDN",
+			"IRQ",
+			"LAO",
+			"LBN",
+			"SGP",
+			"THA",
+			"TJK",
+			"YEM"
+		],
+		"answersExpected": 9,
+		"source": "https://en.wikipedia.org/wiki/Flag_of_Indonesia",
+		"asOf": false,
+		"risk": "Armenia is in Western Asia (geoscheme) and also counted for Europe in other topics; here it counts for Asia. Singapore: the upper half is red. Laos: red, blue, red. Russia and Georgia: top stripe is white or none. Kuwait, Iran, UAE and Syria have a green top. Jordan and Palestine have a black top.",
+		"new": "batch 4",
+		"batch": 4
+	},
+	{
+		"difficulty": 1,
+		"family": "4",
+		"topic": "Africa: red top stripe",
+		"test": "The flag of a country in Africa has horizontal stripes and the top stripe is red.",
+		"prompt": "Pick countries in Africa whose flag has a red top stripe",
+		"items": [],
+		"answers": [
+			"AGO",
+			"EGY",
+			"GMB",
+			"GHA",
+			"LBR",
+			"LBY",
+			"MUS",
+			"SDN"
+		],
+		"answersExpected": 8,
+		"source": "https://en.wikipedia.org/wiki/Flag_of_Ghana",
+		"asOf": false,
+		"risk": "Arguable and left out: South Africa (red upper band, but the green Y splits it), Madagascar (red is the upper right band beside a white hoist band), Mauritania (green field with red bands at top and bottom, no stripes). Egypt: the arms are gold, not a stripe.",
+		"new": "batch 4",
+		"skip": "Overlap 0.63 with flags-africa-black."
+	},
+	{
+		"difficulty": 1,
+		"family": "4",
+		"topic": "Americas: blue top stripe",
+		"test": "The flag of a country in the Americas has horizontal stripes and the top stripe is blue.",
+		"prompt": "Pick countries in the Americas whose flag has a blue top stripe",
+		"items": [],
+		"answers": [
+			"ARG",
+			"CRI",
+			"CUB",
+			"HND",
+			"HTI",
+			"NIC",
+			"SLV"
+		],
+		"answersExpected": 7,
+		"source": "https://en.wikipedia.org/wiki/Flag_of_Argentina",
+		"asOf": false,
+		"risk": "Argentina: light blue top. Haiti: the civil flag has no arms and is blue over red. Uruguay has a white top stripe and a blue stripe second. Belize has a red top stripe on a blue field. No owner of territories in the Americas has a blue top stripe on the national flag (France is vertical).",
+		"new": "batch 4",
+		"batch": 4
+	},
+	{
+		"difficulty": 1,
+		"family": "4",
+		"topic": "Americas: three vertical stripes",
+		"test": "The flag of a country in the Americas has three vertical stripes. A coat of arms or symbol on them is allowed.",
+		"prompt": "Pick countries in the Americas whose flag has three vertical stripes",
+		"items": [],
+		"answers": [
+			"BRB",
+			"CAN",
+			"FRA",
+			"GTM",
+			"MEX",
+			"PER",
+			"VCT"
+		],
+		"answersExpected": 7,
+		"source": "https://en.wikipedia.org/wiki/Flag_of_Canada",
+		"asOf": false,
+		"risk": "France counts for the Americas because of its territories (precedent: flags-red-white-blue-americas). Canada: red, white, red with a leaf. Guatemala and Mexico have arms. Barbados: a trident on the gold stripe. Saint Vincent: three vertical stripes with three green diamonds. No other owner with Americas territories has a vertical tricolour (Italy and Ireland have none there).",
+		"new": "batch 4",
+		"batch": 4
+	},
+	{
+		"difficulty": 1,
+		"family": "4",
+		"topic": "Black top stripe",
+		"test": "The top stripe of the flag is black. The flag has horizontal stripes.",
+		"prompt": "Pick countries whose flag has a black top stripe",
+		"items": [],
+		"answers": [
+			"DEU",
+			"JOR",
+			"KEN",
+			"MWI",
+			"PSE",
+			"SSD",
+			"UGA"
+		],
+		"answersExpected": 7,
+		"source": "https://en.wikipedia.org/wiki/Flag_of_Germany",
+		"asOf": false,
+		"risk": "Palestine counts like Taiwan and Kosovo. Kenya: white fimbriation lines sit between the stripes, but the top stripe is black. Belgium has a black vertical stripe, not a top stripe. Estonia has black in the middle. Angola has black at the bottom. Syria has black at the bottom.",
+		"new": "batch 4",
+		"skip": "Overlap 0.57 with flags-africa-black."
+	},
+	{
+		"difficulty": 1,
+		"family": "4",
+		"topic": "Yellow top stripe",
+		"test": "The top stripe of the flag is yellow. The flag has horizontal stripes.",
+		"prompt": "Pick countries whose flag has a yellow top stripe",
+		"items": [],
+		"answers": [
+			"COL",
+			"ECU",
+			"LTU",
+			"MMR",
+			"VEN"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Flag_of_Colombia",
+		"asOf": false,
+		"risk": "Arguable and left out: Benin (yellow is top right, beside a green hoist band) and Guinea-Bissau (yellow is top right, beside a red hoist band). Ecuador and Venezuela have arms or stars but the top stripe is yellow. Myanmar: yellow, green, red.",
+		"new": "batch 4",
+		"batch": 4
+	},
+	{
+		"difficulty": 1,
+		"family": "4",
+		"topic": "South America: three or more horizontal stripes",
+		"test": "The flag of a country in South America has three or more horizontal stripes. A coat of arms or symbol on them is allowed.",
+		"prompt": "Pick countries in South America whose flag has three or more stripes",
+		"items": [],
+		"answers": [
+			"ARG",
+			"BOL",
+			"COL",
+			"ECU",
+			"PRY",
+			"SUR",
+			"URY",
+			"VEN"
+		],
+		"answersExpected": 8,
+		"source": "https://en.wikipedia.org/wiki/Flag_of_Uruguay",
+		"asOf": false,
+		"risk": "Uruguay has nine stripes and Suriname has five (both count as three or more). Chile has two stripes, Brazil and Guyana have none, Peru has vertical stripes. No owner of South American territories has a horizontal tricolour there (France: vertical; United Kingdom: no stripes).",
+		"new": "batch 4",
+		"skip": "8 of the 12 countries are answers."
+	},
+	{
+		"difficulty": 1,
+		"family": "4",
+		"topic": "Asia: blue top stripe",
+		"test": "The flag of a country in Asia has horizontal stripes and the top stripe is blue.",
+		"prompt": "Pick countries in Asia whose flag has a blue top stripe",
+		"items": [],
+		"answers": [
+			"AZE",
+			"KHM",
+			"PHL",
+			"PRK",
+			"UZB"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Flag_of_Cambodia",
+		"asOf": false,
+		"risk": "Azerbaijan counts for Asia. The Philippines: blue on top in peace, red on top in war: the normal flag counts. Israel has a white margin above its top blue stripe, so it is out. Estonia, Greece and Ukraine are in Europe.",
+		"new": "batch 4",
+		"skip": "Overlap 1.0 with flags-asia-blue."
+	},
+	{
 		"difficulty": 2,
 		"family": "4",
 		"topic": "Flags with exactly five stars",
@@ -1371,7 +1693,8 @@
 		],
 		"source": "https://en.wikipedia.org/wiki/List_of_flags_by_color_combination",
 		"asOf": false,
-		"risk": "Cambodia counts because Angkor Wat is white."
+		"risk": "Cambodia counts because Angkor Wat is white.",
+		"batch": 4
 	},
 	{
 		"difficulty": 2,
@@ -1427,7 +1750,8 @@
 		],
 		"source": "https://en.wikipedia.org/wiki/List_of_flags_by_design",
 		"asOf": false,
-		"risk": "Uruguay has nine stripes, so it is out."
+		"risk": "Uruguay has nine stripes, so it is out.",
+		"batch": 4
 	},
 	{
 		"difficulty": 2,
@@ -1721,7 +2045,8 @@
 		],
 		"source": "https://en.wikipedia.org/wiki/List_of_flags_by_design",
 		"asOf": false,
-		"risk": "Jordan, Kuwait and Palestine have a triangle or trapezoid, so they are out."
+		"risk": "Jordan, Kuwait and Palestine have a triangle or trapezoid, so they are out.",
+		"batch": 4
 	},
 	{
 		"difficulty": 2,
@@ -1771,7 +2096,8 @@
 		],
 		"source": "https://en.wikipedia.org/wiki/List_of_flags_by_color_combination",
 		"asOf": false,
-		"risk": "Region follows the UN geoscheme."
+		"risk": "Region follows the UN geoscheme.",
+		"batch": 4
 	},
 	{
 		"difficulty": 2,
@@ -2188,7 +2514,8 @@
 		],
 		"source": "https://en.wikipedia.org/wiki/List_of_flags_by_color_combination",
 		"asOf": false,
-		"risk": "Region follows the UN geoscheme."
+		"risk": "Region follows the UN geoscheme.",
+		"batch": 4
 	},
 	{
 		"difficulty": 3,
@@ -2320,7 +2647,8 @@
 		],
 		"source": "https://en.wikipedia.org/wiki/List_of_flags_by_color_combination",
 		"asOf": false,
-		"risk": "Region follows the UN geoscheme."
+		"risk": "Region follows the UN geoscheme.",
+		"batch": 4
 	},
 	{
 		"difficulty": 3,
@@ -2679,7 +3007,8 @@
 		],
 		"source": "https://en.wikipedia.org/wiki/List_of_flags_by_color_combination",
 		"asOf": false,
-		"risk": "Region follows the UN geoscheme."
+		"risk": "Region follows the UN geoscheme.",
+		"batch": 4
 	},
 	{
 		"difficulty": 3,
@@ -2726,7 +3055,8 @@
 		],
 		"source": "https://en.wikipedia.org/wiki/List_of_flags_by_design",
 		"asOf": false,
-		"risk": "Zimbabwe has a red star only inside its emblem, so it is out. Panama also has a blue star."
+		"risk": "Zimbabwe has a red star only inside its emblem, so it is out. Panama also has a blue star.",
+		"batch": 4
 	},
 	{
 		"difficulty": 3,
@@ -2791,7 +3121,8 @@
 		],
 		"source": "https://en.wikipedia.org/wiki/List_of_flags_by_color_combination",
 		"asOf": false,
-		"risk": "Niger and Cote d'Ivoire have orange, which is not red. Region follows the UN geoscheme."
+		"risk": "Niger and Cote d'Ivoire have orange, which is not red. Region follows the UN geoscheme.",
+		"batch": 4
 	},
 	{
 		"difficulty": 3,
@@ -2827,6 +3158,7 @@
 		],
 		"source": "https://en.wikipedia.org/wiki/List_of_flags_by_color_combination",
 		"asOf": false,
-		"risk": "Region follows the UN geoscheme."
+		"risk": "Region follows the UN geoscheme.",
+		"batch": 4
 	}
 ]

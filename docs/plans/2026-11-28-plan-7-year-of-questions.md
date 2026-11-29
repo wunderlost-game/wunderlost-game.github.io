@@ -178,3 +178,15 @@ Batch 3 (2026-11-28):
 - Home of items: many items were swapped. A name gave a country away (Black Forest gateau, Train to Busan, Inca Kola). A person had two nationalities (Bublé, Kylie Minogue, Nelly Furtado, Aznavour, Scorsese, Thalía, Nolan). A film had two or more production countries (Crocodile Dundee, Ong-Bak, Capernaum).
 - The web fact check found defects in 15 of 81 questions. All are fixed.
 - Free topics after batch 3 (difficulty 1/2/3): flags 1/17/38, food 1/26/30, music 0/13/21. Batch 4 needs new difficulty 1 topics first. The 9 composer, instrument and dance topics for difficulty 1 wait for the owner.
+
+Batch 4 (2026-11-29):
+
+- 40 drafts: 22 from the topic lists and 18 from new topics for difficulty 1. 6 were dropped. 34 questions are approved: 11, 7 and 16 (difficulty 1, 2, 3). Flags has 7/0/4, Food 4/4/8 and Music 0/3/4.
+- The main session asked for difficulty 1 first, mostly in Flags and Food. Music still had 14 unused difficulty 1 questions, so its 6 new difficulty 1 topics wait for batch 5.
+- New flags rule for a top stripe: only a flag with horizontal stripes counts. A triangle, a box in the corner or a band at the left can cover part of the top, and the stripe on the rest of the top counts.
+- Orange counts as yellow in all flags questions (precedent: the Asia yellow question). So Zambia and the Marshall Islands count.
+- Dropped for overlap: 2 flags drafts and 7 flags topics shared more than half of their answers with other questions.
+- Home of items: traps were swapped (Costa Coffee, Indomie, Nando's, Caesar, Club-Mate, Red Stripe). A singer with a crime record and two films with sensitive subjects were removed.
+- The web fact check found 8 note or term defects and no wrong answer. All are fixed.
+- Free topics after batch 4 (difficulty 1/2/3): flags 1/13/32, food 1/22/24, music 6/9/16. Batch 5 has 9 new food topics and 5 new flags topics for difficulty 1.
+- Flags difficulty 1 is nearly used up: most well-known flag traits are in live questions or were dropped for overlap. Flags needs 15 more at difficulty 1.
