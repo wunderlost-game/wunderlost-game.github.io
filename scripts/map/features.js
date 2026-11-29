@@ -32,9 +32,12 @@ import { forestTester, mountainTester, parseAsciiGrid, parseLandCover } from './
 const PHONE_PX = 3;
 /** The ripple line of a lake shows when 2 × area / perimeter of the lake is at least this many pixels on a phone (see rippleFactor). */
 const RIPPLE_WIDTH = 6;
-/** A river or a lake whose box is smaller than this, in degrees, shows nothing. */
+/** A lake whose box is smaller than this, in degrees, shows nothing. A river piece this small stays only as a link between two others. */
 const MIN_RIVER = 1;
 const MIN_LAKE = 0.5;
+/** A river piece shorter than this, in degrees, stays only when it joins a river, a lake or the coast. The same for the 10m rivers. */
+const SHORT_RIVER = 3;
+const SHORT_RIVER_10M = 1;
 /** A line point goes away when it is nearer than this to the line of its neighbours, in degrees. */
 const TOLERANCE = 0.02;
 /** The same for the 10m rivers. */
@@ -287,32 +290,124 @@ const reader = (/** @type {string} */ folder) => (/** @type {string} */ name) =>
 /** A feature of the output: k is its kind, z the zoom factor from which it shows. */
 const entry = (/** @type {string} */ k, /** @type {number} */ z, /** @type {any} */ geometry) => ({ type: 'Feature', properties: { k, z }, geometry });
 
+/** The length of a line in degrees (flat, on longitude and latitude). */
+const lengthOf = (/** @type {number[][]} */ line) => line.slice(1).reduce((n, [x, y], i) => n + Math.hypot(x - line[i][0], y - line[i][1]), 0);
+
+/** The distance in degrees from a point to a line (flat, on longitude and latitude: good enough for short distances). */
+function toLine(/** @type {number[]} */ [x, y], /** @type {number[][]} */ line) {
+	let best = Infinity;
+	for (let i = 0; i < line.length; i++) {
+		const [[ax, ay], [bx, by]] = [line[i], line[Math.min(i + 1, line.length - 1)]];
+		const length = (bx - ax) ** 2 + (by - ay) ** 2;
+		const t = length ? Math.max(0, Math.min(1, ((x - ax) * (bx - ax) + (y - ay) * (by - ay)) / length)) : 0;
+		best = Math.min(best, Math.hypot(x - ax - t * (bx - ax), y - ay - t * (by - ay)));
+	}
+	return best;
+}
+
+/** A river end this near another river, a lake or the coast joins it, in degrees. */
+const JOIN = 0.05;
+
 /**
  * The rivers and the lakes of one scale of Natural Earth.
+ * The rivers keep their lake centerlines where the map draws no lake (for example the Nile in Lake Nasser), so they do not
+ * break, and they stop at the shore of each lake of the map. A small piece stays only as a link between two others, and a
+ * short piece that joins nothing goes away (owner review, 2026-11-29). A piece joins a river or a lake that shows from the
+ * same zoom or before, or the coast.
  * @param {(name: string) => any[]} read
  * @param {'50m' | '10m'} scale
- * @param {number} minRiver a river line with a box smaller than this, in degrees, goes away
- * @param {number} tolerance see simplify
- * @param {number} digits the decimals of each coordinate
- * @param {number} lakeTolerance see simplify, for the lakes
+ * @param {(point: [number, number]) => boolean} isOnLand
+ * @param {{ small: number, short: number, tolerance: number, digits: number, lakeTolerance: number }} sizes small: a piece with
+ *   a box smaller than this, in degrees, must link two others. short: a shorter piece must join something. tolerance and
+ *   lakeTolerance: see simplify. digits: the decimals of each coordinate.
  */
-function waters(read, scale, minRiver, tolerance, digits, lakeTolerance = tolerance) {
+function waters(read, scale, isOnLand, { small, short, tolerance, digits, lakeTolerance }) {
 	const out = [];
-	// Rivers: scalerank 1 and 2 are the big rivers (z2). Rank 3 and 4 are smaller rivers (z3).
-	for (const f of read(`ne_${scale}_rivers_lake_centerlines`)) {
-		const z = f.properties.scalerank <= 2 ? 2 : f.properties.scalerank <= 4 ? 3 : 0;
-		if (f.properties.featurecla !== 'River' || !z) continue;
-		const lines = shrink(f.geometry, minRiver, tolerance, digits).map(([line]) => line);
-		if (lines.length) out.push(entry('river', z, { type: 'MultiLineString', coordinates: lines }));
-	}
 	// Lakes: min_zoom 2 or less is a big lake (z2). Up to 4 is a smaller lake (z3).
+	/** @type {{ polygons: number[][][][], z: number }[]} */
+	const drawn = [];
 	for (const f of read(`ne_${scale}_lakes`)) {
 		const z = f.properties.min_zoom <= 2 ? 2 : f.properties.min_zoom <= 4 ? 3 : 0;
 		const polygons = z ? shrink(f.geometry, MIN_LAKE, lakeTolerance, digits) : [];
-		if (!polygons.length) continue;
+		if (polygons.length) drawn.push({ polygons, z });
+	}
+	const lakes = drawn.flatMap((lake) => lake.polygons.map(([ring]) => ({ ring, lake, box: boxOf(ring) })));
+	const inLake = (/** @type {number[]} */ point) =>
+		lakes.find(({ ring, box: [x0, y0, x1, y1] }) => point[0] >= x0 && point[0] <= x1 && point[1] >= y0 && point[1] <= y1 && inRing(point, ring));
+	/** The point where the line from a to b crosses the edge of a lake, nearest to a. */
+	const crossing = (/** @type {number[]} */ a, /** @type {number[]} */ b) => {
+		let [best, at] = [Infinity, /** @type {number[] | null} */ (null)];
+		for (const { ring } of lakes)
+			for (let i = 0; i < ring.length - 1; i++) {
+				const [[cx, cy], [dx, dy]] = [ring[i], ring[i + 1]];
+				const d = (b[0] - a[0]) * (dy - cy) - (b[1] - a[1]) * (dx - cx);
+				if (!d) continue;
+				const t = ((cx - a[0]) * (dy - cy) - (cy - a[1]) * (dx - cx)) / d;
+				const u = ((cx - a[0]) * (b[1] - a[1]) - (cy - a[1]) * (b[0] - a[0])) / d;
+				if (t >= 0 && t <= 1 && u >= 0 && u <= 1 && t < best) [best, at] = [t, [round(a[0] + t * (b[0] - a[0]), digits), round(a[1] + t * (b[1] - a[1]), digits)]];
+			}
+		return at;
+	};
+	// Rivers: scalerank 1 and 2 are the big rivers (z2). Rank 3 and 4 are smaller rivers (z3). The lake centerlines join the
+	// parts of a river where the map draws no lake (for example the Nile in Lake Nasser).
+	/** @type {{ line: number[][], z: number, box: number[], from: number }[]} */
+	let lines = [];
+	read(`ne_${scale}_rivers_lake_centerlines`).forEach((f, from) => {
+		const z = f.properties.scalerank <= 2 ? 2 : f.properties.scalerank <= 4 ? 3 : 0;
+		if (!z || !['River', 'Lake Centerline'].includes(f.properties.featurecla)) return;
+		for (const [line] of shrink(f.geometry, 0, tolerance, digits)) {
+			// The river stops at the shore of each lake of the map, and the lake shows from the zoom of the river.
+			/** @type {number[][]} */
+			let piece = [];
+			line.forEach((point, i) => {
+				const lake = inLake(point);
+				if (lake) lake.lake.z = Math.min(lake.lake.z, z);
+				if (i && !lake !== !inLake(line[i - 1])) {
+					const edge = crossing(line[i - 1], point) ?? (lake ? line[i - 1] : point);
+					if (lake) {
+						if (piece.length) lines.push({ line: [...piece, edge], z, box: boxOf([...piece, edge]), from });
+						piece = [];
+					} else piece = [edge];
+				}
+				if (!lake) piece.push(point);
+			});
+			if (piece.length >= 2) lines.push({ line: piece, z, box: boxOf(piece), from });
+		}
+	});
+	for (const { polygons, z } of drawn) {
 		const lake = entry('lake', z, { type: 'MultiPolygon', coordinates: polygons });
 		out.push({ ...lake, properties: { ...lake.properties, r: rippleFactor(polygons, z) } });
 	}
+	/** @type {Map<string, boolean>} */
+	const coast = new Map();
+	const atCoast = (/** @type {number[]} */ [x, y]) => {
+		const key = `${x},${y}`;
+		if (!coast.has(key))
+			coast.set(key, [[0, 0], ...Array.from({ length: 8 }, (_, i) => [0.1 * Math.cos((i * Math.PI) / 4), 0.1 * Math.sin((i * Math.PI) / 4)])].some(([dx, dy]) => !isOnLand([x + dx, y + dy])));
+		return /** @type {boolean} */ (coast.get(key));
+	};
+	const near = (/** @type {number[]} */ [x, y], /** @type {number[]} */ [x0, y0, x1, y1]) => x >= x0 - JOIN && x <= x1 + JOIN && y >= y0 - JOIN && y <= y1 + JOIN;
+	const lakeAt = (/** @type {number[]} */ end, /** @type {(typeof lines)[number]} */ self) =>
+		lakes.find((l) => l.lake.z <= self.z && near(end, l.box) && (inRing(end, l.ring) || toLine(end, l.ring) < JOIN));
+	const joins = (/** @type {number[]} */ end, /** @type {(typeof lines)[number]} */ self) =>
+		lines.some((r) => r !== self && r.z <= self.z && near(end, r.box) && toLine(end, r.line) < JOIN) || !!lakeAt(end, self) || atCoast(end);
+	// Each removal can leave another piece alone, so the test repeats until no piece goes away.
+	for (let count = 0; count !== lines.length; ) {
+		count = lines.length;
+		lines = lines.filter((r) => {
+			const [start, end] = [joins(r.line[0], r), joins(r.line[r.line.length - 1], r)];
+			if (Math.max(r.box[2] - r.box[0], r.box[3] - r.box[1]) < small && !(start && end)) return false;
+			// A short piece with both ends on the same lake is a hair on the lake edge (review, 2026-11-29).
+			const lake = lengthOf(r.line) < short && lakeAt(r.line[0], r);
+			if (lake && lake === lakeAt(r.line[r.line.length - 1], r)) return false;
+			return lengthOf(r.line) >= short || start || end;
+		});
+	}
+	// One feature for each river of Natural Earth, with the pieces that stay.
+	/** @type {Map<number, (typeof lines)[number][]>} */
+	const rivers = new Map();
+	for (const r of lines) rivers.set(r.from, [...(rivers.get(r.from) ?? []), r]);
+	for (const pieces of rivers.values()) out.push(entry('river', pieces[0].z, { type: 'MultiLineString', coordinates: pieces.map((r) => r.line) }));
 	return out;
 }
 
@@ -322,7 +417,9 @@ function waters(read, scale, minRiver, tolerance, digits, lakeTolerance = tolera
  * @param {string} folder the folder with the Natural Earth files
  */
 export function buildDetail(folder) {
-	return { type: 'FeatureCollection', features: waters(reader(`${folder}/ten`), '10m', 0, TOLERANCE_10M, 3, TOLERANCE_10M_LAKE) };
+	const isOnLand = landTester(JSON.parse(readFileSync('static/map/world.json', 'utf8')));
+	const sizes = { small: 0, short: SHORT_RIVER_10M, tolerance: TOLERANCE_10M, digits: 3, lakeTolerance: TOLERANCE_10M_LAKE };
+	return { type: 'FeatureCollection', features: waters(reader(`${folder}/ten`), '10m', isOnLand, sizes) };
 }
 
 /**
@@ -334,7 +431,7 @@ export function buildFeatures(folder, detail = buildDetail(folder)) {
 	const read = reader(folder);
 	const isOnLand = landTester(JSON.parse(readFileSync('static/map/world.json', 'utf8')));
 	/** @type {any[]} */
-	const out = waters(read, '50m', MIN_RIVER, TOLERANCE, 2);
+	const out = waters(read, '50m', isOnLand, { small: MIN_RIVER, short: SHORT_RIVER, tolerance: TOLERANCE, digits: 2, lakeTolerance: TOLERANCE });
 	const add = (/** @type {string} */ k, /** @type {number} */ z, /** @type {any} */ geometry) => out.push(entry(k, z, geometry));
 	// Cities: the large ones (z4). A city that falls in the sea moves to the nearest land, or goes away.
 	for (const f of read('ne_50m_populated_places_simple')) {
