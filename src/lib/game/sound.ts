@@ -55,18 +55,40 @@ export function setSoundOn(on: boolean) {
 	} catch {
 		// The choice stays for this visit only.
 	}
+	// The sound button is a tap, so the audio can start in it.
+	if (on) unlock();
 }
 
-/** The audio of the game, or null when the sound is off or the browser cannot play it now. */
-export function audio(): AudioContext | null {
-	// A browser keeps the audio off until the first tap. A cue before it is dropped, so cues never wait and play together.
-	if (typeof AudioContext === 'undefined' || !soundOn() || navigator.userActivation?.hasBeenActive === false) return null;
+/**
+ * Makes or starts the audio. Call it only inside a tap or a key press: iOS plays Web Audio only from audio that a tap made or
+ * started. In Chrome on an iPhone (WebKit in a WKWebView), audio made outside a tap can fail to start later, and
+ * navigator.userActivation can stay false (owner bug, 2026-11-29: no sound in Chrome on an iPhone).
+ */
+function unlock() {
+	if (typeof AudioContext === 'undefined' || !soundOn()) return;
 	try {
 		context ??= new AudioContext();
 	} catch {
-		return null;
+		return;
 	}
-	// iOS can stop the audio, for example during a call.
+	// iOS holds the audio during a call, or when the page was in the background: the next tap starts it again.
+	if (context.state === 'running') return;
+	void context.resume();
+	// A silent sample in the tap also opens the audio on older iOS.
+	const silence = context.createBufferSource();
+	silence.buffer = context.createBuffer(1, 1, context.sampleRate);
+	silence.connect(context.destination);
+	silence.start(0);
+}
+
+// The events that let a browser start audio. The capture phase sees each tap first, before the game code plays a cue for it.
+if (typeof window !== 'undefined')
+	for (const type of ['pointerup', 'touchend', 'click', 'keydown']) window.addEventListener(type, unlock, { capture: true, passive: true });
+
+/** The audio of the game, or null when the sound is off or before the first tap. */
+export function audio(): AudioContext | null {
+	// A cue before the first tap is dropped, so cues never wait and play together.
+	if (!context || !soundOn()) return null;
 	if (context.state !== 'running') void context.resume();
 	return context;
 }

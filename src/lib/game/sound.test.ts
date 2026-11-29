@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { REVEAL_LEAD, REVEAL_STEP, SCORE_MS, TURN_MS, pickCue, revealAt, revealCues } from './sound';
 
 const picks = (...results: boolean[]) => results.map((correct, i) => ({ code: `C${i}`, correct }));
@@ -45,5 +45,84 @@ describe('revealCues', () => {
 			'right',
 			'wrong'
 		]);
+	});
+});
+
+/** A stand-in for the browser audio: it counts the audio it makes and each resume. */
+class FakeAudio {
+	static made = 0;
+	state = 'suspended';
+	resumes = 0;
+	sampleRate = 44100;
+	currentTime = 0;
+	destination = {};
+	constructor() {
+		FakeAudio.made++;
+	}
+	resume() {
+		this.resumes++;
+		this.state = 'running';
+		return Promise.resolve();
+	}
+	createBuffer() {
+		return {};
+	}
+	createBufferSource() {
+		return { buffer: null, connect: () => undefined, start: () => undefined };
+	}
+}
+
+describe('audio (iOS: Safari, and Chrome on an iPhone, which is WebKit in a WKWebView)', () => {
+	let page: EventTarget;
+	const load = async () => {
+		vi.resetModules();
+		return import('./sound');
+	};
+	beforeEach(() => {
+		FakeAudio.made = 0;
+		page = new EventTarget();
+		vi.stubGlobal('window', page);
+		vi.stubGlobal('AudioContext', FakeAudio);
+		// As in a WKWebView where the browser does not report the tap.
+		vi.stubGlobal('navigator', { userActivation: { hasBeenActive: false, isActive: false } });
+	});
+	afterEach(() => vi.unstubAllGlobals());
+
+	it('has no audio before the first tap, so cues never wait and play together', async () => {
+		vi.stubGlobal('navigator', {});
+		const { audio } = await load();
+		expect(audio()).toBeNull();
+		expect(FakeAudio.made).toBe(0);
+	});
+
+	it('makes and starts the audio inside the first tap, also when navigator.userActivation stays false', async () => {
+		const { audio } = await load();
+		page.dispatchEvent(new Event('touchend'));
+		expect(FakeAudio.made).toBe(1);
+		const c = audio() as unknown as FakeAudio;
+		expect(c).not.toBeNull();
+		expect(c.resumes).toBe(1);
+		expect(c.state).toBe('running');
+	});
+
+	it('starts a held audio again in the next tap (iOS holds it during a call)', async () => {
+		const { audio } = await load();
+		page.dispatchEvent(new Event('pointerup'));
+		const c = audio() as unknown as FakeAudio;
+		c.state = 'interrupted';
+		page.dispatchEvent(new Event('click'));
+		expect(c.state).toBe('running');
+		expect(FakeAudio.made).toBe(1);
+	});
+
+	it('makes the audio in the tap that turns the sound on', async () => {
+		const { audio, setSoundOn } = await load();
+		setSoundOn(false);
+		page.dispatchEvent(new Event('touchend'));
+		expect(audio()).toBeNull();
+		expect(FakeAudio.made).toBe(0);
+		setSoundOn(true);
+		expect(FakeAudio.made).toBe(1);
+		expect(audio()).not.toBeNull();
 	});
 });
