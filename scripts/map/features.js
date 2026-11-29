@@ -6,7 +6,6 @@
 //   https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_rivers_lake_centerlines.geojson
 //   https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_lakes.geojson
 //   https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_populated_places_simple.geojson
-//   https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_geography_regions_polys.geojson
 // and its subfolder "ten" must hold these files (10 m scale):
 //   https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_rivers_lake_centerlines.geojson
 //   https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_lakes.geojson
@@ -16,8 +15,7 @@
 //   modis/igbp-2024-0.05deg.png: NASA MODIS land cover of 2024 (NASA GIBS), every 0.05°:
 //   https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&LAYERS=MODIS_Combined_L3_IGBP_Land_Cover_Type_Annual&STYLES=&CRS=EPSG:4326&BBOX=-90,-180,90,180&WIDTH=7200&HEIGHT=3600&FORMAT=image/png&TIME=2024-01-01
 // The output is GeoJSON in [longitude, latitude]. Each feature has k (its kind) and z: the zoom, as a factor of the start zoom,
-// from which the feature shows. Groups of marks fill the mountain ranges (Natural Earth) and the large forests (a hand list of
-// shapes), but only where the terrain data shows mountains or forest. Each group feature also has l: its level. The marks of level l are MARK_SPACING[k][l] degrees apart. Each group feature
+// from which the feature shows. Groups of marks show where the terrain data shows mountains or forest, all over the world. Each group feature also has l: its level. The marks of level l are MARK_SPACING[k][l] degrees apart. Each group feature
 // also has b: the step in which its marks show (see MARK_STEPS). A forest feature also has t: its tree kind (pine,
 // broadleaf or jungle). A lake also has r: the zoom factor from which its ripple line shows.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -26,7 +24,7 @@ import { pathToFileURL } from 'node:url';
 import { feature } from 'topojson-client';
 import { geoBounds, geoContains } from 'd3-geo';
 import { MARK_JITTER, MARK_SPACING, MARK_STEPS, RIPPLE_FACTORS } from '../../src/lib/game/marks.js';
-import { forestTester, mountainTester, parseAsciiGrid, parseLandCover } from './terrain.js';
+import { mountainTester, parseAsciiGrid, parseLandCover, treeTester } from './terrain.js';
 
 /** On a phone, one degree is approximately this many pixels at the start zoom (zoom factor 1). */
 const PHONE_PX = 3;
@@ -44,6 +42,8 @@ const TOLERANCE = 0.02;
 const TOLERANCE_10M = 0.005;
 /** The same for the 10m lakes. Shore detail smaller than this makes the ripple line zigzag across the edge of the lake. */
 const TOLERANCE_10M_LAKE = 0.0125;
+/** A group of marks with fewer marks than this does not show (owner request, 2026-11-29: no single marks). */
+export const MIN_GROUP = 3;
 /** No mark goes south of this latitude: Antarctica is plain land (owner decision, 2026-11-29). */
 const PLAIN_SOUTH = -60;
 /** The smallest city rank (rank_max) that shows at z4. Rank 12 is approximately 1 million people. */
@@ -51,51 +51,6 @@ const MIN_CITY_RANK = 12;
 /** A city on the coast can fall in the sea of the simplified map. It moves to land up to this far, in degrees. */
 const CITY_MOVE = 0.75;
 
-/**
- * The large forests: rough shapes [longitude, latitude] and the tree kind t (owner pick, 2026-11-29): pine for the boreal
- * and mountain forests, jungle for the tropical forests, broadleaf (round trees) for the temperate forests.
- * Natural Earth has no forest shapes. The marks go only on land with forest (terrain.js), and not on a mountain mark, so a
- * shape can cover some sea, farms and mountains.
- */
-// prettier-ignore
-const FOREST_REGIONS = [
-	// Amazon basin and the Guiana Shield
-	{ t: 'jungle', ring: [[-79, -2], [-77, 2], [-73, 4], [-67, 5], [-60, 6.5], [-53, 5.5], [-50, 1], [-48, -2], [-46, -5], [-50, -9], [-55, -12], [-61, -13.5], [-66, -14], [-70, -13], [-74, -10], [-76, -7], [-78, -4]] },
-	// Atlantic Forest
-	{ t: 'jungle', ring: [[-35, -6], [-35.5, -9], [-38.5, -13], [-39.5, -18], [-41, -22], [-44, -23.5], [-48.5, -26], [-49, -29], [-52, -28], [-54.5, -26], [-50, -23], [-46, -21], [-42, -17], [-40, -12], [-37, -8]] },
-	// Central America
-	{ t: 'jungle', ring: [[-92.5, 18], [-89, 18.5], [-87.5, 16], [-83.5, 15], [-83.5, 11], [-80, 8.5], [-77, 8], [-77.5, 7], [-80.5, 7.2], [-83, 8.5], [-85.5, 10.5], [-87.5, 13], [-90, 14.5], [-92, 15.5]] },
-	// Valdivian forest (Chile)
-	{ t: 'broadleaf', ring: [[-74, -38], [-71.5, -38], [-71.5, -44], [-72.5, -48], [-74.5, -48], [-74, -44]] },
-	// Canadian boreal forest
-	{ t: 'pine', ring: [[-141, 62], [-135, 66], [-125, 67], [-115, 64], [-105, 61], [-95, 58], [-90, 55], [-82, 53], [-78, 55], [-70, 54], [-62, 53], [-57, 51], [-60, 48], [-66, 48], [-72, 47], [-80, 47], [-88, 48], [-95, 49], [-105, 53], [-115, 55], [-122, 57], [-128, 59], [-135, 60]] },
-	// Alaska
-	{ t: 'pine', ring: [[-162, 64], [-156, 67], [-148, 67], [-141, 66], [-141, 61], [-148, 61], [-155, 60], [-160, 61]] },
-	// Pacific Northwest
-	{ t: 'pine', ring: [[-131, 58], [-128, 55], [-124, 52], [-122, 49], [-121, 46], [-121, 42], [-123.5, 40], [-124.3, 42], [-124.2, 46], [-125, 49], [-130, 54], [-133, 57]] },
-	// Eastern forests of the United States
-	{ t: 'broadleaf', ring: [[-95, 30], [-95, 36], [-92, 40], [-88, 43], [-84, 46], [-76, 45], [-70, 47], [-67, 45], [-70, 42], [-74, 40], [-76, 37], [-77, 34], [-81, 31], [-82, 29], [-85, 30], [-89, 30.5]] },
-	// Scandinavia, Finland and the taiga of European Russia
-	{ t: 'pine', ring: [[10, 59], [12, 63], [16, 66], [22, 68], [28, 69], [35, 67], [45, 66], [55, 66], [60, 64], [60, 57], [50, 56], [40, 56], [32, 57], [27, 59], [22, 60], [17, 59], [13, 57]] },
-	// West and Central Siberian taiga
-	{ t: 'pine', ring: [[60, 57], [60, 64], [70, 66], [85, 67], [100, 68], [110, 66], [120, 64], [125, 60], [118, 56], [110, 54], [100, 53], [90, 53], [80, 55], [70, 56]] },
-	// East Siberian taiga and the Far East
-	{ t: 'pine', ring: [[125, 60], [120, 64], [125, 66], [140, 67], [155, 65], [160, 62], [158, 58], [150, 59], [140, 57], [138, 52], [135, 48], [132, 44], [128, 44], [126, 48], [122, 52], [118, 56]] },
-	// Congo Basin
-	{ t: 'jungle', ring: [[9, 4.5], [14, 5.5], [19, 5], [24, 5], [28, 4.5], [30.5, 2], [30, -2], [28, -5], [24, -6], [19, -5.5], [15, -5], [12, -3], [9, -1]] },
-	// West African forest
-	{ t: 'jungle', ring: [[-13, 9], [-8, 8.5], [-3, 7.5], [2, 7.2], [6, 6.5], [9, 6], [9, 4.5], [5, 4.5], [-1, 5], [-5, 4.5], [-8, 4.5], [-11.5, 6.5]] },
-	// Eastern Madagascar
-	{ t: 'jungle', ring: [[48.5, -12.5], [50.3, -15], [49.8, -17.5], [48.5, -21], [47.3, -24.8], [46.6, -24], [47.8, -21], [48.3, -17.5], [48.6, -14.5]] },
-	// Myanmar, Thailand and Indochina
-	{ t: 'jungle', ring: [[94, 27], [97, 28], [100, 22], [105, 22], [108, 16], [107, 11], [104, 10.5], [100, 14], [99, 10], [98, 16], [95, 17], [93, 20], [92, 24]] },
-	// Sumatra
-	{ t: 'jungle', ring: [[95.3, 5.5], [98, 4], [100.5, 2], [104, -1], [106, -3], [105.5, -5.8], [103.5, -4.5], [101, -2], [99, 0], [97, 2], [95.5, 4]] },
-	// Borneo
-	{ t: 'jungle', ring: [[109, 1.5], [111, 3], [114, 4.5], [117, 7], [119, 5], [118, 1], [117, -1.5], [116, -4], [112, -3.5], [110, -2.5]] },
-	// New Guinea
-	{ t: 'jungle', ring: [[131, -1], [134, -0.8], [138, -1.6], [141, -2.6], [145, -4], [147.5, -6], [150, -10], [147, -10], [143, -9], [141, -9], [139, -8], [137.5, -5], [135, -4], [132, -2.5]] }
-];
 
 /**
  * Returns a function that tells if a point [longitude, latitude] is on the land of the base map.
@@ -259,6 +214,58 @@ export function fillMarks(shapes, spacing, keep, jitter = 0) {
 		if (!inside || !keep(rounded)) return [];
 		return [{ point: rounded, level: Math.max(0, step - (steps - spacing.length + 1)), seed: hash(i + 1e6) }];
 	});
+}
+
+/** The whole world as one shape for fillMarks. */
+const WORLD = [[[-180, -90], [180, -90], [180, 90], [-180, 90], [-180, -90]]];
+
+/**
+ * Leaves out the small groups of marks, so single marks do not show (owner request, 2026-11-29). At each level, the marks
+ * that show there (this level and the coarser ones) make groups: two marks are in one group when they are nearer than 1.5
+ * grid steps of the level. From the finest level to the coarsest, the marks of a group smaller than MIN_GROUP wait for the
+ * next finer level, where finer marks join them. At the finest level they go. A mark that waits stays in the finer levels,
+ * so their groups do not change.
+ * shortcut: two marks on each side of the 180° line are not in one group; there are few marks there.
+ * @template {{ point: number[], level: number }} M
+ * @param {M[]} marks
+ * @param {number[]} spacing the spacing of each level in degrees
+ * @returns {M[]}
+ */
+export function grouped(marks, spacing) {
+	let out = marks;
+	for (let level = spacing.length - 1; level >= 0; level--) {
+		const near = 1.5 * spacing[level];
+		const shown = out.filter((m) => m.level <= level);
+		/** @type {Map<string, number[]>} */
+		const cells = new Map();
+		const cellOf = (/** @type {number[]} */ [x, y]) => [Math.floor(x / near), Math.floor(y / near)];
+		shown.forEach((m, i) => {
+			const key = cellOf(m.point).join();
+			cells.set(key, [...(cells.get(key) ?? []), i]);
+		});
+		const group = shown.map((_, i) => i);
+		const find = (/** @type {number} */ i) => {
+			while (group[i] !== i) i = group[i] = group[group[i]];
+			return i;
+		};
+		shown.forEach(({ point: [x, y] }, i) => {
+			const [cx, cy] = cellOf([x, y]);
+			// A degree of longitude is shorter away from the equator, so the search goes over more cells east and west.
+			const reach = Math.ceil(1 / Math.max(0.1, Math.cos((y * Math.PI) / 180)));
+			for (let dx = -reach; dx <= reach; dx++)
+				for (let dy = -1; dy <= 1; dy++)
+					for (const j of cells.get(`${cx + dx},${cy + dy}`) ?? []) {
+						const [u, v] = shown[j].point;
+						if (j > i && Math.hypot((u - x) * Math.cos((((y + v) / 2) * Math.PI) / 180), v - y) < near) group[find(j)] = find(i);
+					}
+		});
+		/** @type {Map<number, number>} */
+		const sizes = new Map();
+		shown.forEach((_, i) => sizes.set(find(i), (sizes.get(find(i)) ?? 0) + 1));
+		const small = new Set(shown.filter((_, i) => /** @type {number} */ (sizes.get(find(i))) < MIN_GROUP));
+		out = out.flatMap((m) => (!small.has(m) ? [m] : level + 1 < spacing.length ? [{ ...m, level: level + 1 }] : []));
+	}
+	return out;
 }
 
 /**
@@ -453,7 +460,7 @@ export function buildFeatures(folder, detail = buildDetail(folder)) {
 			}
 		}
 	}
-	// Groups of marks: the mountain ranges of Natural Earth, then the forests outside the mountain marks. A mark goes only where
+	// Groups of marks: the mountains, then the forests outside the mountain marks, on one grid over the whole world. A mark goes only where
 	// the terrain data shows mountains or forest. No mark goes in a lake of this file or of the 10m file, because the land of
 	// the base map includes the lakes. Islands in these lakes and the smaller lakes can have marks.
 	const isMountain = mountainTester(parseAsciiGrid(readFileSync(`${folder}/terrain/etopo/etopo1-0.1deg.asc`, 'utf8')));
@@ -464,10 +471,7 @@ export function buildFeatures(folder, detail = buildDetail(folder)) {
 	const isDry = (/** @type {[number, number]} */ point) =>
 		point[1] > PLAIN_SOUTH &&
 		isOnLand(point) && !lakes.some(({ ring, box: [x0, y0, x1, y1] }) => point[0] >= x0 && point[0] <= x1 && point[1] >= y0 && point[1] <= y1 && inRing(point, ring));
-	const ranges = read('ne_50m_geography_regions_polys')
-		.filter((f) => f.properties.FEATURECLA === 'Range/mtn')
-		.flatMap((f) => (f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates));
-	const peaks = fillMarks(ranges, MARK_SPACING.peak, (point) => isMountain(point) && isDry(point), MARK_JITTER);
+	const peaks = grouped(fillMarks([WORLD], MARK_SPACING.peak, (point) => isMountain(point) && isDry(point), MARK_JITTER), MARK_SPACING.peak);
 	const taken = new Set(peaks.map(({ point }) => point.join()));
 	/** One feature for each level and step of the marks. */
 	const addMarks = (/** @type {{ point: number[], level: number, seed: number }[]} */ marks, /** @type {{ k: 'peak' | 'forest' }} */ properties) =>
@@ -478,12 +482,21 @@ export function buildFeatures(folder, detail = buildDetail(folder)) {
 			}
 		});
 	addMarks(peaks, /** @type {const} */ ({ k: 'peak', z: 2 }));
-	for (const t of /** @type {const} */ (['pine', 'broadleaf', 'jungle'])) {
-		const shapes = FOREST_REGIONS.filter((r) => r.t === t).map(({ ring }) => [[...ring, ring[0]]]);
-		const isForest = forestTester(cover, t);
-		const trees = fillMarks(shapes, MARK_SPACING.forest, (point) => !taken.has(point.join()) && isForest(point) && isDry(point), MARK_JITTER);
-		addMarks(trees, /** @type {const} */ ({ k: 'forest', z: 3, t }));
-	}
+	// All trees make the groups together. Each tree has the kind of the forest at its place.
+	const treeKind = treeTester(cover);
+	/** @type {Map<string, string>} */
+	const kinds = new Map();
+	const isTree = (/** @type {[number, number]} */ point) => {
+		const t = !taken.has(point.join()) && isDry(point) && treeKind(point);
+		if (t) kinds.set(point.join(), t);
+		return !!t;
+	};
+	const trees = grouped(fillMarks([WORLD], MARK_SPACING.forest, isTree, MARK_JITTER), MARK_SPACING.forest);
+	for (const t of /** @type {const} */ (['pine', 'broadleaf', 'jungle']))
+		addMarks(
+			trees.filter((m) => kinds.get(m.point.join()) === t),
+			/** @type {const} */ ({ k: 'forest', z: 3, t })
+		);
 	return { type: 'FeatureCollection', features: out };
 }
 

@@ -2,7 +2,7 @@ import { beforeAll, describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import { geoDistance } from 'd3-geo';
-import { fillMarks, landTester } from './features.js';
+import { MIN_GROUP, fillMarks, landTester } from './features.js';
 import { MARK_JITTER, MARK_MIN, MARK_SPACING, MARK_STEPS, RIPPLE_FACTORS } from '../../src/lib/game/marks.js';
 
 const FILE = 'static/map/features.json';
@@ -150,8 +150,11 @@ describe(FILE, () => {
 		expect(off).toEqual([]);
 	});
 
-	it('fills each mountain range and each large forest with a group of marks (owner request, 2026-11-29)', () => {
+	it('fills each mountain range and each large forest with a group of marks, all over the world (owner requests, 2026-11-29)', () => {
 		const [peaks, forests] = [marksOf('peak'), marksOf('forest')];
+		// The terrain data, not a list of shapes, decides: Japan and Taiwan had no marks.
+		expect(inBox(peaks, [129, 30, 146, 46]).length, 'mountains of Japan').toBeGreaterThanOrEqual(30);
+		expect(inBox(peaks, [120, 21.8, 122.1, 25.4]).length, 'mountains of Taiwan').toBeGreaterThanOrEqual(4);
 		// [west, south, east, north] and the least number of marks at the finest level.
 		expect(inBox(peaks, [5.5, 43.8, 16.5, 48.5]).length, 'Alps').toBeGreaterThanOrEqual(25);
 		expect(inBox(peaks, [72, 26, 97, 36.5]).length, 'Himalayas').toBeGreaterThanOrEqual(60);
@@ -161,13 +164,21 @@ describe(FILE, () => {
 		expect(inBox(forests, [12, -5, 30, 4]).length, 'Congo').toBeGreaterThanOrEqual(150);
 	});
 
-	it('puts mountain marks only on mountain terrain, not on the plains in the rough range shapes (owner request, 2026-11-29)', () => {
+	it('puts mountain marks only on mountain terrain, not on the plains (owner request, 2026-11-29)', () => {
 		const peaks = marksOf('peak');
 		expect(inBox(peaks, [-90, 31, -86, 34]).length, 'plain of Alabama and Mississippi').toBeLessThanOrEqual(1);
-		expect(inBox(peaks, [123, 45, 129, 50]).length, 'Songnen Plain').toBeLessThanOrEqual(3);
+		// The plain itself: the hills around it (Zhangguangcai, Greater Khingan) have marks.
+		expect(inBox(peaks, [123.5, 45, 127.5, 48]).length, 'Songnen Plain').toBeLessThanOrEqual(3);
 	});
 
-	it('puts tree marks only on forest land, not on the farms in the rough forest shapes (owner request, 2026-11-29)', () => {
+	it('puts few marks on the high plateaus: the marks show the ranges (owner review, 2026-11-29)', () => {
+		const peaks = marksOf('peak');
+		expect(inBox(peaks, [80, 30, 96, 36]).length, 'Tibetan Plateau (approximately 330 before)').toBeLessThanOrEqual(60);
+		expect(inBox(peaks, [-69.5, -21, -66, -15.5]).length, 'Altiplano (approximately 75 before)').toBeLessThanOrEqual(45);
+		expect(inBox(peaks, [76, 27, 92, 30.5]).length, 'Himalayas').toBeGreaterThanOrEqual(80);
+	});
+
+	it('puts tree marks only on forest land, not on the farms (owner request, 2026-11-29)', () => {
 		const trees = marksOf('forest');
 		expect(inBox(trees, [-92, 38, -84, 43]).length, 'Corn Belt').toBeLessThanOrEqual(15);
 		expect(inBox(trees, [101, 14, 105, 17]).length, 'farms of the Khorat Plateau').toBeLessThanOrEqual(3);
@@ -259,21 +270,54 @@ describe(FILE, () => {
 		expect(marksOf('forest').filter((m) => peaks.has(m.p.join()))).toEqual([]);
 	});
 
-	it('gives each forest a tree kind: pine in the north, jungle trees in the tropics, round trees between (owner pick, 2026-11-29)', () => {
+	it('gives each tree its kind from the forest type: pine for needleleaf, jungle trees for tropical evergreen forest, round trees for deciduous and mixed forest (owner pick, 2026-11-29)', () => {
 		const forests = data.features.filter((f) => f.properties.k === 'forest');
-		const kindsIn = (/** @type {number[]} */ box) =>
-			new Set(forests.filter((f) => inBox(f.geometry.coordinates.map((/** @type {number[]} */ p) => ({ p })), box).length).map((f) => f.properties.t));
+		/** The part of the trees in a box [west, south, east, north] that are of the kind t. */
+		const share = (/** @type {string} */ t, /** @type {number[]} */ box) => {
+			const count = (/** @type {any[]} */ list) => list.reduce((n, f) => n + inBox(f.geometry.coordinates.map((/** @type {number[]} */ p) => ({ p })), box).length, 0);
+			return count(forests.filter((f) => f.properties.t === t)) / count(forests);
+		};
 		expect(new Set(forests.map((f) => f.properties.t))).toEqual(new Set(['pine', 'broadleaf', 'jungle']));
-		expect(kindsIn([60, 55, 120, 66]), 'Siberian taiga').toEqual(new Set(['pine']));
-		expect(kindsIn([-110, 52, -80, 58]), 'Canada').toEqual(new Set(['pine']));
-		expect(kindsIn([-75, -12, -50, 2]), 'Amazon').toEqual(new Set(['jungle']));
-		expect(kindsIn([12, -5, 30, 4]), 'Congo').toEqual(new Set(['jungle']));
-		expect(kindsIn([110, -3, 118, 6]), 'Borneo').toEqual(new Set(['jungle']));
-		expect(kindsIn([-90, 33, -75, 42]), 'eastern United States').toEqual(new Set(['broadleaf']));
+		// The birch and mixed forests of the southern taiga have round trees now.
+		expect(share('pine', [60, 55, 120, 66]), 'Siberian taiga').toBeGreaterThan(0.6);
+		expect(share('pine', [-110, 52, -80, 58]), 'Canada').toBeGreaterThan(0.6);
+		expect(share('jungle', [-75, -12, -50, 2]), 'Amazon').toBeGreaterThan(0.9);
+		expect(share('jungle', [12, -5, 30, 4]), 'Congo').toBeGreaterThan(0.8);
+		expect(share('jungle', [110, -3, 118, 6]), 'Borneo').toBeGreaterThan(0.9);
+		expect(share('broadleaf', [-90, 33, -75, 42]), 'eastern United States').toBeGreaterThan(0.6);
+		expect(share('jungle', [-180, 30, 180, 90]) + share('jungle', [-180, -90, 180, -30]), 'no jungle trees far from the tropics').toBe(0);
 	});
 
-	it('is smaller than 150 KB after gzip', () => {
-		expect(gzipSync(text).length).toBeLessThan(150 * 1024);
+	it('shows no group of fewer than MIN_GROUP marks at any level, so single marks do not show (owner request, 2026-11-29)', () => {
+		for (const k of GROUPS)
+			MARK_SPACING[k].forEach((d, level) => {
+				// Two marks are in one group when they are nearer than 1.5 grid steps of this level.
+				const points = marksOf(k).filter((m) => m.l <= level).map((m) => m.p);
+				const cells = new Map();
+				points.forEach((p, i) => {
+					const key = `${Math.floor(p[0] / d)},${Math.floor(p[1] / d)}`;
+					cells.set(key, [...(cells.get(key) ?? []), i]);
+				});
+				const group = points.map((_, i) => i);
+				const find = (/** @type {number} */ i) => (group[i] === i ? i : (group[i] = find(group[i])));
+				points.forEach((p, i) => {
+					const [cx, cy] = [Math.floor(p[0] / d), Math.floor(p[1] / d)];
+					const reach = Math.ceil(1.5 / Math.cos((p[1] * Math.PI) / 180)) + 1;
+					for (let dx = -reach; dx <= reach; dx++)
+						for (let dy = -2; dy <= 2; dy++)
+							for (const j of cells.get(`${cx + dx},${cy + dy}`) ?? [])
+								if (j > i && degrees(p, points[j]) < 1.5 * d) group[find(j)] = find(i);
+				});
+				const sizes = new Map();
+				points.forEach((_, i) => sizes.set(find(i), (sizes.get(find(i)) ?? 0) + 1));
+				const small = [...sizes].filter(([, n]) => n < MIN_GROUP).map(([i, n]) => [points[i], n]);
+				expect(small, `${k} level ${level}`).toEqual([]);
+			});
+	});
+
+	// 150 KB before the marks went all over the world (owner request, 2026-11-29): approximately 14 000 mountain marks, before 5600.
+	it('is smaller than 200 KB after gzip', () => {
+		expect(gzipSync(text).length).toBeLessThan(200 * 1024);
 	});
 });
 

@@ -11,17 +11,19 @@ import { inflateSync } from 'node:zlib';
 
 /** The marks look at the terrain up to this far, in degrees (approximately half the finest spacing of the marks). */
 const RADIUS = 0.25;
-/** Land this high, in metres, is mountain terrain. */
-const MOUNTAIN_HEIGHT = 2500;
-/** Land that rises this much, in metres, near the mark is also mountain terrain. Sea counts as 0 m. */
+/** Land that rises this much, in metres, near the mark is mountain terrain. Sea counts as 0 m. */
 const MOUNTAIN_RELIEF = 500;
+/**
+ * The rise must also be this part of the highest land near the mark. So on a high plateau only the ranges that rise well
+ * above it get marks (owner review, 2026-11-29: Tibet and the Altiplano were full of marks).
+ */
+const RELIEF_SHARE = 0.25;
 /** A tree mark needs this part of the land near it to be forest. */
 const FOREST_SHARE = 0.5;
-/**
- * The MODIS classes that count as forest: 1 to 5 are the forests and 8 is woody savanna (30 to 60 % trees). MODIS calls
- * the open northern taiga savanna (9: 10 to 30 % trees), so 9 also counts for the pine trees.
- */
-const FOREST = [1, 2, 3, 4, 5, 8];
+/** Evergreen broadleaf forest nearer the equator than this, in degrees, is tropical forest: it has jungle trees. */
+const TROPICS = 23.5;
+/** North of this latitude, woody savanna and savanna are the open northern taiga: they have pine trees. */
+const BOREAL = 50;
 /** The MODIS class of water. */
 const WATER = 17;
 /** The MODIS class of each colour of the map key: https://gibs.earthdata.nasa.gov/colormaps/v1.3/MODIS_IGBP_Land_Cover_Type.xml */
@@ -111,7 +113,8 @@ function around(/** @type {Grid} */ grid, /** @type {[number, number]} */ [x, y]
 }
 
 /**
- * A test for a mountain mark: true when the land near the point is high (MOUNTAIN_HEIGHT) or steep (MOUNTAIN_RELIEF).
+ * A test for a mountain mark: true when the land near the point rises at least MOUNTAIN_RELIEF, and at least RELIEF_SHARE
+ * of the height of its highest point.
  * @param {Grid} elevation the elevation in metres
  * @returns {(point: [number, number]) => boolean}
  */
@@ -119,20 +122,44 @@ export function mountainTester(elevation) {
 	return (point) => {
 		const cells = around(elevation, point);
 		const top = Math.max(...cells);
-		return top >= MOUNTAIN_HEIGHT || top - Math.max(0, Math.min(...cells)) >= MOUNTAIN_RELIEF;
+		return top - Math.max(0, Math.min(...cells)) >= Math.max(MOUNTAIN_RELIEF, RELIEF_SHARE * top);
 	};
 }
 
 /**
- * A test for a tree mark: true when at least FOREST_SHARE of the land near the point is forest for this tree kind.
- * @param {Grid} cover the MODIS classes (parseLandCover)
- * @param {'pine' | 'broadleaf' | 'jungle'} kind
- * @returns {(point: [number, number]) => boolean}
+ * The tree kind of a MODIS class at a latitude (owner pick, 2026-11-29): needleleaf forest (1, 3) has pine, tropical evergreen
+ * broadleaf forest (2) has jungle trees, and the other broadleaf and mixed forests (2 outside the tropics, 4, 5) have round
+ * trees. Woody savanna (8: 30 to 60 % trees) has pine in the north and round trees elsewhere. MODIS calls the open northern
+ * taiga savanna (9: 10 to 30 % trees), so 9 has pine in the north and is no forest elsewhere.
+ * @returns {'pine' | 'broadleaf' | 'jungle' | undefined}
  */
-export function forestTester(cover, kind) {
-	const forest = new Set(kind === 'pine' ? [...FOREST, 9] : FOREST);
+function kindOf(/** @type {number} */ c, /** @type {number} */ latitude) {
+	if (c === 1 || c === 3) return 'pine';
+	if (c === 2) return Math.abs(latitude) <= TROPICS ? 'jungle' : 'broadleaf';
+	if (c === 4 || c === 5) return 'broadleaf';
+	if (c === 8) return latitude >= BOREAL ? 'pine' : 'broadleaf';
+	if (c === 9 && latitude >= BOREAL) return 'pine';
+}
+
+/**
+ * A test for a tree mark: the tree kind when at least FOREST_SHARE of the land near the point is forest, else undefined.
+ * In the tropics, the forest classes (1 to 5) decide the kind before woody savanna: there, woody savanna next to rain forest
+ * is often plantations (Borneo). Then the most common tree kind wins.
+ * @param {Grid} cover the MODIS classes (parseLandCover)
+ * @returns {(point: [number, number]) => 'pine' | 'broadleaf' | 'jungle' | undefined}
+ */
+export function treeTester(cover) {
 	return (point) => {
 		const land = around(cover, point).filter((c) => c && c !== WATER);
-		return land.length > 0 && land.filter((c) => forest.has(c)).length >= FOREST_SHARE * land.length;
+		const forest = land.filter((c) => kindOf(c, point[1]));
+		if (!land.length || forest.length < FOREST_SHARE * land.length) return undefined;
+		const first = Math.abs(point[1]) <= TROPICS ? forest.filter((c) => c <= 5) : [];
+		/** @type {Map<'pine' | 'broadleaf' | 'jungle', number>} */
+		const counts = new Map();
+		for (const c of first.length ? first : forest) {
+			const kind = /** @type {'pine' | 'broadleaf' | 'jungle'} */ (kindOf(c, point[1]));
+			counts.set(kind, (counts.get(kind) ?? 0) + 1);
+		}
+		return [...counts].reduce((a, b) => (b[1] > a[1] ? b : a))[0];
 	};
 }

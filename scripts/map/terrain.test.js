@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { deflateSync } from 'node:zlib';
-import { forestTester, mountainTester, parseAsciiGrid, parseLandCover } from './terrain.js';
+import { mountainTester, parseAsciiGrid, parseLandCover, treeTester } from './terrain.js';
 
 /** A grid of 0.1° cells around the point [10, lat]: `fill` gives the value of each cell from its centre [longitude, latitude]. */
 function grid(/** @type {(x: number, y: number) => number} */ fill, lat = 0) {
@@ -80,9 +80,14 @@ describe('parseLandCover', () => {
 });
 
 describe('mountainTester', () => {
-	it('keeps a mark on high land or on steep land', () => {
-		expect(mountainTester(grid((x, y) => (Math.hypot(x - 10, y) < 0.15 ? 2600 : 2000)))([10, 0]), 'high plateau').toBe(true);
+	it('keeps a mark on steep land, and on a high range that rises well above its plateau', () => {
 		expect(mountainTester(grid((x) => 300 + 3000 * Math.max(0, x - 10)))([10, 0]), 'steep slope').toBe(true);
+		expect(mountainTester(grid((x, y) => (Math.hypot(x - 10, y) < 0.15 ? 5500 : 4000)))([10, 0]), 'high range').toBe(true);
+	});
+
+	it('drops a mark on a high plateau with little relief, so the marks show the ranges (owner review, 2026-11-29: Tibet and the Altiplano)', () => {
+		expect(mountainTester(grid(() => 3000))([10, 0]), 'flat high land').toBe(false);
+		expect(mountainTester(grid((x, y) => (Math.hypot(x - 10, y) < 0.15 ? 5200 : 4500)))([10, 0]), 'hills on a plateau').toBe(false);
 	});
 
 	it('drops a mark on flat or low land, and on a flat coast next to the deep sea', () => {
@@ -102,25 +107,43 @@ describe('mountainTester', () => {
 	});
 });
 
-describe('forestTester', () => {
+describe('treeTester', () => {
 	it('keeps a tree mark where at least half of the land near it is forest or woody savanna', () => {
-		expect(forestTester(grid((x) => (x < 10 ? 12 : 8)), 'jungle')([10, 0]), 'mostly woody savanna').toBe(true);
-		expect(forestTester(grid((x) => (x < 10.05 ? 5 : 12)), 'broadleaf')([10, 0])).toBe(true);
+		expect(treeTester(grid((x) => (x < 10 ? 12 : 8)))([10, 0]), 'mostly woody savanna').toBe('broadleaf');
+		expect(treeTester(grid((x) => (x < 10.05 ? 5 : 12)))([10, 0])).toBe('broadleaf');
 	});
 
 	it('drops a tree mark on farms, grassland or savanna', () => {
-		expect(forestTester(grid(() => 12), 'broadleaf')([10, 0]), 'farms').toBe(false);
-		expect(forestTester(grid((x) => (x < 9.85 ? 4 : 10)), 'broadleaf')([10, 0]), 'mostly grassland').toBe(false);
-		expect(forestTester(grid(() => 9), 'jungle')([10, 0]), 'tropical savanna').toBe(false);
+		expect(treeTester(grid(() => 12))([10, 0]), 'farms').toBeUndefined();
+		expect(treeTester(grid((x) => (x < 9.85 ? 4 : 10)))([10, 0]), 'mostly grassland').toBeUndefined();
+		expect(treeTester(grid(() => 9))([10, 0]), 'tropical savanna').toBeUndefined();
+	});
+
+	it('takes the tree kind from the MODIS class and the latitude (owner pick, 2026-11-29)', () => {
+		const kind = (/** @type {number} */ c, lat = 0) => treeTester(grid(() => c, lat))([10, lat]);
+		expect(kind(1, 45), 'evergreen needleleaf').toBe('pine');
+		expect(kind(3, 60), 'deciduous needleleaf (larch)').toBe('pine');
+		expect(kind(2, 5), 'tropical evergreen broadleaf').toBe('jungle');
+		expect(kind(2, -20), 'evergreen broadleaf at 20° S').toBe('jungle');
+		expect(kind(2, 35), 'evergreen broadleaf outside the tropics').toBe('broadleaf');
+		expect(kind(4, 45), 'deciduous broadleaf').toBe('broadleaf');
+		expect(kind(5, 60), 'mixed forest').toBe('broadleaf');
+		expect(kind(8, 10), 'woody savanna in the tropics').toBe('broadleaf');
+		expect(kind(8, 60), 'woody savanna in the north').toBe('pine');
+		// A forest class decides before woody savanna. Then the most common kind of the forest near the mark wins.
+		expect(treeTester(grid((x) => (x < 9.95 ? 2 : 8)))([10, 0]), 'rain forest and plantations').toBe('jungle');
+		expect(treeTester(grid((x) => (x < 9.95 ? 5 : 9), 60))([10, 60]), 'northern taiga with some mixed forest').toBe('pine');
+		expect(treeTester(grid((x) => (x < 10.05 ? 1 : 4), 45))([10, 45])).toBe('pine');
+		expect(treeTester(grid((x) => (x < 9.95 ? 1 : 4), 45))([10, 45])).toBe('broadleaf');
 	});
 
 	it('counts the open northern taiga (MODIS: savanna) as pine forest', () => {
-		expect(forestTester(grid(() => 9), 'pine')([10, 0])).toBe(true);
-		expect(forestTester(grid(() => 7), 'pine')([10, 0]), 'tundra (open shrubland)').toBe(false);
+		expect(treeTester(grid(() => 9, 60))([10, 60])).toBe('pine');
+		expect(treeTester(grid(() => 7, 60))([10, 60]), 'tundra (open shrubland)').toBeUndefined();
 	});
 
 	it('does not count the water near a mark on the shore', () => {
-		expect(forestTester(grid((x) => (x > 10.05 ? 17 : x > 9.75 ? 1 : 12)), 'pine')([10, 0])).toBe(true);
-		expect(forestTester(grid(() => 17), 'pine')([10, 0])).toBe(false);
+		expect(treeTester(grid((x) => (x > 10.05 ? 17 : x > 9.75 ? 1 : 12)))([10, 0])).toBe('pine');
+		expect(treeTester(grid(() => 17))([10, 0])).toBeUndefined();
 	});
 });
