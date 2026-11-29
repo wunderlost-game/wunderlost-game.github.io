@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { globeZoom, isFacing, landFeatures, middle, screenView, shapeLabel, unwrap, type World } from './map';
+import { drawStep, globeZoom, inkOf, isFacing, landFeatures, middle, screenView, shapeLabel, unwrap, type World } from './map';
 import world from '../../../static/map/world.json';
 
 describe('shapeLabel', () => {
@@ -162,5 +162,32 @@ describe('screenView', () => {
 	it('still gives a view when the overlays fill the screen', () => {
 		const view = screenView(map, 200, 100, [{ x: 0, y: 0, w: -20, h: -60 }]);
 		expect([view.w, view.h].every((n) => Number.isFinite(n) && n > 0)).toBe(true);
+	});
+});
+
+describe('drawStep', () => {
+	it('moves the drawn part of a layer of marks toward its target and stops there (owner request, 2026-11-29)', () => {
+		expect(drawStep(0, 1, 0.25)).toBe(0.25);
+		expect(drawStep(0.9, 1, 0.25)).toBe(1);
+		expect(drawStep(1, 0, 0.25)).toBe(0.75);
+		expect(drawStep(0.1, 0, 0.25)).toBe(0);
+		expect(drawStep(1, 1, 0.25)).toBe(1);
+	});
+});
+
+describe('inkOf', () => {
+	it('shows nothing of a mark before it is drawn and all of it after', () => {
+		expect(inkOf(0)).toEqual({ line: 0, fill: 0 });
+		expect(inkOf(1)).toEqual({ line: 1, fill: 1 });
+	});
+
+	it('draws the lines of a mark first and then its colour, like a pen', () => {
+		const [early, middle, late] = [0.2, 0.5, 0.8].map(inkOf);
+		expect(early.line).toBeGreaterThan(0);
+		expect(early.fill).toBe(0);
+		expect(middle.line).toBeGreaterThan(middle.fill);
+		expect(late.line).toBe(1);
+		expect(late.fill).toBeGreaterThan(0);
+		expect(late.fill).toBeLessThan(1);
 	});
 });

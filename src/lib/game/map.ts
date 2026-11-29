@@ -105,3 +105,17 @@ export function screenView(map: Box, width: number, height: number, free: [Box, 
 	const y = map.y + map.h / 2 - (best.y + best.h / 2) / s;
 	return { x, y, w: width / s, h: height / s };
 }
+
+/** The next drawn part (from 0 to 1) of a layer of marks: it moves by `amount` toward `target`. */
+export function drawStep(progress: number, target: 0 | 1, amount: number): number {
+	return target > progress ? Math.min(target, progress + amount) : Math.max(target, progress - amount);
+}
+
+/**
+ * How much of the lines and of the colour of a mark shows when `progress` of it is drawn, like a pen: the lines in the first
+ * 70% (fast, then slower), the colour in the last 50%.
+ */
+export function inkOf(progress: number): { line: number; fill: number } {
+	const p = Math.min(1, Math.max(0, progress));
+	return { line: 1 - (1 - Math.min(1, p / 0.7)) ** 2, fill: Math.max(0, (p - 0.5) / 0.5) };
+}

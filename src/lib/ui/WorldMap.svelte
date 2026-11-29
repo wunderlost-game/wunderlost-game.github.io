@@ -47,7 +47,7 @@
 	} from 'maplibre-gl';
 	import { cubicOut, quadOut } from 'svelte/easing';
 	import { prefersReducedMotion } from 'svelte/motion';
-	import { globeZoom, isFacing, landFeatures, middle, screenView, shapeLabel, type MapShape } from '#lib/game/map';
+	import { drawStep, globeZoom, inkOf, isFacing, landFeatures, middle, screenView, shapeLabel, type MapShape } from '#lib/game/map';
 	import { MARK_GAP_PX, MARK_MIN, MARK_SPACING, MARK_STEPS, RIPPLE_FACTORS } from '#lib/game/marks.js';
 	import { TURN_MS, revealAt } from '#lib/game/sound';
 	import SoundToggle from './SoundToggle.svelte';
@@ -463,6 +463,7 @@
 			gone = true;
 			timers.forEach(clearTimeout);
 			cancelAnimationFrame(frame);
+			cancelAnimationFrame(drawFrame);
 			stopSteps();
 			map?.remove();
 		};
@@ -560,19 +561,24 @@
 	function kindOf(kind: string, z: number): ExpressionSpecification {
 		return ['all', ['==', ['get', 'k'], kind], ['==', ['get', 'z'], z]];
 	}
-	/** A layer of marks with an image of MARK_ART. */
-	function markOf(id: string, image: string | ExpressionSpecification, filter: ExpressionSpecification): SymbolLayerSpecification {
+	/**
+	 * A layer of marks with the image of MARK_ART `art`. Each layer has its own images (`art:id`), because they show how much
+	 * of the layer is drawn (drawMarks).
+	 */
+	function markOf(id: string, art: string | ExpressionSpecification, filter: ExpressionSpecification): SymbolLayerSpecification {
 		return {
 			id,
 			type: 'symbol',
 			source: 'features',
 			filter,
-			layout: { 'icon-image': image, 'icon-allow-overlap': true, 'icon-ignore-placement': true },
-			paint: { 'icon-opacity': 0 }
+			layout: { 'icon-image': typeof art === 'string' ? `${art}:${id}` : ['concat', art, `:${id}`], 'icon-allow-overlap': true, 'icon-ignore-placement': true },
+			paint: { 'icon-opacity': 0, 'icon-opacity-transition': { duration: 0 } }
 		};
 	}
-	/** The opacity property of each kind of layer. */
-	const OPACITY = { fill: 'fill-opacity', line: 'line-opacity', symbol: 'icon-opacity' } as const;
+	/** The opacity property of each kind of layer of lines and areas. */
+	const OPACITY = { fill: 'fill-opacity', line: 'line-opacity' } as const;
+	/** The tree kinds t of features.json: the arts of a layer of forest marks. */
+	const TREES = ['pine', 'broadleaf', 'jungle'];
 	/** The features file loads 0.3 MapLibre zoom before the first features show, so it is ready when they show. */
 	const FEATURE_LOAD = Math.log2(Math.min(...FEATURES.map((f) => f.z))) - 0.3;
 
@@ -599,8 +605,49 @@
 			if (on === shown.has(layer.id)) continue;
 			if (on) shown.add(layer.id);
 			else shown.delete(layer.id);
-			globe.setPaintProperty(layer.id, OPACITY[layer.type], on ? 1 : 0);
+			if (layer.type !== 'symbol') globe.setPaintProperty(layer.id, OPACITY[layer.type], on ? 1 : 0);
+			else {
+				if (on) globe.setPaintProperty(layer.id, 'icon-opacity', 1);
+				drawMarks(globe);
+			}
 		}
+	}
+
+	/** Marks draw in and out over this time, like a pen (owner request, 2026-11-29). */
+	const DRAW_MS = 450;
+	/** The steps of a drawing. Each art has one image for each step (markImage). */
+	const DRAW_STEPS = 16;
+	/** How much of each layer of marks is drawn, from 0 to 1. */
+	const drawn = new Map<string, number>();
+	let drawFrame = 0;
+	/** Draws each layer of marks in or out, until it is as shown says. A frame gives the map the images of the next step (markImage). */
+	function drawMarks(globe: GlobeMap) {
+		let last = performance.now();
+		const step = () => {
+			const now = performance.now();
+			const amount = prefersReducedMotion.current ? 1 : (now - last) / DRAW_MS;
+			last = now;
+			let moving = false;
+			for (const { layer } of FEATURES) {
+				if (layer.type !== 'symbol') continue;
+				const before = drawn.get(layer.id) ?? 0;
+				const target = shown.has(layer.id) ? 1 : 0;
+				if (before === target) continue;
+				const progress = drawStep(before, target, amount);
+				drawn.set(layer.id, progress);
+				moving ||= progress !== target;
+				if (Math.round(progress * DRAW_STEPS) !== Math.round(before * DRAW_STEPS))
+					for (const art of layer.id.startsWith('forest') ? TREES : [layer.id.split('-')[0]]) {
+						const image = `${art}:${layer.id}`;
+						if (globe.hasImage(image)) globe.updateImage(image, markImage(art, progress));
+					}
+				// MapLibre does not draw a layer with no opacity.
+				if (!progress) globe.setPaintProperty(layer.id, 'icon-opacity', 0);
+			}
+			globe.triggerRepaint();
+			drawFrame = moving ? requestAnimationFrame(step) : 0;
+		};
+		drawFrame ||= requestAnimationFrame(step);
 	}
 
 	/** The file of each source that loads late: most players never zoom in that far. */
@@ -791,9 +838,24 @@
 		}
 	};
 
-	/** Draws an image for the map: the hatch pattern, the hatch on a dot, or a mark (MARK_ART). Each is at 2 pixels for each screen pixel. */
-	function drawImage(id: string): ImageData | undefined {
-		const size = id === 'hatch' ? [HATCH_TILE, HATCH_TILE] : id === 'dot-hatch' ? [24, 24] : MARK_ART[id]?.size;
+	/** The images of the marks at each step of a drawing, by `art:step`. They are made once. */
+	const markImages = new Map<string, ImageData>();
+	/** The image of a mark of MARK_ART when `progress` of it is drawn, at the nearest step. */
+	function markImage(art: string, progress: number): ImageData {
+		const step = Math.round(progress * DRAW_STEPS);
+		const key = `${art}:${step}`;
+		if (!markImages.has(key)) markImages.set(key, drawImage(art, step / DRAW_STEPS)!);
+		return markImages.get(key)!;
+	}
+
+	/**
+	 * Draws an image for the map: the hatch pattern, the hatch on a dot, or a mark of MARK_ART (`art:layer id`, as far as its
+	 * layer is drawn; or `art` with `progress`). Each is at 2 pixels for each screen pixel.
+	 */
+	function drawImage(id: string, progress?: number): ImageData | undefined {
+		const [art, layer] = id.split(':');
+		if (MARK_ART[art] && progress === undefined) return markImage(art, drawn.get(layer) ?? 0);
+		const size = id === 'hatch' ? [HATCH_TILE, HATCH_TILE] : id === 'dot-hatch' ? [24, 24] : MARK_ART[art]?.size;
 		if (!size) return undefined;
 		const canvas = document.createElement('canvas');
 		[canvas.width, canvas.height] = size;
@@ -820,7 +882,25 @@
 			g.strokeStyle = blue;
 			g.lineWidth = 2;
 			g.stroke();
-		} else MARK_ART[id].draw(g);
+		} else {
+			// Each line shows from its start for the drawn part of a length longer than any line of the mark; then the colour.
+			const { line, fill } = inkOf(progress ?? 1);
+			const length = size[0] + size[1];
+			const [stroke, paint] = [g.stroke.bind(g), g.fill.bind(g)];
+			g.stroke = () => {
+				if (!line) return;
+				if (line < 1) g.setLineDash([line * length, length]);
+				stroke();
+				g.setLineDash([]);
+			};
+			g.fill = () => {
+				if (!fill) return;
+				g.globalAlpha = fill;
+				paint();
+				g.globalAlpha = 1;
+			};
+			MARK_ART[art].draw(g);
+		}
 		return g.getImageData(0, 0, size[0], size[1]);
 	}
 
