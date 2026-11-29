@@ -48,6 +48,7 @@
 	import { cubicOut, quadOut } from 'svelte/easing';
 	import { prefersReducedMotion } from 'svelte/motion';
 	import { globeZoom, isFacing, landFeatures, middle, screenView, shapeLabel, type MapShape } from '#lib/game/map';
+	import { MARK_GAP_PX, MARK_SPACING } from '#lib/game/marks.js';
 	import { TURN_MS, revealAt } from '#lib/game/sound';
 	import SoundToggle from './SoundToggle.svelte';
 
@@ -366,7 +367,8 @@
 							land: { type: 'geojson', data: { type: 'FeatureCollection', features: landFeatures(world) }, promoteId: 'code' },
 							detail: { type: 'geojson', data: empty, promoteId: 'code' },
 							dots: { type: 'geojson', data: dots, promoteId: 'code' },
-							features: { type: 'geojson', data: asset('map/features.json') }
+							// The features load when the player first zooms near them (loadFeatures).
+							features: { type: 'geojson', data: empty }
 						},
 						layers: [
 							{ id: 'sea', type: 'background', paint: { 'background-color': sea } },
@@ -418,6 +420,7 @@
 				});
 				globe.on('moveend', () => {
 					if (globe.getZoom() >= DETAIL_ZOOM - 1) loadDetail(globe, base.under.concat(base.over));
+					if (globe.getZoom() >= featureBase + FEATURE_LOAD) loadFeatures(globe);
 				});
 
 				const shapeAt = (event: MapMouseEvent): MapShape | undefined => {
@@ -494,42 +497,66 @@
 	}
 
 	/** The map features from map/features.json, as symbols with no names. Each kind shows when the globe is `z` times as large as at the start (owner rules). */
-	const FEATURES: { z: number; layer: FillLayerSpecification | LineLayerSpecification | SymbolLayerSpecification }[] = [
+	const FEATURES: { z: number; spacing?: number; layer: FillLayerSpecification | LineLayerSpecification | SymbolLayerSpecification }[] = [
 		{ z: 2, layer: { id: 'lake-2', type: 'fill', source: 'features', filter: kindOf('lake', 2), paint: { 'fill-color': sea, 'fill-outline-color': ink, 'fill-opacity': 0 } } },
 		{ z: 3, layer: { id: 'lake-3', type: 'fill', source: 'features', filter: kindOf('lake', 3), paint: { 'fill-color': sea, 'fill-outline-color': ink, 'fill-opacity': 0 } } },
 		{ z: 2, layer: { id: 'river-2', type: 'line', source: 'features', filter: kindOf('river', 2), layout: { 'line-cap': 'round' }, paint: { 'line-color': blue, 'line-width': 0.9, 'line-opacity': 0 } } },
 		{ z: 3, layer: { id: 'river-3', type: 'line', source: 'features', filter: kindOf('river', 3), layout: { 'line-cap': 'round' }, paint: { 'line-color': blue, 'line-width': 0.6, 'line-opacity': 0 } } },
-		{ z: 2, layer: markOf('peak') },
-		{ z: 3, layer: markOf('forest') },
-		{ z: 4, layer: markOf('city') }
+		// The mountain ranges and the forests are groups of marks. Each level adds marks between the marks before it (marks.js).
+		...(['peak', 'forest'] as const).flatMap((kind) =>
+			MARK_SPACING[kind].map((spacing, level) => ({
+				z: kind === 'peak' ? 2 : 3,
+				spacing: level ? spacing : undefined,
+				layer: markOf(`${kind}-${level}`, kind, ['all', ['==', ['get', 'k'], kind], ['==', ['get', 'l'], level]])
+			}))
+		),
+		{ z: 4, layer: markOf('city', 'city', ['==', ['get', 'k'], 'city']) }
 	];
 	function kindOf(kind: string, z: number): ExpressionSpecification {
 		return ['all', ['==', ['get', 'k'], kind], ['==', ['get', 'z'], z]];
 	}
-	/** A mark from an image of drawImage. */
-	function markOf(kind: string): SymbolLayerSpecification {
+	/** A layer of marks with the image of its kind (MARK_ART). */
+	function markOf(id: string, kind: string, filter: ExpressionSpecification): SymbolLayerSpecification {
 		return {
-			id: kind,
+			id,
 			type: 'symbol',
 			source: 'features',
-			filter: ['==', ['get', 'k'], kind],
+			filter,
 			layout: { 'icon-image': kind, 'icon-allow-overlap': true, 'icon-ignore-placement': true },
 			paint: { 'icon-opacity': 0 }
 		};
 	}
 	/** The opacity property of each kind of layer. */
 	const OPACITY = { fill: 'fill-opacity', line: 'line-opacity', symbol: 'icon-opacity' } as const;
+	/** The features file loads when the globe is this much below "zoom 2" (MapLibre zoom), so it is ready when they show. */
+	const FEATURE_LOAD = 0.7;
 
 	/** The zoom (MapLibre) at which the features at "zoom 1" would show. It changes with the latitude of the centre. */
 	let featureBase = NaN;
-	/** Each kind of feature shows when the globe is `z` times as large as at the start zoom. */
+	/**
+	 * Each kind of feature shows when the globe is `z` times as large as at the start zoom.
+	 * A finer level of marks also waits until its marks are MARK_GAP_PX apart on the screen.
+	 */
 	function showFeatures(globe: GlobeMap) {
-		const least = leastZoom(globe, globe.getCenter().lat);
+		const latitude = globe.getCenter().lat;
+		const least = leastZoom(globe, latitude);
 		// Before the style loads, there are no layers yet.
 		if (Math.abs(least - featureBase) < 0.02 || !globe.getLayer(FEATURES[0].layer.id)) return;
 		featureBase = least;
-		for (const { z, layer } of FEATURES)
-			globe.setPaintProperty(layer.id, OPACITY[layer.type], ['step', ['zoom'], 0, least + Math.log2(z), 1]);
+		// On the globe, 1° is 512 · 2^zoom / (360 · cos(latitude of the centre)) pixels.
+		const apart = (spacing: number) => Math.log2((MARK_GAP_PX * 360 * Math.cos((latitude * Math.PI) / 180)) / (512 * spacing));
+		for (const { z, spacing, layer } of FEATURES) {
+			const from = Math.max(least + Math.log2(z), spacing ? apart(spacing) : -Infinity);
+			globe.setPaintProperty(layer.id, OPACITY[layer.type], ['step', ['zoom'], 0, from, 1]);
+		}
+	}
+
+	let featuresState: 'none' | 'loading' = 'none';
+	/** Loads map/features.json once: most players never zoom in that far. */
+	function loadFeatures(globe: GlobeMap) {
+		if (featuresState !== 'none') return;
+		featuresState = 'loading';
+		void globe.getSource<GeoJSONSource>('features')?.setData(asset('map/features.json'));
 	}
 
 	let detailState: 'none' | 'loading' | 'done' = 'none';
@@ -556,10 +583,80 @@
 			});
 	}
 
-	/** Draws an image for the map: the hatch pattern, the hatch on a dot, or a feature mark. Each is at 2 pixels for each screen pixel. */
+	/**
+	 * The art of each mark, at 2 pixels for each screen pixel: the size of its image and a function that draws it.
+	 * The owner can choose new art: change one function.
+	 */
+	const MARK_ART: Record<string, { size: [number, number]; draw: (g: CanvasRenderingContext2D) => void }> = {
+		// A hill as on an old map: the left side is light, the right side has ink shade.
+		peak: {
+			size: [26, 20],
+			draw: (g) => {
+				g.lineJoin = 'round';
+				g.fillStyle = vellum;
+				g.beginPath();
+				g.moveTo(2, 18);
+				g.lineTo(13, 2);
+				g.lineTo(24, 18);
+				g.closePath();
+				g.fill();
+				g.fillStyle = mix(vellum, sepia, 0.55);
+				g.beginPath();
+				g.moveTo(13, 2);
+				g.lineTo(24, 18);
+				g.lineTo(15, 18);
+				g.closePath();
+				g.fill();
+				g.strokeStyle = ink;
+				g.lineWidth = 1.6;
+				g.beginPath();
+				g.moveTo(2, 18);
+				g.lineTo(13, 2);
+				g.lineTo(24, 18);
+				g.stroke();
+			}
+		},
+		// Three small trees: a round crown on a short trunk.
+		forest: {
+			size: [26, 20],
+			draw: (g) => {
+				g.strokeStyle = ink;
+				g.lineWidth = 1.4;
+				for (const [x, y, r] of [
+					[7, 10, 4.5],
+					[19, 10, 4.5],
+					[13, 7, 5]
+				]) {
+					g.beginPath();
+					g.moveTo(x, y + r);
+					g.lineTo(x, y + r + 3.5);
+					g.stroke();
+					g.fillStyle = mix(vellum, sepia, 0.35);
+					g.beginPath();
+					g.arc(x, y, r, 0, 2 * Math.PI);
+					g.fill();
+					g.stroke();
+				}
+			}
+		},
+		// A city: a small ink dot with a vellum edge, smaller than the town mark of a small country.
+		city: {
+			size: [12, 12],
+			draw: (g) => {
+				g.fillStyle = ink;
+				g.strokeStyle = vellum;
+				g.lineWidth = 2;
+				g.beginPath();
+				g.arc(6, 6, 3.6, 0, 2 * Math.PI);
+				g.stroke();
+				g.fill();
+			}
+		}
+	};
+
+	/** Draws an image for the map: the hatch pattern, the hatch on a dot, or a mark (MARK_ART). Each is at 2 pixels for each screen pixel. */
 	function drawImage(id: string): ImageData | undefined {
-		const sizes: Record<string, [number, number]> = { hatch: [HATCH_TILE, HATCH_TILE], 'dot-hatch': [24, 24], peak: [26, 20], forest: [26, 20], city: [12, 12] };
-		const size = sizes[id];
+		const size = id === 'hatch' ? [HATCH_TILE, HATCH_TILE] : id === 'dot-hatch' ? [24, 24] : MARK_ART[id]?.size;
 		if (!size) return undefined;
 		const canvas = document.createElement('canvas');
 		[canvas.width, canvas.height] = size;
@@ -586,60 +683,8 @@
 			g.strokeStyle = blue;
 			g.lineWidth = 2;
 			g.stroke();
-		} else if (id === 'peak') {
-			// A hill as on an old map: the left side is light, the right side has ink shade.
-			g.lineJoin = 'round';
-			g.fillStyle = vellum;
-			g.beginPath();
-			g.moveTo(2, 18);
-			g.lineTo(13, 2);
-			g.lineTo(24, 18);
-			g.closePath();
-			g.fill();
-			g.fillStyle = mix(vellum, sepia, 0.55);
-			g.beginPath();
-			g.moveTo(13, 2);
-			g.lineTo(24, 18);
-			g.lineTo(15, 18);
-			g.closePath();
-			g.fill();
-			g.strokeStyle = ink;
-			g.lineWidth = 1.6;
-			g.beginPath();
-			g.moveTo(2, 18);
-			g.lineTo(13, 2);
-			g.lineTo(24, 18);
-			g.stroke();
-		} else if (id === 'forest') {
-			// Three small trees: a round crown on a short trunk.
-			g.strokeStyle = ink;
-			g.lineWidth = 1.4;
-			for (const [x, y, r] of [
-				[7, 10, 4.5],
-				[19, 10, 4.5],
-				[13, 7, 5]
-			]) {
-				g.beginPath();
-				g.moveTo(x, y + r);
-				g.lineTo(x, y + r + 3.5);
-				g.stroke();
-				g.fillStyle = mix(vellum, sepia, 0.35);
-				g.beginPath();
-				g.arc(x, y, r, 0, 2 * Math.PI);
-				g.fill();
-				g.stroke();
-			}
-		} else {
-			// A city: a small ink dot with a vellum edge, smaller than the town mark of a small country.
-			g.fillStyle = ink;
-			g.strokeStyle = vellum;
-			g.lineWidth = 2;
-			g.beginPath();
-			g.arc(6, 6, 3.6, 0, 2 * Math.PI);
-			g.stroke();
-			g.fill();
-		}
-		return g.getImageData(0, 0, ...size);
+		} else MARK_ART[id].draw(g);
+		return g.getImageData(0, 0, size[0], size[1]);
 	}
 
 	/** The zoom limits and the start view follow the free part of the screen. */
