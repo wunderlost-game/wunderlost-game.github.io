@@ -106,6 +106,22 @@ describe(FILE, () => {
 		expect(inBox(forests, [12, -5, 30, 4]).length, 'Congo').toBeGreaterThanOrEqual(150);
 	});
 
+	it('puts mountain marks only on mountain terrain, not on the plains in the rough range shapes (owner request, 2026-11-29)', () => {
+		const peaks = marksOf('peak');
+		expect(inBox(peaks, [-90, 31, -86, 34]).length, 'plain of Alabama and Mississippi').toBeLessThanOrEqual(1);
+		expect(inBox(peaks, [123, 45, 129, 50]).length, 'Songnen Plain').toBeLessThanOrEqual(3);
+	});
+
+	it('puts tree marks only on forest land, not on the farms in the rough forest shapes (owner request, 2026-11-29)', () => {
+		const trees = marksOf('forest');
+		expect(inBox(trees, [-92, 38, -84, 43]).length, 'Corn Belt').toBeLessThanOrEqual(15);
+		expect(inBox(trees, [101, 14, 105, 17]).length, 'farms of the Khorat Plateau').toBeLessThanOrEqual(3);
+		expect(inBox(trees, [-45, -22, -39, -17]).length, 'farms of the Atlantic coast of Brazil').toBeLessThanOrEqual(6);
+		// The open northern taiga stays: MODIS calls it savanna.
+		expect(inBox(trees, [-78, 48, -66, 54]).length, 'Quebec').toBeGreaterThanOrEqual(120);
+		expect(inBox(trees, [22, 60, 30, 66]).length, 'Finland').toBeGreaterThanOrEqual(45);
+	});
+
 	it('keeps the marks of each level apart, so that they do not overlap where the level shows', () => {
 		for (const k of GROUPS) {
 			const marks = marksOf(k);

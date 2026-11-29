@@ -10,9 +10,14 @@
 // and its subfolder "ten" must hold these files (10 m scale):
 //   https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_rivers_lake_centerlines.geojson
 //   https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_lakes.geojson
+// and its subfolder "terrain" must hold these public files (see terrain.js):
+//   etopo/etopo1-0.1deg.asc: NOAA ETOPO1 elevation (public domain), every 0.1°:
+//   https://coastwatch.pfeg.noaa.gov/erddap/griddap/etopo180.esriAscii?altitude%5B(-90):6:(90)%5D%5B(-180):6:(180)%5D
+//   modis/igbp-2024-0.05deg.png: NASA MODIS land cover of 2024 (NASA GIBS), every 0.05°:
+//   https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&LAYERS=MODIS_Combined_L3_IGBP_Land_Cover_Type_Annual&STYLES=&CRS=EPSG:4326&BBOX=-90,-180,90,180&WIDTH=7200&HEIGHT=3600&FORMAT=image/png&TIME=2024-01-01
 // The output is GeoJSON in [longitude, latitude]. Each feature has k (its kind) and z: the zoom, as a factor of the start zoom,
 // from which the feature shows. Groups of marks fill the mountain ranges (Natural Earth) and the large forests (a hand list of
-// shapes). Each group feature also has l: its level. The marks of level l are MARK_SPACING[k][l] degrees apart. Each group feature
+// shapes), but only where the terrain data shows mountains or forest. Each group feature also has l: its level. The marks of level l are MARK_SPACING[k][l] degrees apart. Each group feature
 // also has b: the step in which its marks show (see MARK_STEPS). A forest feature also has t: its tree kind (pine,
 // broadleaf or jungle). A lake also has r: the zoom factor from which its ripple line shows.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -21,6 +26,7 @@ import { pathToFileURL } from 'node:url';
 import { feature } from 'topojson-client';
 import { geoBounds, geoContains } from 'd3-geo';
 import { MARK_JITTER, MARK_SPACING, MARK_STEPS, RIPPLE_FACTORS } from '../../src/lib/game/marks.js';
+import { forestTester, mountainTester, parseAsciiGrid, parseLandCover } from './terrain.js';
 
 /** On a phone, one degree is approximately this many pixels at the start zoom (zoom factor 1). */
 const PHONE_PX = 3;
@@ -43,8 +49,8 @@ const CITY_MOVE = 0.75;
 /**
  * The large forests: rough shapes [longitude, latitude] and the tree kind t (owner pick, 2026-11-29): pine for the boreal
  * and mountain forests, jungle for the tropical forests, broadleaf (round trees) for the temperate forests.
- * Natural Earth has no forest shapes. The marks go only on land, and not in a mountain range, so a shape can cover some
- * sea and some mountains.
+ * Natural Earth has no forest shapes. The marks go only on land with forest (terrain.js), and not on a mountain mark, so a
+ * shape can cover some sea, farms and mountains.
  */
 // prettier-ignore
 const FOREST_REGIONS = [
@@ -348,9 +354,11 @@ export function buildFeatures(folder, detail = buildDetail(folder)) {
 			}
 		}
 	}
-	// Groups of marks: the mountain ranges of Natural Earth, then the forests outside the ranges. No mark goes in a lake of
-	// this file or of the 10m file, because the land of the base map includes the lakes. Islands in these lakes and the
-	// smaller lakes can have marks.
+	// Groups of marks: the mountain ranges of Natural Earth, then the forests outside the mountain marks. A mark goes only where
+	// the terrain data shows mountains or forest. No mark goes in a lake of this file or of the 10m file, because the land of
+	// the base map includes the lakes. Islands in these lakes and the smaller lakes can have marks.
+	const isMountain = mountainTester(parseAsciiGrid(readFileSync(`${folder}/terrain/etopo/etopo1-0.1deg.asc`, 'utf8')));
+	const cover = parseLandCover(readFileSync(`${folder}/terrain/modis/igbp-2024-0.05deg.png`));
 	const lakes = [...out, ...detail.features]
 		.filter((f) => f.properties.k === 'lake')
 		.flatMap((f) => f.geometry.coordinates.map((/** @type {number[][][]} */ [ring]) => ({ ring, box: boxOf(ring) })));
@@ -359,7 +367,7 @@ export function buildFeatures(folder, detail = buildDetail(folder)) {
 	const ranges = read('ne_50m_geography_regions_polys')
 		.filter((f) => f.properties.FEATURECLA === 'Range/mtn')
 		.flatMap((f) => (f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates));
-	const peaks = fillMarks(ranges, MARK_SPACING.peak, isDry, MARK_JITTER);
+	const peaks = fillMarks(ranges, MARK_SPACING.peak, (point) => isMountain(point) && isDry(point), MARK_JITTER);
 	const taken = new Set(peaks.map(({ point }) => point.join()));
 	/** One feature for each level and step of the marks. */
 	const addMarks = (/** @type {{ point: number[], level: number, seed: number }[]} */ marks, /** @type {{ k: 'peak' | 'forest' }} */ properties) =>
@@ -370,9 +378,10 @@ export function buildFeatures(folder, detail = buildDetail(folder)) {
 			}
 		});
 	addMarks(peaks, /** @type {const} */ ({ k: 'peak', z: 2 }));
-	for (const t of ['pine', 'broadleaf', 'jungle']) {
+	for (const t of /** @type {const} */ (['pine', 'broadleaf', 'jungle'])) {
 		const shapes = FOREST_REGIONS.filter((r) => r.t === t).map(({ ring }) => [[...ring, ring[0]]]);
-		const trees = fillMarks(shapes, MARK_SPACING.forest, (point) => !taken.has(point.join()) && isDry(point), MARK_JITTER);
+		const isForest = forestTester(cover, t);
+		const trees = fillMarks(shapes, MARK_SPACING.forest, (point) => !taken.has(point.join()) && isForest(point) && isDry(point), MARK_JITTER);
 		addMarks(trees, /** @type {const} */ ({ k: 'forest', z: 3, t }));
 	}
 	return { type: 'FeatureCollection', features: out };
