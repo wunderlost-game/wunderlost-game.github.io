@@ -948,6 +948,130 @@
   "skip": "Sensitive subject; not used."
  },
  {
+  "difficulty": 1,
+  "family": "5",
+  "topic": "Home of watch brands: Casio, Fossil and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Casio, Fossil, Tissot and Junghans",
+  "items": [
+   "Casio",
+   "Fossil",
+   "Tissot",
+   "Junghans"
+  ],
+  "answersExpected": 4,
+  "source": "https://en.wikipedia.org/wiki/Casio",
+  "asOf": false,
+  "risk": "Tissot belongs to the Swatch Group. The note names the articles of Fossil, Tissot, Junghans.",
+  "batch": 5
+ },
+ {
+  "difficulty": 1,
+  "family": "5",
+  "topic": "Home of electronics companies: HP, Sharp and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of HP, Sharp, Hisense and TomTom",
+  "items": [
+   "HP",
+   "Sharp",
+   "Hisense",
+   "TomTom"
+  ],
+  "answersExpected": 4,
+  "source": "https://en.wikipedia.org/wiki/HP",
+  "asOf": false,
+  "risk": "Foxconn owns Sharp; the home does not change. The note names the articles of Sharp, Hisense, TomTom.",
+  "batch": 5
+ },
+ {
+  "difficulty": 1,
+  "family": "5",
+  "topic": "Home of fashion houses: Versace, Yves Saint Laurent and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Versace, Yves Saint Laurent, Superdry and Michael Kors",
+  "items": [
+   "Versace",
+   "Yves Saint Laurent",
+   "Superdry",
+   "Michael Kors"
+  ],
+  "answersExpected": 4,
+  "source": "https://en.wikipedia.org/wiki/Versace",
+  "asOf": false,
+  "risk": "Check the owners (Capri Holdings owns Versace and Michael Kors: one group, so replace one). The note names the articles of Yves Saint Laurent, Superdry, Michael Kors.",
+  "batch": 5
+ },
+ {
+  "difficulty": 1,
+  "family": "5",
+  "topic": "Home of shoe brands: Birkenstock, Crocs and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Birkenstock, Crocs, Geox and On",
+  "items": [
+   "Birkenstock",
+   "Crocs",
+   "Geox",
+   "On"
+  ],
+  "answersExpected": 4,
+  "source": "https://en.wikipedia.org/wiki/Birkenstock",
+  "asOf": false,
+  "risk": "On Holding: check where it started and its head office. The note names the articles of Crocs, Geox, On.",
+  "batch": 5
+ },
+ {
+  "difficulty": 1,
+  "family": "5",
+  "topic": "Home of video sites: YouTube, Bilibili and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of YouTube, Bilibili, Niconico and Dailymotion",
+  "items": [
+   "YouTube",
+   "Bilibili",
+   "Niconico",
+   "Dailymotion"
+  ],
+  "answersExpected": 4,
+  "source": "https://en.wikipedia.org/wiki/YouTube",
+  "asOf": false,
+  "risk": "YouTube belongs to Google (an existing item); a foreign owner is fine, but check the rule on items of one group across questions. The note names the articles of Bilibili, Niconico, Dailymotion.",
+  "batch": 5
+ },
+ {
+  "difficulty": 1,
+  "family": "5",
+  "topic": "Home of well-known companies: Disney, Nestlé and others",
+  "test": "The country where the company started and still has its head office.",
+  "prompt": "Pick the home countries of Disney, Nestlé, Heineken, Yamaha and Pandora",
+  "items": [
+   "The Walt Disney Company",
+   "Nestlé",
+   "Heineken",
+   "Yamaha Corporation",
+   "Pandora"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/The_Walt_Disney_Company",
+  "asOf": false,
+  "risk": "Wikipedia infobox headquarters: The Walt Disney Company = Burbank, California, U.S.; Nestlé = Vevey, Vaud, Switzerland; Heineken N.V. = Amsterdam, Netherlands; Yamaha Corporation = Hamamatsu, Shizuoka, Japan; Pandora = Copenhagen, Denmark. All founded in the same country. Heineken is also an item of the Food question on beer (different answer set). Mixed sectors, so a reviewer may say it is not 'tech'. Closest overlap: 0.67 with the Pfizer, Novartis, Novo Nordisk, Sanofi and Takeda question. Draft answers: USA CHE NLD JPN DNK",
+  "batch": 6
+ },
+ {
+  "difficulty": 1,
+  "family": "3",
+  "topic": "Countries with a high-speed railway line of 300 km/h or more",
+  "test": "The country has an operating high-speed railway line with a top speed of 300 km/h or more. Source column: top speed per country.",
+  "prompt": "Pick countries with a railway line for passenger trains at 300 km/h or faster in November 2026",
+  "items": [
+   "List of high-speed railway lines"
+  ],
+  "answersExpected": 14,
+  "source": "https://en.wikipedia.org/wiki/List_of_high-speed_railway_lines",
+  "asOf": true,
+  "risk": "No headquarters (family 3). Read the country table 'Top speed (km/h)': 300 or more = Belgium 300, China 350, France 320, Germany 300, Indonesia 350, Italy 300, Japan 320, Morocco 320, Netherlands 300 (HSL-Zuid only), Saudi Arabia 300, South Korea 305, Spain 300, Taiwan 300, United Kingdom 300 (HS1 Fawkham Junction to the Channel Tunnel). Near misses: Turkey 250, Russia 250, Uzbekistan 260, United States 260, Austria 250, Switzerland 230, Hong Kong 200. Taiwan counts by the Kosovo rule. Check UIC data again before use; lines under construction do not count. Players may find 'top speed of the line' hard if they think of trains in daily service. Draft answers: BEL CHN FRA DEU IDN ITA JPN MAR NLD SAU KOR ESP TWN GBR",
+  "batch": 6
+ },
+ {
   "difficulty": 2,
   "family": "5",
   "topic": "Home of gaming gear brands: Logitech, Corsair and others",
@@ -1112,7 +1236,8 @@
   "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/Tefal",
   "asOf": false,
-  "risk": "The note names the articles of Smeg, Zwilling, Fiskars, Victorinox."
+  "risk": "The note names the articles of Smeg, Zwilling, Fiskars, Victorinox.",
+  "batch": 5
  },
  {
   "difficulty": 2,
@@ -1186,7 +1311,8 @@
   "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/Patagonia,_Inc.",
   "asOf": false,
-  "risk": "The note names the articles of Fjällräven, Arc'teryx, Salomon, Mammut."
+  "risk": "The note names the articles of Fjällräven, Arc'teryx, Salomon, Mammut.",
+  "batch": 5
  },
  {
   "difficulty": 2,
@@ -1241,7 +1367,8 @@
   "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/Supercell",
   "asOf": false,
-  "risk": "The note names the articles of King, Niantic, Nexon, miHoYo."
+  "risk": "The note names the articles of King, Niantic, Nexon, miHoYo.",
+  "batch": 5
  },
  {
   "difficulty": 2,
@@ -1407,7 +1534,8 @@
   "answersExpected": 6,
   "source": "https://en.wikipedia.org/wiki/CNES",
   "asOf": false,
-  "risk": "The note names the articles of DLR, ASI, CSA, KARI, UK Space Agency."
+  "risk": "The note names the articles of DLR, ASI, CSA, KARI, UK Space Agency.",
+  "skip": "The names of space agencies give the countries away."
  },
  {
   "difficulty": 2,
@@ -1501,7 +1629,8 @@
   "answersExpected": 4,
   "source": "https://en.wikipedia.org/wiki/Nikon",
   "asOf": false,
-  "risk": "The note names the articles of Zeiss, GoPro, Phase One."
+  "risk": "The note names the articles of Zeiss, GoPro, Phase One.",
+  "batch": 5
  },
  {
   "difficulty": 2,
@@ -1519,7 +1648,8 @@
   "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/Booking.com",
   "asOf": false,
-  "risk": "The note names the articles of Skyscanner, Airbnb, Trivago, Trip.com."
+  "risk": "The note names the articles of Skyscanner, Airbnb, Trivago, Trip.com.",
+  "batch": 5
  },
  {
   "difficulty": 2,
@@ -1573,7 +1703,8 @@
   "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/Montblanc_(company)",
   "asOf": false,
-  "risk": "The note names the articles of Pilot, Bic, Cross, Caran d'Ache."
+  "risk": "The note names the articles of Pilot, Bic, Cross, Caran d'Ache.",
+  "batch": 5
  },
  {
   "difficulty": 2,
@@ -1609,7 +1740,8 @@
   "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/Maersk",
   "asOf": false,
-  "risk": "The note names the articles of MSC, CMA CGM, Hapag-Lloyd, COSCO."
+  "risk": "The note names the articles of MSC, CMA CGM, Hapag-Lloyd, COSCO.",
+  "batch": 5
  },
  {
   "difficulty": 2,
@@ -1816,6 +1948,62 @@
   "batch": 4
  },
  {
+  "difficulty": 2,
+  "family": "5",
+  "topic": "Home of airlines: United Airlines, Vueling and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of United Airlines, Vueling, LOT, Copa Airlines and Volaris",
+  "items": [
+   "United Airlines",
+   "Vueling",
+   "LOT",
+   "Copa Airlines",
+   "Volaris"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/United_Airlines",
+  "asOf": false,
+  "risk": "LOT is the Polish national airline; its name is an old word, not the country name. The note names the articles of Vueling, LOT, Copa Airlines, Volaris.",
+  "batch": 5
+ },
+ {
+  "difficulty": 2,
+  "family": "5",
+  "topic": "Home of delivery companies: FedEx, Royal Mail and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of FedEx, Royal Mail, Yamato Transport and SF Express",
+  "items": [
+   "FedEx",
+   "Royal Mail",
+   "Yamato Transport",
+   "SF Express"
+  ],
+  "answersExpected": 4,
+  "source": "https://en.wikipedia.org/wiki/FedEx",
+  "asOf": false,
+  "risk": "Check each head office. The note names the articles of Royal Mail, Yamato Transport, SF Express.",
+  "batch": 5
+ },
+ {
+  "difficulty": 2,
+  "family": "5",
+  "topic": "Home of chip makers: Nvidia, MediaTek and others",
+  "test": "The Wikipedia article on the item names this country as its home, and its headquarters is still there",
+  "prompt": "Pick the home countries of Nvidia, MediaTek, SK Hynix, NXP Semiconductors and SMIC",
+  "items": [
+   "Nvidia",
+   "MediaTek",
+   "SK Hynix",
+   "NXP Semiconductors",
+   "SMIC"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Nvidia",
+  "asOf": false,
+  "risk": "Taiwan counts like Kosovo. Check that no item shares a group with another. The note names the articles of MediaTek, SK Hynix, NXP Semiconductors, SMIC.",
+  "batch": 5
+ },
+ {
   "difficulty": 3,
   "family": "5",
   "topic": "Home of furniture brands: Vitra, Fritz Hansen and others",
@@ -1889,7 +2077,8 @@
   "answersExpected": 6,
   "source": "https://en.wikipedia.org/wiki/Ethiopian_Airlines",
   "asOf": false,
-  "risk": "The note names the articles of Kenya Airways, Royal Jordanian, EgyptAir, Royal Air Maroc, Saudia."
+  "risk": "The note names the articles of Kenya Airways, Royal Jordanian, EgyptAir, Royal Air Maroc, Saudia.",
+  "skip": "The names of most items give the country away."
  },
  {
   "difficulty": 3,
@@ -1945,7 +2134,8 @@
   "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/Proton_(carmaker)",
   "asOf": false,
-  "risk": "The note names the articles of Rimac Automobili, Togg, Innoson, Lotus Cars."
+  "risk": "The note names the articles of Rimac Automobili, Togg, Innoson, Lotus Cars.",
+  "skip": "Proton, Rimac and Togg are in existing questions."
  },
  {
   "difficulty": 3,
@@ -1964,7 +2154,8 @@
   "answersExpected": 6,
   "source": "https://en.wikipedia.org/wiki/Marcopolo_S.A.",
   "asOf": false,
-  "risk": "The note names the articles of Solaris Bus & Coach, Otokar, BelAZ, Alexander Dennis, Yutong."
+  "risk": "The note names the articles of Solaris Bus & Coach, Otokar, BelAZ, Alexander Dennis, Yutong.",
+  "batch": 5
  },
  {
   "difficulty": 3,
@@ -2098,7 +2289,8 @@
   "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/Sage_Group",
   "asOf": false,
-  "risk": "The note names the articles of Visma, Temenos, Nemetschek, Totvs."
+  "risk": "The note names the articles of Visma, Temenos, Nemetschek, Totvs.",
+  "batch": 6
  },
  {
   "difficulty": 3,
@@ -2117,7 +2309,8 @@
   "answersExpected": 6,
   "source": "https://en.wikipedia.org/wiki/Allegro_(website)",
   "asOf": false,
-  "risk": "The note names the articles of Vinted, Bolt, MikroTik, Infobip, Kiwi.com."
+  "risk": "The note names the articles of Vinted, Bolt, MikroTik, Infobip, Kiwi.com.",
+  "batch": 6
  },
  {
   "difficulty": 3,
@@ -2135,7 +2328,8 @@
   "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/Wolt",
   "asOf": false,
-  "risk": "The note names the articles of Kahoot!, Trustpilot, Truecaller, CCP Games."
+  "risk": "The note names the articles of Kahoot!, Trustpilot, Truecaller, CCP Games.",
+  "batch": 5
  },
  {
   "difficulty": 3,
@@ -2153,7 +2347,8 @@
   "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/Wix.com",
   "asOf": false,
-  "risk": "The note names the articles of Careem, Digikala, Trendyol, STC."
+  "risk": "The note names the articles of Careem, Digikala, Trendyol, STC.",
+  "batch": 6
  },
  {
   "difficulty": 3,
@@ -2170,7 +2365,8 @@
   "answersExpected": 4,
   "source": "https://en.wikipedia.org/wiki/Takealot_Group",
   "asOf": false,
-  "risk": "The note names the articles of Interswitch, M-KOPA, Maroc Telecom."
+  "risk": "The note names the articles of Interswitch, M-KOPA, Maroc Telecom.",
+  "batch": 6
  },
  {
   "difficulty": 3,
@@ -2188,7 +2384,8 @@
   "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/Nubank",
   "asOf": false,
-  "risk": "The note names the articles of Rappi, Telmex, Falabella, dLocal."
+  "risk": "The note names the articles of Rappi, Telmex, Falabella, dLocal.",
+  "batch": 5
  },
  {
   "difficulty": 3,
@@ -2207,7 +2404,8 @@
   "answersExpected": 6,
   "source": "https://en.wikipedia.org/wiki/Gojek",
   "asOf": false,
-  "risk": "The note names the articles of Sea Limited, FPT Corporation, Globe Telecom, AirAsia, True Corporation."
+  "risk": "The note names the articles of Sea Limited, FPT Corporation, Globe Telecom, AirAsia, True Corporation.",
+  "batch": 5
  },
  {
   "difficulty": 3,
@@ -2225,7 +2423,8 @@
   "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/Tata_Consultancy_Services",
   "asOf": false,
-  "risk": "The note names the articles of bKash, Dialog Axiata, Easypaisa, Nepal Telecom."
+  "risk": "The note names the articles of bKash, Dialog Axiata, Easypaisa, Nepal Telecom.",
+  "batch": 6
  },
  {
   "difficulty": 3,
@@ -2243,7 +2442,8 @@
   "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/KONČAR_Group",
   "asOf": false,
-  "risk": "The note names the articles of Zetor, Graphisoft, Orlen, Slovnaft."
+  "risk": "The note names the articles of Zetor, Graphisoft, Orlen, Slovnaft.",
+  "batch": 6
  },
  {
   "difficulty": 3,
@@ -2280,7 +2480,9 @@
   "answersExpected": 4,
   "source": "https://en.wikipedia.org/wiki/Doppelmayr/Garaventa_Group",
   "asOf": false,
-  "risk": "The note names the articles of Leitner, Poma, PistenBully."
+  "risk": "The note names the articles of Leitner, Poma, PistenBully.",
+  "batch": 5,
+  "skip": "batch 5: no item for a fourth country passed the checks (name, group, article and overlap)"
  },
  {
   "difficulty": 3,
@@ -2318,7 +2520,8 @@
   "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/Rimowa",
   "asOf": false,
-  "risk": "The note names the articles of Longchamp, Herschel, Kipling, Tumi."
+  "risk": "The note names the articles of Longchamp, Herschel, Kipling, Tumi.",
+  "batch": 5
  },
  {
   "difficulty": 3,
@@ -2393,7 +2596,8 @@
   "answersExpected": 4,
   "source": "https://en.wikipedia.org/wiki/First_Solar",
   "asOf": false,
-  "risk": "The note names the articles of JinkoSolar, SolarEdge, SMA Solar."
+  "risk": "The note names the articles of JinkoSolar, SolarEdge, SMA Solar.",
+  "batch": 5
  },
  {
   "difficulty": 3,
@@ -2411,7 +2615,8 @@
   "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/Contemporary_Amperex_Technology",
   "asOf": false,
-  "risk": "The note names the articles of LG Energy Solution, Varta, Duracell, Saft."
+  "risk": "The note names the articles of LG Energy Solution, Varta, Duracell, Saft.",
+  "batch": 5
  },
  {
   "difficulty": 3,
@@ -2428,7 +2633,8 @@
   "answersExpected": 4,
   "source": "https://en.wikipedia.org/wiki/Hisense",
   "asOf": false,
-  "risk": "The note names the articles of Vestel, Loewe, Sharp."
+  "risk": "The note names the articles of Vestel, Loewe, Sharp.",
+  "skip": "Hisense and Sharp are in the batch 5 electronics question."
  },
  {
   "difficulty": 3,
@@ -2445,7 +2651,8 @@
   "answersExpected": 4,
   "source": "https://en.wikipedia.org/wiki/Xiaomi",
   "asOf": false,
-  "risk": "The note names the articles of Tado, Netatmo, Sonos."
+  "risk": "The note names the articles of Tado, Netatmo, Sonos.",
+  "batch": 6
  },
  {
   "difficulty": 3,
@@ -2480,7 +2687,8 @@
   "answersExpected": 4,
   "source": "https://en.wikipedia.org/wiki/Safran",
   "asOf": false,
-  "risk": "The note names the articles of MTU Aero Engines, Pratt & Whitney, GKN Aerospace."
+  "risk": "The note names the articles of MTU Aero Engines, Pratt & Whitney, GKN Aerospace.",
+  "batch": 5
  },
  {
   "difficulty": 3,
@@ -2499,7 +2707,8 @@
   "answersExpected": 6,
   "source": "https://en.wikipedia.org/wiki/Enel",
   "asOf": false,
-  "risk": "The note names the articles of EDF, Vattenfall, Fortum, Statkraft, Eskom."
+  "risk": "The note names the articles of EDF, Vattenfall, Fortum, Statkraft, Eskom.",
+  "batch": 6
  },
  {
   "difficulty": 3,
@@ -2517,7 +2726,8 @@
   "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/Pemex",
   "asOf": false,
-  "risk": "The note names the articles of YPF, Ecopetrol, Sonatrach, SOCAR."
+  "risk": "The note names the articles of YPF, Ecopetrol, Sonatrach, SOCAR.",
+  "batch": 6
  },
  {
   "difficulty": 3,
@@ -2535,7 +2745,8 @@
   "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/BASF",
   "asOf": false,
-  "risk": "The note names the articles of Dow, Solvay, AkzoNobel, Sika."
+  "risk": "The note names the articles of Dow, Solvay, AkzoNobel, Sika.",
+  "batch": 5
  },
  {
   "difficulty": 3,
@@ -2553,7 +2764,8 @@
   "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/Cemex",
   "asOf": false,
-  "risk": "The note names the articles of Holcim, Heidelberg Materials, CRH, UltraTech Cement."
+  "risk": "The note names the articles of Holcim, Heidelberg Materials, CRH, UltraTech Cement.",
+  "batch": 6
  },
  {
   "difficulty": 3,
@@ -2571,7 +2783,8 @@
   "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/Marimekko",
   "asOf": false,
-  "risk": "The note names the articles of Canada Goose, Acne Studios, Trussardi, Desigual."
+  "risk": "The note names the articles of Canada Goose, Acne Studios, Trussardi, Desigual.",
+  "batch": 6
  },
  {
   "difficulty": 3,
@@ -2590,7 +2803,8 @@
   "answersExpected": 6,
   "source": "https://en.wikipedia.org/wiki/Wilson_Sporting_Goods",
   "asOf": false,
-  "risk": "The note names the articles of Babolat, Yonex, Kookaburra, Hummel, Joma."
+  "risk": "The note names the articles of Babolat, Yonex, Kookaburra, Hummel, Joma.",
+  "batch": 6
  },
  {
   "difficulty": 3,
@@ -2608,7 +2822,8 @@
   "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/Beneteau",
   "asOf": false,
-  "risk": "The note names the articles of Azimut, Sunseeker, Hallberg-Rassy, Hanse Yachts."
+  "risk": "The note names the articles of Azimut, Sunseeker, Hallberg-Rassy, Hanse Yachts.",
+  "batch": 5
  },
  {
   "difficulty": 3,
@@ -2643,7 +2858,8 @@
   "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/Israel_Space_Agency",
   "asOf": false,
-  "risk": "The note names the articles of UAE Space Agency, Turkish Space Agency, Brazilian Space Agency, NASRDA."
+  "risk": "The note names the articles of UAE Space Agency, Turkish Space Agency, Brazilian Space Agency, NASRDA.",
+  "skip": "The names give the countries away."
  },
  {
   "difficulty": 3,
@@ -2679,7 +2895,8 @@
   "answersExpected": 4,
   "source": "https://en.wikipedia.org/wiki/Prusa_Research",
   "asOf": false,
-  "risk": "The note names the articles of Ultimaker, Formlabs, Creality."
+  "risk": "The note names the articles of Ultimaker, Formlabs, Creality.",
+  "batch": 5
  },
  {
   "difficulty": 3,

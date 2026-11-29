@@ -120,7 +120,7 @@ Batch 3 for these 3 categories (2026-11-28):
 - The blind check found the same answers for all drafts except one. The inclusive rule added Brazil and France to the American flamingo.
 - 4 drafts repeat questions of other categories, so they were dropped. These are the Arctic fox, the Mekong giant catfish, the Alpine marmot and the Amazon river dolphin. They repeat the Arctic Circle, the Mekong, the Alps and the Amazon rainforest. Batch 1 dropped the Arctic fox and the Alpine ibex for the same reason.
 - Tech rule: a move inside one country, or two head offices in one country, does not change the home. Items that failed: Rolex, ABB, Lenovo, Dr. Martens, Chanel, Spotify, Klarna, Orange, General Electric, Iberdrola, TK Elevator, Hyundai Elevator, Rockstar and Dacia.
-- Sports rule: a former country counts for no country if the organizer gives it to none. So Kodeš (Czechoslovakia) at Wimbledon and the Soviet, Yugoslav, East German and Czechoslovak Olympic football golds add no answer. Each note says so. (Changed in batch 4: the Soviet Union now counts as Russia.)
+- Sports rule: a former country counts for no country if the organizer gives it to none. So Kodeš (Czechoslovakia) at Wimbledon and the Soviet, Yugoslav, East German and Czechoslovak Olympic football golds add no answer. Each note says so. (Changed in batch 4: the Soviet Union now counts as Russia. Changed in batch 5: a single athlete also counts for the country of birth today.)
 - Difficulty 1 topics are short in all 3 categories. New topic agents found 5 for animals, 6 for sports and 5 for tech. Batch 4 takes these, and more difficulty 2 and 3 topics.
 
 Batch 4 for these 3 categories (2026-11-29):
@@ -132,6 +132,16 @@ Batch 4 for these 3 categories (2026-11-29):
 - Animals difficulty 1 is near its limit. Most famous large mammals live in more than 20 countries (moose, cheetah, lion, hippo, giraffes). Others share 70% or more of their answers with an existing question. Birds of South America and South-East Asia fail the overlap rule for the same reason.
 - Tech rule: two items of one company group must not be in one question. Items that failed: Kenworth (Paccar, like DAF), Wedgwood and Waterford (Fiskars, like Iittala), Kverneland (Kubota), Aleph Alpha (Cohere) and PZL-Świdnik (Leonardo).
 - Tech items that failed the home rule: GSK, Sega, Hummel, Check Point, Cohere, Sukhoi, Antonov, Brainly, Frogwares and Villeroy & Boch. Name hints: IndiGo, Helibras, Turkcell, COMAC and Russian Helicopters.
+
+Batch 5 for these 3 categories (2026-11-29):
+- 68 topics gave 61 drafts. 3 were dropped: the electric eel (players know it as 3 species), the sandalwood tree (WCVP and IUCN disagree on India) and the ski lift makers (no fourth item passed). 58 questions are approved: 4 at difficulty 1, 29 at difficulty 2 and 25 at difficulty 3. Animals has 0, 9 and 8, Sports 2, 7 and 6, and Tech 2, 13 and 11.
+- The blind check found 7 answer differences. Examples: the European larch loses 6 Balkan countries, because the JRC atlas shows it there only in Slovenia. The forest elephant gains 7 countries from the IUCN 2021 assessment.
+- Name hints in Animals: "Siamese" and "Arabian" give answers away, so the prompts say "betta fish" and "white oryxes". A continent word stays (precedent: Asian elephant).
+- Plants follow one source, WCVP, as the live teak question does. A WCVP unit of several countries counts for a country only with a second source.
+- Tech name hints: Delhivery, COSCO, Copa, STM and Patagonia. Confusable names: True, and Titan (now "Titan Company"). Home rule: MX Player started in South Korea, and Nautor's Swan has an Italian legal base since 2024.
+- New sports rule (main session, 2026-11-29): a single athlete who won for the Soviet Union, Czechoslovakia, Yugoslavia or East Germany gives the country where the athlete was born today as an arguable answer. A national team of Czechoslovakia or Yugoslavia still counts for no country.
+- Live questions changed by this rule: Czechia is now an answer of sports-wimbledon-open-era-champion-countries (Kodeš), and Ukraine of sports-olympic-mens-100m-gold-countries (Borzov). The notes of sports-ballon-d-or-winner-countries, sports-australian-open-open-era-champion-countries and sports-olympic-womens-100m-gold-nationalities changed, but not their answers.
+- Sports difficulty 1 is near its limit too. The topic agent found only the Champions League final hosts for batch 6.
 
 ### Notes: landmarks, nature and culture
 

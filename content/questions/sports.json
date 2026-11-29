@@ -871,11 +871,12 @@
 			"ESP",
 			"SRB",
 			"GBR",
-			"ITA"
+			"ITA",
+			"CZE"
 		],
-		"note": "Boris Becker won for West Germany (FRG) and Michael Stich for Germany. Both count as Germany. Jan Kodeš won in 1973. The Wimbledon draw lists him as TCH (Czechoslovakia), so he counts for no country. Jannik Sinner of Italy won the 2026 final against Alexander Zverev.",
+		"note": "Boris Becker won for West Germany (FRG) and Michael Stich for Germany. Both count as Germany. Jan Kodeš won in 1973. The Wimbledon draw lists him as TCH (Czechoslovakia). He was born in Prague, so Czechia counts by the inclusive rule. Jannik Sinner of Italy won the 2026 final against Alexander Zverev.",
 		"source": "https://en.wikipedia.org/wiki/List_of_Wimbledon_gentlemen%27s_singles_champions",
-		"asOf": "2026-11-28",
+		"asOf": "2026-11-29",
 		"status": "approved",
 		"terms": [
 			{
@@ -912,9 +913,9 @@
 			"HRV",
 			"RUS"
 		],
-		"note": "The list shows Yashin (1963), Blokhin (1975) and Belanov (1986) as Soviet Union. They count for Russia, because Russia is the successor state of the Soviet Union. The list shows Masopust as Czechoslovakia, which counts for no country. Stanley Matthews, Law, Best and Kane count as the United Kingdom. The list shows Di Stéfano as Spain and Sívori as Italy, but Messi gives Argentina. Kane won in 2026.",
+		"note": "The list shows Yashin (1963), Blokhin (1975) and Belanov (1986) as Soviet Union. They count for Russia, because Russia is the successor state of the Soviet Union. Blokhin and Belanov also count for Ukraine, where they were born. The list shows Masopust as Czechoslovakia, and he counts for Czechia. Stanley Matthews, Law, Best and Kane count as the United Kingdom. The list shows Di Stéfano as Spain and Sívori as Italy, but Messi gives Argentina. Kane won in 2026.",
 		"source": "https://en.wikipedia.org/wiki/Ballon_d%27Or",
-		"asOf": "2026-11-28",
+		"asOf": "2026-11-29",
 		"status": "approved",
 		"terms": [
 			{
@@ -1434,9 +1435,9 @@
 			"ESP",
 			"ITA"
 		],
-		"note": "The Wikipedia list shows Ivan Lendl as Czechoslovakia in 1989 and 1990. He counts for no country. Petr Korda won in 1998 for Czechia. Johan Kriek won in 1981 for South Africa and in 1982 for the United States. Boris Becker won in 1991 and 1996 for Germany. Alcaraz won in 2026.",
+		"note": "The Wikipedia list shows Ivan Lendl as Czechoslovakia in 1989 and 1990. He was born in Ostrava, so he counts for Czechia. Petr Korda won in 1998 for Czechia. Johan Kriek won in 1981 for South Africa and in 1982 for the United States. Boris Becker won in 1991 and 1996 for Germany. Alcaraz won in 2026.",
 		"source": "https://en.wikipedia.org/wiki/List_of_Australian_Open_men%27s_singles_champions",
-		"asOf": "2026-11-28",
+		"asOf": "2026-11-29",
 		"status": "approved",
 		"terms": [
 			{
@@ -1463,11 +1464,12 @@
 			"ITA",
 			"ZAF",
 			"RUS",
-			"DEU"
+			"DEU",
+			"UKR"
 		],
-		"note": "Great Britain counts as the United Kingdom. Borzov won in 1972 for the Soviet Union, which counts as Russia, its successor state. Olympedia lists Hary, who won in 1960 for the United Team of Germany, as Germany. The IOC does not count the 1906 Games. Reggie Walker won in 1908 for South Africa.",
+		"note": "Great Britain counts as the United Kingdom. Borzov won in 1972 for the Soviet Union, which counts as Russia, its successor state. He was born in Sambir, now in Ukraine, so Ukraine also counts. Olympedia lists Hary, who won in 1960 for the United Team of Germany, as Germany. The IOC does not count the 1906 Games. Reggie Walker won in 1908 for South Africa.",
 		"source": "https://en.wikipedia.org/wiki/100_metres_at_the_Olympics",
-		"asOf": "2026-11-28",
+		"asOf": "2026-11-29",
 		"status": "approved",
 		"terms": []
 	},
@@ -1698,9 +1700,9 @@
 			"LCA",
 			"RUS"
 		],
-		"note": "Nationality is the country the athlete competed for. West Germany won in 1976 and counts as Germany. The Soviet Union won in 1980 and counts as Russia, its successor state. East Germany won in 1972. Olympedia lists it as a separate team, so it counts for no country. The 2000 gold was vacated.",
+		"note": "Nationality is the country the athlete competed for. West Germany won in 1976 and counts as Germany. The Soviet Union won in 1980 and counts as Russia, its successor state. East Germany won in 1972. Renate Stecher won that gold for East Germany. She was born in today's Germany, so her gold counts for Germany. The 2000 gold was vacated.",
 		"source": "https://www.olympedia.org/event_names/95",
-		"asOf": "2026-11-28",
+		"asOf": "2026-11-29",
 		"status": "approved",
 		"terms": []
 	},
@@ -1932,6 +1934,425 @@
 			{
 				"term": "Inter-Cities Fairs Cup",
 				"definition": "A football contest between clubs from several cities. It took place from 1955 to 1971."
+			}
+		]
+	},
+	{
+		"id": "sports-fifa-mens-player-award-countries",
+		"category": "sports",
+		"difficulty": 1,
+		"prompt": "Pick countries of footballers who won FIFA's men's player of the year award up to 2025",
+		"answers": [
+			"ARG",
+			"PRT",
+			"BRA",
+			"FRA",
+			"POL",
+			"DEU",
+			"NLD",
+			"ITA",
+			"LBR",
+			"HRV"
+		],
+		"note": "The award had three names. They are FIFA World Player of the Year (1991 to 2009), FIFA Ballon d'Or (2010 to 2015) and The Best FIFA Men's Player (2016 onward). The Wikipedia page of The Best FIFA Men's Player counts the FIFA Ballon d'Or as part of the same award. The answers stay the same without 2010 to 2015, because Messi and Cristiano Ronaldo also won in other years. The Ballon d'Or of France Football is a different award. Matthäus counts as Germany. George Weah of Liberia won in 1995.",
+		"source": "https://en.wikipedia.org/wiki/The_Best_FIFA_Men%27s_Player",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "FIFA",
+				"definition": "The international body that runs football. It organizes the World Cup."
+			}
+		]
+	},
+	{
+		"id": "sports-laureus-sportswoman-of-the-year-countries",
+		"category": "sports",
+		"difficulty": 2,
+		"prompt": "Pick countries of athletes who won the Laureus World Sportswoman of the Year up to 2026",
+		"answers": [
+			"USA",
+			"AUS",
+			"SWE",
+			"GBR",
+			"HRV",
+			"RUS",
+			"BEL",
+			"KEN",
+			"ETH",
+			"JPN",
+			"JAM",
+			"ESP",
+			"BLR"
+		],
+		"note": "A news report of April 2026 and the Wikipedia list show Aryna Sabalenka of Belarus as the 2026 winner. Wikipedia marks the 2000 award to Marion Jones as rescinded. The United States counts anyway, because other American women won. Janica Kostelić counts for Croatia. The list shows Yelena Isinbayeva as Russia. Kelly Holmes and Jessica Ennis-Hill count as the United Kingdom.",
+		"source": "https://en.wikipedia.org/wiki/Laureus_World_Sports_Award_for_Sportswoman_of_the_Year",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Laureus World Sportswoman of the Year",
+				"definition": "A yearly sport award for one female athlete. The athlete can come from any sport."
+			}
+		]
+	},
+	{
+		"id": "sports-summer-olympics-medal-table-leaders",
+		"category": "sports",
+		"difficulty": 1,
+		"prompt": "Pick countries that were first in the medal table at a Summer Olympics up to 2024",
+		"answers": [
+			"USA",
+			"FRA",
+			"GBR",
+			"DEU",
+			"RUS",
+			"CHN"
+		],
+		"note": "The table ranks countries by gold medals. France led in 1900, the United Kingdom in 1908, the United States in 1912 and Germany in 1936. The Soviet Union led six times and counts as Russia, its successor state. The Unified Team of 1992 led and counts for no country. A tie in gold counts for each tied country. In 2024 the United States and China had 40 gold medals each, and both are answers. The United States was first on silver medals, 44 to 27.",
+		"source": "https://en.wikipedia.org/wiki/All-time_Olympic_Games_medal_table",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "sports-wta-number-one-nationalities",
+		"category": "sports",
+		"difficulty": 2,
+		"prompt": "Pick countries of women who were world No. 1 in WTA singles up to 2026",
+		"answers": [
+			"USA",
+			"AUS",
+			"DEU",
+			"ESP",
+			"CHE",
+			"BEL",
+			"FRA",
+			"RUS",
+			"SRB",
+			"DNK",
+			"BLR",
+			"CZE",
+			"ROU",
+			"JPN",
+			"POL",
+			"KAZ"
+		],
+		"note": "The list has 30 players. Steffi Graf counts for Germany (West Germany). Martina Navratilova played for the United States as No. 1. Monica Seles is listed under Yugoslavia and under the United States. The list shows Yugoslavia for Seles in some years. Yugoslavia counts for no country. Serbia is an answer through Ana Ivanovic and Jelena Janković. Aryna Sabalenka has no nationality on the list since 2022, but Belarus counts through Victoria Azarenka. Elena Rybakina became No. 1 in September 2026.",
+		"source": "https://en.wikipedia.org/wiki/List_of_WTA_number_1_ranked_singles_tennis_players",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "WTA",
+				"definition": "The organization that runs the professional tennis tour for women. It also publishes the world rankings."
+			}
+		]
+	},
+	{
+		"id": "sports-billie-jean-king-cup-winners",
+		"category": "sports",
+		"difficulty": 2,
+		"prompt": "Pick countries that won the Billie Jean King Cup (Fed Cup) in tennis up to 2026",
+		"answers": [
+			"USA",
+			"AUS",
+			"ZAF",
+			"CZE",
+			"SVK",
+			"DEU",
+			"ESP",
+			"FRA",
+			"BEL",
+			"RUS",
+			"ITA",
+			"CHE",
+			"CAN"
+		],
+		"note": "The cup started in 1963. Czechoslovakia won five times, but Czechia and Slovakia also won as their own teams, so both count. West Germany won in 1987 and counts as Germany. Russia won in 2020-21 and the list shows the team as RTF. Italy won in 2025, and Czechia won in 2026.",
+		"source": "https://en.wikipedia.org/wiki/Billie_Jean_King_Cup",
+		"asOf": "2026-11-29",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Billie Jean King Cup",
+				"definition": "A yearly team tennis event for women. Teams represent their countries, and it had the name Fed Cup until 2020."
+			}
+		]
+	},
+	{
+		"id": "sports-olympic-mens-marathon-gold-nationalities",
+		"category": "sports",
+		"difficulty": 2,
+		"prompt": "Pick countries of athletes who won the Olympic men's marathon up to 2024",
+		"answers": [
+			"GRC",
+			"FRA",
+			"USA",
+			"ZAF",
+			"FIN",
+			"ARG",
+			"JPN",
+			"ETH",
+			"PRT",
+			"ITA",
+			"KOR",
+			"KEN",
+			"UGA",
+			"CZE",
+			"DEU"
+		],
+		"note": "Sohn Kee-chung won in 1936 and competed for Japan, so Japan counts. South Korea counts through Hwang Young-cho in 1992. Emil Zátopek (1952) won for Czechoslovakia and Waldemar Cierpinski (1976, 1980) won for East Germany. Zátopek was born in Kopřivnice, now in Czechia, and Cierpinski in Neugattersleben, now in Germany. So Czechia and Germany count by the inclusive rule. No Soviet or Unified Team athlete won the men's race.",
+		"source": "https://en.wikipedia.org/wiki/Marathons_at_the_Olympics",
+		"asOf": "2026-11-29",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "sports-olympic-triathlon-gold",
+		"category": "sports",
+		"difficulty": 3,
+		"prompt": "Pick countries that won Olympic gold in triathlon up to 2024",
+		"answers": [
+			"AUS",
+			"AUT",
+			"CAN",
+			"FRA",
+			"DEU",
+			"NZL",
+			"NOR",
+			"CHE",
+			"GBR",
+			"USA"
+		],
+		"note": "Individual and mixed relay events count. Flora Duffy won in 2020 for Bermuda. Bermuda counts for the United Kingdom. Kate Allen won in 2004 for Austria. Germany won the 2008 men's race and the 2024 mixed relay.",
+		"source": "https://en.wikipedia.org/wiki/List_of_Olympic_medalists_in_triathlon",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "triathlon",
+				"definition": "A race with three parts. Athletes swim, then ride a bicycle, then run."
+			}
+		]
+	},
+	{
+		"id": "sports-olympic-curling-medals",
+		"category": "sports",
+		"difficulty": 2,
+		"prompt": "Pick countries that won a medal in Olympic \"curling\" up to 2026",
+		"answers": [
+			"CAN",
+			"CHN",
+			"DNK",
+			"FIN",
+			"FRA",
+			"GBR",
+			"ITA",
+			"JPN",
+			"KOR",
+			"NOR",
+			"SWE",
+			"CHE",
+			"USA"
+		],
+		"note": "Men's, women's and mixed doubles events count. The page lists medals from 1924 and from 1998 to 2026. Demonstration events in 1932, 1988 and 1992 do not count. The 1924 Great Britain team counts for the UK.",
+		"source": "https://en.wikipedia.org/wiki/List_of_Olympic_medalists_in_curling",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "curling",
+				"definition": "A team sport on ice. Players slide heavy stones toward a target."
+			}
+		]
+	},
+	{
+		"id": "sports-olympic-modern-pentathlon-gold",
+		"category": "sports",
+		"difficulty": 3,
+		"prompt": "Pick countries that won Olympic gold in modern pentathlon up to 2024",
+		"answers": [
+			"AUS",
+			"CZE",
+			"EGY",
+			"DEU",
+			"HUN",
+			"ITA",
+			"KAZ",
+			"LTU",
+			"POL",
+			"RUS",
+			"SWE",
+			"GBR"
+		],
+		"note": "Individual and team golds count. The Soviet Union won gold in 1956, 1964, 1972 and 1980 events. It counts as Russia. Czechoslovakia and the Unified Team won no gold, so they count for no country.",
+		"source": "https://en.wikipedia.org/wiki/List_of_Olympic_medalists_in_modern_pentathlon",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "modern pentathlon",
+				"definition": "A sport with five events. Athletes fence, swim, ride a horse over jumps, shoot and run."
+			}
+		]
+	},
+	{
+		"id": "sports-olympic-skeleton-medals",
+		"category": "sports",
+		"difficulty": 3,
+		"prompt": "Pick countries that won a medal in Olympic skeleton up to 2026",
+		"answers": [
+			"AUS",
+			"AUT",
+			"CAN",
+			"CHN",
+			"DEU",
+			"ITA",
+			"KOR",
+			"LVA",
+			"NLD",
+			"RUS",
+			"CHE",
+			"GBR",
+			"USA"
+		],
+		"note": "Men's, women's and 2026 mixed team events count. Olympic Athletes from Russia won silver in 2018 and count for no country. Russia counts because Aleksandr Tretyakov won bronze in 2010.",
+		"source": "https://en.wikipedia.org/wiki/List_of_Olympic_medalists_in_skeleton",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "skeleton",
+				"definition": "A sport where one person slides head first down an ice track on a small sled."
+			}
+		]
+	},
+	{
+		"id": "sports-olympic-sport-climbing-medals",
+		"category": "sports",
+		"difficulty": 3,
+		"prompt": "Pick countries that won a medal in Olympic \"sport climbing\" up to 2024",
+		"answers": [
+			"AUT",
+			"CHN",
+			"IDN",
+			"JPN",
+			"POL",
+			"SVN",
+			"ESP",
+			"GBR",
+			"USA"
+		],
+		"note": "The sport was part of the Games in 2020 and 2024. All men's and women's events count, also the speed events. Indonesia won the 2024 men's speed gold.",
+		"source": "https://en.wikipedia.org/wiki/Sport_climbing_at_the_Summer_Olympics",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "sport climbing",
+				"definition": "A sport on an artificial wall. Athletes race to the top or climb hard routes."
+			}
+		]
+	},
+	{
+		"id": "sports-olympic-surfing-medals",
+		"category": "sports",
+		"difficulty": 2,
+		"prompt": "Pick countries that won a medal in Olympic \"surfing\" up to 2024",
+		"answers": [
+			"AUS",
+			"BRA",
+			"FRA",
+			"JPN",
+			"ZAF",
+			"USA"
+		],
+		"note": "The sport was part of the Games in 2020 and 2024. The 2024 events took place in Tahiti. Kauli Vaast won the men's gold for France.",
+		"source": "https://en.wikipedia.org/wiki/Surfing_at_the_Summer_Olympics",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "sports-futsal-world-cup-hosts",
+		"category": "sports",
+		"difficulty": 3,
+		"prompt": "Pick countries that hosted the FIFA Futsal World Cup up to 2024",
+		"answers": [
+			"BRA",
+			"CHN",
+			"COL",
+			"GTM",
+			"LTU",
+			"NLD",
+			"ESP",
+			"TWN",
+			"THA",
+			"UZB"
+		],
+		"note": "Hong Kong hosted in 1992. It counts for China, its country today. Taiwan hosted in 2004. The 2028 edition is not played yet, so it does not count.",
+		"source": "https://en.wikipedia.org/wiki/FIFA_Futsal_World_Cup",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Futsal",
+				"definition": "A form of football for five players on each team. It uses a small ball on a hard indoor court."
+			}
+		]
+	},
+	{
+		"id": "sports-confederations-cup-hosts",
+		"category": "sports",
+		"difficulty": 3,
+		"prompt": "Pick countries that hosted the FIFA Confederations Cup up to 2017",
+		"answers": [
+			"BRA",
+			"FRA",
+			"DEU",
+			"JPN",
+			"MEX",
+			"RUS",
+			"SAU",
+			"KOR",
+			"ZAF"
+		],
+		"note": "Saudi Arabia hosted the 1992, 1995 and 1997 editions. The first two had the name King Fahd Cup, and FIFA later counted them as editions. South Korea and Japan shared the 2001 edition. FIFA ended the competition after 2017.",
+		"source": "https://en.wikipedia.org/wiki/FIFA_Confederations_Cup",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "FIFA Confederations Cup",
+				"definition": "A football tournament for national teams. It included the winners of the continental championships."
+			}
+		]
+	},
+	{
+		"id": "sports-olympic-rugby-sevens-medals",
+		"category": "sports",
+		"difficulty": 2,
+		"prompt": "Pick countries that won a medal in Olympic rugby sevens up to 2024",
+		"answers": [
+			"ARG",
+			"AUS",
+			"CAN",
+			"FJI",
+			"FRA",
+			"NZL",
+			"ZAF",
+			"GBR",
+			"USA"
+		],
+		"note": "The sport was part of the Games in 2016, 2020 and 2024. Men's and women's tournaments count. Great Britain counts for the UK.",
+		"source": "https://en.wikipedia.org/wiki/Rugby_sevens_at_the_Summer_Olympics",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "rugby sevens",
+				"definition": "A fast form of rugby with seven players on each team."
 			}
 		]
 	}

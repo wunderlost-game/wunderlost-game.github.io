@@ -2791,5 +2791,883 @@
 				"definition": "An app to learn languages."
 			}
 		]
+	},
+	{
+		"id": "tech-home-watches-casio",
+		"category": "tech",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of Casio, Fossil, Tissot and Titan Company",
+		"answers": [
+			"JPN",
+			"USA",
+			"CHE",
+			"IND"
+		],
+		"note": "Casio has its head office in Tokyo. Fossil has its head office in Richardson, Texas. Tissot has its head office in Le Locle. Titan Company has its head office in Bangalore. The Swatch Group owns Tissot and the Tata Group owns Titan Company, but this does not change the home. Each brand has its own Wikipedia article.",
+		"source": "https://en.wikipedia.org/wiki/Casio",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Fossil",
+				"definition": "A company that makes watches and fashion accessories."
+			},
+			{
+				"term": "Tissot",
+				"definition": "A company that makes watches."
+			},
+			{
+				"term": "Titan Company",
+				"definition": "A company that makes watches and jewellery."
+			}
+		]
+	},
+	{
+		"id": "tech-home-electronics-hp",
+		"category": "tech",
+		"difficulty": 1,
+		"prompt": "Pick the home countries of HP, Sharp, Hisense and TomTom",
+		"answers": [
+			"USA",
+			"JPN",
+			"CHN",
+			"NLD"
+		],
+		"note": "HP Inc. has its head office in Palo Alto, California. Sharp has its head office in Osaka. Hisense has its head office in Qingdao. Foxconn, a company from Taiwan, owns most of Sharp. A foreign owner does not change the home. TomTom has its head office in Amsterdam. Each company has its own Wikipedia article.",
+		"source": "https://en.wikipedia.org/wiki/HP_Inc.",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Sharp",
+				"definition": "A maker of electronics, such as televisions."
+			},
+			{
+				"term": "Hisense",
+				"definition": "A company that makes televisions and home appliances."
+			},
+			{
+				"term": "TomTom",
+				"definition": "A company that makes satellite navigation devices and digital maps."
+			}
+		]
+	},
+	{
+		"id": "tech-home-fashion-versace",
+		"category": "tech",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Versace, Yves Saint Laurent, Superdry and Acne Studios",
+		"answers": [
+			"ITA",
+			"FRA",
+			"GBR",
+			"SWE"
+		],
+		"note": "Versace has its head office in Milan. Yves Saint Laurent has its head office in Paris. Superdry has its head office in Cheltenham. Acne Studios has its head office in Stockholm. Prada owns Versace and Kering owns Yves Saint Laurent, but this does not change the home. Each brand has its own Wikipedia article.",
+		"source": "https://en.wikipedia.org/wiki/Versace",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Superdry",
+				"definition": "A brand that sells jackets, hoodies and T-shirts."
+			},
+			{
+				"term": "Acne Studios",
+				"definition": "A fashion house that makes clothes and accessories."
+			}
+		]
+	},
+	{
+		"id": "tech-home-shoes-crocs",
+		"category": "tech",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Crocs, Geox, Blundstone and Salomon",
+		"answers": [
+			"USA",
+			"ITA",
+			"FRA",
+			"AUS"
+		],
+		"note": "Crocs has its head office in Broomfield, Colorado. Geox has its head office in Montebelluna. Blundstone has its head office in Hobart, Tasmania. Salomon has its head office in Épagny-Metz-Tessy, near Annecy. Amer Sports owns Salomon, but this does not change the home. Each brand has its own Wikipedia article.",
+		"source": "https://en.wikipedia.org/wiki/Crocs",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Geox",
+				"definition": "A company that makes shoes with small holes in the sole for air."
+			},
+			{
+				"term": "Salomon",
+				"definition": "A company that makes sports shoes and ski equipment."
+			},
+			{
+				"term": "Blundstone",
+				"definition": "A company that makes ankle boots."
+			}
+		]
+	},
+	{
+		"id": "tech-home-video-youtube",
+		"category": "tech",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of YouTube, Dailymotion, Niconico and ZEE5",
+		"answers": [
+			"USA",
+			"FRA",
+			"JPN",
+			"IND"
+		],
+		"note": "YouTube has its head office in San Bruno, California. Dailymotion has its head office in Issy-les-Moulineaux. Niconico has its base in Tokyo. ZEE5 has its head office in Mumbai. It started in India in 2018. Each site has its own Wikipedia article.",
+		"source": "https://en.wikipedia.org/wiki/YouTube",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Dailymotion",
+				"definition": "A website where users share and watch videos."
+			},
+			{
+				"term": "Niconico",
+				"definition": "A website where viewers write comments that appear over the video."
+			},
+			{
+				"term": "ZEE5",
+				"definition": "A website and app where people watch films and shows."
+			}
+		]
+	},
+	{
+		"id": "tech-home-airlines-united",
+		"category": "tech",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of United Airlines, Vueling, LOT, WestJet and Volaris",
+		"answers": [
+			"USA",
+			"ESP",
+			"POL",
+			"MEX",
+			"CAN"
+		],
+		"note": "United Airlines has its head office in Chicago. Vueling has its head office in Viladecans, near Barcelona. LOT has its head office in Warsaw. WestJet has its head office in Calgary. Volaris has its head office in Mexico City. The Wikipedia articles of Vueling, LOT, WestJet and Volaris show this.",
+		"source": "https://en.wikipedia.org/wiki/United_Airlines",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Vueling",
+				"definition": "A passenger airline with a main base at a large airport."
+			},
+			{
+				"term": "LOT",
+				"definition": "A passenger airline. The name is a short form."
+			},
+			{
+				"term": "WestJet",
+				"definition": "A passenger airline. It started as a low-cost airline."
+			},
+			{
+				"term": "Volaris",
+				"definition": "A passenger airline. It sells tickets at low prices."
+			}
+		]
+	},
+	{
+		"id": "tech-home-delivery-fedex",
+		"category": "tech",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of FedEx, Royal Mail, Blue Dart, Sagawa Express and SF Express",
+		"answers": [
+			"USA",
+			"GBR",
+			"IND",
+			"JPN",
+			"CHN"
+		],
+		"note": "FedEx started in Little Rock, Arkansas, and has its head office in Memphis, Tennessee. Both places are in the United States. Royal Mail has its head office in London. Its owner belongs to a Czech group, but a foreign owner does not change the home. Blue Dart has its head office in Mumbai. DHL owns it, but a foreign owner does not change the home. Sagawa Express has its head office in Kyoto. SF Express has its head office in Shenzhen.",
+		"source": "https://en.wikipedia.org/wiki/FedEx",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Royal Mail",
+				"definition": "A company that delivers letters and parcels."
+			},
+			{
+				"term": "Blue Dart",
+				"definition": "A courier company that delivers parcels."
+			},
+			{
+				"term": "Sagawa Express",
+				"definition": "A company that delivers parcels by road."
+			},
+			{
+				"term": "SF Express",
+				"definition": "A company that delivers parcels by road and by air."
+			}
+		]
+	},
+	{
+		"id": "tech-home-chips-nvidia",
+		"category": "tech",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Nvidia, MediaTek, SK Hynix, NXP Semiconductors and Kioxia",
+		"answers": [
+			"USA",
+			"TWN",
+			"KOR",
+			"NLD",
+			"JPN"
+		],
+		"note": "Nvidia has its head office in Santa Clara, California. MediaTek has its head office in Hsinchu. SK Hynix has its head office in Icheon. NXP Semiconductors has its head office in Eindhoven. Kioxia has its head office in Tokyo. The Wikipedia articles of the last four companies show this.",
+		"source": "https://en.wikipedia.org/wiki/Nvidia",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "MediaTek",
+				"definition": "A company that designs chips for phones and other devices."
+			},
+			{
+				"term": "SK Hynix",
+				"definition": "A company that makes memory chips."
+			},
+			{
+				"term": "NXP Semiconductors",
+				"definition": "A company that makes chips for cars and other devices."
+			},
+			{
+				"term": "Kioxia",
+				"definition": "A company that makes flash memory chips."
+			}
+		]
+	},
+	{
+		"id": "tech-home-kitchen-tefal",
+		"category": "tech",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Tefal, Smeg, Zwilling, Fiskars and Victorinox",
+		"answers": [
+			"FRA",
+			"ITA",
+			"DEU",
+			"FIN",
+			"CHE"
+		],
+		"note": "Tefal has its head office in Rumilly. Its owner is Groupe SEB. Smeg started in Guastalla and has its head office there. Zwilling started in Solingen and has its head office there. Fiskars has its head office in Espoo. It started in Fiskars village, also in Finland. Victorinox started in Ibach and has its head office there.",
+		"source": "https://en.wikipedia.org/wiki/Tefal",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Tefal",
+				"definition": "A maker of pans and small kitchen machines."
+			},
+			{
+				"term": "Smeg",
+				"definition": "A maker of colourful kitchen machines."
+			},
+			{
+				"term": "Zwilling",
+				"definition": "A maker of kitchen knives."
+			},
+			{
+				"term": "Fiskars",
+				"definition": "A maker of scissors and garden tools."
+			}
+		]
+	},
+	{
+		"id": "tech-home-outdoor-north-face",
+		"category": "tech",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of The North Face, Fjällräven, Arc'teryx, Helly Hansen and Mammut",
+		"answers": [
+			"USA",
+			"SWE",
+			"CAN",
+			"NOR",
+			"CHE"
+		],
+		"note": "The North Face started in San Francisco and has its head office in Denver. Both places are in the United States. Fjällräven started in Örnsköldsvik and has its head office there. Its owner is a Swiss group, but a foreign owner does not change the home. Arc'teryx started in North Vancouver and has its head office there. Helly Hansen has its head office in Oslo. It started in Moss, also in Norway. Mammut started in Dintikon and has its head office in Seon. Both places are in Switzerland.",
+		"source": "https://en.wikipedia.org/wiki/The_North_Face",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Fjällräven",
+				"definition": "A maker of outdoor clothes and bags."
+			},
+			{
+				"term": "Arc'teryx",
+				"definition": "A maker of clothes for hikers and climbers."
+			},
+			{
+				"term": "Helly Hansen",
+				"definition": "A maker of clothes for work and sport outdoors."
+			},
+			{
+				"term": "Mammut",
+				"definition": "A maker of equipment for climbers and other mountain sport."
+			}
+		]
+	},
+	{
+		"id": "tech-home-mobile-games-supercell",
+		"category": "tech",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Supercell, Netmarble, Gameloft, Moon Active and Zynga",
+		"answers": [
+			"FIN",
+			"KOR",
+			"FRA",
+			"ISR",
+			"USA"
+		],
+		"note": "Supercell has its head office in Helsinki. Its owner is Tencent, but a foreign owner does not change the home. Netmarble has its head office in Seoul. Gameloft has its head office in Paris. Moon Active has its head office in Tel Aviv. Zynga has its head office in San Mateo, California. Its owner is Take-Two Interactive.",
+		"source": "https://en.wikipedia.org/wiki/Supercell_(company)",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Supercell",
+				"definition": "A company that makes games for phones."
+			},
+			{
+				"term": "Netmarble",
+				"definition": "A company that makes games for phones and computers."
+			},
+			{
+				"term": "Gameloft",
+				"definition": "A company that makes games for phones."
+			},
+			{
+				"term": "Moon Active",
+				"definition": "A company that makes games for phones."
+			}
+		]
+	},
+	{
+		"id": "tech-home-pens-montblanc",
+		"category": "tech",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Montblanc, Aurora, Bic, Cross and Caran d'Ache",
+		"answers": [
+			"DEU",
+			"ITA",
+			"FRA",
+			"USA",
+			"CHE"
+		],
+		"note": "Montblanc started in Berlin and has its head office in Hamburg. Both cities are in Germany. Its owner is a Swiss group, but a foreign owner does not change the home. Aurora started in Turin and has its head office there. Bic has its head office in Clichy, near Paris. Cross started in Providence, Rhode Island, and has its head office there. Caran d'Ache has its head office in Thônex, Geneva.",
+		"source": "https://en.wikipedia.org/wiki/Montblanc_(company)",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Montblanc",
+				"definition": "A maker of luxury pens and watches."
+			},
+			{
+				"term": "Bic",
+				"definition": "A maker of cheap pens and lighters."
+			},
+			{
+				"term": "Cross",
+				"definition": "A maker of fine pens."
+			},
+			{
+				"term": "Caran d'Ache",
+				"definition": "A maker of fine pens and colour pencils."
+			}
+		]
+	},
+	{
+		"id": "tech-home-container-lines-maersk",
+		"category": "tech",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Maersk, Evergreen Marine, CMA CGM, Hapag-Lloyd and HMM",
+		"answers": [
+			"DNK",
+			"TWN",
+			"FRA",
+			"DEU",
+			"KOR"
+		],
+		"note": "Maersk started in Svendborg and has its head office in Copenhagen. Both cities are in Denmark. Evergreen Marine has its head office in Luzhu District, Taoyuan. CMA CGM has its head office in Marseille. Hapag-Lloyd has its head office in Hamburg. HMM has its head office in Busan.",
+		"source": "https://en.wikipedia.org/wiki/Maersk",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Maersk",
+				"definition": "A company that moves goods in containers on ships. Its logo is a white star on a blue background."
+			},
+			{
+				"term": "Evergreen Marine",
+				"definition": "A company that moves goods in containers on ships. One of its ships blocked a major canal for ships in 2021."
+			},
+			{
+				"term": "CMA CGM",
+				"definition": "A company that moves goods in containers on ships. Its name comes from two older companies."
+			},
+			{
+				"term": "Hapag-Lloyd",
+				"definition": "A company that moves goods in containers on ships. Two older companies merged to form it in 1970."
+			}
+		]
+	},
+	{
+		"id": "tech-home-cameras-nikon",
+		"category": "tech",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Nikon, Zeiss, GoPro, Phase One and Insta360",
+		"answers": [
+			"JPN",
+			"DEU",
+			"USA",
+			"DNK",
+			"CHN"
+		],
+		"note": "Nikon started in Tokyo and has its head office there. Zeiss started in Jena and has its head office in Oberkochen. Both towns are in Germany. Zeiss makes camera lenses. GoPro has its head office in San Mateo, California. Phase One has its head office in Copenhagen. Insta360 started in Shenzhen and has its head office there.",
+		"source": "https://en.wikipedia.org/wiki/Nikon",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Zeiss",
+				"definition": "A maker of lenses and other optical tools."
+			},
+			{
+				"term": "GoPro",
+				"definition": "A maker of small action cameras."
+			},
+			{
+				"term": "Phase One",
+				"definition": "A maker of cameras and software for photo studios."
+			},
+			{
+				"term": "Insta360",
+				"definition": "A maker of cameras that film in all directions."
+			}
+		]
+	},
+	{
+		"id": "tech-home-travel-booking",
+		"category": "tech",
+		"difficulty": 2,
+		"prompt": "Pick the home countries of Booking.com, Skyscanner, Airbnb, Omio and Webjet",
+		"answers": [
+			"NLD",
+			"GBR",
+			"USA",
+			"DEU",
+			"AUS"
+		],
+		"note": "Booking.com started in Enschede and has its head office in Amsterdam. Both cities are in the Netherlands. Its owner is Booking Holdings. An owner in another country does not change the home. Skyscanner has its head office in Edinburgh. Scotland counts as the United Kingdom. Airbnb has its head office in San Francisco. Omio has its head office in Berlin. Webjet has its head office in Melbourne.",
+		"source": "https://en.wikipedia.org/wiki/Booking.com",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Skyscanner",
+				"definition": "A website that compares prices of flights."
+			},
+			{
+				"term": "Airbnb",
+				"definition": "A website where people rent homes for short stays."
+			},
+			{
+				"term": "Omio",
+				"definition": "A website that sells tickets for trains, buses and flights."
+			},
+			{
+				"term": "Webjet",
+				"definition": "A website that sells flights and hotel rooms."
+			}
+		]
+	},
+	{
+		"id": "tech-home-buses-marcopolo",
+		"category": "tech",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of Marcopolo, Solaris, Otokar, Irizar, Alexander Dennis and Yutong",
+		"answers": [
+			"BRA",
+			"POL",
+			"TUR",
+			"ESP",
+			"GBR",
+			"CHN"
+		],
+		"note": "Each company has its head office in its home country. Marcopolo is in Caxias do Sul, Solaris near Poznań and Otokar in Sakarya. Irizar is in Ormaiztegi, Alexander Dennis in Larbert and Yutong in Zhengzhou. Scotland counts as the United Kingdom. A foreign owner does not change the home. For example, the Spanish company CAF owns Solaris. Source: the Wikipedia article of each company.",
+		"source": "https://en.wikipedia.org/wiki/Marcopolo_S.A.",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Marcopolo",
+				"definition": "A maker of bodies for buses and coaches."
+			},
+			{
+				"term": "Solaris",
+				"definition": "A maker of buses and trams."
+			},
+			{
+				"term": "Otokar",
+				"definition": "A maker of buses and military vehicles."
+			},
+			{
+				"term": "Irizar",
+				"definition": "A maker of luxury coaches."
+			}
+		]
+	},
+	{
+		"id": "tech-home-nordic-wolt",
+		"category": "tech",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of Wolt, Tomra, Truecaller and Netcompany",
+		"answers": [
+			"FIN",
+			"NOR",
+			"SWE",
+			"DNK"
+		],
+		"note": "Wolt has its head office in Helsinki. Tomra is in Asker, Truecaller in Stockholm and Netcompany in Copenhagen. The American company DoorDash owns Wolt, but a foreign owner does not change the home. Source: the Wikipedia article of each company.",
+		"source": "https://en.wikipedia.org/wiki/Wolt",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Wolt",
+				"definition": "A company with an app for the delivery of food and other goods."
+			},
+			{
+				"term": "Tomra",
+				"definition": "A maker of machines that take back used bottles and cans."
+			},
+			{
+				"term": "Truecaller",
+				"definition": "An app that shows who calls a phone. It also blocks spam calls."
+			},
+			{
+				"term": "Netcompany",
+				"definition": "A company that gives IT services to businesses and public offices."
+			}
+		]
+	},
+	{
+		"id": "tech-home-latam-totvs",
+		"category": "tech",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of TOTVS, Falabella, PedidosYa, INVAP and Grupo Bimbo",
+		"answers": [
+			"BRA",
+			"CHL",
+			"URY",
+			"ARG",
+			"MEX"
+		],
+		"note": "TOTVS has its head office in São Paulo and Falabella in Santiago. PedidosYa is in Montevideo and INVAP in Bariloche. Grupo Bimbo is in Mexico City. The German company Delivery Hero owns PedidosYa, but a foreign owner does not change the home. Source: the Wikipedia article of each company.",
+		"source": "https://en.wikipedia.org/wiki/TOTVS",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "TOTVS",
+				"definition": "A company that makes software for businesses."
+			},
+			{
+				"term": "Falabella",
+				"definition": "A large retail group with department stores, supermarkets and a bank."
+			},
+			{
+				"term": "PedidosYa",
+				"definition": "An app for the delivery of food and other goods."
+			},
+			{
+				"term": "INVAP",
+				"definition": "A company that designs nuclear, space and medical equipment."
+			}
+		]
+	},
+	{
+		"id": "tech-home-sea-gojek",
+		"category": "tech",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of Gojek, Creative Technology, FPT, Globe Telecom and Axiata",
+		"answers": [
+			"IDN",
+			"SGP",
+			"VNM",
+			"PHL",
+			"MYS"
+		],
+		"note": "Gojek has its head office in Jakarta and Creative Technology in Singapore. FPT is in Hanoi and Globe Telecom in Taguig. Axiata is in Kuala Lumpur. Source: the Wikipedia article of each company.",
+		"source": "https://en.wikipedia.org/wiki/Gojek",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Gojek",
+				"definition": "An app that books rides and delivers food. It also has a payment service."
+			},
+			{
+				"term": "Creative Technology",
+				"definition": "A maker of sound cards, speakers and headphones."
+			},
+			{
+				"term": "FPT",
+				"definition": "A large IT services company. It also has telecom and education businesses."
+			},
+			{
+				"term": "Axiata",
+				"definition": "A telecom group."
+			}
+		]
+	},
+	{
+		"id": "tech-home-bags-rimowa",
+		"category": "tech",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of Rimowa, Longchamp, Herschel and Crumpler",
+		"answers": [
+			"DEU",
+			"FRA",
+			"CAN",
+			"AUS"
+		],
+		"note": "Rimowa has its head office in Cologne and Longchamp in Paris. Herschel is in Vancouver and Crumpler in Melbourne. A separate company, Crumpler Europe, has no link to Crumpler. LVMH owns Rimowa, but a foreign owner does not change the home. Source: the Wikipedia article of each company.",
+		"source": "https://en.wikipedia.org/wiki/Rimowa",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Rimowa",
+				"definition": "A maker of suitcases with aluminium grooves."
+			},
+			{
+				"term": "Longchamp",
+				"definition": "A maker of leather bags and fashion goods."
+			},
+			{
+				"term": "Herschel",
+				"definition": "A maker of backpacks and bags."
+			},
+			{
+				"term": "Crumpler",
+				"definition": "A maker of bags with colourful designs."
+			}
+		]
+	},
+	{
+		"id": "tech-home-solar-first-solar",
+		"category": "tech",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of First Solar, Trina Solar, SMA Solar and Scatec",
+		"answers": [
+			"USA",
+			"CHN",
+			"DEU",
+			"NOR"
+		],
+		"note": "First Solar has its head office in Phoenix and Trina Solar in Changzhou. SMA Solar Technology is in Niestetal and Scatec in Oslo. Trina Solar listed on the Shanghai stock exchange in 2020. Source: the Wikipedia article of each company.",
+		"source": "https://en.wikipedia.org/wiki/First_Solar",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "First Solar",
+				"definition": "A maker of thin-film solar panels."
+			},
+			{
+				"term": "Trina Solar",
+				"definition": "A maker of solar panels."
+			},
+			{
+				"term": "SMA Solar",
+				"definition": "A maker of solar inverters."
+			},
+			{
+				"term": "Scatec",
+				"definition": "A company that builds and runs renewable energy systems."
+			}
+		]
+	},
+	{
+		"id": "tech-home-batteries-catl",
+		"category": "tech",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of CATL, LG Energy Solution, Varta, Duracell and Saft",
+		"answers": [
+			"CHN",
+			"KOR",
+			"DEU",
+			"USA",
+			"FRA"
+		],
+		"note": "CATL has its head office in Ningde and LG Energy Solution in Seoul. Varta is in Ellwangen. Duracell has head offices in Chicago and Atlanta, both in the United States. Saft is in Levallois-Perret. Source: the Wikipedia article of each company.",
+		"source": "https://en.wikipedia.org/wiki/Contemporary_Amperex_Technology",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "CATL",
+				"definition": "A maker of lithium-ion batteries for electric vehicles."
+			},
+			{
+				"term": "Varta",
+				"definition": "A maker of batteries for cars, industry and consumers."
+			},
+			{
+				"term": "Duracell",
+				"definition": "A maker of alkaline batteries."
+			},
+			{
+				"term": "Saft",
+				"definition": "A maker of batteries for trains, industry and defence."
+			}
+		]
+	},
+	{
+		"id": "tech-home-aero-engines-safran",
+		"category": "tech",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of Safran, MTU, Pratt & Whitney, Motor Sich and ITP Aero",
+		"answers": [
+			"FRA",
+			"DEU",
+			"USA",
+			"UKR",
+			"ESP"
+		],
+		"note": "Safran has its head office in Paris and MTU Aero Engines in Munich. Pratt & Whitney is in East Hartford, Connecticut. Motor Sich is in Zaporizhzhia and ITP Aero in Zamudio. Source: the Wikipedia article of each company.",
+		"source": "https://en.wikipedia.org/wiki/Safran",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Safran",
+				"definition": "A large maker of aircraft engines and aerospace equipment."
+			},
+			{
+				"term": "MTU",
+				"definition": "A maker of aircraft engines."
+			},
+			{
+				"term": "Motor Sich",
+				"definition": "A maker of engines for aircraft and helicopters."
+			},
+			{
+				"term": "ITP Aero",
+				"definition": "A company that designs and makes aircraft engines."
+			}
+		]
+	},
+	{
+		"id": "tech-home-chemicals-basf",
+		"category": "tech",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of BASF, Dow, Sika, Yara and Arkema",
+		"answers": [
+			"DEU",
+			"USA",
+			"CHE",
+			"NOR",
+			"FRA"
+		],
+		"note": "BASF has its head office in Ludwigshafen and Dow in Midland, Michigan. Sika is in Baar, Yara in Oslo and Arkema in La Défense near Paris. Source: the Wikipedia article of each company.",
+		"source": "https://en.wikipedia.org/wiki/BASF",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "BASF",
+				"definition": "A very large maker of chemicals."
+			},
+			{
+				"term": "Sika",
+				"definition": "A maker of chemicals for the construction and car industries."
+			},
+			{
+				"term": "Yara",
+				"definition": "A maker of nitrogen fertilizers."
+			},
+			{
+				"term": "Arkema",
+				"definition": "A maker of specialty materials such as adhesives and coatings."
+			}
+		]
+	},
+	{
+		"id": "tech-home-yachts-beneteau",
+		"category": "tech",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of Beneteau, Azimut, Sunseeker, Lürssen and Heesen",
+		"answers": [
+			"FRA",
+			"ITA",
+			"GBR",
+			"NLD",
+			"DEU"
+		],
+		"note": "Beneteau has its head office in Saint-Gilles-Croix-de-Vie and Azimut in Viareggio. Sunseeker is in Poole in England, and England counts as the United Kingdom. Lürssen started in Aumund, a suburb of Bremen, and has its head office in Bremen-Vegesack. Heesen is in Oss. Source: the Wikipedia article of each company.",
+		"source": "https://en.wikipedia.org/wiki/Beneteau",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Beneteau",
+				"definition": "A maker of yachts with sails and of motor boats."
+			},
+			{
+				"term": "Azimut",
+				"definition": "A maker of yachts."
+			},
+			{
+				"term": "Lürssen",
+				"definition": "A maker of superyachts."
+			},
+			{
+				"term": "Heesen",
+				"definition": "A maker of custom superyachts."
+			}
+		]
+	},
+	{
+		"id": "tech-home-3d-printers-prusa",
+		"category": "tech",
+		"difficulty": 3,
+		"prompt": "Pick the home countries of Prusa Research, Zortrax, Formlabs and Creality",
+		"answers": [
+			"CZE",
+			"POL",
+			"USA",
+			"CHN"
+		],
+		"note": "Prusa Research has its head office in Prague and Zortrax in Olsztyn. Formlabs is in Somerville, Massachusetts and Creality in Shenzhen. Source: the Wikipedia article of each company.",
+		"source": "https://en.wikipedia.org/wiki/Prusa_Research",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Prusa Research",
+				"definition": "A maker of 3D printers."
+			},
+			{
+				"term": "Zortrax",
+				"definition": "A maker of 3D printers and filaments."
+			},
+			{
+				"term": "Formlabs",
+				"definition": "A maker of 3D printers and related software."
+			},
+			{
+				"term": "Creality",
+				"definition": "A maker of 3D printers for consumers and industry."
+			}
+		]
 	}
 ]

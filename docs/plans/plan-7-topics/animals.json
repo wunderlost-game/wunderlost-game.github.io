@@ -636,6 +636,25 @@
 		"batch": 4
 	},
 	{
+		"difficulty": 1,
+		"family": "1",
+		"topic": "Where it lives: bison",
+		"test": "The species is native and extant in the country",
+		"prompt": "Pick countries where wild bison live",
+		"items": [
+			"Bos bison",
+			"bison",
+			"American bison",
+			"European bison (wisent)"
+		],
+		"answersExpected": 13,
+		"source": "https://www.iucnredlist.org/search?query=Bos%20bison&searchType=species",
+		"asOf": true,
+		"risk": "Both species. MDD: American bison CAN MEX USA; wisent BLR BGR DEU LVA LTU POL ROU RUS SVK UKR. Check reintroduced herds (for example Spain, Czechia, the Netherlands, Kazakhstan). Max 20.",
+		"batch": 5,
+		"skip": "batch 5: the wisent has reintroduced herds in more than 10 other countries, so more than 20 answers"
+	},
+	{
 		"difficulty": 2,
 		"family": "1",
 		"topic": "Where it lives: harp seals",
@@ -1135,7 +1154,8 @@
 		"answersExpected": 9,
 		"source": "https://powo.science.kew.org/results?q=Bertholletia%20excelsa",
 		"asOf": false,
-		"risk": "Native to the Amazon basin."
+		"risk": "Native to the Amazon basin.",
+		"skip": "batch 5: 0.73 overlap with the green anaconda"
 	},
 	{
 		"difficulty": 2,
@@ -1150,7 +1170,8 @@
 		"answersExpected": 9,
 		"source": "https://powo.science.kew.org/results?q=Hevea%20brasiliensis",
 		"asOf": false,
-		"risk": "Plantations in Asia do not count."
+		"risk": "Plantations in Asia do not count.",
+		"batch": 5
 	},
 	{
 		"difficulty": 2,
@@ -1165,7 +1186,8 @@
 		"answersExpected": 5,
 		"source": "https://powo.science.kew.org/results?q=Cedrus%20deodara",
 		"asOf": false,
-		"risk": "Afghanistan, China, India, Nepal, Pakistan."
+		"risk": "Afghanistan, China, India, Nepal, Pakistan.",
+		"batch": 5
 	},
 	{
 		"difficulty": 2,
@@ -1180,7 +1202,8 @@
 		"answersExpected": 13,
 		"source": "https://powo.science.kew.org/results?q=Swietenia%20macrophylla",
 		"asOf": false,
-		"risk": "Check Venezuela and Guyana."
+		"risk": "Check Venezuela and Guyana.",
+		"skip": "batch 5: 0.75 overlap with Baird's tapir"
 	},
 	{
 		"difficulty": 2,
@@ -1243,7 +1266,8 @@
 		"answersExpected": 11,
 		"source": "https://www.iucnredlist.org/search?query=Priodontes%20maximus&searchType=species",
 		"asOf": false,
-		"risk": "Check Argentina and Uruguay."
+		"risk": "Check Argentina and Uruguay.",
+		"skip": "batch 3: 0.81 to 0.85 overlap with South American questions"
 	},
 	{
 		"difficulty": 2,
@@ -1290,7 +1314,8 @@
 		"answersExpected": 8,
 		"source": "https://www.iucnredlist.org/search?query=Eudocimus%20ruber&searchType=species",
 		"asOf": false,
-		"risk": "Check Panama and Trinidad."
+		"risk": "Check Panama and Trinidad.",
+		"batch": 5
 	},
 	{
 		"difficulty": 2,
@@ -1338,7 +1363,8 @@
 		"answersExpected": 5,
 		"source": "https://www.iucnredlist.org/search?query=Betta%20splendens&searchType=species",
 		"asOf": false,
-		"risk": "Wild fish only. Domestic strains do not count."
+		"risk": "Wild fish only. Domestic strains do not count.",
+		"batch": 5
 	},
 	{
 		"difficulty": 2,
@@ -1369,7 +1395,9 @@
 		"answersExpected": 6,
 		"source": "https://powo.science.kew.org/results?q=Chenopodium%20quinoa",
 		"asOf": false,
-		"risk": "Wild populations in the Andes. Check POWO."
+		"risk": "Wild populations in the Andes. Check POWO.",
+		"batch": 5,
+		"skip": "batch 5: 0.80 overlap with the vicuna and the Andean flamingo"
 	},
 	{
 		"difficulty": 2,
@@ -1417,7 +1445,8 @@
 		"answersExpected": 6,
 		"source": "https://www.iucnredlist.org/search?query=Antigone%20antigone&searchType=species",
 		"asOf": false,
-		"risk": "Check Australia, Vietnam and Cambodia."
+		"risk": "Check Australia, Vietnam and Cambodia.",
+		"batch": 5
 	},
 	{
 		"difficulty": 2,
@@ -1501,6 +1530,136 @@
 		"risk": "Weakest topic. WCVP region Korea covers both Korean states. Nansei-shoto counts for Japan. Fame is more difficulty 2 than 1.",
 		"batch": 4,
 		"skip": "0.83 overlap with the mandarin duck question"
+	},
+	{
+		"difficulty": 2,
+		"family": "1",
+		"topic": "Where it lives: African forest elephants",
+		"test": "The species is native and extant in the country",
+		"prompt": "Pick countries where wild African forest elephants live",
+		"items": [
+			"Loxodonta cyclotis",
+			"African forest elephants"
+		],
+		"answersExpected": 6,
+		"source": "https://www.iucnredlist.org/search?query=Loxodonta%20cyclotis&searchType=species",
+		"asOf": true,
+		"risk": "MDD lists 6 (CMR CAF COD GNQ GAB COG); West African forest populations (for example Liberia, Ghana, Côte d'Ivoire) may count. Overlap 0.67 with mandrill, 0.60 with gorilla.",
+		"batch": 5
+	},
+	{
+		"difficulty": 2,
+		"family": "D",
+		"topic": "Plant range: wild apple trees (Malus sieversii)",
+		"test": "The Plants of the World Online (Kew) native range includes the country",
+		"prompt": "Pick countries where wild apple trees (Malus sieversii) are native",
+		"items": [
+			"Malus sieversii",
+			"wild apple"
+		],
+		"answersExpected": 5,
+		"source": "https://powo.science.kew.org/results?q=Malus%20sieversii",
+		"asOf": true,
+		"risk": "WCVP rows. Central Asia. Check the overlap with pistachio, snow leopard and Pallas cat.",
+		"batch": 5,
+		"skip": "batch 5: WCVP treats it as a synonym of Malus domestica"
+	},
+	{
+		"difficulty": 2,
+		"family": "D",
+		"topic": "Plant range: pistachio trees",
+		"test": "The Plants of the World Online (Kew) native range includes the country",
+		"prompt": "Pick countries where wild pistachio trees (Pistacia vera) are native",
+		"items": [
+			"Pistacia vera",
+			"pistachio"
+		],
+		"answersExpected": 6,
+		"source": "https://powo.science.kew.org/results?q=Pistacia%20vera",
+		"asOf": true,
+		"risk": "WCVP rows. Central Asia and Iran. Check the overlap with markhor and wild apple.",
+		"batch": 5
+	},
+	{
+		"difficulty": 2,
+		"family": "D",
+		"topic": "Plant range: pomegranates",
+		"test": "The Plants of the World Online (Kew) native range includes the country",
+		"prompt": "Pick countries where wild pomegranates (Punica granatum) are native",
+		"items": [
+			"Punica granatum",
+			"pomegranate"
+		],
+		"answersExpected": 6,
+		"source": "https://powo.science.kew.org/results?q=Punica%20granatum",
+		"asOf": true,
+		"risk": "WCVP rows. Check the overlap with pistachio.",
+		"batch": 5
+	},
+	{
+		"difficulty": 2,
+		"family": "1",
+		"topic": "Where it lives: ball pythons",
+		"test": "The Reptile Database lists the country in the range of Python regius (introduced populations excluded)",
+		"prompt": "Pick countries where wild ball pythons are native",
+		"items": [
+			"Python regius",
+			"ball python",
+			"royal python"
+		],
+		"answersExpected": 19,
+		"source": "https://reptile-database.reptarium.cz/species?genus=Python&species=regius",
+		"asOf": false,
+		"risk": "Highest overlap 0.39 (forest elephant draft). 19 answers. Liberia, Niger, Mali, DR Congo, Uganda and South Sudan are edge rows of the range text; check them against a second source. Rock python (Python sebae) is another species with a wider range. Draft answers: SEN GMB GNB GIN SLE CIV GHA LBR TGO BEN NER BFA NGA CMR CAF COD MLI UGA SSD",
+		"batch": 6
+	},
+	{
+		"difficulty": 2,
+		"family": "D",
+		"topic": "Plant range: shea trees",
+		"test": "WCVP lists the country as native for Vitellaria paradoxa",
+		"prompt": "Pick countries where wild shea trees are native",
+		"items": [
+			"Vitellaria paradoxa",
+			"shea tree"
+		],
+		"answersExpected": 19,
+		"source": "https://www.gbif.org/species/2886750",
+		"asOf": false,
+		"risk": "Highest overlap 0.28 (Gulf of Guinea coast). 19 answers. WCVP uses one area for Sudan and South Sudan: the writer must check each country (SDN may fail). Mauritania and Ethiopia are edge rows. Draft answers: BEN BFA CMR CAF TCD COD ETH GHA GNB GIN CIV MLI MRT NGA SEN SDN SSD TGO UGA",
+		"batch": 6
+	},
+	{
+		"difficulty": 2,
+		"family": "D",
+		"topic": "Plant range: robusta coffee plants",
+		"test": "WCVP lists the country as native for Coffea canephora (wild plants, not farms)",
+		"prompt": "Pick countries where wild robusta coffee plants (Coffea canephora) are native",
+		"items": [
+			"Coffea canephora",
+			"robusta coffee"
+		],
+		"answersExpected": 18,
+		"source": "https://www.gbif.org/species/2895528",
+		"asOf": false,
+		"risk": "Highest overlap 0.55 (Gulf of Guinea coast and forest elephant draft 0.55). 18 answers. Tempting wrong picks: Vietnam and Brazil (farms only). Sudan and South Sudan share one WCVP area: check each. Angola counts through Cabinda. Draft answers: AGO BEN CMR CAF COG COD GAB GHA GNB GIN CIV LBR NGA SDN SSD TZA TGO UGA",
+		"batch": 6
+	},
+	{
+		"difficulty": 2,
+		"family": "D",
+		"topic": "Plant range: yerba mate",
+		"test": "WCVP lists the country as native for Ilex paraguariensis",
+		"prompt": "Pick countries where wild yerba mate trees (Ilex paraguariensis) are native",
+		"items": [
+			"Ilex paraguariensis",
+			"yerba mate"
+		],
+		"answersExpected": 4,
+		"source": "https://www.gbif.org/species/5414252",
+		"asOf": false,
+		"risk": "Highest overlap 0.67 (maned wolf): close to the limit. 4 answers, the minimum. Easy to guess Argentina, Paraguay, Uruguay, Brazil: check if the test is too small. Draft answers: ARG BRA PRY URY",
+		"batch": 6
 	},
 	{
 		"difficulty": 3,
@@ -1662,7 +1821,8 @@
 		"answersExpected": 5,
 		"source": "https://www.iucnredlist.org/search?query=Bubalus%20arnee&searchType=species",
 		"asOf": false,
-		"risk": "Domestic buffalo does not count."
+		"risk": "Domestic buffalo does not count.",
+		"batch": 5
 	},
 	{
 		"difficulty": 3,
@@ -1744,7 +1904,8 @@
 		"answersExpected": 5,
 		"source": "https://www.iucnredlist.org/search?query=Cygnus%20melancoryphus&searchType=species",
 		"asOf": false,
-		"risk": "Falkland Islands count for the United Kingdom."
+		"risk": "Falkland Islands count for the United Kingdom.",
+		"skip": "batch 5: 0.83 overlap with the Magellanic penguin"
 	},
 	{
 		"difficulty": 3,
@@ -1807,7 +1968,8 @@
 		"answersExpected": 9,
 		"source": "https://www.iucnredlist.org/search?query=Melanosuchus%20niger&searchType=species",
 		"asOf": false,
-		"risk": "Check Brazil, Guyana, Suriname and French Guiana."
+		"risk": "Check Brazil, Guyana, Suriname and French Guiana.",
+		"skip": "batch 5: expected overlap with the Amazon questions"
 	},
 	{
 		"difficulty": 3,
@@ -1838,7 +2000,8 @@
 		"answersExpected": 9,
 		"source": "https://www.iucnredlist.org/search?query=Corallus%20caninus&searchType=species",
 		"asOf": false,
-		"risk": "Check Guyana and Suriname."
+		"risk": "Check Guyana and Suriname.",
+		"skip": "batch 5: expected overlap with the Amazon questions"
 	},
 	{
 		"difficulty": 3,
@@ -1869,7 +2032,8 @@
 		"answersExpected": 9,
 		"source": "https://www.iucnredlist.org/search?query=Huso%20huso&searchType=species",
 		"asOf": false,
-		"risk": "Caspian and Black Sea. Check Iran and Turkmenistan."
+		"risk": "Caspian and Black Sea. Check Iran and Turkmenistan.",
+		"batch": 5
 	},
 	{
 		"difficulty": 3,
@@ -1884,7 +2048,8 @@
 		"answersExpected": 6,
 		"source": "https://www.iucnredlist.org/search?query=Scleropages%20formosus&searchType=species",
 		"asOf": false,
-		"risk": "Check Laos and Vietnam."
+		"risk": "Check Laos and Vietnam.",
+		"batch": 5
 	},
 	{
 		"difficulty": 3,
@@ -1899,7 +2064,9 @@
 		"answersExpected": 5,
 		"source": "https://www.iucnredlist.org/search?query=Danio%20rerio&searchType=species",
 		"asOf": false,
-		"risk": "Check Pakistan and Myanmar."
+		"risk": "Check Pakistan and Myanmar.",
+		"batch": 5,
+		"skip": "batch 5: 0.71 overlap with the blue peafowl"
 	},
 	{
 		"difficulty": 3,
@@ -1914,7 +2081,9 @@
 		"answersExpected": 10,
 		"source": "https://en.wikipedia.org/wiki/Attacus_atlas",
 		"asOf": false,
-		"risk": "Check Taiwan and the Philippines. IUCN has not listed it, so use Wikipedia."
+		"risk": "Check Taiwan and the Philippines. IUCN has not listed it, so use Wikipedia.",
+		"batch": 5,
+		"skip": "batch 5: no reliable country list"
 	},
 	{
 		"difficulty": 3,
@@ -1929,7 +2098,8 @@
 		"answersExpected": 14,
 		"source": "https://en.wikipedia.org/wiki/Morpho_menelaus",
 		"asOf": false,
-		"risk": "Wikipedia range. Check Mexico."
+		"risk": "Wikipedia range. Check Mexico.",
+		"batch": 6
 	},
 	{
 		"difficulty": 3,
@@ -1944,7 +2114,8 @@
 		"answersExpected": 14,
 		"source": "https://en.wikipedia.org/wiki/Dynastes_hercules",
 		"asOf": false,
-		"risk": "Territories (Guadeloupe, Martinique) count for France. Check each."
+		"risk": "Territories (Guadeloupe, Martinique) count for France. Check each.",
+		"batch": 6
 	},
 	{
 		"difficulty": 3,
@@ -1959,7 +2130,9 @@
 		"answersExpected": 10,
 		"source": "https://en.wikipedia.org/wiki/Goliathus_goliatus",
 		"asOf": false,
-		"risk": "Wikipedia range for the genus Goliathus."
+		"risk": "Wikipedia range for the genus Goliathus.",
+		"batch": 5,
+		"skip": "batch 5: no reliable country list"
 	},
 	{
 		"difficulty": 3,
@@ -1974,7 +2147,8 @@
 		"answersExpected": 14,
 		"source": "https://en.wikipedia.org/wiki/Apis_dorsata",
 		"asOf": false,
-		"risk": "Check Papua New Guinea and the Philippines."
+		"risk": "Check Papua New Guinea and the Philippines.",
+		"batch": 6
 	},
 	{
 		"difficulty": 3,
@@ -2005,7 +2179,8 @@
 		"answersExpected": 9,
 		"source": "https://powo.science.kew.org/results?q=Larix%20decidua",
 		"asOf": false,
-		"risk": "Alps and Carpathians. Check Ukraine."
+		"risk": "Alps and Carpathians. Check Ukraine.",
+		"batch": 5
 	},
 	{
 		"difficulty": 3,
@@ -2020,7 +2195,8 @@
 		"answersExpected": 18,
 		"source": "https://powo.science.kew.org/results?q=Abies%20alba",
 		"asOf": false,
-		"risk": "Check each Balkan country."
+		"risk": "Check each Balkan country.",
+		"batch": 6
 	},
 	{
 		"difficulty": 3,
@@ -2052,7 +2228,9 @@
 		"answersExpected": 4,
 		"source": "https://powo.science.kew.org/results?q=Santalum%20album",
 		"asOf": false,
-		"risk": "Check India, Indonesia, Timor-Leste and Australia."
+		"risk": "Check India, Indonesia, Timor-Leste and Australia.",
+		"batch": 5,
+		"skip": "batch 5: WCVP lists India as introduced and IUCN as native; the best-known country is disputed, so the question is unfair"
 	},
 	{
 		"difficulty": 3,
@@ -2067,7 +2245,9 @@
 		"answersExpected": 4,
 		"source": "https://powo.science.kew.org/results?q=Shorea%20robusta",
 		"asOf": false,
-		"risk": "Bangladesh, Bhutan, India, Nepal."
+		"risk": "Bangladesh, Bhutan, India, Nepal.",
+		"batch": 5,
+		"skip": "batch 5: 0.83 overlap with the red panda"
 	},
 	{
 		"difficulty": 3,
@@ -2082,7 +2262,9 @@
 		"answersExpected": 9,
 		"source": "https://powo.science.kew.org/results?q=Rhododendron%20arboreum",
 		"asOf": false,
-		"risk": "Check Pakistan and Sri Lanka."
+		"risk": "Check Pakistan and Sri Lanka.",
+		"batch": 5,
+		"skip": "batch 5: 0.71 overlap with the red panda"
 	},
 	{
 		"difficulty": 3,
@@ -2097,7 +2279,8 @@
 		"answersExpected": 4,
 		"source": "https://powo.science.kew.org/results?q=Meconopsis%20betonicifolia",
 		"asOf": false,
-		"risk": "Bhutan, China, India, Myanmar. Check Nepal."
+		"risk": "Bhutan, China, India, Myanmar. Check Nepal.",
+		"skip": "\"Himalayan\" names the region of the answers"
 	},
 	{
 		"difficulty": 3,
@@ -2112,7 +2295,8 @@
 		"answersExpected": 9,
 		"source": "https://powo.science.kew.org/results?q=Euterpe%20oleracea",
 		"asOf": false,
-		"risk": "Check Ecuador and Panama."
+		"risk": "Check Ecuador and Panama.",
+		"batch": 6
 	},
 	{
 		"difficulty": 3,
@@ -2146,5 +2330,292 @@
 		"risk": "POWO range lists many mountain countries. Check the subspecies alpinum.",
 		"batch": 4,
 		"skip": "approximately 21 countries, because the WCVP region NW Balkan Peninsula covers 7 countries"
+	},
+	{
+		"difficulty": 3,
+		"family": "1",
+		"topic": "Where it lives: Arabian oryx",
+		"test": "The species is native and extant in the country",
+		"prompt": "Pick countries where wild Arabian oryx live",
+		"items": [
+			"Oryx leucoryx",
+			"Arabian oryx"
+		],
+		"answersExpected": 5,
+		"source": "https://www.iucnredlist.org/search?query=Oryx%20leucoryx&searchType=species",
+		"asOf": true,
+		"risk": "MDD lists ISR OMN SAU. Reintroduced herds count (UAE, Jordan). Min 4.",
+		"batch": 5
+	},
+	{
+		"difficulty": 3,
+		"family": "1",
+		"topic": "Where it lives: dorcas gazelles",
+		"test": "The species is native and extant in the country",
+		"prompt": "Pick countries where wild dorcas gazelles live",
+		"items": [
+			"Gazella dorcas",
+			"dorcas gazelles"
+		],
+		"answersExpected": 18,
+		"source": "https://www.iucnredlist.org/search?query=Gazella%20dorcas&searchType=species",
+		"asOf": true,
+		"risk": "MDD lists 18 (Burkina Faso doubtful). Overlap 0.50 with fennec fox.",
+		"batch": 5
+	},
+	{
+		"difficulty": 3,
+		"family": "1",
+		"topic": "Where it lives: Magellanic penguins",
+		"test": "The species is native and extant in the country",
+		"prompt": "Pick countries where wild Magellanic penguins live",
+		"items": [
+			"Spheniscus magellanicus",
+			"Magellanic penguins"
+		],
+		"answersExpected": 5,
+		"source": "https://www.iucnredlist.org/search?query=Spheniscus%20magellanicus&searchType=species",
+		"asOf": true,
+		"risk": "BirdLife table. Falklands count for the UK. Check the overlap with animals-penguin-breeding and animals-rockhopper-penguin-range.",
+		"batch": 5
+	},
+	{
+		"difficulty": 3,
+		"family": "D",
+		"topic": "Plant range: Aleppo pines",
+		"test": "The Plants of the World Online (Kew) native range includes the country",
+		"prompt": "Pick countries where wild Aleppo pines (Pinus halepensis) are native",
+		"items": [
+			"Pinus halepensis",
+			"Aleppo pine"
+		],
+		"answersExpected": 15,
+		"source": "https://powo.science.kew.org/results?q=Pinus%20halepensis",
+		"asOf": true,
+		"risk": "WCVP rows. Mediterranean. Check the overlap with cork oak and Hermann's tortoise.",
+		"batch": 5,
+		"skip": "batch 5: 22 answers"
+	},
+	{
+		"difficulty": 3,
+		"family": "D",
+		"topic": "Plant range: stone pines",
+		"test": "The Plants of the World Online (Kew) native range includes the country",
+		"prompt": "Pick countries where wild stone pines (Pinus pinea) are native",
+		"items": [
+			"Pinus pinea",
+			"stone pine"
+		],
+		"answersExpected": 10,
+		"source": "https://powo.science.kew.org/results?q=Pinus%20pinea",
+		"asOf": true,
+		"risk": "WCVP rows. Mediterranean. Check the overlap with Aleppo pine and cork oak.",
+		"batch": 6
+	},
+	{
+		"difficulty": 3,
+		"family": "D",
+		"topic": "Plant range: date palms",
+		"test": "The Plants of the World Online (Kew) native range includes the country",
+		"prompt": "Pick countries where wild date palms (Phoenix dactylifera) are native",
+		"items": [
+			"Phoenix dactylifera",
+			"date palm"
+		],
+		"answersExpected": 10,
+		"source": "https://powo.science.kew.org/results?q=Phoenix%20dactylifera",
+		"asOf": true,
+		"risk": "WCVP rows. The native range is uncertain; drop if WCVP gives no clear list.",
+		"batch": 6
+	},
+	{
+		"difficulty": 3,
+		"family": "1",
+		"topic": "Where it lives: bongos",
+		"test": "The Mammal Diversity Database lists the country in the range of Tragelaphus eurycerus (lowland and mountain bongo)",
+		"prompt": "Pick countries where wild bongos live",
+		"items": [
+			"Tragelaphus eurycerus",
+			"bongo"
+		],
+		"answersExpected": 14,
+		"source": "https://www.mammaldiversity.org/explore.html#genus=Tragelaphus&species=eurycerus",
+		"asOf": false,
+		"risk": "Highest overlap 0.59 (forest elephant draft); gulf of guinea 0.50. 14 answers. Check Benin, Ghana and Togo (records are old). Kenya counts for the mountain bongo. Gabon and Congo need a second source. Draft answers: BEN CMR CAF CIV COD GAB GHA GIN KEN LBR COG SLE SSD TGO",
+		"batch": 6
+	},
+	{
+		"difficulty": 3,
+		"family": "D",
+		"topic": "Plant range: allspice trees",
+		"test": "WCVP lists the country as native for Pimenta dioica",
+		"prompt": "Pick countries where wild allspice trees (Pimenta dioica) are native",
+		"items": [
+			"Pimenta dioica",
+			"allspice"
+		],
+		"answersExpected": 11,
+		"source": "https://www.gbif.org/species/3186061",
+		"asOf": false,
+		"risk": "Highest overlap 0.48 (American crocodile). 11 answers. The United Kingdom counts only for the Cayman Islands: the note must say so, or drop the topic if that is too hidden. Mexico, Jamaica and Cuba are the easy answers. Draft answers: BHS BLZ GBR CRI CUB DOM GTM HND JAM MEX NIC",
+		"batch": 6
+	},
+	{
+		"difficulty": 3,
+		"family": "1",
+		"topic": "Where it lives: sulcata tortoises",
+		"test": "The Reptile Database lists the country in the range of Centrochelys sulcata (introduced US and BVI populations excluded)",
+		"prompt": "Pick countries where wild sulcata tortoises (African spurred tortoises) are native",
+		"items": [
+			"Centrochelys sulcata",
+			"sulcata tortoise",
+			"African spurred tortoise"
+		],
+		"answersExpected": 11,
+		"source": "https://reptile-database.reptarium.cz/species?genus=Centrochelys&species=sulcata",
+		"asOf": false,
+		"risk": "Highest overlap 0.36 (dorcas gazelle draft). 11 answers. Introduced in the United States: the prompt says native. Cameroon and CAR are edge rows. Draft answers: ETH ERI SDN SSD TCD NER MLI MRT SEN CAF CMR",
+		"batch": 6
+	},
+	{
+		"difficulty": 3,
+		"family": "1",
+		"topic": "Where it lives: gerenuks",
+		"test": "The Mammal Diversity Database lists the country in the range of Litocranius walleri",
+		"prompt": "Pick countries where wild gerenuks live",
+		"items": [
+			"Litocranius walleri",
+			"gerenuk"
+		],
+		"answersExpected": 5,
+		"source": "https://www.mammaldiversity.org/explore.html#genus=Litocranius&species=walleri",
+		"asOf": false,
+		"risk": "Highest overlap 0.44 (hamadryas baboon). 5 answers. South Sudan and Eritrea are possible edge cases in other sources: check IUCN-based text before approval. Draft answers: DJI ETH KEN SOM TZA",
+		"batch": 6
+	},
+	{
+		"difficulty": 3,
+		"family": "1",
+		"topic": "Where it lives: nyalas",
+		"test": "The Mammal Diversity Database lists the country in the range of Tragelaphus angasii (introduced herds excluded)",
+		"prompt": "Pick countries where wild nyalas are native",
+		"items": [
+			"Tragelaphus angasii",
+			"nyala"
+		],
+		"answersExpected": 5,
+		"source": "https://www.mammaldiversity.org/explore.html#genus=Tragelaphus&species=angasii",
+		"asOf": false,
+		"risk": "Highest overlap 0.50 (Limpopo river). 5 answers. Introduced herds live in Botswana and Namibia: the prompt says native. Mountain nyala (Ethiopia) is another species. Draft answers: SWZ MWI MOZ ZAF ZWE",
+		"batch": 6
+	},
+	{
+		"difficulty": 3,
+		"family": "1",
+		"topic": "Where it lives: yellow baboons",
+		"test": "The Mammal Diversity Database lists the country in the range of Papio cynocephalus",
+		"prompt": "Pick countries where wild yellow baboons live",
+		"items": [
+			"Papio cynocephalus",
+			"yellow baboon"
+		],
+		"answersExpected": 7,
+		"source": "https://www.mammaldiversity.org/explore.html#genus=Papio&species=cynocephalus",
+		"asOf": false,
+		"risk": "Highest overlap 0.41 (plains zebra). 7 answers. Do not mix with the chacma baboon (existing topic) or the olive baboon. Check Ethiopia and Somalia (edge of the range). Draft answers: ETH KEN MWI MOZ SOM TZA ZMB",
+		"batch": 6
+	},
+	{
+		"difficulty": 3,
+		"family": "1",
+		"topic": "Where it lives: goitered gazelles",
+		"test": "The Mammal Diversity Database lists the country in the range of Gazella subgutturosa",
+		"prompt": "Pick countries where wild goitered gazelles live",
+		"items": [
+			"Gazella subgutturosa",
+			"goitered gazelle"
+		],
+		"answersExpected": 13,
+		"source": "https://www.mammaldiversity.org/explore.html#genus=Gazella&species=subgutturosa",
+		"asOf": false,
+		"risk": "Highest overlap 0.61 (Pallas's cat), 0.54 (pistachio draft). 13 answers. Other sources may add Armenia, Turkey, Saudi Arabia or Syria: check the IUCN-based text. Georgia is a small relict group. Draft answers: AFG AZE CHN GEO IRN IRQ KAZ KGZ MNG PAK TJK TKM UZB",
+		"batch": 6
+	},
+	{
+		"difficulty": 3,
+		"family": "1",
+		"topic": "Where it lives: electric catfish",
+		"test": "FishBase lists the country as native for Malapterurus electricus (misidentified and introduced records excluded)",
+		"prompt": "Pick countries where wild electric catfish (Malapterurus electricus) are native",
+		"items": [
+			"Malapterurus electricus",
+			"electric catfish"
+		],
+		"answersExpected": 19,
+		"source": "https://www.fishbase.se/Country/CountryList.php?ID=2087",
+		"asOf": false,
+		"risk": "Highest overlap 0.35 (Nile basin). 19 answers. Not the electric eel (existing draft). FishBase marks Angola, Congo and Zimbabwe as misidentified: they do not count. Hong Kong is introduced. Draft answers: BFA CMR CAF TCD COD CIV EGY ETH GHA GIN KEN MLI NER NGA SEN SSD SDN TGO UGA"
+	},
+	{
+		"difficulty": 3,
+		"family": "D",
+		"topic": "Plant range: ginseng (Panax ginseng)",
+		"test": "WCVP lists the country as native for Panax ginseng (wild plants)",
+		"prompt": "Pick countries where wild ginseng (Panax ginseng) is native",
+		"items": [
+			"Panax ginseng",
+			"ginseng"
+		],
+		"answersExpected": 4,
+		"source": "https://www.gbif.org/species/5372262",
+		"asOf": false,
+		"risk": "Highest overlap 0.67 (mandarin duck): close to the limit. 4 answers. WCVP gives Korea (both states), Manchuria (China) and the Russian Far East. American ginseng is another species. Wild plants are rare, but native range is the test. Draft answers: RUS CHN KOR PRK",
+		"batch": 6
+	},
+	{
+		"difficulty": 3,
+		"family": "1",
+		"topic": "Where it lives: huchen",
+		"test": "FishBase lists the country as native",
+		"prompt": "Pick countries where wild huchen are native",
+		"items": [
+			"huchen"
+		],
+		"answersExpected": 13,
+		"source": "https://www.iucnredlist.org/search?query=Hucho%20hucho&searchType=species",
+		"asOf": false,
+		"risk": "Added by the batch 5 fish agent.",
+		"batch": 5
+	},
+	{
+		"difficulty": 3,
+		"family": "1",
+		"topic": "Where it lives: sterlets",
+		"test": "FishBase lists the country as native",
+		"prompt": "Pick countries where wild sterlets are native",
+		"items": [
+			"sterlets"
+		],
+		"answersExpected": 20,
+		"source": "https://www.iucnredlist.org/search?query=Acipenser%20ruthenus&searchType=species",
+		"asOf": false,
+		"risk": "Added by the batch 5 fish agent.",
+		"batch": 5
+	},
+	{
+		"difficulty": 3,
+		"family": "1",
+		"topic": "Where it lives: electric eels (Electrophorus electricus)",
+		"test": "FishBase lists the country as native",
+		"prompt": "Pick countries where wild Electrophorus electricus are native",
+		"items": [
+			"electric eels (Electrophorus electricus)"
+		],
+		"answersExpected": 5,
+		"source": "https://www.iucnredlist.org/search?query=Electrophorus%20electricus&searchType=species",
+		"asOf": false,
+		"risk": "Added by the batch 5 fish agent.",
+		"skip": "batch 5: players know the electric eel as 3 species, so a question about one species is a trick",
+		"batch": 5
 	}
 ]

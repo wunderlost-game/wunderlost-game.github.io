@@ -1472,5 +1472,472 @@
 			}
 		],
 		"status": "approved"
+	},
+	{
+		"id": "animals-sarus-crane-range",
+		"category": "animals",
+		"difficulty": 2,
+		"prompt": "Pick countries where wild sarus cranes live",
+		"answers": [
+			"AUS",
+			"IND",
+			"KHM",
+			"LAO",
+			"MMR",
+			"NPL",
+			"PAK",
+			"VNM",
+			"THA"
+		],
+		"note": "BirdLife lists these countries as native and extant, except Thailand. Vietnam counts because BirdLife lists it as a range outside the nest season. BirdLife lists Pakistan as extant, so it counts. BirdLife lists Thailand as extinct. But Thailand released more than 150 birds from 2011, and the first wild chicks hatched in 2016. A reintroduced population counts. The species is also extinct in Bangladesh, China, Malaysia and the Philippines. Source: BirdLife Data Zone.",
+		"source": "https://www.iucnredlist.org/search?query=Antigone%20antigone&searchType=species",
+		"asOf": "2026-11-28",
+		"terms": [
+			{
+				"term": "sarus cranes",
+				"definition": "Sarus cranes are very tall grey birds with a red head and long legs. They live in wet land."
+			}
+		],
+		"status": "approved"
+	},
+	{
+		"id": "animals-scarlet-ibis-range",
+		"category": "animals",
+		"difficulty": 2,
+		"prompt": "Pick countries where wild scarlet ibises live",
+		"answers": [
+			"ARG",
+			"BRA",
+			"COL",
+			"FRA",
+			"GUY",
+			"SUR",
+			"TTO",
+			"VEN"
+		],
+		"note": "BirdLife lists these countries as native and extant. French Guiana counts for France. Panama does not count. BirdLife lists only vagrant birds there and in some other countries, for example Cuba and the United States. Argentina counts because BirdLife lists it as native.",
+		"source": "https://www.iucnredlist.org/search?query=Eudocimus%20ruber&searchType=species",
+		"asOf": "2026-11-28",
+		"terms": [
+			{
+				"term": "scarlet ibises",
+				"definition": "Scarlet ibises are bright red birds with a long, curved beak. They eat small animals in wet land."
+			}
+		],
+		"status": "approved"
+	},
+	{
+		"id": "animals-magellanic-penguin-range",
+		"category": "animals",
+		"difficulty": 3,
+		"prompt": "Pick countries where wild Magellanic penguins live",
+		"answers": [
+			"ARG",
+			"BRA",
+			"CHL",
+			"GBR",
+			"PER",
+			"URY"
+		],
+		"note": "BirdLife lists these countries as native and extant. The penguins breed in Argentina, Chile and the Falkland Islands. The Falkland Islands count for the United Kingdom. In winter they swim north to Brazil, Peru and Uruguay, and these countries count. Lost single birds in Australia and New Zealand do not count. Source: BirdLife Data Zone.",
+		"source": "https://www.iucnredlist.org/search?query=Spheniscus%20magellanicus&searchType=species",
+		"asOf": "2026-11-28",
+		"terms": [
+			{
+				"term": "Magellanic penguins",
+				"definition": "Magellanic penguins are black and white penguins with two black bands on the chest. They nest in holes in the ground."
+			}
+		],
+		"status": "approved"
+	},
+	{
+		"id": "animals-betta-fish-native",
+		"category": "animals",
+		"difficulty": 2,
+		"prompt": "Pick countries where wild betta fish (Betta splendens) are native",
+		"answers": [
+			"KHM",
+			"LAO",
+			"THA",
+			"VNM"
+		],
+		"note": "The answers are the countries that FishBase lists as native and present. IUCN lists only Thailand. FishBase has no questionable rows for this species. Brazil, Colombia, the Dominican Republic, Indonesia, Malaysia and Singapore are introduced rows, so they do not count. Pet fish and farm strains do not count.",
+		"source": "https://www.iucnredlist.org/search?query=Betta%20splendens&searchType=species",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "betta fish",
+				"definition": "A small, bright freshwater fish. Males fight each other."
+			}
+		]
+	},
+	{
+		"id": "animals-beluga-sturgeon-native",
+		"category": "animals",
+		"difficulty": 3,
+		"prompt": "Pick countries where wild beluga sturgeons are native",
+		"answers": [
+			"AZE",
+			"BGR",
+			"GEO",
+			"GRC",
+			"IRN",
+			"KAZ",
+			"MDA",
+			"ROU",
+			"RUS",
+			"TUR",
+			"TKM",
+			"UKR",
+			"SRB"
+		],
+		"note": "The answers are the countries that FishBase lists as native and present, and Serbia. The Adriatic population is extinct (FishBase text, Wikipedia, CITES). Albania, Bosnia and Herzegovina, Croatia, Italy, Montenegro and Slovenia do not count. FishBase lists Serbia as extirpated. CITES Species+ lists Serbia with no extinct tag, and belugas reach the Iron Gate II dam, so Serbia counts. Greece counts because FishBase lists it as present. Latvia and Sweden are introduced rows. Austria, Czechia, Hungary and Slovakia are extirpated rows.",
+		"source": "https://www.iucnredlist.org/search?query=Huso%20huso&searchType=species",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "beluga sturgeon",
+				"definition": "A very large fish that swims up rivers to lay eggs. People value its eggs as caviar."
+			}
+		]
+	},
+	{
+		"id": "animals-asian-arowana-native",
+		"category": "animals",
+		"difficulty": 3,
+		"prompt": "Pick countries where wild Asian arowanas are native",
+		"answers": [
+			"KHM",
+			"IDN",
+			"MYS",
+			"MMR",
+			"THA",
+			"VNM"
+		],
+		"note": "The answers are the countries that FishBase lists as native and present. FishBase has no questionable rows for this species. FishBase treats Scleropages formosus as one species. Hong Kong, the Philippines and Singapore are introduced rows, so they do not count. FishBase has no row for Laos.",
+		"source": "https://www.iucnredlist.org/search?query=Scleropages%20formosus&searchType=species",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Asian arowana",
+				"definition": "A large fish with big scales. It eats insects and small animals near the water surface."
+			}
+		]
+	},
+	{
+		"id": "animals-huchen-native",
+		"category": "animals",
+		"difficulty": 3,
+		"prompt": "Pick countries where wild huchen are native",
+		"answers": [
+			"AUT",
+			"BIH",
+			"BGR",
+			"HRV",
+			"DEU",
+			"HUN",
+			"ITA",
+			"ROU",
+			"SRB",
+			"SVK",
+			"SVN",
+			"UKR",
+			"MNE"
+		],
+		"note": "FishBase lists 12 of these countries as native and present. IUCN 2024 lists Montenegro as native, in the Lim river and Lake Plav. IUCN lists Switzerland as extinct, because the fish was lost there in 1990. So Switzerland does not count. Bulgaria and Italy count because FishBase lists them as native. Morocco and Spain are introduced rows. Czechia is an extirpated row. FishBase says Canada, France, Poland, Sweden and the United Kingdom have no established population.",
+		"source": "https://www.iucnredlist.org/search?query=Hucho%20hucho&searchType=species",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "huchen",
+				"definition": "A large freshwater fish of the salmon family. It eats other fish."
+			}
+		]
+	},
+	{
+		"id": "animals-sterlet-native",
+		"category": "animals",
+		"difficulty": 3,
+		"prompt": "Pick countries where wild sterlets are native",
+		"answers": [
+			"AUT",
+			"AZE",
+			"BLR",
+			"BIH",
+			"BGR",
+			"HRV",
+			"CZE",
+			"HUN",
+			"IRN",
+			"KAZ",
+			"MDA",
+			"ROU",
+			"RUS",
+			"SRB",
+			"SVK",
+			"SVN",
+			"TUR",
+			"UKR",
+			"CHN",
+			"DEU"
+		],
+		"note": "FishBase gives the main list of 18 countries that it lists as native and present. IUCN adds China and Germany by the inclusive rule. FishBase lists China and Germany as introduced rows, but IUCN lists them as native. FishBase lists Denmark and Finland only as questionable, and the national registers list the sterlet as introduced there. So they do not count. Latvia, Lithuania, Sweden and the United Kingdom are introduced rows. France and Italy have no established population.",
+		"source": "https://www.iucnredlist.org/search?query=Acipenser%20ruthenus&searchType=species",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "sterlet",
+				"definition": "A small kind of sturgeon that lives in rivers. People eat its meat and eggs."
+			}
+		]
+	},
+	{
+		"id": "animals-forest-elephant-range",
+		"category": "animals",
+		"difficulty": 2,
+		"prompt": "Pick countries where wild African forest elephants live",
+		"answers": [
+			"AGO",
+			"CMR",
+			"CAF",
+			"COD",
+			"COG",
+			"CIV",
+			"GNQ",
+			"GAB",
+			"GHA",
+			"GIN",
+			"LBR",
+			"NGA",
+			"SLE",
+			"BEN",
+			"BFA",
+			"GNB",
+			"NER",
+			"SEN",
+			"SSD",
+			"TGO"
+		],
+		"note": "The Mammal Diversity Database (MDD) lists 6 countries. They are Cameroon, the Central African Republic, both Congos, Equatorial Guinea and Gabon. The IUCN 2021 assessment lists 20 native countries. The other countries count by the inclusive rule. The African savanna elephant is a different species and does not count.",
+		"source": "https://www.iucnredlist.org/search?query=Loxodonta%20cyclotis&searchType=species",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "African forest elephants",
+				"definition": "A small elephant with straight tusks that point down. It lives in dense forest."
+			}
+		]
+	},
+	{
+		"id": "animals-arabian-oryx-range",
+		"category": "animals",
+		"difficulty": 3,
+		"prompt": "Pick countries where wild white oryxes (Oryx leucoryx) live",
+		"answers": [
+			"ARE",
+			"ISR",
+			"JOR",
+			"OMN",
+			"SAU"
+		],
+		"note": "The Mammal Diversity Database (MDD) lists Israel, Oman and Saudi Arabia. White oryxes were extinct in the wild by the early 1970s. The first release of captive animals was in Oman in 1982. Reintroduced herds in the United Arab Emirates and Jordan count by the inclusive rule. Qatar, Bahrain and Syria hold animals in fenced areas only, so they do not count.",
+		"source": "https://www.iucnredlist.org/search?query=Oryx%20leucoryx&searchType=species",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "white oryxes",
+				"definition": "Antelopes with long, straight horns. They live in dry areas."
+			}
+		]
+	},
+	{
+		"id": "animals-dorcas-gazelle-range",
+		"category": "animals",
+		"difficulty": 3,
+		"prompt": "Pick countries where wild dorcas gazelles live",
+		"answers": [
+			"DZA",
+			"BFA",
+			"TCD",
+			"DJI",
+			"EGY",
+			"ERI",
+			"ETH",
+			"ISR",
+			"JOR",
+			"LBY",
+			"MLI",
+			"MRT",
+			"MAR",
+			"NER",
+			"NGA",
+			"SEN",
+			"SOM",
+			"SDN",
+			"TUN"
+		],
+		"note": "The Mammal Diversity Database (MDD) lists 18 countries, with Burkina Faso marked as uncertain. Burkina Faso counts under the inclusive rule. Jordan comes from the MDD range text \"W Jordan\". IUCN also confirms Jordan. MDD calls the Nigeria animals vagrants. MDD lists Senegal as seasonal and reintroduced. Saudi Arabia does not count. Wikipedia says the Saudi gazelle form is extinct.",
+		"source": "https://www.iucnredlist.org/search?query=Gazella%20dorcas&searchType=species",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "dorcas gazelles",
+				"definition": "A small, pale gazelle with horns that curve in an S shape. It lives in dry land."
+			}
+		]
+	},
+	{
+		"id": "animals-deodar-cedar-native",
+		"category": "animals",
+		"difficulty": 2,
+		"prompt": "Pick countries where deodar cedars are native",
+		"answers": [
+			"AFG",
+			"CHN",
+			"IND",
+			"NPL",
+			"PAK"
+		],
+		"note": "The WCVP data through GBIF list native rows for Afghanistan, India, Nepal, Pakistan, Tibet and West Himalaya. The Tibet row counts for China. The West Himalaya row includes Jammu and Kashmir, a disputed area. India and Pakistan also have their own rows. Deodar cedars are introduced in France, the United Kingdom, Greece, Italy, Portugal and Spain, so those countries do not count.",
+		"source": "https://powo.science.kew.org/results?q=Cedrus%20deodara",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "deodar cedars",
+				"definition": "A tall evergreen tree with soft needles and branches that hang down."
+			}
+		]
+	},
+	{
+		"id": "animals-pistachio-native",
+		"category": "animals",
+		"difficulty": 2,
+		"prompt": "Pick countries where wild pistachio trees (Pistacia vera) are native",
+		"answers": [
+			"AFG",
+			"IRN",
+			"KAZ",
+			"KGZ",
+			"TJK",
+			"TKM",
+			"UZB"
+		],
+		"note": "The WCVP data through GBIF list native rows for Afghanistan, Iran, Kazakhstan, Kyrgyzstan, Tajikistan, Turkmenistan and Uzbekistan. WCVP lists Turkey, Syria, Lebanon, Greece, Italy, Spain, France, Bulgaria, Libya and Morocco as introduced. Those countries do not count. Farms grow pistachios in Turkey and other countries, but WCVP does not list them as native.",
+		"source": "https://powo.science.kew.org/results?q=Pistacia%20vera",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "animals-pomegranate-native",
+		"category": "animals",
+		"difficulty": 2,
+		"prompt": "Pick countries where wild pomegranates (Punica granatum) are native",
+		"answers": [
+			"AFG",
+			"ARM",
+			"AZE",
+			"GEO",
+			"IRN",
+			"IRQ",
+			"PAK",
+			"RUS",
+			"TJK",
+			"TKM",
+			"TUR"
+		],
+		"note": "The WCVP data through GBIF list native rows for Afghanistan, Iran, Iraq, Pakistan, Tajikistan, Turkmenistan, Turkey, North Caucasus and Transcaucasus. The North Caucasus row counts for Russia. The Transcaucasus row spans Armenia, Azerbaijan and Georgia, and all three count. This row includes Abkhazia and Nagorno Karabakh, which have a disputed status. WCVP lists Uzbekistan and India as introduced, so they do not count.",
+		"source": "https://powo.science.kew.org/results?q=Punica%20granatum",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "animals-wild-water-buffalo-native",
+		"category": "animals",
+		"difficulty": 3,
+		"prompt": "Pick countries where wild water buffalo are native",
+		"answers": [
+			"BTN",
+			"IND",
+			"KHM",
+			"LKA",
+			"MMR",
+			"NPL",
+			"THA"
+		],
+		"note": "The Mammal Diversity Database (MDD) is the main source. It lists 7 countries: Bhutan, Cambodia, India, Myanmar, Nepal, Sri Lanka and Thailand. MDD marks Bhutan as uncertain. Myanmar and Sri Lanka count because MDD lists them, even though Wikipedia calls them unconfirmed or extirpated. Wild buffalo died out in Bangladesh, Laos and Vietnam. Domestic and feral buffalo do not count.",
+		"source": "https://www.iucnredlist.org/search?query=Bubalus%20arnee&searchType=species",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "wild water buffalo",
+				"definition": "A very large wild animal of the cattle family. It lives in wet grassland and swamps."
+			}
+		]
+	},
+	{
+		"id": "animals-rubber-tree-native",
+		"category": "animals",
+		"difficulty": 2,
+		"prompt": "Pick countries where wild rubber trees (Hevea brasiliensis) are native",
+		"answers": [
+			"BOL",
+			"BRA",
+			"COL",
+			"FRA",
+			"PER",
+			"VEN"
+		],
+		"note": "The WCVP data through GBIF list native rows for Bolivia, Brazil, Colombia, French Guiana, Peru and Venezuela. French Guiana counts for France. Rubber trees are introduced in Thailand, Cambodia, India and many other countries. Those countries do not count.",
+		"source": "https://powo.science.kew.org/results?q=Hevea%20brasiliensis",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "rubber trees",
+				"definition": "A tall tree with milky sap. People make a stretchy material from the sap."
+			}
+		]
+	},
+	{
+		"id": "animals-european-larch-native",
+		"category": "animals",
+		"difficulty": 2,
+		"prompt": "Pick countries where European larches are native",
+		"answers": [
+			"AUT",
+			"CHE",
+			"CZE",
+			"DEU",
+			"FRA",
+			"ITA",
+			"LIE",
+			"POL",
+			"ROU",
+			"SVK",
+			"SVN",
+			"UKR"
+		],
+		"note": "The WCVP data through GBIF list native rows for Austria, France, Germany, Italy, Poland, Romania, Switzerland, Ukraine and Czechia-Slovakia. The Czechia-Slovakia row counts for both countries. WCVP lists the NW. Balkan Peninsula as one unit. The JRC European Atlas of Forest Tree Species shows the native range there only in northern Slovenia. The other Balkan countries do not count. Liechtenstein is part of the WCVP unit Austria and lies in the Alps. Many other European countries have introduced larches, for example the United Kingdom and Norway.",
+		"source": "https://powo.science.kew.org/results?q=Larix%20decidua",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "European larches",
+				"definition": "A tall conifer that loses its needles in autumn."
+			}
+		]
 	}
 ]
