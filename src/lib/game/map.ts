@@ -155,6 +155,21 @@ export function circleFit(free: [Box, ...Box[]], covers: Box[] = [], step = 2): 
 	return { x: best.x, y: best.y, r: Math.max(1, best.r) };
 }
 
+/** Marks draw in and out over this time, like a pen (owner request, 2026-11-29). */
+export const DRAW_MS = 450;
+
+/** A layer of marks goes away within this many MapLibre zoom levels of a zoom out, also within DRAW_MS. */
+export const DRAW_OUT_ZOOM = 0.2;
+
+/**
+ * How much of a layer of marks (from 0 to 1) draws in (`target` 1) or out (0) in `ms` milliseconds while the zoom goes out by
+ * `zoomOut` levels. On a quick zoom out the globe gets small fast, so the marks go with the zoom and do not crowd (owner,
+ * 2026-11-29: "If I zoom out quickly they don't disappear quickly enough"). A slow zoom or a pan keeps the pen look.
+ */
+export function drawAmount(target: 0 | 1, ms: number, zoomOut: number): number {
+	return ms / DRAW_MS + (target ? 0 : Math.max(0, zoomOut) / DRAW_OUT_ZOOM);
+}
+
 /** The next drawn part (from 0 to 1) of a layer of marks: it moves by `amount` toward `target`. */
 export function drawStep(progress: number, target: 0 | 1, amount: number): number {
 	return target > progress ? Math.min(target, progress + amount) : Math.max(target, progress - amount);

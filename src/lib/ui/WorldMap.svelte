@@ -57,7 +57,7 @@
 	import { cubicOut } from 'svelte/easing';
 	import { prefersReducedMotion } from 'svelte/motion';
 	import { DIAL_BOX, RH, ZOOM_SLOW, stopMotion } from '#lib/game/dial';
-	import { circleFit, drawStep, globeEdge, globeZoom, inkOf, isFacing, landFeatures, middle, shapeLabel, type Box, type MapShape } from '#lib/game/map';
+	import { circleFit, drawAmount, drawStep, globeEdge, globeZoom, inkOf, isFacing, landFeatures, middle, shapeLabel, type Box, type MapShape } from '#lib/game/map';
 	import { MARK_GAP_PX, MARK_MIN, MARK_SIZES, MARK_SPACING, MARK_STEPS, RIPPLE_FACTORS } from '#lib/game/marks.js';
 	import { ART_BOX, SEA_ART, drawSvg, rhumbLines, seaArt } from '#lib/game/sea.js';
 	import { TURN_MS, audio, revealAt } from '#lib/game/sound';
@@ -865,8 +865,6 @@
 		}
 	}
 
-	/** Marks draw in and out over this time, like a pen (owner request, 2026-11-29). */
-	const DRAW_MS = 450;
 	/** The steps of a drawing. Each art has one image for each step (markImage). */
 	const DRAW_STEPS = 16;
 	/** How much of each layer of marks is drawn, from 0 to 1. */
@@ -875,21 +873,22 @@
 	/** Draws each layer of marks in or out, until it is as shown says. A frame gives the map the images of the next step (markImage). */
 	function drawMarks(globe: GlobeMap) {
 		let last = performance.now();
+		let lastZoom = globe.getZoom();
 		const step = () => {
 			// No frame is waiting now. So when a step stops early (an error, or no style while the WebGL context is lost), the next
 			// drawMarks starts the drawing again (style.load does that after a lost context).
 			drawFrame = 0;
 			if (!globe.style) return;
-			const now = performance.now();
-			const amount = prefersReducedMotion.current ? 1 : (now - last) / DRAW_MS;
-			last = now;
+			const [now, zoom] = [performance.now(), globe.getZoom()];
+			const [ms, zoomOut] = [now - last, lastZoom - zoom];
+			[last, lastZoom] = [now, zoom];
 			let moving = false;
 			for (const { layer } of FEATURES) {
 				if (layer.type !== 'symbol') continue;
 				const before = drawn.get(layer.id) ?? 0;
 				const target = shown.has(layer.id) ? 1 : 0;
 				if (before === target) continue;
-				const progress = drawStep(before, target, amount);
+				const progress = drawStep(before, target, prefersReducedMotion.current ? 1 : drawAmount(target, ms, zoomOut));
 				drawn.set(layer.id, progress);
 				moving ||= progress !== target;
 				if (Math.round(progress * DRAW_STEPS) !== Math.round(before * DRAW_STEPS))

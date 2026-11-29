@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import type { MultiLineString, MultiPolygon } from 'geojson';
-import { circleFit, drawStep, globeEdge, globeZoom, inkOf, isFacing, landFeatures, middle, shapeLabel, unwrap, type Box, type World } from './map';
+import { DRAW_MS, circleFit, drawAmount, drawStep, globeEdge, globeZoom, inkOf, isFacing, landFeatures, middle, shapeLabel, unwrap, type Box, type World } from './map';
 import world from '../../../static/map/world.json';
 import world10 from '../../../static/map/world-10m.json';
 
@@ -236,6 +236,26 @@ describe('drawStep', () => {
 		expect(drawStep(1, 0, 0.25)).toBe(0.75);
 		expect(drawStep(0.1, 0, 0.25)).toBe(0);
 		expect(drawStep(1, 1, 0.25)).toBe(1);
+	});
+});
+
+describe('drawAmount', () => {
+	it('draws a layer of marks in or out over DRAW_MS, like a pen, while the zoom does not go out', () => {
+		expect(drawAmount(1, DRAW_MS / 2, 0)).toBe(0.5);
+		expect(drawAmount(0, DRAW_MS / 2, 0)).toBe(0.5);
+		// A zoom in does not change the speed of the drawing.
+		expect(drawAmount(1, DRAW_MS / 2, -1)).toBe(0.5);
+		expect(drawAmount(0, DRAW_MS / 2, -1)).toBe(0.5);
+	});
+
+	it('takes the marks away within 0.2 zoom levels of a zoom out, so they go fast on a quick zoom out (owner, 2026-11-29)', () => {
+		// A quick zoom out: 3 MapLibre zoom levels in 500 ms, frames 16 ms apart. All of a layer goes in at most 4 frames.
+		const frame = drawAmount(0, 16, (3 * 16) / 500);
+		expect(4 * frame).toBeGreaterThanOrEqual(1);
+		// 0.2 zoom levels out take away all of a layer, also in one frame.
+		expect(drawAmount(0, 0, 0.2)).toBeCloseTo(1);
+		// The zoom out does not draw a layer in faster.
+		expect(drawAmount(1, 16, 0.2)).toBeCloseTo(16 / DRAW_MS);
 	});
 });
 
