@@ -32,6 +32,13 @@ export const MARK_GAP_PX = { peak: 11, forest: 10, dune: 14 };
 export const MARK_STEPS = 4;
 
 /**
+ * The part of the marks of the finest level that each group keeps, at random (owner request, 2026-11-29: lighter marks, so
+ * that a slow phone zooms as fast as before release B). The coarser levels keep all their marks. Fewer dunes keep a desert
+ * open, and the random part hides the grid.
+ */
+export const MARK_FINE = { peak: 1 / 3, forest: 1, dune: 1 / 6 };
+
+/**
  * The size of the marks of each step (MARK_STEPS). The step of each mark is random, so the marks have a little random size and
  * their grid shows less (owner review, 2026-11-29).
  */

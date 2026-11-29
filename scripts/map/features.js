@@ -24,7 +24,7 @@ import { gzipSync } from 'node:zlib';
 import { pathToFileURL } from 'node:url';
 import { feature } from 'topojson-client';
 import { geoBounds, geoContains, geoDistance } from 'd3-geo';
-import { MARK_JITTER, MARK_SPACING, MARK_STEPS, RIPPLE_FACTORS } from '../../src/lib/game/marks.js';
+import { MARK_FINE, MARK_JITTER, MARK_SPACING, MARK_STEPS, RIPPLE_FACTORS } from '../../src/lib/game/marks.js';
 import { desertTester, highTester, mountainTester, parseAsciiGrid, parseLandCover, treeTester } from './terrain.js';
 
 /** On a phone, one degree is approximately this many pixels at the start zoom (zoom factor 1). */
@@ -54,8 +54,6 @@ const START_TOP = 2500;
 export const START_GAP = 4;
 /** A group of start marks smaller than this does not show, so only the biggest ranges show. */
 export const START_GROUP = 6;
-/** A desert keeps this part of the dunes of the finest level, at random, so it is open land with no grid at deep zoom. */
-const DUNE_FINE = 1 / 3;
 /** No mark goes south of this latitude: Antarctica is plain land (owner decision, 2026-11-29). */
 const PLAIN_SOUTH = -60;
 /** The smallest city rank (rank_max) that shows at z4. Rank 12 is approximately 1 million people. */
@@ -226,6 +224,15 @@ export function fillMarks(shapes, spacing, keep, jitter = 0) {
 		if (!inside || !keep(rounded)) return [];
 		return [{ point: rounded, level: Math.max(0, step - (steps - spacing.length + 1)), seed: hash(i + 1e6) }];
 	});
+}
+
+/**
+ * The spacing of each level of a group for its groups (grouped). The finest level keeps only MARK_FINE of its marks, so its
+ * marks are further apart: d / √MARK_FINE.
+ * @param {'peak' | 'forest' | 'dune'} k
+ */
+export function groupSpacing(k) {
+	return MARK_SPACING[k].map((d, l, all) => (l === all.length - 1 ? d / Math.sqrt(MARK_FINE[k]) : d));
 }
 
 /** The whole world as one shape for fillMarks. */
@@ -485,8 +492,20 @@ export function buildFeatures(folder, detail = buildDetail(folder)) {
 	const isDry = (/** @type {[number, number]} */ point) =>
 		point[1] > PLAIN_SOUTH &&
 		isOnLand(point) && !lakes.some(({ ring, box: [x0, y0, x1, y1] }) => point[0] >= x0 && point[0] <= x1 && point[1] >= y0 && point[1] <= y1 && inRing(point, ring));
-	const peaks = grouped(fillMarks([WORLD], MARK_SPACING.peak, (point) => isMountain(point) && isDry(point), MARK_JITTER), MARK_SPACING.peak);
-	const taken = new Set(peaks.map(({ point }) => point.join()));
+	/**
+	 * Keeps MARK_FINE of the marks of the finest level of a group, at random. The seed below the step (MARK_STEPS) of a mark is
+	 * a second random number. Then the groups that got too small go (grouped).
+	 * @template {{ point: number[], level: number, seed: number }} M
+	 */
+	const thinned = (/** @type {M[]} */ marks, /** @type {'peak' | 'forest' | 'dune'} */ k) =>
+		grouped(
+			marks.filter((m) => m.level < MARK_SPACING[k].length - 1 || (m.seed * MARK_STEPS) % 1 < MARK_FINE[k]),
+			groupSpacing(k)
+		);
+	// All mountain points stay taken, also the ones that the thinning leaves out: no tree or dune goes between the mountain marks.
+	const mountains = grouped(fillMarks([WORLD], MARK_SPACING.peak, (point) => isMountain(point) && isDry(point), MARK_JITTER), MARK_SPACING.peak);
+	const taken = new Set(mountains.map(({ point }) => point.join()));
+	const peaks = thinned(mountains, 'peak');
 	/** One feature for each level and step of the marks. */
 	const addMarks = (/** @type {{ point: number[], level: number, seed: number }[]} */ marks, /** @type {{ k: 'peak' | 'forest' | 'dune', z: number, t?: string }} */ properties) =>
 		MARK_SPACING[properties.k].forEach((_, l) => {
@@ -513,20 +532,15 @@ export function buildFeatures(folder, detail = buildDetail(folder)) {
 		if (t) kinds.set(point.join(), t);
 		return !!t;
 	};
-	const trees = grouped(fillMarks([WORLD], MARK_SPACING.forest, isTree, MARK_JITTER), MARK_SPACING.forest);
+	const trees = thinned(fillMarks([WORLD], MARK_SPACING.forest, isTree, MARK_JITTER), 'forest');
 	for (const t of /** @type {const} */ (['pine', 'broadleaf', 'jungle']))
 		addMarks(
 			trees.filter((m) => kinds.get(m.point.join()) === t),
 			/** @type {const} */ ({ k: 'forest', z: 3, t })
 		);
-	// The deserts keep only DUNE_FINE of the finest level. The seed below the step (MARK_STEPS) of a mark is a second random number.
 	const isDesert = desertTester(cover, elevation);
 	const isDune = (/** @type {[number, number]} */ point) => !taken.has(point.join()) && isDry(point) && isDesert(point);
-	const finest = MARK_SPACING.dune.length - 1;
-	const dunes = grouped(
-		fillMarks([WORLD], MARK_SPACING.dune, isDune, MARK_JITTER).filter((m) => m.level < finest || (m.seed * MARK_STEPS) % 1 < DUNE_FINE),
-		MARK_SPACING.dune
-	);
+	const dunes = thinned(fillMarks([WORLD], MARK_SPACING.dune, isDune, MARK_JITTER), 'dune');
 	addMarks(dunes, /** @type {const} */ ({ k: 'dune', z: 3 }));
 	return {
 		features: { type: 'FeatureCollection', features: out },

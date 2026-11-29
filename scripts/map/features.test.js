@@ -2,8 +2,8 @@ import { beforeAll, describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import { geoDistance } from 'd3-geo';
-import { MIN_GROUP, START_GAP, START_GROUP, fillMarks, landTester } from './features.js';
-import { MARK_JITTER, MARK_MIN, MARK_SPACING, MARK_STEPS, RIPPLE_FACTORS } from '../../src/lib/game/marks.js';
+import { MIN_GROUP, START_GAP, START_GROUP, fillMarks, groupSpacing, landTester } from './features.js';
+import { MARK_FINE, MARK_JITTER, MARK_MIN, MARK_SPACING, MARK_STEPS, RIPPLE_FACTORS } from '../../src/lib/game/marks.js';
 
 const FILE = 'static/map/features.json';
 const DETAIL = 'static/map/features-10m.json';
@@ -176,7 +176,8 @@ describe(FILE, () => {
 		const peaks = marksOf('peak');
 		expect(inBox(peaks, [80, 30, 96, 36]).length, 'Tibetan Plateau (approximately 330 before)').toBeLessThanOrEqual(60);
 		expect(inBox(peaks, [-69.5, -21, -66, -15.5]).length, 'Altiplano (approximately 75 before)').toBeLessThanOrEqual(45);
-		expect(inBox(peaks, [76, 27, 92, 30.5]).length, 'Himalayas').toBeGreaterThanOrEqual(80);
+		// 80 of 102 before MARK_FINE kept a third of the finest level (owner request, 2026-11-29: lighter marks); 54 now.
+		expect(inBox(peaks, [76, 27, 92, 30.5]).length, 'Himalayas').toBeGreaterThanOrEqual(42);
 	});
 
 	it('puts tree marks only on forest land, not on the farms (owner request, 2026-11-29)', () => {
@@ -200,12 +201,15 @@ describe(FILE, () => {
 		expect(inBox(dunes, [-75, -12, -50, 2]).length, 'Amazon').toBe(0);
 	});
 
-	it('keeps one third of the dunes of the finest level, so a desert is open land at deep zoom', () => {
+	it('keeps MARK_FINE of the marks of the finest level, so the map is lighter at deep zoom (owner request, 2026-11-29)', () => {
 		// On the full grid the finest level has three times as many points as the coarser levels together.
-		const dunes = marksOf('dune');
-		const ratio = dunes.filter((m) => m.l === 2).length / dunes.filter((m) => m.l < 2).length;
-		expect(ratio).toBeGreaterThan(0.6);
-		expect(ratio).toBeLessThan(1.6);
+		for (const k of GROUPS) {
+			const marks = marksOf(k);
+			const finest = MARK_SPACING[k].length - 1;
+			const ratio = marks.filter((m) => m.l === finest).length / marks.filter((m) => m.l < finest).length;
+			expect(ratio, k).toBeGreaterThan(0.6 * 3 * MARK_FINE[k]);
+			expect(ratio, k).toBeLessThan(1.4 * 3 * MARK_FINE[k]);
+		}
 	});
 
 	it('puts no dune where a mountain or a tree mark is: all use one grid', () => {
@@ -328,8 +332,8 @@ describe(FILE, () => {
 
 	it('shows no group of fewer than MIN_GROUP marks at any level, so single marks do not show (owner request, 2026-11-29)', () => {
 		for (const k of GROUPS)
-			MARK_SPACING[k].forEach((d, level) => {
-				// Two marks are in one group when they are nearer than 1.5 grid steps of this level.
+			groupSpacing(k).forEach((d, level) => {
+				// Two marks are in one group when they are nearer than 1.5 grid steps of this level (of its kept marks at the finest level).
 				const points = marksOf(k).filter((m) => m.l <= level).map((m) => m.p);
 				const cells = new Map();
 				points.forEach((p, i) => {
