@@ -479,11 +479,19 @@
 							: [])
 					]
 					};
-					const from = (list: LayerSpecification[]) => list.map((layer) => ({ ...layer, minzoom }) as LayerSpecification);
+					const from = (list: LayerSpecification[]) =>
+						list.map((layer) => {
+							const key = OPACITY[layer.type as keyof typeof OPACITY];
+							// A change of level shows at once. The hatch keeps its own fade.
+							const paint: Record<string, unknown> = { [`${key}-transition`]: { duration: 0, delay: 0 }, ...layer.paint };
+							if (source === 'detail') paint[key] = levelOpacity(source, (paint[key] as number | undefined) ?? 1);
+							return { ...layer, minzoom, paint } as LayerSpecification;
+						});
 					return { under: from(layers.under), over: from(layers.over) };
 				};
-				// The detailed shapes show from DETAIL_ZOOM, when they are loaded (loadDetail).
-				const [base, detail] = [landLayers('land'), landLayers('detail', DETAIL_ZOOM)];
+				// The detailed shapes show from DETAIL_ZOOM, when they are loaded (loadDetail). Their layers start one level before
+				// with opacity 0 (levelOpacity).
+				const [base, detail] = [landLayers('land'), landLayers('detail', DETAIL_ZOOM - 1)];
 				const globe = new library.Map({
 					container,
 					attributionControl: false,
@@ -599,16 +607,17 @@
 					if (globe.getZoom() >= DETAIL_ZOOM - 1) {
 						loadDetail(globe, base.under.concat(base.over));
 						// When the 10m rivers and lakes are ready, they replace the others from DETAIL_ZOOM.
-						loadOnce(globe, 'features10', () => {
-							for (const { layer } of WATER) globe.setLayerZoomRange(layer.id, 0, DETAIL_ZOOM);
-						});
+						loadOnce(globe, 'features10', () => handOver(globe, WATER.map(({ layer }) => layer), 'features'));
 					}
 					if (globe.getZoom() >= featureBase + FEATURE_LOAD) loadOnce(globe, 'features');
 				});
 
 				const hitAt = (event: MapMouseEvent) => {
 					if (!globe.style) return { shape: undefined };
-					const layers = ['dot', 'shown', 'dot-group', 'land-land', 'detail-land', 'dot-tap', 'shown-tap'].filter((id) => globe.getLayer(id));
+					// Only the land of the level that shows: the other level has its layers near DETAIL_ZOOM too, with opacity 0.
+					const detailed = globe.getZoom() >= DETAIL_ZOOM;
+					const land = [...(detailed && detailState === 'done' ? [] : ['land-land']), ...(detailed ? ['detail-land'] : [])];
+					const layers = ['dot', 'shown', 'dot-group', ...land, 'dot-tap', 'shown-tap'].filter((id) => globe.getLayer(id));
 					const hit = globe.queryRenderedFeatures(event.point, { layers })[0];
 					return hit?.properties.cluster ? { group: hit } : { shape: hit?.properties as MapShape | undefined };
 				};
@@ -694,14 +703,11 @@
 		at(revealAt(n) - TURN_MS, () => turnTo(middle(places)));
 		// The hatch fades in (the transition in its layers).
 		at(still ? 0 : revealAt(n), () => {
-			for (const [id, property] of [
-				['land-hatch', 'fill-opacity'],
-				['land-hatch-edge', 'line-opacity'],
-				['detail-hatch', 'fill-opacity'],
-				['detail-hatch-edge', 'line-opacity'],
-				['dot-hatch', 'icon-opacity']
-			] as const)
-				globe.setPaintProperty(id, property, 1);
+			for (const source of ['land', 'detail']) {
+				globe.setPaintProperty(`${source}-hatch`, 'fill-opacity', levelOpacity(source, 1));
+				globe.setPaintProperty(`${source}-hatch-edge`, 'line-opacity', levelOpacity(source, 1));
+			}
+			globe.setPaintProperty('dot-hatch', 'icon-opacity', 1);
 		});
 	}
 
@@ -748,7 +754,7 @@
 	/** The map features, as symbols with no names. */
 	const FEATURES: Feature[] = [
 		...WATER,
-		...waterOf('features10', DETAIL_ZOOM),
+		...waterOf('features10', DETAIL_ZOOM - 1),
 		// The highest and biggest ranges have faint, small mountain marks at the start zoom (owner request, 2026-11-29: the start
 		// view had no marks). They go when the mountain marks of features.json start to show.
 		{ z: 0.5, until: 2, opacity: 0.55, layer: markOf('peak-start', 'peak', ['==', ['get', 'k'], 'peak'], 0.75, 'start') },
@@ -821,7 +827,8 @@
 			if (on === shown.has(layer.id)) continue;
 			if (on) shown.add(layer.id);
 			else shown.delete(layer.id);
-			if (layer.type !== 'symbol') globe.setPaintProperty(layer.id, OPACITY[layer.type], on ? 1 : 0);
+			// The only areas and lines are the rivers and lakes: each shows on its level (levelOpacity).
+			if (layer.type !== 'symbol') globe.setPaintProperty(layer.id, OPACITY[layer.type], levelOpacity(layer.source, on ? 1 : 0));
 			else {
 				if (on) globe.setPaintProperty(layer.id, 'icon-opacity', opacity);
 				drawMarks(globe);
@@ -919,6 +926,30 @@
 	}
 
 	let detailState: 'none' | 'loading' | 'done' = 'none';
+
+	/**
+	 * The opacity of a layer of land or water on one source: `on` where its level shows. The detailed sources (detail, features10)
+	 * show from DETAIL_ZOOM; the base sources (land, features) show below it, or everywhere until their detailed source is ready.
+	 * Each level keeps its layers one zoom level past the switch, at opacity 0 (MapLibre does not draw them there). So both sources
+	 * keep their tiles near the switch, and the land and the rivers do not vanish while tiles load (owner bug, 2026-11-29). On the
+	 * globe, a plain drag north or south changes the zoom, so a drag near DETAIL_ZOOM crosses it again and again.
+	 */
+	function levelOpacity(source: string, on: number): number | ExpressionSpecification {
+		if (!on) return 0;
+		if (source === 'detail' || source === 'features10') return ['step', ['zoom'], 0, DETAIL_ZOOM, on];
+		const ready = source === 'land' ? detailState === 'done' : lateState.features10 === 'done';
+		return ready ? ['step', ['zoom'], on, DETAIL_ZOOM, 0] : on;
+	}
+
+	/** When the detailed source is ready, the base `layers` of `source` show only below DETAIL_ZOOM (levelOpacity). */
+	function handOver(globe: GlobeMap, layers: { id: string; type: string }[], source: string) {
+		for (const { id, type } of layers) {
+			const key = OPACITY[type as keyof typeof OPACITY];
+			globe.setPaintProperty(id, key, levelOpacity(source, (globe.getPaintProperty(id, key) as number | undefined) ?? 1));
+			globe.setLayerZoomRange(id, 0, DETAIL_ZOOM + 1);
+		}
+	}
+
 	/** Loads the detailed shapes once. When they are ready, they replace the base shapes from DETAIL_ZOOM. */
 	function loadDetail(globe: GlobeMap, baseLayers: LayerSpecification[]) {
 		if (detailState !== 'none') return;
@@ -930,8 +961,8 @@
 				const done = () => {
 					if (!globe.isSourceLoaded('detail')) return;
 					globe.off('sourcedata', done);
-					for (const { id } of baseLayers) globe.setLayerZoomRange(id, 0, DETAIL_ZOOM);
 					detailState = 'done';
+					handOver(globe, baseLayers, 'land');
 				};
 				globe.on('sourcedata', done);
 				void source.setData({ type: 'FeatureCollection', features: landFeatures(world) });
