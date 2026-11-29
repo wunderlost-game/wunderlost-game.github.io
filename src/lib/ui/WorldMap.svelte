@@ -535,6 +535,10 @@
 					moved = ++moves;
 					showFeatures(globe);
 				});
+				globe.on('webglcontextrestored', () => {
+					showFeatures(globe);
+					drawMarks(globe);
+				});
 				globe.on('movestart', (event: { originalEvent?: Event }) => {
 					// A finger, the mouse or the wheel stops a button zoom.
 					if (event.originalEvent) stopSteps();
@@ -729,8 +733,8 @@
 	 * gate from an older latitude made a layer near its gate turn on and off again and again.
 	 */
 	function showFeatures(globe: GlobeMap) {
-		// Before the style loads, there are no layers yet.
-		if (!globe.getLayer(FEATURES[0].layer.id)) return;
+		// Before the style loads, there are no layers yet. While the WebGL context is lost, there is no style.
+		if (!globe.style || !globe.getLayer(FEATURES[0].layer.id)) return;
 		const latitude = globe.getCenter().lat;
 		const zoom = globe.getZoom();
 		featureBase = leastZoom(globe, latitude);
@@ -760,6 +764,8 @@
 	function drawMarks(globe: GlobeMap) {
 		let last = performance.now();
 		const step = () => {
+			// While the WebGL context is lost, MapLibre has no style. The drawing goes on when the context comes back (webglcontextrestored).
+			if (!globe.style) return void (drawFrame = 0);
 			const now = performance.now();
 			const amount = prefersReducedMotion.current ? 1 : (now - last) / DRAW_MS;
 			last = now;
