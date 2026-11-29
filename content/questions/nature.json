@@ -1115,5 +1115,166 @@
 		"asOf": "",
 		"status": "approved",
 		"terms": []
+	},
+	{
+		"id": "nature-ardennes",
+		"category": "nature",
+		"difficulty": 2,
+		"prompt": "Pick countries that the Ardennes forest region runs through",
+		"answers": [
+			"BEL",
+			"LUX",
+			"FRA",
+			"DEU"
+		],
+		"note": "The Wikipedia article says the Ardennes is mainly in Belgium and Luxembourg. It says the region extends into France and Germany. The German part is the Eifel, which many people see as a separate area. This is arguable, so it counts. The Flemish Ardennes in Belgium is a different hill area.",
+		"source": "https://en.wikipedia.org/wiki/Ardennes",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Ardennes",
+				"definition": "A region of hills, plateaus and thick forest."
+			}
+		]
+	},
+	{
+		"id": "nature-africa-highest-point-4000m",
+		"category": "nature",
+		"difficulty": 2,
+		"prompt": "Pick African countries whose highest point is higher than 4,000 m",
+		"answers": [
+			"KEN",
+			"COD",
+			"UGA",
+			"TZA",
+			"RWA",
+			"ETH",
+			"MAR",
+			"CMR"
+		],
+		"note": "The source is the Wikipedia table of elevation extremes by country. Mount Stanley (5,109 m) is on the border of DR Congo and Uganda, so it counts for both. Cameroon is close to the limit: Mount Cameroon is 4,040 m. Lesotho (3,482 m), South Africa (3,446 m), Chad, Sudan and Eritrea are below 4,000 m.",
+		"source": "https://en.wikipedia.org/wiki/List_of_elevation_extremes_by_country",
+		"asOf": "",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "nature-islands-ranked-11-20",
+		"category": "nature",
+		"difficulty": 2,
+		"prompt": "Pick countries with land on an island ranked 11 to 20 by area",
+		"answers": [
+			"IDN",
+			"NZL",
+			"CAN",
+			"CUB",
+			"PHL",
+			"ISL",
+			"IRL",
+			"GBR"
+		],
+		"note": "The source is the table of islands with areas of 1,000 km² or more in the Wikipedia list of islands by area. Ranks 11 to 20 are Sulawesi, South Island, Java, North Island, Newfoundland, Cuba, Luzon, Iceland, Mindanao and Ireland. Ireland counts for the Republic of Ireland and for the United Kingdom (Northern Ireland). Hokkaido is 21st, so Japan does not count. The rank counts islands only. Continents do not count.",
+		"source": "https://en.wikipedia.org/wiki/List_of_islands_by_area",
+		"asOf": "",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "nature-sahel-countries",
+		"category": "nature",
+		"difficulty": 2,
+		"prompt": "Pick countries that the Sahel crosses",
+		"answers": [
+			"SEN",
+			"GMB",
+			"MRT",
+			"MLI",
+			"BFA",
+			"NER",
+			"NGA",
+			"CMR",
+			"TCD",
+			"CAF",
+			"SDN",
+			"SSD",
+			"ERI",
+			"DZA",
+			"CPV",
+			"ETH"
+		],
+		"note": "The source is the list of 15 countries in the Wikipedia infobox for the Sahel. The Sahel has no fixed border. Algeria, Cameroon, Cape Verde, the Central African Republic and South Sudan are arguable, so they count. Ethiopia is not in the infobox, but the WWF lists it as a Sahel country. So Ethiopia is arguable, and it counts.",
+		"source": "https://en.wikipedia.org/wiki/Sahel",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Sahel",
+				"definition": "A wide belt of dry grassland. It lies between a large desert and a wetter region."
+			}
+		]
+	},
+	{
+		"id": "nature-fennoscandia",
+		"category": "nature",
+		"difficulty": 3,
+		"prompt": "Pick countries that have land in Fennoscandia",
+		"answers": [
+			"FIN",
+			"NOR",
+			"RUS",
+			"SWE"
+		],
+		"note": "The Wikipedia article says Fennoscandia includes the Scandinavian and Kola peninsulas, mainland Finland and Karelia. Russia counts for Murmansk Oblast, Karelia and part of Leningrad Oblast. Some people group Denmark with these countries in a political sense. That is not a land test, so Denmark does not count.",
+		"source": "https://en.wikipedia.org/wiki/Fennoscandia",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Fennoscandia",
+				"definition": "A large area of very old rock, forest and lakes."
+			}
+		]
+	},
+	{
+		"id": "nature-coral-sea-coast",
+		"category": "nature",
+		"difficulty": 3,
+		"prompt": "Pick countries that have a coast on the Coral Sea",
+		"answers": [
+			"AUS",
+			"PNG",
+			"SLB",
+			"VUT",
+			"FRA"
+		],
+		"note": "The Wikipedia infobox for the Coral Sea lists these five countries. New Caledonia counts for France. Fiji and Indonesia are not in the list, so they do not count.",
+		"source": "https://en.wikipedia.org/wiki/Coral_Sea",
+		"asOf": "",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "nature-drava-river",
+		"category": "nature",
+		"difficulty": 3,
+		"prompt": "Pick countries that the Drava River flows through or borders",
+		"answers": [
+			"ITA",
+			"AUT",
+			"SVN",
+			"HRV",
+			"HUN"
+		],
+		"note": "The Wikipedia article on the Drava lists these five countries. The river starts in Italy and joins the Danube in Croatia. Hungary counts because the river forms a 133 km part of the border between Croatia and Hungary.",
+		"source": "https://en.wikipedia.org/wiki/Drava",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Drava",
+				"definition": "A river that starts in the mountains. It ends where it joins a larger river."
+			}
+		]
 	}
 ]

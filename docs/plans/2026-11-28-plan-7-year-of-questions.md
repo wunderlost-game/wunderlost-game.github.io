@@ -155,6 +155,15 @@ Batch 4 (2026-11-29):
 - The blind check and the fact check settled 3 answers: Cameroon stays in British West Africa (the infobox lists it), Kenya leaves German East Africa (Wituland was a separate area), and Mauritius counts for English and French.
 - A missed arguable answer costs no points, because only a wrong pick costs 5. So the inclusive rule does not make a question harder.
 
+Batch 5 (2026-11-29):
+
+- The scheduler now keeps questions with almost the same answers 14 days apart (commit 75260c8). So an overlap with another kind of question no longer blocks a topic. This gave back 4 difficulty 1 topics: the Inca Empire, the Indian subcontinent, the Gulf Cooperation Council and the Arab Maghreb Union.
+- 28 drafts. 6 were dropped: 3 names that give a country away (Gulf of Thailand, Indian subcontinent, Iranian languages), Gran Colombia (a claim on disputed land), the tallest minarets (an incomplete list) and the longest rail tunnels (2 lists disagree). 22 questions are approved: 2, 12 and 8. Landmarks has 1/2/3, Nature 0/4/3 and Culture 1/6/2.
+- The reviews moved the Arab Maghreb Union to difficulty 2.
+- The language prompts now say "national official language". Official status only in a state, region or territory does not count.
+- The inclusive rule added arguable answers. Examples are Spain for the Sixth Coalition, Niger for English in West Africa, and Morocco, Tunisia and Egypt for the oldest universities.
+- The web fact check found 4 note defects in 22 questions. All 4 are fixed.
+
 ### Notes: flags, food and music
 
 A separate session writes the rest of plan 7 for Flags, Food and drink, and Music and film. Its batch folder has `decisions.md` with every drop and change.

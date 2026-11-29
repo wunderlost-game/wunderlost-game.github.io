@@ -490,7 +490,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Edvard_Munch",
 		"asOf": false,
-		"risk": "Norway, Austria, Japan, United Kingdom (Turner is English), Belgium. Checked on Wikipedia."
+		"risk": "Norway, Austria, Japan, United Kingdom (Turner is English), Belgium. Checked on Wikipedia.",
+		"skip": "An unapproved kind (people as home of items, calling codes, speed units, paper sizes, anthems, national days, holidays, dances). It waits for the owner."
 	},
 	{
 		"difficulty": 2,
@@ -509,7 +510,8 @@
 		"answersExpected": 6,
 		"source": "https://en.wikipedia.org/wiki/Gabriel_García_Márquez",
 		"asOf": false,
-		"risk": "Colombia, Argentina, Japan, Nigeria, Norway, Denmark. Checked on Wikipedia."
+		"risk": "Colombia, Argentina, Japan, Nigeria, Norway, Denmark. Checked on Wikipedia.",
+		"skip": "An unapproved kind (people as home of items, calling codes, speed units, paper sizes, anthems, national days, holidays, dances). It waits for the owner."
 	},
 	{
 		"difficulty": 2,
@@ -526,7 +528,8 @@
 		"answersExpected": 4,
 		"source": "https://en.wikipedia.org/wiki/Mark_Twain",
 		"asOf": false,
-		"risk": "United States, Ireland, China, Brazil. Twain, Joyce and Mo Yan checked on Wikipedia. Coelho checked on Wikipedia (Brazilian)."
+		"risk": "United States, Ireland, China, Brazil. Twain, Joyce and Mo Yan checked on Wikipedia. Coelho checked on Wikipedia (Brazilian).",
+		"skip": "An unapproved kind (people as home of items, calling codes, speed units, paper sizes, anthems, national days, holidays, dances). It waits for the owner."
 	},
 	{
 		"difficulty": 2,
@@ -544,7 +547,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Pablo_Neruda",
 		"asOf": false,
-		"risk": "Chile, Japan, Russia, United States, Greece. Checked on Wikipedia (Homer: ancient Greek)."
+		"risk": "Chile, Japan, Russia, United States, Greece. Checked on Wikipedia (Homer: ancient Greek).",
+		"skip": "An unapproved kind (people as home of items, calling codes, speed units, paper sizes, anthems, national days, holidays, dances). It waits for the owner."
 	},
 	{
 		"difficulty": 2,
@@ -563,7 +567,8 @@
 		"answersExpected": 6,
 		"source": "https://en.wikipedia.org/wiki/Plato",
 		"asOf": false,
-		"risk": "Greece, China, France, Netherlands, Germany, United Kingdom (Locke is English). Checked on Wikipedia. Spinoza: born and lived in the Dutch Republic."
+		"risk": "Greece, China, France, Netherlands, Germany, United Kingdom (Locke is English). Checked on Wikipedia. Spinoza: born and lived in the Dutch Republic.",
+		"skip": "An unapproved kind (people as home of items, calling codes, speed units, paper sizes, anthems, national days, holidays, dances). It waits for the owner."
 	},
 	{
 		"difficulty": 2,
@@ -582,7 +587,8 @@
 		"answersExpected": 6,
 		"source": "https://en.wikipedia.org/wiki/Antoni_Gaudí",
 		"asOf": false,
-		"risk": "Spain, United States, Brazil, Finland, Japan, Denmark. Checked on Wikipedia (Wright: from memory)."
+		"risk": "Spain, United States, Brazil, Finland, Japan, Denmark. Checked on Wikipedia (Wright: from memory).",
+		"skip": "An unapproved kind (people as home of items, calling codes, speed units, paper sizes, anthems, national days, holidays, dances). It waits for the owner."
 	},
 	{
 		"difficulty": 2,
@@ -601,7 +607,8 @@
 		"answersExpected": 6,
 		"source": "https://en.wikipedia.org/wiki/Astrid_Lindgren",
 		"asOf": false,
-		"risk": "Sweden, Italy, Belgium, France, United Kingdom, Finland. Checked on Wikipedia. Jansson is Finland-Swedish (Finnish). Dahl is British (born in Wales)."
+		"risk": "Sweden, Italy, Belgium, France, United Kingdom, Finland. Checked on Wikipedia. Jansson is Finland-Swedish (Finnish). Dahl is British (born in Wales).",
+		"skip": "An unapproved kind (people as home of items, calling codes, speed units, paper sizes, anthems, national days, holidays, dances). It waits for the owner."
 	},
 	{
 		"difficulty": 2,
@@ -619,7 +626,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Impressionism",
 		"asOf": false,
-		"risk": "France (from memory), Italy, Germany, Netherlands, Switzerland (Zurich). Futurism, Bauhaus, De Stijl and Dada checked on Wikipedia. Bauhaus is a school, so the note must say so."
+		"risk": "France (from memory), Italy, Germany, Netherlands, Switzerland (Zurich). Futurism, Bauhaus, De Stijl and Dada checked on Wikipedia. Bauhaus is a school, so the note must say so.",
+		"skip": "An unapproved kind (people as home of items, calling codes, speed units, paper sizes, anthems, national days, holidays, dances). It waits for the owner."
 	},
 	{
 		"difficulty": 2,
@@ -636,7 +644,8 @@
 		"answersExpected": 4,
 		"source": "https://en.wikipedia.org/wiki/La_Tomatina",
 		"asOf": false,
-		"risk": "Spain, Germany, Thailand, Peru. Tomatina, Oktoberfest, Songkran checked on Wikipedia. Inti Raymi: Inca ceremony held in Cusco, Peru (settle in the note). Songkran is also kept in Laos and Cambodia under other names."
+		"risk": "Spain, Germany, Thailand, Peru. Tomatina, Oktoberfest, Songkran checked on Wikipedia. Inti Raymi: Inca ceremony held in Cusco, Peru (settle in the note). Songkran is also kept in Laos and Cambodia under other names.",
+		"skip": "An unapproved kind (people as home of items, calling codes, speed units, paper sizes, anthems, national days, holidays, dances). It waits for the owner."
 	},
 	{
 		"difficulty": 2,
@@ -654,7 +663,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Asterix",
 		"asOf": false,
-		"risk": "France, Argentina, Japan, United States, Belgium. Checked on Wikipedia first sentences (French, Argentine, Japanese, American, Belgian creator)."
+		"risk": "France, Argentina, Japan, United States, Belgium. Checked on Wikipedia first sentences (French, Argentine, Japanese, American, Belgian creator).",
+		"skip": "An unapproved kind (people as home of items, calling codes, speed units, paper sizes, anthems, national days, holidays, dances). It waits for the owner."
 	},
 	{
 		"difficulty": 2,
@@ -673,7 +683,8 @@
 		"answersExpected": 6,
 		"source": "https://en.wikipedia.org/wiki/Coco_Chanel",
 		"asOf": false,
-		"risk": "France, Italy, Japan, Spain, United Kingdom, United States. Checked on Wikipedia. These names are also brands: check that the Tech and industry category does not use them."
+		"risk": "France, Italy, Japan, Spain, United Kingdom, United States. Checked on Wikipedia. These names are also brands: check that the Tech and industry category does not use them.",
+		"skip": "An unapproved kind (people as home of items, calling codes, speed units, paper sizes, anthems, national days, holidays, dances). It waits for the owner."
 	},
 	{
 		"difficulty": 3,
@@ -897,7 +908,8 @@
 		"answersExpected": 10,
 		"source": "https://en.wikipedia.org/wiki/Brahmic_scripts",
 		"asOf": false,
-		"risk": "Bangladesh, Bhutan, Cambodia, India, Laos, Myanmar, Nepal, Singapore (Tamil), Sri Lanka, Thailand. From memory: the Wikipedia page does not list official languages, so choose a better source."
+		"risk": "Bangladesh, Bhutan, Cambodia, India, Laos, Myanmar, Nepal, Singapore (Tamil), Sri Lanka, Thailand. From memory: the Wikipedia page does not list official languages, so choose a better source.",
+		"batch": 5
 	},
 	{
 		"difficulty": 3,
@@ -926,7 +938,8 @@
 		"answersExpected": 4,
 		"source": "https://en.wikipedia.org/wiki/Creole_language",
 		"asOf": false,
-		"risk": "Haiti, Papua New Guinea, Seychelles, Vanuatu. From memory. Cabo Verde is an edge case."
+		"risk": "Haiti, Papua New Guinea, Seychelles, Vanuatu. From memory. Cabo Verde is an edge case.",
+		"batch": 5
 	},
 	{
 		"difficulty": 3,
@@ -956,7 +969,9 @@
 		"answersExpected": 4,
 		"source": "https://en.wikipedia.org/wiki/Iranian_languages",
 		"asOf": false,
-		"risk": "Afghanistan, Iran, Iraq (Kurdish), Tajikistan. From memory."
+		"risk": "Afghanistan, Iran, Iraq (Kurdish), Tajikistan. From memory.",
+		"batch": 5,
+		"skip": "The name gives Iran away (batch 5 review)."
 	},
 	{
 		"difficulty": 3,
@@ -970,7 +985,8 @@
 		"answersExpected": 13,
 		"source": "https://en.wikipedia.org/wiki/List_of_countries_and_territories_where_English_is_an_official_language",
 		"asOf": false,
-		"risk": "Count checked on the Wikipedia page in this session. 13 de jure: Fiji, Kiribati, Marshall Islands, Micronesia, Nauru, New Zealand, Palau, Papua New Guinea, Samoa, Solomon Islands, Tonga, Tuvalu, Vanuatu. Australia is English-speaking without a law: settle in the note. 2 splits of one trait with the Americas topic."
+		"risk": "Count checked on the Wikipedia page in this session. 13 de jure: Fiji, Kiribati, Marshall Islands, Micronesia, Nauru, New Zealand, Palau, Papua New Guinea, Samoa, Solomon Islands, Tonga, Tuvalu, Vanuatu. Australia is English-speaking without a law: settle in the note. 2 splits of one trait with the Americas topic.",
+		"skip": "Approximately 0.85 overlap with culture-commonwealth-oceania."
 	},
 	{
 		"difficulty": 3,
@@ -984,7 +1000,9 @@
 		"answersExpected": 6,
 		"source": "https://en.wikipedia.org/wiki/Mediterranean_Sea",
 		"asOf": false,
-		"risk": "Algeria, Lebanon, Libya, Malta, Monaco, Tunisia. From memory. Greece (Athens) is an edge case."
+		"risk": "Algeria, Lebanon, Libya, Malta, Monaco, Tunisia. From memory. Greece (Athens) is an edge case.",
+		"batch": 5,
+		"skip": "No consistent \"on the coast\" test for Rome, Athens and Tunis (batch 5 draft)."
 	},
 	{
 		"difficulty": 3,
@@ -998,7 +1016,9 @@
 		"answersExpected": 7,
 		"source": "https://en.wikipedia.org/wiki/Indian_Ocean",
 		"asOf": false,
-		"risk": "Comoros, Maldives, Mauritius, Mozambique, Seychelles, Somalia, Sri Lanka (Colombo or Kotte edge case). From memory."
+		"risk": "Comoros, Maldives, Mauritius, Mozambique, Seychelles, Somalia, Sri Lanka (Colombo or Kotte edge case). From memory.",
+		"batch": 5,
+		"skip": "No single source for \"on the coast\", and marginal seas decide answers (batch 5 draft)."
 	},
 	{
 		"difficulty": 3,
@@ -1012,7 +1032,8 @@
 		"answersExpected": 13,
 		"source": "https://en.wikipedia.org/wiki/North_American_Numbering_Plan",
 		"asOf": false,
-		"risk": "Count checked on the Wikipedia page in this session. 13 sovereign states: Antigua and Barbuda, Bahamas, Barbados, Canada, Dominica, Dominican Republic, Grenada, Jamaica, Saint Kitts and Nevis, Saint Lucia, Saint Vincent and the Grenadines, Trinidad and Tobago, United States."
+		"risk": "Count checked on the Wikipedia page in this session. 13 sovereign states: Antigua and Barbuda, Bahamas, Barbados, Canada, Dominica, Dominican Republic, Grenada, Jamaica, Saint Kitts and Nevis, Saint Lucia, Saint Vincent and the Grenadines, Trinidad and Tobago, United States.",
+		"skip": "An unapproved kind (people as home of items, calling codes, speed units, paper sizes, anthems, national days, holidays, dances). It waits for the owner."
 	},
 	{
 		"difficulty": 3,
@@ -1026,7 +1047,8 @@
 		"answersExpected": 14,
 		"source": "https://en.wikipedia.org/wiki/Miles_per_hour",
 		"asOf": true,
-		"risk": "Count checked on the Wikipedia page in this session. 14: Antigua and Barbuda, Bahamas, Belize, Dominica, Grenada, Liberia (occasional), Marshall Islands, Micronesia, Palau, Saint Kitts and Nevis, Saint Lucia, Saint Vincent and the Grenadines, United Kingdom, United States. Liberia is an edge case."
+		"risk": "Count checked on the Wikipedia page in this session. 14: Antigua and Barbuda, Bahamas, Belize, Dominica, Grenada, Liberia (occasional), Marshall Islands, Micronesia, Palau, Saint Kitts and Nevis, Saint Lucia, Saint Vincent and the Grenadines, United Kingdom, United States. Liberia is an edge case.",
+		"skip": "An unapproved kind (people as home of items, calling codes, speed units, paper sizes, anthems, national days, holidays, dances). It waits for the owner."
 	},
 	{
 		"difficulty": 3,
@@ -1040,7 +1062,8 @@
 		"answersExpected": 13,
 		"source": "https://en.wikipedia.org/wiki/Letter_(paper_size)",
 		"asOf": true,
-		"risk": "Count checked on the Wikipedia page in this session. Page (Unicode CLDR footnote): Belize, Canada, Chile, Colombia, Costa Rica, El Salvador, Guatemala, Mexico, Nicaragua, Panama, Philippines, United States, Venezuela. Sources differ."
+		"risk": "Count checked on the Wikipedia page in this session. Page (Unicode CLDR footnote): Belize, Canada, Chile, Colombia, Costa Rica, El Salvador, Guatemala, Mexico, Nicaragua, Panama, Philippines, United States, Venezuela. Sources differ.",
+		"skip": "An unapproved kind (people as home of items, calling codes, speed units, paper sizes, anthems, national days, holidays, dances). It waits for the owner."
 	},
 	{
 		"difficulty": 3,
@@ -1054,7 +1077,8 @@
 		"answersExpected": 4,
 		"source": "https://en.wikipedia.org/wiki/List_of_national_anthems",
 		"asOf": true,
-		"risk": "Bosnia and Herzegovina (page), Kosovo, San Marino, Spain (from memory). Spain may add words."
+		"risk": "Bosnia and Herzegovina (page), Kosovo, San Marino, Spain (from memory). Spain may add words.",
+		"skip": "An unapproved kind (people as home of items, calling codes, speed units, paper sizes, anthems, national days, holidays, dances). It waits for the owner."
 	},
 	{
 		"difficulty": 3,
@@ -1068,7 +1092,8 @@
 		"answersExpected": 6,
 		"source": "https://en.wikipedia.org/wiki/List_of_national_independence_days",
 		"asOf": false,
-		"risk": "Count checked on the Wikipedia page in this session. Albania, Chad, Republic of the Congo, Mauritania, Panama, Timor-Leste. The page lists Chad and Congo for Republic Day."
+		"risk": "Count checked on the Wikipedia page in this session. Albania, Chad, Republic of the Congo, Mauritania, Panama, Timor-Leste. The page lists Chad and Congo for Republic Day.",
+		"skip": "An unapproved kind (people as home of items, calling codes, speed units, paper sizes, anthems, national days, holidays, dances). It waits for the owner."
 	},
 	{
 		"difficulty": 3,
@@ -1082,7 +1107,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/List_of_national_independence_days",
 		"asOf": false,
-		"risk": "Count checked on the Wikipedia page in this session. Costa Rica, El Salvador, Guatemala, Honduras, Nicaragua."
+		"risk": "Count checked on the Wikipedia page in this session. Costa Rica, El Salvador, Guatemala, Honduras, Nicaragua.",
+		"skip": "An unapproved kind (people as home of items, calling codes, speed units, paper sizes, anthems, national days, holidays, dances). It waits for the owner."
 	},
 	{
 		"difficulty": 3,
@@ -1096,7 +1122,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Thanksgiving",
 		"asOf": true,
-		"risk": "Count checked on the Wikipedia page in this session. Canada, Grenada, Liberia, Saint Lucia, United States. The Grenada holiday is unrelated to the North American one."
+		"risk": "Count checked on the Wikipedia page in this session. Canada, Grenada, Liberia, Saint Lucia, United States. The Grenada holiday is unrelated to the North American one.",
+		"skip": "An unapproved kind (people as home of items, calling codes, speed units, paper sizes, anthems, national days, holidays, dances). It waits for the owner."
 	},
 	{
 		"difficulty": 3,
@@ -1129,7 +1156,8 @@
 		"answersExpected": 6,
 		"source": "https://en.wikipedia.org/wiki/Fernando_Botero",
 		"asOf": false,
-		"risk": "Colombia, Brazil, Czechia, Finland, Ecuador, Sweden. Checked on Wikipedia."
+		"risk": "Colombia, Brazil, Czechia, Finland, Ecuador, Sweden. Checked on Wikipedia.",
+		"skip": "An unapproved kind (people as home of items, calling codes, speed units, paper sizes, anthems, national days, holidays, dances). It waits for the owner."
 	},
 	{
 		"difficulty": 3,
@@ -1148,7 +1176,8 @@
 		"answersExpected": 6,
 		"source": "https://en.wikipedia.org/wiki/Naguib_Mahfouz",
 		"asOf": false,
-		"risk": "Egypt, Turkey, Albania, South Korea, Kenya, Portugal. Checked on Wikipedia. Mahfouz, Pamuk, Han Kang and Saramago won the Nobel Prize in Literature, so there is a link to the Nobel topic."
+		"risk": "Egypt, Turkey, Albania, South Korea, Kenya, Portugal. Checked on Wikipedia. Mahfouz, Pamuk, Han Kang and Saramago won the Nobel Prize in Literature, so there is a link to the Nobel topic.",
+		"skip": "An unapproved kind (people as home of items, calling codes, speed units, paper sizes, anthems, national days, holidays, dances). It waits for the owner."
 	},
 	{
 		"difficulty": 3,
@@ -1166,7 +1195,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Fernando_Pessoa",
 		"asOf": false,
-		"risk": "Portugal, Hungary, Ukraine, Nicaragua, Senegal. Checked on Wikipedia."
+		"risk": "Portugal, Hungary, Ukraine, Nicaragua, Senegal. Checked on Wikipedia.",
+		"skip": "An unapproved kind (people as home of items, calling codes, speed units, paper sizes, anthems, national days, holidays, dances). It waits for the owner."
 	},
 	{
 		"difficulty": 3,
@@ -1184,7 +1214,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Søren_Kierkegaard",
 		"asOf": false,
-		"risk": "Denmark, Tunisia, Italy, Romania, Germany. Checked on Wikipedia."
+		"risk": "Denmark, Tunisia, Italy, Romania, Germany. Checked on Wikipedia.",
+		"skip": "An unapproved kind (people as home of items, calling codes, speed units, paper sizes, anthems, national days, holidays, dances). It waits for the owner."
 	},
 	{
 		"difficulty": 3,
@@ -1203,7 +1234,8 @@
 		"answersExpected": 6,
 		"source": "https://en.wikipedia.org/wiki/Luis_Barragán",
 		"asOf": false,
-		"risk": "Mexico, Switzerland, Portugal, Sri Lanka, Egypt, India. Checked on Wikipedia."
+		"risk": "Mexico, Switzerland, Portugal, Sri Lanka, Egypt, India. Checked on Wikipedia.",
+		"skip": "An unapproved kind (people as home of items, calling codes, speed units, paper sizes, anthems, national days, holidays, dances). It waits for the owner."
 	},
 	{
 		"difficulty": 3,
@@ -1221,7 +1253,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Constantin_Brâncuși",
 		"asOf": false,
-		"risk": "Romania, Switzerland, France, Italy, United Kingdom (Moore is English). Checked on Wikipedia."
+		"risk": "Romania, Switzerland, France, Italy, United Kingdom (Moore is English). Checked on Wikipedia.",
+		"skip": "An unapproved kind (people as home of items, calling codes, speed units, paper sizes, anthems, national days, holidays, dances). It waits for the owner."
 	},
 	{
 		"difficulty": 3,
@@ -1239,7 +1272,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Polka",
 		"asOf": false,
-		"risk": "Czechia (Bohemia), Ukraine, New Zealand, Greece, India. Checked on Wikipedia. Polka is also music: check the Music category does not use it."
+		"risk": "Czechia (Bohemia), Ukraine, New Zealand, Greece, India. Checked on Wikipedia. Polka is also music: check the Music category does not use it.",
+		"skip": "An unapproved kind (people as home of items, calling codes, speed units, paper sizes, anthems, national days, holidays, dances). It waits for the owner."
 	},
 	{
 		"difficulty": 3,
@@ -1256,7 +1290,8 @@
 		"answersExpected": 4,
 		"source": "https://en.wikipedia.org/wiki/Chess",
 		"asOf": false,
-		"risk": "India (chess, from memory: the first sentence checked does not name it), China, Japan, Egypt. Go, Shogi and Senet checked on Wikipedia. Chess home needs a check in the article text."
+		"risk": "India (chess, from memory: the first sentence checked does not name it), China, Japan, Egypt. Go, Shogi and Senet checked on Wikipedia. Chess home needs a check in the article text.",
+		"skip": "An unapproved kind (people as home of items, calling codes, speed units, paper sizes, anthems, national days, holidays, dances). It waits for the owner."
 	},
 	{
 		"difficulty": 3,
@@ -1304,7 +1339,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Armenian_alphabet",
 		"asOf": false,
-		"risk": "Armenia, Georgia, Cambodia, Laos, Myanmar. Each script is named for one national language on its Wikipedia page. Khmer script is also used for Pali in Thailand but the home is Cambodia. Hangul is not used because the home is both Koreas."
+		"risk": "Armenia, Georgia, Cambodia, Laos, Myanmar. Each script is named for one national language on its Wikipedia page. Khmer script is also used for Pali in Thailand but the home is Cambodia. Hangul is not used because the home is both Koreas.",
+		"skip": "An unapproved kind (people as home of items, calling codes, speed units, paper sizes, anthems, national days, holidays, dances). It waits for the owner."
 	},
 	{
 		"asOf": true,
@@ -1661,7 +1697,8 @@
 		"answersExpected": 20,
 		"source": "https://en.wikipedia.org/wiki/Asia-Pacific_Economic_Cooperation",
 		"asOf": true,
-		"risk": "21 economies. Hong Kong counts for China. Taiwan joins as Chinese Taipei and is an answer (note gives only the fact). 20 answers is the maximum. Political risk: Taiwan, Russia."
+		"risk": "21 economies. Hong Kong counts for China. Taiwan joins as Chinese Taipei and is an answer (note gives only the fact). 20 answers is the maximum. Political risk: Taiwan, Russia.",
+		"batch": 5
 	},
 	{
 		"difficulty": 2,
@@ -1730,7 +1767,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/List_of_official_languages_by_country_and_territory",
 		"asOf": false,
-		"risk": "Only 5. Cameroon is Central Africa. Cabo Verde and others use French or Portuguese. Overlap 0.42 with ECOWAS. Source page was cut before Sierra Leone and Nigeria; both are well known."
+		"risk": "Only 5. Cameroon is Central Africa. Cabo Verde and others use French or Portuguese. Overlap 0.42 with ECOWAS. Source page was cut before Sierra Leone and Nigeria; both are well known.",
+		"batch": 5
 	},
 	{
 		"difficulty": 2,
@@ -1769,7 +1807,8 @@
 		"answersExpected": 6,
 		"source": "https://en.wikipedia.org/wiki/List_of_Nobel_laureates_in_Literature",
 		"asOf": false,
-		"risk": "Tagore (India), Agnon (Israel), Kawabata and Oe (Japan), Pamuk (Turkey), Mo Yan (China), Han Kang (South Korea). Gao Xingjian is listed as Taiwan, China, France: do not count Taiwan. Turkey and Israel are Asian by UN scheme. 2026 winner (Anne Carson, Canada and Iceland per the Wikipedia list) has no effect here."
+		"risk": "Tagore (India), Agnon (Israel), Kawabata and Oe (Japan), Pamuk (Turkey), Mo Yan (China), Han Kang (South Korea). Gao Xingjian is listed as Taiwan, China, France: do not count Taiwan. Turkey and Israel are Asian by UN scheme. 2026 winner (Anne Carson, Canada and Iceland per the Wikipedia list) has no effect here.",
+		"batch": 5
 	},
 	{
 		"difficulty": 2,
@@ -1793,7 +1832,8 @@
 		"answersExpected": 17,
 		"source": "https://en.wikipedia.org/wiki/Austronesian_languages",
 		"asOf": false,
-		"risk": "Edge cases: Hiri Motu (PNG), Malay (Singapore), Maori (New Zealand), Tetum (Timor-Leste). Bislama (Vanuatu) is a creole, no. Source page does not list countries by law: a second source (official languages list) is needed. Risk: high, weak source."
+		"risk": "Edge cases: Hiri Motu (PNG), Malay (Singapore), Maori (New Zealand), Tetum (Timor-Leste). Bislama (Vanuatu) is a creole, no. Source page does not list countries by law: a second source (official languages list) is needed. Risk: high, weak source.",
+		"batch": 5
 	},
 	{
 		"difficulty": 3,
@@ -1837,7 +1877,8 @@
 		"answersExpected": 4,
 		"source": "https://en.wikipedia.org/wiki/Andean_Community",
 		"asOf": true,
-		"risk": "Venezuela left in 2006 and Chile in 1976. Overlap 0.57 with nature-andes-countries. Check comunidadandina.org because the page is old."
+		"risk": "Venezuela left in 2006 and Chile in 1976. Overlap 0.57 with nature-andes-countries. Check comunidadandina.org because the page is old.",
+		"batch": 5
 	},
 	{
 		"difficulty": 3,
@@ -1933,5 +1974,35 @@
 		"asOf": true,
 		"risk": "Fixed 5 members since 1956. Overlap 0.67 with sports-olympic-golf-gold (other kind). The term must not name a language.",
 		"batch": 4
+	},
+	{
+		"asOf": true,
+		"items": [
+			"Gulf Cooperation Council"
+		],
+		"risk": "0.75 with nature-persian-gulf-coast (another kind). The prompt names the Gulf, so Iran and Iraq are near misses: say so.",
+		"difficulty": 1,
+		"family": "O",
+		"topic": "Gulf Cooperation Council members",
+		"test": "The country is a member of the Gulf Cooperation Council on the date of the check",
+		"prompt": "Pick countries in the Gulf Cooperation Council in November 2026",
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Gulf_Cooperation_Council",
+		"batch": 5
+	},
+	{
+		"asOf": true,
+		"items": [
+			"Arab Maghreb Union"
+		],
+		"risk": "The union is dormant, but its 5 members stay. No disputed borders in the note (Western Sahara is not a member). 0.80 with food-couscous-unesco (another kind).",
+		"difficulty": 1,
+		"family": "O",
+		"topic": "Arab Maghreb Union members",
+		"test": "The country is a member of the Arab Maghreb Union on the date of the check",
+		"prompt": "Pick countries in the Arab Maghreb Union in November 2026",
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Arab_Maghreb_Union",
+		"batch": 5
 	}
 ]

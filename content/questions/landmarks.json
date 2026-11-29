@@ -1488,5 +1488,151 @@
 		"asOf": "",
 		"status": "approved",
 		"terms": []
+	},
+	{
+		"id": "landmarks-sixth-coalition-battles",
+		"category": "landmarks",
+		"difficulty": 2,
+		"prompt": "Pick countries where battles of the War of the Sixth Coalition were fought",
+		"answers": [
+			"POL",
+			"DEU",
+			"CZE",
+			"FRA",
+			"ITA",
+			"HRV",
+			"MNE",
+			"SVN",
+			"NLD",
+			"BEL",
+			"AUT",
+			"ESP"
+		],
+		"note": "The battles are in the navigation box of the article. Sehested and Bornhöved are in Germany today, so Denmark is not an answer. Feistritz im Rosental is in Austria. The article also covers the Peninsular War of 1813, for example Vitoria. So Spain is arguable, and it counts. The invasion of Russia was an earlier campaign. Sea battles add no country.",
+		"source": "https://en.wikipedia.org/wiki/War_of_the_Sixth_Coalition",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "War of the Sixth Coalition",
+				"definition": "A war from 1812 to 1814. A group of allied states fought one emperor."
+			}
+		]
+	},
+	{
+		"id": "landmarks-oldest-universities",
+		"category": "landmarks",
+		"difficulty": 2,
+		"prompt": "Pick countries with a university among the 10 oldest universities in continuous operation",
+		"answers": [
+			"ITA",
+			"GBR",
+			"ESP",
+			"PRT",
+			"CZE",
+			"MAR",
+			"TUN",
+			"EGY"
+		],
+		"note": "The page lists universities by the year that historians recognise them as universities. The first 10 rows are in Italy, the United Kingdom, Spain, Portugal and Czechia. The main list leaves out Al-Qarawiyyin, Ez-Zitouna and Al-Azhar, because they started as mosque schools. Guinness World Records calls Al-Qarawiyyin the oldest university. So Morocco, Tunisia and Egypt are arguable, and they count. The University of Paris closed in 1793, so France does not count.",
+		"source": "https://en.wikipedia.org/wiki/List_of_oldest_universities_in_continuous_operation",
+		"asOf": "",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "landmarks-kanem-bornu-lands",
+		"category": "landmarks",
+		"difficulty": 3,
+		"prompt": "Pick countries with land that was part of the Kanem-Bornu Empire",
+		"answers": [
+			"NGA",
+			"NER",
+			"CMR",
+			"LBY",
+			"DZA",
+			"SDN",
+			"TCD"
+		],
+		"note": "The lead of the article lists these seven countries as areas that the empire once ruled. The empire lasted for many centuries, so its borders changed over time.",
+		"source": "https://en.wikipedia.org/wiki/Kanem%E2%80%93Bornu_Empire",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Kanem-Bornu Empire",
+				"definition": "A Muslim empire that lasted for many centuries. Its rulers were called mai."
+			}
+		]
+	},
+	{
+		"id": "landmarks-mahdist-state-lands",
+		"category": "landmarks",
+		"difficulty": 3,
+		"prompt": "Pick countries with land that was part of the Mahdist State",
+		"answers": [
+			"SDN",
+			"SSD",
+			"CAF",
+			"ETH",
+			"ERI",
+			"TCD"
+		],
+		"note": "The infobox lists these 6 countries. Egypt is not in the infobox, so it is not an answer.",
+		"source": "https://en.wikipedia.org/wiki/Mahdist_State",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Mahdist State",
+				"definition": "A Muslim state of the late 19th century. A religious leader called the Mahdi founded it."
+			}
+		]
+	},
+	{
+		"id": "landmarks-largest-churches-floor-area",
+		"category": "landmarks",
+		"difficulty": 3,
+		"prompt": "Pick countries with a church among the 10 largest by floor area in November 2026",
+		"answers": [
+			"VAT",
+			"BRA",
+			"POL",
+			"ESP",
+			"ITA",
+			"USA",
+			"GBR",
+			"PRT",
+			"ROU"
+		],
+		"note": "The list ranks churches by interior floor area. Spain and Italy each have 2 churches in the first 10. The list includes the Mosque-Cathedral of Córdoba as a converted building. Without it, the People's Salvation Cathedral in Romania enters the first 10. So Romania is arguable, and it counts.",
+		"source": "https://en.wikipedia.org/wiki/List_of_largest_church_buildings",
+		"asOf": "2026-11-29",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "landmarks-inca-empire-lands",
+		"category": "landmarks",
+		"difficulty": 1,
+		"prompt": "Pick countries with land that was part of the Inca Empire",
+		"answers": [
+			"ARG",
+			"BOL",
+			"CHL",
+			"COL",
+			"ECU",
+			"PER"
+		],
+		"note": "Wikipedia lists 6 present-day countries. Argentina counts for the north-west. Chile counts for the land north of the Maule River. Colombia counts for a small area in the far south-west. Brazil was not part of the empire.",
+		"source": "https://en.wikipedia.org/wiki/Inca_Empire",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Inca Empire",
+				"definition": "A large state with a strong army and a network of roads. Its ruler was called the Sapa Inca."
+			}
+		]
 	}
 ]

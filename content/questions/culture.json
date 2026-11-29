@@ -1615,5 +1615,244 @@
 		"asOf": "2026-11-28",
 		"status": "approved",
 		"terms": []
+	},
+	{
+		"id": "culture-apec-members",
+		"category": "culture",
+		"difficulty": 2,
+		"prompt": "Pick countries that are members of APEC in November 2026",
+		"answers": [
+			"AUS",
+			"BRN",
+			"CAN",
+			"CHL",
+			"CHN",
+			"IDN",
+			"JPN",
+			"MYS",
+			"MEX",
+			"NZL",
+			"PNG",
+			"PER",
+			"PHL",
+			"RUS",
+			"SGP",
+			"KOR",
+			"TWN",
+			"THA",
+			"USA",
+			"VNM"
+		],
+		"note": "APEC has 21 members, called economies. Hong Kong is a member, and it counts for China. Taiwan is a member as Chinese Taipei. The source is the Wikipedia list of members.",
+		"source": "https://en.wikipedia.org/wiki/Asia-Pacific_Economic_Cooperation",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "APEC",
+				"definition": "A group of economies that work together on trade. The members meet each year."
+			}
+		]
+	},
+	{
+		"id": "culture-austronesian-official",
+		"category": "culture",
+		"difficulty": 2,
+		"prompt": "Pick countries with an Austronesian national official language in November 2026",
+		"answers": [
+			"IDN",
+			"MYS",
+			"BRN",
+			"SGP",
+			"PHL",
+			"TLS",
+			"MDG",
+			"NZL",
+			"PLW",
+			"MHL",
+			"KIR",
+			"NRU",
+			"WSM",
+			"TON",
+			"FJI",
+			"TUV",
+			"PNG",
+			"TWN"
+		],
+		"note": "Malay is official in Malaysia, Brunei and Singapore. Hiri Motu is official in Papua New Guinea, and it is a simple form of the Austronesian language Motu. Fiji is arguable, so it counts: the 2013 constitution names no official language, but the source list gives Fijian. Taiwan is arguable, so it counts: Mandarin is the de facto language, but the law names the Formosan languages as national languages. Bislama in Vanuatu is a creole, so Vanuatu does not count. Official status only in a state or territory does not count. So Micronesia and the United States do not count. The source is the Wikipedia list of official languages.",
+		"source": "https://en.wikipedia.org/wiki/List_of_official_languages_by_country_and_territory",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Austronesian",
+				"definition": "A large family of related languages. People speak these languages on many islands and coasts."
+			}
+		]
+	},
+	{
+		"id": "culture-nobel-literature-asia",
+		"category": "culture",
+		"difficulty": 2,
+		"prompt": "Pick Asian countries with a Nobel Literature winner (prizes up to 2026)",
+		"answers": [
+			"IND",
+			"ISR",
+			"JPN",
+			"TUR",
+			"CHN",
+			"KOR"
+		],
+		"note": "The source is the Wikipedia list of laureates. China counts for Gao Xingjian (2000) and Mo Yan (2012). Gao Xingjian is listed for China and France, so Taiwan does not count. Kazuo Ishiguro is listed for the United Kingdom only. Doris Lessing was born in Iran, but she is listed for the United Kingdom only. Turkey and Israel are in Asia by the UN scheme.",
+		"source": "https://en.wikipedia.org/wiki/List_of_Nobel_laureates_in_Literature",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Nobel Literature",
+				"definition": "A yearly prize for a writer. A committee chooses the winner."
+			}
+		]
+	},
+	{
+		"id": "culture-english-official-west-africa",
+		"category": "culture",
+		"difficulty": 2,
+		"prompt": "Pick West African countries where English is an official language in November 2026",
+		"answers": [
+			"GMB",
+			"GHA",
+			"LBR",
+			"NGA",
+			"SLE",
+			"BFA",
+			"NER"
+		],
+		"note": "West Africa follows the UN scheme. Burkina Faso is arguable, so it counts: the source list gives English as a language for work. Niger is arguable, so it counts: its 2025 charter makes English a language for work, as TRT Afrika reports. The Wikipedia list does not show this. Cameroon is in Central Africa, so it does not count. The source is the Wikipedia list of official languages.",
+		"source": "https://en.wikipedia.org/wiki/List_of_official_languages_by_country_and_territory",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "culture-brahmic-official-script",
+		"category": "culture",
+		"difficulty": 3,
+		"prompt": "Pick countries where a national official language uses a Brahmic script in November 2026",
+		"answers": [
+			"BGD",
+			"BTN",
+			"KHM",
+			"IND",
+			"LAO",
+			"MMR",
+			"NPL",
+			"SGP",
+			"LKA",
+			"THA",
+			"FJI"
+		],
+		"note": "Singapore counts because Tamil is official, and it uses the Tamil script. Bhutan counts because Dzongkha uses a Tibetan script. Fiji is arguable, so it counts: the source list gives Hindi, but the 2013 constitution names no official language. The Maldives and Pakistan do not count, because they use other scripts. Official status only in a region does not count, so Tibetan in China does not count. The source is the Wikipedia list of official languages.",
+		"source": "https://en.wikipedia.org/wiki/List_of_official_languages_by_country_and_territory",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Brahmic script",
+				"definition": "A large family of related sets of letters that share one old ancestor. Each letter is a consonant with a built-in vowel."
+			}
+		]
+	},
+	{
+		"id": "culture-creole-official",
+		"category": "culture",
+		"difficulty": 3,
+		"prompt": "Pick countries with a creole national official language in November 2026",
+		"answers": [
+			"HTI",
+			"SYC",
+			"VUT",
+			"PNG",
+			"CAF"
+		],
+		"note": "The creoles are Haitian Creole, Seychellois Creole, Bislama and Tok Pisin. The Central African Republic is arguable, so it counts: some linguists call Sango a creole. Papiamento, Norfuk and Pitkern are official only on some islands, so the Netherlands, Australia and the United Kingdom do not count. Krio has no official status in Sierra Leone. Cape Verde does not count, because only Portuguese is official there. The source is the Wikipedia list of official languages.",
+		"source": "https://en.wikipedia.org/wiki/List_of_official_languages_by_country_and_territory",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "creole",
+				"definition": "A language that grew from a mix of several languages. Children learn it as a first language."
+			}
+		]
+	},
+	{
+		"id": "culture-andean-community-members",
+		"category": "culture",
+		"difficulty": 2,
+		"prompt": "Pick countries in the Andean Community in November 2026",
+		"answers": [
+			"BOL",
+			"COL",
+			"ECU",
+			"PER"
+		],
+		"note": "The Andean Community has 4 full members. Argentina, Brazil, Chile, Paraguay and Uruguay are associate members only. Venezuela was a full member from 1973 to 2006.",
+		"source": "https://www.comunidadandina.org/quienes-somos/",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Andean Community",
+				"definition": "A group of countries that work together on trade and law."
+			}
+		]
+	},
+	{
+		"id": "culture-gulf-cooperation-council",
+		"category": "culture",
+		"difficulty": 1,
+		"prompt": "Pick countries in the Gulf Cooperation Council in November 2026",
+		"answers": [
+			"SAU",
+			"ARE",
+			"KWT",
+			"QAT",
+			"BHR",
+			"OMN"
+		],
+		"note": "The council has six members. No country joined or left in 2025 or 2026. Iran and Iraq have a coast on the Gulf, but they are not members. In 2011, the council accepted a request from Jordan and invited Morocco. Neither country joined. Yemen held talks, but it is not a member.",
+		"source": "https://en.wikipedia.org/wiki/Gulf_Cooperation_Council",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Gulf Cooperation Council",
+				"definition": "A group of six countries. They work together on trade, security and politics."
+			}
+		]
+	},
+	{
+		"id": "culture-arab-maghreb-union",
+		"category": "culture",
+		"difficulty": 2,
+		"prompt": "Pick countries in the Arab Maghreb Union in November 2026",
+		"answers": [
+			"DZA",
+			"LBY",
+			"MRT",
+			"MAR",
+			"TUN"
+		],
+		"note": "The union has 5 members. No member joined or left in 2025 or 2026. Egypt applied in 1994, but it is not a member.",
+		"source": "https://en.wikipedia.org/wiki/Arab_Maghreb_Union",
+		"asOf": "2026-11-28",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Arab Maghreb Union",
+				"definition": "A group of five countries. It aims to build trade and political links between its members."
+			}
+		]
 	}
 ]

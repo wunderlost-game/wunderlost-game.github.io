@@ -181,7 +181,7 @@
 		"batch": 1
 	},
 	{
-		"difficulty": 2,
+		"difficulty": 1,
 		"family": "3",
 		"topic": "Inca Empire",
 		"test": "The land of the country was part of the Inca Empire",
@@ -193,7 +193,7 @@
 		"source": "https://en.wikipedia.org/wiki/Inca_Empire",
 		"asOf": false,
 		"risk": "Page lead: Peru, Ecuador, Bolivia, Argentina, Colombia, Chile. Same 6 answers as the Qhapaq Nan topic; use only one of the two.",
-		"batch": 1
+		"batch": 5
 	},
 	{
 		"difficulty": 2,
@@ -297,7 +297,9 @@
 		"answersExpected": 4,
 		"source": "https://en.wikipedia.org/wiki/French_Indochina",
 		"asOf": false,
-		"risk": "Infobox: Vietnam, Laos, Cambodia, China (Guangzhouwan). China is a hard edge; inclusive rule says it counts."
+		"risk": "Infobox: Vietnam, Laos, Cambodia, China (Guangzhouwan). China is a hard edge; inclusive rule says it counts.",
+		"skip": "0.83 overlap with nature-mekong-countries.",
+		"batch": 5
 	},
 	{
 		"difficulty": 2,
@@ -341,7 +343,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/List_of_oldest_universities_in_continuous_operation",
 		"asOf": false,
-		"risk": "Table checked: Italy (Bologna, Padua, Naples, Perugia), United Kingdom (Oxford, Cambridge), Spain (Salamanca, Valladolid), Portugal (Coimbra), Czechia (Charles). The Wikipedia page may list Al-Qarawiyyin and Al-Azhar in another table, which would add Morocco and Egypt. Settle before use."
+		"risk": "Table checked: Italy (Bologna, Padua, Naples, Perugia), United Kingdom (Oxford, Cambridge), Spain (Salamanca, Valladolid), Portugal (Coimbra), Czechia (Charles). The Wikipedia page may list Al-Qarawiyyin and Al-Azhar in another table, which would add Morocco and Egypt. Settle before use.",
+		"batch": 5
 	},
 	{
 		"difficulty": 2,
@@ -370,7 +373,9 @@
 		"answersExpected": 6,
 		"source": "https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_by_year_of_inscription",
 		"asOf": true,
-		"risk": "List checked by name: Canal du Midi (France), Canal du Centre (Belgium), Rideau (Canada), Pontcysyllte (UK), Amsterdam Canal Ring (Netherlands), Grand Canal (China)."
+		"risk": "List checked by name: Canal du Midi (France), Canal du Centre (Belgium), Rideau (Canada), Pontcysyllte (UK), Amsterdam Canal Ring (Netherlands), Grand Canal (China).",
+		"batch": 5,
+		"skip": "No clear test: water systems, qanats and aflaj may count, and the UNESCO list blocks scripts (batch 5 draft)."
 	},
 	{
 		"difficulty": 2,
@@ -384,7 +389,9 @@
 		"answersExpected": 6,
 		"source": "https://en.wikipedia.org/wiki/Gran_Colombia",
 		"asOf": false,
-		"risk": "Lead: Colombia, Ecuador, Panama, Venezuela, parts of Peru and Brazil. Essequibo (Guyana) is disputed land, so Guyana is not an answer."
+		"risk": "Lead: Colombia, Ecuador, Panama, Venezuela, parts of Peru and Brazil. Essequibo (Guyana) is disputed land, so Guyana is not an answer.",
+		"batch": 5,
+		"skip": "Claimed the Essequibo region (disputed today), and the name gives Colombia away (batch 5 review)."
 	},
 	{
 		"difficulty": 2,
@@ -413,7 +420,9 @@
 		"answersExpected": 8,
 		"source": "https://en.wikipedia.org/wiki/List_of_longest_tunnels",
 		"asOf": true,
-		"risk": "Checked: Switzerland, Japan, United Kingdom, France, South Korea, China, Austria (Koralm), Spain. Channel Tunnel also in the Modern Wonders topic."
+		"risk": "Checked: Switzerland, Japan, United Kingdom, France, South Korea, China, Austria (Koralm), Spain. Channel Tunnel also in the Modern Wonders topic.",
+		"batch": 5,
+		"skip": "Two Wikipedia lists disagree: the tunnel list leaves out 3 Chinese railway tunnels, so Spain is 9th in one list and 12th in the other. Dropped in batch 5."
 	},
 	{
 		"difficulty": 2,
@@ -516,7 +525,8 @@
 		"answersExpected": 11,
 		"source": "https://en.wikipedia.org/wiki/War_of_the_Sixth_Coalition",
 		"asOf": false,
-		"risk": "Checked: Poland, Germany, Czechia, Denmark, France, Italy, Croatia, Montenegro, Slovenia, Netherlands, Belgium. Country mapping by place name. The Napoleon question in existing.json is a different test."
+		"risk": "Checked: Poland, Germany, Czechia, Denmark, France, Italy, Croatia, Montenegro, Slovenia, Netherlands, Belgium. Country mapping by place name. The Napoleon question in existing.json is a different test.",
+		"batch": 5
 	},
 	{
 		"difficulty": 3,
@@ -743,7 +753,8 @@
 		"answersExpected": 7,
 		"source": "https://en.wikipedia.org/wiki/Kanem%E2%80%93Bornu_Empire",
 		"asOf": false,
-		"risk": "Lead: Nigeria, Niger, Cameroon, Libya, Algeria, Sudan, Chad."
+		"risk": "Lead: Nigeria, Niger, Cameroon, Libya, Algeria, Sudan, Chad.",
+		"batch": 5
 	},
 	{
 		"difficulty": 3,
@@ -757,7 +768,8 @@
 		"answersExpected": 4,
 		"source": "https://en.wikipedia.org/wiki/Visigothic_Kingdom",
 		"asOf": false,
-		"risk": "Infobox: Portugal, Spain, Andorra, France."
+		"risk": "Infobox: Portugal, Spain, Andorra, France.",
+		"skip": "0.80 overlap with nature-iberian-peninsula."
 	},
 	{
 		"difficulty": 3,
@@ -828,7 +840,8 @@
 		"answersExpected": 5,
 		"source": "https://en.wikipedia.org/wiki/Konbaung_dynasty",
 		"asOf": false,
-		"risk": "Infobox: Myanmar, Thailand, India, Laos, China."
+		"risk": "Infobox: Myanmar, Thailand, India, Laos, China.",
+		"skip": "0.71 overlap with animals-tea-plant-native."
 	},
 	{
 		"difficulty": 3,
@@ -842,7 +855,9 @@
 		"answersExpected": 4,
 		"source": "https://en.wikipedia.org/wiki/Malacca_Sultanate",
 		"asOf": false,
-		"risk": "Infobox: Malaysia, Indonesia, Singapore, Thailand."
+		"risk": "Infobox: Malaysia, Indonesia, Singapore, Thailand.",
+		"batch": 5,
+		"skip": "0.80 overlap with landmarks-asean-founders (batch 5 draft)."
 	},
 	{
 		"difficulty": 3,
@@ -912,7 +927,8 @@
 		"answersExpected": 6,
 		"source": "https://en.wikipedia.org/wiki/Mahdist_State",
 		"asOf": false,
-		"risk": "Infobox: Sudan, South Sudan, Central African Republic, Ethiopia, Eritrea, Chad. Abyei and other border land is disputed; the answers stay at country level."
+		"risk": "Infobox: Sudan, South Sudan, Central African Republic, Ethiopia, Eritrea, Chad. Abyei and other border land is disputed; the answers stay at country level.",
+		"batch": 5
 	},
 	{
 		"difficulty": 3,
@@ -1011,7 +1027,8 @@
 		"answersExpected": 8,
 		"source": "https://en.wikipedia.org/wiki/List_of_largest_church_buildings",
 		"asOf": false,
-		"risk": "Checked: Vatican City, Brazil, Poland, Spain, Italy, United States, United Kingdom, Portugal. Some areas lack a citation."
+		"risk": "Checked: Vatican City, Brazil, Poland, Spain, Italy, United States, United Kingdom, Portugal. Some areas lack a citation.",
+		"batch": 5
 	},
 	{
 		"difficulty": 3,
@@ -1025,7 +1042,9 @@
 		"answersExpected": 7,
 		"source": "https://en.wikipedia.org/wiki/List_of_tallest_minarets",
 		"asOf": true,
-		"risk": "Checked: Algeria, Morocco, Indonesia, Malaysia, Egypt, Venezuela, Saudi Arabia. The page says the list is incomplete."
+		"risk": "Checked: Algeria, Morocco, Indonesia, Malaysia, Egypt, Venezuela, Saudi Arabia. The page says the list is incomplete.",
+		"batch": 5,
+		"skip": "The source list is incomplete: other articles give taller minarets in Saudi Arabia, Iran and Kazakhstan. Dropped in batch 5."
 	},
 	{
 		"difficulty": 3,

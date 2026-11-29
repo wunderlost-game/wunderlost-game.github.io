@@ -357,7 +357,8 @@
   "answersExpected": 4,
   "source": "https://en.wikipedia.org/wiki/Ardennes",
   "asOf": false,
-  "risk": "Draft: Belgium, France, Germany, Luxembourg. Germany counts through the Eifel. The Flemish Ardennes in Belgium is a different area."
+  "risk": "Draft: Belgium, France, Germany, Luxembourg. Germany counts through the Eifel. The Flemish Ardennes in Belgium is a different area.",
+  "batch": 5
  },
  {
   "difficulty": 2,
@@ -712,7 +713,9 @@
   "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/Tisza",
   "asOf": false,
-  "risk": "Draft: Hungary, Romania, Serbia, Slovakia, Ukraine."
+  "risk": "Draft: Hungary, Romania, Serbia, Slovakia, Ukraine.",
+  "batch": 5,
+  "skip": "0.63 overlap with nature-carpathians-countries (batch 5 draft)."
  },
  {
   "difficulty": 3,
@@ -740,7 +743,8 @@
   "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/Drava",
   "asOf": false,
-  "risk": "Draft: Austria, Croatia, Hungary, Italy, Slovenia. Hungary counts for the border with Croatia."
+  "risk": "Draft: Austria, Croatia, Hungary, Italy, Slovenia. Hungary counts for the border with Croatia.",
+  "batch": 5
  },
  {
   "difficulty": 3,
@@ -827,7 +831,8 @@
   "answersExpected": 4,
   "source": "https://en.wikipedia.org/wiki/Altiplano",
   "asOf": false,
-  "risk": "Draft: Argentina, Bolivia, Chile, Peru. Argentina and Chile are edges: the article says it extends into them."
+  "risk": "Draft: Argentina, Bolivia, Chile, Peru. Argentina and Chile are edges: the article says it extends into them.",
+  "skip": "1.00 overlap with animals-andean-flamingo-range and animals-vicuna-range."
  },
  {
   "difficulty": 3,
@@ -856,7 +861,9 @@
   "answersExpected": 6,
   "source": "https://en.wikipedia.org/wiki/Guiana_Shield",
   "asOf": false,
-  "risk": "Draft: Brazil, Colombia, France (French Guiana), Guyana, Suriname, Venezuela. French Guiana counts for France."
+  "risk": "Draft: Brazil, Colombia, France (French Guiana), Guyana, Suriname, Venezuela. French Guiana counts for France.",
+  "batch": 5,
+  "skip": "0.67 overlap with nature-amazon-rainforest (batch 5 draft)."
  },
  {
   "difficulty": 3,
@@ -884,7 +891,8 @@
   "answersExpected": 4,
   "source": "https://en.wikipedia.org/wiki/Fennoscandia",
   "asOf": false,
-  "risk": "Draft: Finland, Norway, Russia, Sweden. Russia counts for the Kola Peninsula and Karelia. Near miss: Denmark."
+  "risk": "Draft: Finland, Norway, Russia, Sweden. Russia counts for the Kola Peninsula and Karelia. Near miss: Denmark.",
+  "batch": 5
  },
  {
   "difficulty": 3,
@@ -955,7 +963,9 @@
   "answersExpected": 4,
   "source": "https://en.wikipedia.org/wiki/Gulf_of_Thailand",
   "asOf": false,
-  "risk": "Draft: Cambodia, Malaysia, Thailand, Vietnam."
+  "risk": "Draft: Cambodia, Malaysia, Thailand, Vietnam.",
+  "batch": 5,
+  "skip": "The name gives Thailand away (batch 5 review)."
  },
  {
   "difficulty": 3,
@@ -969,7 +979,8 @@
   "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/Coral_Sea",
   "asOf": false,
-  "risk": "Draft: Australia, France (New Caledonia), Papua New Guinea, Solomon Islands, Vanuatu. New Caledonia counts for France."
+  "risk": "Draft: Australia, France (New Caledonia), Papua New Guinea, Solomon Islands, Vanuatu. New Caledonia counts for France.",
+  "batch": 5
  },
  {
   "difficulty": 3,
@@ -1210,7 +1221,7 @@
   "items": [
    "highest points"
   ],
-  "answersExpected": 31,
+  "answersExpected": 8,
   "source": "https://en.wikipedia.org/wiki/List_of_elevation_extremes_by_country",
   "asOf": false,
   "risk": "Near miss: Qatar (103 m). Kiribati: 81 m on Banaba. Vatican City: 75 m. Dependent territories (Anguilla, Cayman Islands, Cocos Islands) do not count. Players may not expect the Gambia (51 m)."
@@ -1224,10 +1235,11 @@
   "items": [
    "highest points"
   ],
-  "answersExpected": 31,
+  "answersExpected": 8,
   "source": "https://en.wikipedia.org/wiki/List_of_elevation_extremes_by_country",
   "asOf": false,
-  "risk": "Cameroon: Mount Cameroon 4,040 m (close to the limit). DR Congo and Uganda share Mount Stanley (5,109 m). Near misses: Lesotho, South Africa, Eritrea, Sudan (all below 3,500 m)."
+  "risk": "Cameroon: Mount Cameroon 4,040 m (close to the limit). DR Congo and Uganda share Mount Stanley (5,109 m). Near misses: Lesotho, South Africa, Eritrea, Sudan (all below 3,500 m).",
+  "batch": 5
  },
  {
   "difficulty": 2,
@@ -1238,7 +1250,7 @@
   "items": [
    "highest points"
   ],
-  "answersExpected": 39,
+  "answersExpected": 10,
   "source": "https://en.wikipedia.org/wiki/List_of_elevation_extremes_by_country",
   "asOf": false,
   "risk": "Netherlands: Vaalserberg 322 m is the European highest point; the Wikipedia row gives Saba (870 m), so the note must settle it (inclusive rule). Denmark: Moellehoej 171 m (Greenland is not counted). Moldova 430 m. Near misses: Luxembourg 560 m, Belgium 694 m, San Marino 749 m."
@@ -1252,7 +1264,7 @@
   "items": [
    "highest points"
   ],
-  "answersExpected": 19,
+  "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/List_of_elevation_extremes_by_country",
   "asOf": false,
   "risk": "Only 5 answers. Kuwait 291 m is close to the limit. Singapore 164 m (Bukit Timah Hill). Check the table again for Bahrain (134 m)."
@@ -1275,10 +1287,11 @@
    "Mindanao",
    "Ireland"
   ],
-  "answersExpected": 31,
+  "answersExpected": 8,
   "source": "https://en.wikipedia.org/wiki/List_of_islands_by_area",
   "asOf": false,
-  "risk": "Ireland counts for the Republic of Ireland and the United Kingdom (Northern Ireland). Australia is not an island in the list. Hokkaido is 21st (Japan), so Japan does not count. Prompt names no island. Risk: rank edge cases if the list changes area figures."
+  "risk": "Ireland counts for the Republic of Ireland and the United Kingdom (Northern Ireland). Australia is not an island in the list. Hokkaido is 21st (Japan), so Japan does not count. Prompt names no island. Risk: rank edge cases if the list changes area figures.",
+  "batch": 5
  },
  {
   "difficulty": 2,
@@ -1289,10 +1302,11 @@
   "items": [
    "Sahel"
   ],
-  "answersExpected": 59,
+  "answersExpected": 15,
   "source": "https://en.wikipedia.org/wiki/Sahel",
   "asOf": false,
-  "risk": "The infobox lists 15 countries but the text does not explain all of them. Weak edges: Algeria, Cameroon, Cape Verde, Central African Republic, South Sudan. Core (Britannica style): Senegal, Mauritania, Mali, Burkina Faso, Niger, Nigeria, Chad, Sudan, Eritrea. Reviewer should decide the final list (inclusive rule). Players with some knowledge name Mali, Niger and Chad."
+  "risk": "The infobox lists 15 countries but the text does not explain all of them. Weak edges: Algeria, Cameroon, Cape Verde, Central African Republic, South Sudan. Core (Britannica style): Senegal, Mauritania, Mali, Burkina Faso, Niger, Nigeria, Chad, Sudan, Eritrea. Reviewer should decide the final list (inclusive rule). Players with some knowledge name Mali, Niger and Chad.",
+  "batch": 5
  },
  {
   "difficulty": 1,
@@ -1308,5 +1322,21 @@
   "asOf": false,
   "risk": "Djibouti and Eritrea sit on the Gulf of Aden and Red Sea, not counted. Somalia has a coast on both the Gulf of Aden and the Indian Ocean. Only 5 answers. Players may add Madagascar (island, not in the test).",
   "batch": 4
+ },
+ {
+  "asOf": false,
+  "items": [
+   "Indian subcontinent"
+  ],
+  "risk": "Definitions differ: the Maldives, Afghanistan and Myanmar are edges. Use the article lead and the inclusive rule. 1.00 with animals-blue-peafowl-native (another kind).",
+  "difficulty": 1,
+  "family": "2",
+  "topic": "Indian subcontinent",
+  "test": "The country is on the Indian subcontinent, by the main reference article",
+  "prompt": "Pick countries on the Indian subcontinent",
+  "answersExpected": 7,
+  "source": "https://en.wikipedia.org/wiki/Indian_subcontinent",
+  "batch": 5,
+  "skip": "The name gives India away (batch 5 review)."
  }
 ]
