@@ -1775,5 +1775,265 @@
 				"definition": "One of two lists of these peaks. A well-known mountain climber made it."
 			}
 		]
+	},
+	{
+		"id": "nature-atlantic-coast-europe",
+		"category": "nature",
+		"difficulty": 1,
+		"prompt": "Pick European countries that have a coast on the open Atlantic Ocean",
+		"answers": [
+			"FRA",
+			"ISL",
+			"IRL",
+			"NOR",
+			"PRT",
+			"ESP",
+			"GBR",
+			"DNK"
+		],
+		"note": "The source is the Wikipedia list of countries with an Atlantic coast. The question uses only its main Europe group, which is the open ocean. The source puts the North Sea, the Baltic Sea, the Mediterranean Sea and the Black Sea in separate groups. So Belgium, Germany, the Netherlands, Sweden, Italy and Greece do not count. Norway is in the main group. Denmark is in the North Sea and Baltic Sea group, but its Faroe Islands are in the main group. So Denmark is arguable, and it counts.",
+		"source": "https://en.wikipedia.org/wiki/List_of_countries_and_territories_bordering_the_Atlantic_Ocean",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "open Atlantic Ocean",
+				"definition": "The ocean itself, not the smaller seas at its edges."
+			}
+		]
+	},
+	{
+		"id": "nature-europe-highest-point-2700m",
+		"category": "nature",
+		"difficulty": 1,
+		"prompt": "Pick countries with a mountain in Europe higher than 2,700 m",
+		"answers": [
+			"ALB",
+			"AND",
+			"AUT",
+			"BGR",
+			"FRA",
+			"DEU",
+			"GRC",
+			"ITA",
+			"MKD",
+			"SVN",
+			"ESP",
+			"CHE",
+			"RUS",
+			"GEO",
+			"AZE"
+		],
+		"note": "The source is the Wikipedia table of elevation extremes by country. A country counts if its highest point in Europe is higher than 2,700 m. Russia counts with Mount Elbrus. Spain counts because Mulhacén on the mainland is 3,479 m. Albania and North Macedonia share Mount Korab (2,764 m). Georgia and Azerbaijan are arguable. Shkhara and Mount Bazardüzü are in the Main Caucasian Range, which is a common line between Europe and Asia. Both count. Turkey, Armenia and Kazakhstan do not count, because their high mountains are in Asia. Greenland is not in Europe, so Denmark does not count. Kosovo (2,660 m), Slovakia (2,654 m), Romania (2,545 m) and Norway (2,469 m) are near misses.",
+		"source": "https://en.wikipedia.org/wiki/List_of_elevation_extremes_by_country",
+		"asOf": "",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "nature-arabian-sea-coast",
+		"category": "nature",
+		"difficulty": 2,
+		"prompt": "Pick countries that have a coast on the Arabian Sea",
+		"answers": [
+			"IND",
+			"PAK",
+			"OMN",
+			"YEM",
+			"SOM",
+			"IRN",
+			"MDV"
+		],
+		"note": "The source is the Wikipedia article on the Arabian Sea. Its coastline list names Iran (the Makran coast) and the Maldives (the westernmost islands). The International Hydrographic Organization (IHO) puts the Makran coast in the Gulf of Oman. So Iran and the Maldives are arguable, and both count. Saudi Arabia has no coast on the Arabian Sea, because its coasts are on the Red Sea and the Persian Gulf. Djibouti is on the Gulf of Aden, which the IHO limit does not include, so it does not count. Yemen counts for its coast east of Cape Fartak. The infobox also lists Seychelles and Sri Lanka, but the coastline list does not, so they do not count.",
+		"source": "https://en.wikipedia.org/wiki/Arabian_Sea",
+		"asOf": "",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "nature-south-america-highest-point-3000m",
+		"category": "nature",
+		"difficulty": 2,
+		"prompt": "Pick South American countries whose highest point is lower than 3,000 m",
+		"answers": [
+			"BRA",
+			"GUY",
+			"SUR",
+			"PRY",
+			"URY"
+		],
+		"note": "The source is the Wikipedia table of elevation extremes by country. Brazil is close to the limit, because Pico da Neblina is 2,995 m. Guyana has Mount Roraima at 2,772 m. Suriname has Juliana Top at 1,280 m, Paraguay has Cerro Peró at 842 m and Uruguay has Cerro Catedral at 514 m. The other seven countries have a highest point above 4,900 m. French Guiana is not a country.",
+		"source": "https://en.wikipedia.org/wiki/List_of_elevation_extremes_by_country",
+		"asOf": "",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "nature-cnn-seven-natural-wonders",
+		"category": "nature",
+		"difficulty": 2,
+		"prompt": "Pick countries with a site on the CNN list of Seven Natural Wonders",
+		"answers": [
+			"USA",
+			"AUS",
+			"BRA",
+			"NPL",
+			"CHN",
+			"MEX",
+			"ZMB",
+			"ZWE"
+		],
+		"note": "The source is the Wikipedia article Wonders of the World. It says no list of natural wonders has consensus, and this is the CNN list of 1997. The other sites are the Grand Canyon, the Great Barrier Reef, the harbor of Rio de Janeiro and the Parícutin volcano. A site on a border counts for both countries. Mount Everest counts for Nepal and China. Victoria Falls counts for Zambia and Zimbabwe. The aurora is in the polar regions and has no country, so it adds no answer.",
+		"source": "https://en.wikipedia.org/wiki/Wonders_of_the_World",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "CNN",
+				"definition": "A company that makes news programs for television and the internet."
+			}
+		]
+	},
+	{
+		"id": "nature-waterfalls-highest-flow",
+		"category": "nature",
+		"difficulty": 2,
+		"prompt": "Pick countries with a waterfall among the 10 with the highest flow rate in November 2026",
+		"answers": [
+			"COD",
+			"COG",
+			"LAO",
+			"VEN",
+			"BRA",
+			"CAN",
+			"USA",
+			"ARG"
+		],
+		"note": "The source is the Wikipedia list of waterfalls by flow rate. It ranks them by average annual high flow rate, and the first 10 rows are the top 10. Inga Falls and Livingstone Falls are rapids, but the list includes them, so they count. Livingstone Falls is on the border of the two Congo countries and counts for both. Niagara Falls counts for Canada and the United States. Iguazú Falls counts for Argentina and Brazil. Pyrite Falls has the same flow as Limestone Falls, but it is also in Canada. Victoria Falls is in 12th place, so Zambia and Zimbabwe do not count. The source lists Guaíra Falls only as a historic waterfall under a reservoir, so Paraguay does not count.",
+		"source": "https://en.wikipedia.org/wiki/List_of_waterfalls_by_flow_rate",
+		"asOf": "2026-11-29",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "flow rate",
+				"definition": "The volume of water that passes a point each second."
+			}
+		]
+	},
+	{
+		"id": "nature-10th-meridian-east-land",
+		"category": "nature",
+		"difficulty": 3,
+		"prompt": "Pick countries where the 10th meridian east crosses land",
+		"answers": [
+			"NOR",
+			"DNK",
+			"DEU",
+			"AUT",
+			"CHE",
+			"ITA",
+			"TUN",
+			"LBY",
+			"DZA",
+			"NER",
+			"NGA",
+			"CMR",
+			"GNQ",
+			"GAB"
+		],
+		"note": "The source is the Wikipedia article on the 10th meridian east, which lists every country on the line. Denmark counts because the line crosses Jutland and the islands of Funen and Als. In the Mediterranean Sea the line passes only the sea around the Italian islands, and Italy counts for its mainland. Sweden and France are not on the list, so they do not count.",
+		"source": "https://en.wikipedia.org/wiki/10th_meridian_east",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "10th meridian east",
+				"definition": "A line from the North Pole to the South Pole. Every point on it is at 10 degrees of east longitude."
+			}
+		]
+	},
+	{
+		"id": "nature-50th-meridian-east-land",
+		"category": "nature",
+		"difficulty": 3,
+		"prompt": "Pick countries where the 50th meridian east crosses land",
+		"answers": [
+			"RUS",
+			"KAZ",
+			"AZE",
+			"IRN",
+			"SAU",
+			"YEM",
+			"SOM",
+			"MDG"
+		],
+		"note": "The source is the Wikipedia article on the 50th meridian east, which lists every country on the line. Russia counts for the islands of Franz Josef Land and Kolguyev and for the mainland. Madagascar counts for the main island and for Île Sainte-Marie. Saudi Arabia counts because the line crosses land west of Dammam. Bahrain and Qatar are not on the list, so they do not count.",
+		"source": "https://en.wikipedia.org/wiki/50th_meridian_east",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "50th meridian east",
+				"definition": "A line from the North Pole to the South Pole. Every point on it is at 50 degrees of east longitude."
+			}
+		]
+	},
+	{
+		"id": "nature-30th-meridian-east-land",
+		"category": "nature",
+		"difficulty": 3,
+		"prompt": "Pick countries where the 30th meridian east crosses land",
+		"answers": [
+			"NOR",
+			"RUS",
+			"FIN",
+			"BLR",
+			"UKR",
+			"MDA",
+			"TUR",
+			"EGY",
+			"SDN",
+			"SSD",
+			"COD",
+			"UGA",
+			"RWA",
+			"BDI",
+			"TZA",
+			"ZMB",
+			"ZWE",
+			"ZAF"
+		],
+		"note": "The source is the Wikipedia article on the 30th meridian east, which lists every country on the line. Norway counts for its mainland. The line passes between two islands of Svalbard and does not touch them. Moldova counts because the line crosses it for approximately 12 km. Finland counts because the line crosses it several times. Tanzania, Rwanda and Burundi count because the line crosses their land.",
+		"source": "https://en.wikipedia.org/wiki/30th_meridian_east",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "30th meridian east",
+				"definition": "A line from the North Pole to the South Pole. Every point on it is at 30 degrees of east longitude."
+			}
+		]
+	},
+	{
+		"id": "nature-nubian-aquifer",
+		"category": "nature",
+		"difficulty": 2,
+		"prompt": "Pick countries with land over the Nubian Sandstone Aquifer System",
+		"answers": [
+			"EGY",
+			"LBY",
+			"SDN",
+			"TCD"
+		],
+		"note": "The source is the Wikipedia article on the Nubian Sandstone Aquifer System. It says the system lies under four countries. It covers most of Egypt, southeastern Libya, northwestern Sudan and northeastern Chad.",
+		"source": "https://en.wikipedia.org/wiki/Nubian_Sandstone_Aquifer_System",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Nubian Sandstone Aquifer System",
+				"definition": "A very large store of water in the rock under the ground."
+			}
+		]
 	}
 ]

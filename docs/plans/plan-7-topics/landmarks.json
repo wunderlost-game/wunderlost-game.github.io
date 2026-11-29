@@ -815,7 +815,8 @@
 		"answersExpected": 7,
 		"source": "https://en.wikipedia.org/wiki/Majapahit",
 		"asOf": false,
-		"risk": "Infobox: Indonesia, Singapore, Malaysia, Brunei, Thailand, Timor-Leste, Philippines. Historians disagree on the outer parts."
+		"risk": "Infobox: Indonesia, Singapore, Malaysia, Brunei, Thailand, Timor-Leste, Philippines. Historians disagree on the outer parts.",
+		"skip": "The source says its reach is disputed (batch 8 draft agent)."
 	},
 	{
 		"difficulty": 3,
@@ -921,7 +922,8 @@
 		"answersExpected": 4,
 		"source": "https://en.wikipedia.org/wiki/Despotate_of_Epirus",
 		"asOf": false,
-		"risk": "Infobox: Albania, Bulgaria, Greece, North Macedonia. Very obscure."
+		"risk": "Infobox: Albania, Bulgaria, Greece, North Macedonia. Very obscure.",
+		"skip": "The infobox and the text disagree on the present-day countries (batch 8 draft agent)."
 	},
 	{
 		"difficulty": 3,
@@ -1709,5 +1711,261 @@
 		"asOf": false,
 		"risk": "The 5 permanent members are not answers. Elections are a risk for the brief's rule against elections: the topic is a seat list, not a vote. Expected: AUS BRA EGY MEX NLD POL. Overlap: 0.33 tech-home-airlines-etihad (other category). New in batch 7.",
 		"skip": "The seats come from elections (family O rule)."
+	},
+	{
+		"difficulty": 1,
+		"family": "3",
+		"topic": "Pan-American Highway",
+		"test": "The main Pan-American Highway road runs through the country.",
+		"prompt": "Pick countries that the Pan-American Highway runs through",
+		"items": [
+			"Pan-American Highway"
+		],
+		"answersExpected": 14,
+		"source": "https://en.wikipedia.org/wiki/Pan-American_Highway",
+		"asOf": false,
+		"risk": "The article says the highway connects these 14 countries. Spur roads reach Venezuela, Bolivia, Brazil and Paraguay (spurs do not count). Belize was once planned on the route and does not count. The Darien Gap has no road, but Panama and Colombia both have road sections. The word Pan-American may hint at the United States (low risk). Facts are fixed, so asOf is false. Expected: CAN USA MEX GTM SLV HND NIC CRI PAN COL ECU PER CHL ARG. Overlap: 0.93 nature-pacific-coast-americas (other category, fine). New in batch 8.",
+		"batch": 8
+	},
+	{
+		"difficulty": 2,
+		"family": "3",
+		"topic": "Madame Tussauds wax museums",
+		"test": "The country has an open Madame Tussauds wax museum.",
+		"prompt": "Pick countries with a Madame Tussauds wax museum in November 2026",
+		"items": [
+			"Madame Tussauds"
+		],
+		"answersExpected": 12,
+		"source": "https://en.wikipedia.org/wiki/Madame_Tussauds",
+		"asOf": true,
+		"risk": "Hong Kong, Shanghai and Wuhan count as China. Closed sites do not count: Tokyo (closed 2026), Beijing and Chongqing (2025), Istanbul (2024), Delhi (2020). Louis Tussaud waxworks (Ripley) are a different company. Re-check the Locations list on the check date. Expected: CHN THA SGP ARE GBR NLD DEU AUT CZE HUN USA AUS. Overlap: 0.37 culture-world-expo-hosts. New in batch 8.",
+		"batch": 8
+	},
+	{
+		"difficulty": 2,
+		"family": "3",
+		"topic": "Tallest Ferris wheels",
+		"test": "The country has an open Ferris wheel that is 135 m or taller.",
+		"prompt": "Pick countries with a Ferris wheel that is 135 m or taller in November 2026",
+		"items": [
+			"Ferris wheels of 135 m or more"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/List_of_Ferris_wheels",
+		"asOf": true,
+		"risk": "Wikipedia list of completed, open wheels: Ain Dubai 250 m (reopened Dec 2024), High Roller 167.6, Singapore Flyer 165, Star of Nanchang 160, Bailang River Bridge 145 (China), Sun of Moscow 140, London Eye 135 (exactly at the cut-off). Next is Squirrel Windmill and Bay Glory (128 m or less). Check the cut-off 135 on the check date and the Ain Dubai status. Expected: ARE USA SGP CHN RUS GBR. Overlap: 0.71 tech-mars-orbiters-landers (other category, fine). New in batch 8.",
+		"batch": 8
+	},
+	{
+		"difficulty": 2,
+		"family": "3",
+		"topic": "New 7 Wonders finalists that did not win",
+		"test": "The country has one of the 13 other finalists of the New 7 Wonders of the World vote.",
+		"prompt": "Pick countries with a New 7 Wonders finalist that did not win",
+		"items": [
+			"Stonehenge",
+			"Acropolis of Athens",
+			"Hagia Sophia",
+			"Angkor Wat",
+			"Moai",
+			"Timbuktu",
+			"Alhambra",
+			"Kremlin and Red Square",
+			"Kiyomizu-dera",
+			"Neuschwanstein Castle",
+			"Statue of Liberty",
+			"Eiffel Tower",
+			"Sydney Opera House"
+		],
+		"answersExpected": 13,
+		"source": "https://en.wikipedia.org/wiki/New_7_Wonders_of_the_World",
+		"asOf": false,
+		"risk": "Wikipedia section Other finalists lists 13 sites. The Pyramids of Giza (Egypt) were an honorary candidate, not a finalist, so Egypt does not count (tempting wrong answer). The 7 winners (China, Jordan, Brazil, Peru, Mexico, Italy, India) do not count. Question wording is hard to read: check that the prompt is clear. Expected: GBR GRC TUR KHM CHL MLI ESP RUS JPN DEU USA FRA AUS. Overlap: 0.39 sports-summer-olympics-hosts (other category, fine); 0.0 landmarks-new-seven-wonders. New in batch 8.",
+		"batch": 8
+	},
+	{
+		"difficulty": 3,
+		"family": "3",
+		"topic": "Hanseatic League cities",
+		"test": "The country has a city in the Hansa Proper table of the Hanseatic League.",
+		"prompt": "Pick countries with a city that belonged to the Hanseatic League",
+		"items": [
+			"Hansa Proper cities"
+		],
+		"answersExpected": 8,
+		"source": "https://en.wikipedia.org/wiki/Hanseatic_League",
+		"asOf": false,
+		"risk": "Source: table List of cities in Hansa Proper, column Now: Germany, Poland, Netherlands, Latvia, Estonia, Sweden (Visby), Belgium (Dinant), Russia (Konigsberg, now Kaliningrad). Kontore and ports with trading posts are listed separately and do not count: UK, Norway, Denmark do not count. Lithuania and Finland are not in the table. Check that Kaliningrad as Russia is accepted. Expected: DEU POL SWE RUS LVA EST BEL NLD. Overlap: 0.55 nature-baltic-sea-coast (other category); 0.42 landmarks-german-empire. New in batch 8.",
+		"batch": 8
+	},
+	{
+		"difficulty": 3,
+		"family": "3",
+		"topic": "Longest road tunnels",
+		"test": "The country has a road tunnel among the 10 longest in the world.",
+		"prompt": "Pick countries with a road tunnel among the 10 longest in the world in November 2026",
+		"items": [
+			"Laerdal Tunnel",
+			"WestConnex",
+			"Tianshan Shengli Tunnel",
+			"Yamate Tunnel",
+			"Zhongnanshan Tunnel",
+			"Jinpingshan Tunnel",
+			"St. Gotthard",
+			"Tiantaishan Tunnel",
+			"Daliangshan No. 1 Tunnel",
+			"Muzhailing Tunnel"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/List_of_longest_road_tunnels",
+		"asOf": true,
+		"risk": "Top 10 by length in use: Laerdal 24.5 km (Norway), WestConnex 22.4 (Australia), Tianshan Shengli 22.1, Zhongnanshan 18.0, Jinpingshan 17.5, Tiantaishan 15.6, Daliangshan 15.4, Muzhailing 15.2 (all China), Yamate 18.2 (Japan), St. Gotthard 16.9 (Switzerland). 11th is Zigana (Turkey) 14.5 km, no tie. Rail tunnels are a different used question. WestConnex is a city motorway tunnel network: check it counts as one tunnel. Expected: NOR AUS CHN JPN CHE. Overlap: 0.50 food-home-malt-milk-drinks (other category); 0.29 landmarks-longest-suspension-bridges. New in batch 8.",
+		"batch": 8,
+		"skip": "2 lists disagree on the top 10 (batch 8 draft agent)."
+	},
+	{
+		"difficulty": 2,
+		"family": "3",
+		"topic": "Six Flags parks",
+		"test": "The country has an open Six Flags amusement park, own or under licence.",
+		"prompt": "Pick countries with a Six Flags theme park in November 2026",
+		"items": [
+			"Six Flags parks"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Six_Flags",
+		"asOf": true,
+		"risk": "Six Flags area served: United States, Mexico (Six Flags Mexico), Canada (La Ronde, Canada's Wonderland), Saudi Arabia (Six Flags Qiddiya City, licensed and run by Six Flags, opened 2025). Six Flags Dubai is not open. Only 4 answers (the minimum). Expected: USA CAN MEX SAU. Overlap: 0.60 animals-bald-eagle-range (other category); 0.43 culture-oecd-americas. New in batch 8."
+	},
+	{
+		"difficulty": 3,
+		"family": "O",
+		"topic": "ESA founding members",
+		"test": "The country was one of the 10 founding member states of the European Space Agency.",
+		"prompt": "Pick countries that founded the European Space Agency",
+		"items": [
+			"ESA founding member states"
+		],
+		"answersExpected": 10,
+		"source": "https://en.wikipedia.org/wiki/European_Space_Agency",
+		"asOf": false,
+		"risk": "Article: ESA had ten founding member states (1975 Convention): Belgium, Denmark, France, West Germany, Italy, Netherlands, Spain, Sweden, Switzerland, UK. West Germany counts as Germany. Ireland joined later (1975 signing list varies, check). Overlaps 0.73 with the Geneva Convention topic (same family): use only one of the two. Expected: BEL DNK FRA DEU ITA NLD ESP SWE CHE GBR. Overlap: 0.69 culture-nobel-literature-first-20 (other category); 0.73 with topic Geneva Convention signers in this file. New in batch 8.",
+		"batch": 8,
+		"skip": "0.62 overlap with landmarks-council-of-europe-founders (the same family). Dropped in batch 8."
+	},
+	{
+		"difficulty": 3,
+		"family": "O",
+		"topic": "First Red Cross treaty signers",
+		"test": "The state signed the first Geneva Convention (the treaty for wounded soldiers) on the first signing day.",
+		"prompt": "Pick countries that first signed the Red Cross treaty for war wounded",
+		"items": [
+			"12 original signing states"
+		],
+		"answersExpected": 9,
+		"source": "https://en.wikipedia.org/wiki/Geneva_Conventions",
+		"asOf": false,
+		"risk": "12 states signed: Switzerland, Baden, Belgium, Denmark, Spain, France, Hesse, Italy, Netherlands, Portugal, Prussia, Wurttemberg. Baden, Hesse, Prussia and Wurttemberg count as Germany; Poland does not count for Prussian land. Sweden-Norway, UK and Ottoman signers came later. The word Geneva is left out of the prompt because it hints at Switzerland. Overlaps 0.73 with ESA founders (same family): use only one. Expected: CHE DEU BEL DNK ESP FRA ITA NLD PRT. Overlap: 0.62 sports-tour-de-france-start-hosts (other category); 0.73 with ESA topic in this file. New in batch 8.",
+		"skip": "0.73 overlap with the ESA founders, the same family (O historical)."
+	},
+	{
+		"difficulty": 3,
+		"family": "3",
+		"topic": "Stadiums of 100,000 seats or more",
+		"test": "The country has a stadium with a capacity of 100,000 or more.",
+		"prompt": "Pick countries with a stadium that holds 100,000 people or more in November 2026",
+		"items": [
+			"Stadiums of 100,000 or more"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/List_of_stadiums_by_capacity",
+		"asOf": true,
+		"risk": "Section Capacity of 100,000 or more: Narendra Modi Stadium (India), Rungrado 1st of May (North Korea), 8 American football stadiums (United States), Melbourne Cricket Ground 100,024 (Australia). Camp Nou (Spain) is listed at 99,354 and is in rebuild: re-check if it reaches 100,000 before the check date. Only 4 answers (the minimum). Expected: IND PRK USA AUS. Overlap: 0.43 tech-home-telecom-vodafone (other category). New in batch 8.",
+		"batch": 8
+	},
+	{
+		"difficulty": 3,
+		"family": "3",
+		"topic": "Largest hotels by room count",
+		"test": "The country has a hotel among the 10 largest in the world by number of rooms.",
+		"prompt": "Pick countries with a hotel among the 10 largest by room count in November 2026",
+		"items": [
+			"First World Hotel",
+			"The Venetian Resort",
+			"The Clock Towers",
+			"The Londoner Macao",
+			"Izmailovo Hotel",
+			"MGM Grand Las Vegas",
+			"Wynn and Encore",
+			"Barkhatnye Sezony",
+			"Mandalay Bay",
+			"Luxor Las Vegas"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/List_of_largest_hotels",
+		"asOf": true,
+		"risk": "Top 10 on the Wikipedia list: Malaysia, United States (5 Las Vegas hotels), Saudi Arabia (Mecca), Macau = China, Russia (Moscow, Sochi). Number 11 (Thailand, 4,219) is not a tie. Room counts change when hotels open or close: check on the check date. Abraj Kudai (Mecca) is not on the list. Expected: MYS USA SAU CHN RUS. Overlap: 0.57 landmarks-ten-tallest-buildings (other family, below 0.6). New in batch 8.",
+		"skip": "Room counts differ between sources and are rounded (batch 8 draft agent)."
+	},
+	{
+		"difficulty": 3,
+		"family": "O",
+		"topic": "Kellogg-Briand Pact first signers",
+		"test": "The state was among the 15 states that first signed the Kellogg-Briand Pact.",
+		"prompt": "Pick countries that first signed the Kellogg-Briand Pact",
+		"items": [
+			"15 original signatories"
+		],
+		"answersExpected": 16,
+		"source": "https://en.wikipedia.org/wiki/Kellogg%E2%80%93Briand_Pact",
+		"asOf": false,
+		"risk": "Article: first signed 27 Aug 1928 by Australia, Belgium, Canada, Czechoslovakia, France, Germany, UK, India, Irish Free State, Italy, Japan, New Zealand, Poland, South Africa, USA. Czechoslovakia counts as Czechia and Slovakia; Irish Free State as Ireland; India (British Raj) as India only (Pakistan and Bangladesh do not count: settle in the note). Later adherents (for example Austria, China) do not count. 16 answers. Expected: AUS BEL CAN CZE SVK FRA DEU GBR IND IRL ITA JPN NZL POL ZAF USA. Overlap: 0.55 landmarks-dday-forces (different family 7, fine). New in batch 8.",
+		"batch": 8,
+		"skip": "No source settles which present-day countries count for British India (batch 8 draft agent)."
+	},
+	{
+		"difficulty": 3,
+		"family": "O",
+		"topic": "Pacific Islands Forum founders",
+		"test": "The state was one of the 7 founding members of the South Pacific Forum (now Pacific Islands Forum).",
+		"prompt": "Pick countries that founded the Pacific Islands Forum",
+		"items": [
+			"7 founding members"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Pacific_Islands_Forum",
+		"asOf": false,
+		"risk": "Founded 1971 by Australia, Cook Islands, Fiji, Nauru, New Zealand, Tonga and Western Samoa (Samoa today, code WSM). The Cook Islands are not in the game list, so 6 answers. Papua New Guinea, Vanuatu and others joined later. Expected: AUS FJI NRU NZL TON WSM. Overlap: 0.55 culture-commonwealth-oceania (other category). New in batch 8.",
+		"batch": 8
+	},
+	{
+		"difficulty": 2,
+		"family": "3",
+		"topic": "Legoland Discovery Centres",
+		"test": "The country has an open Legoland Discovery Centre (an indoor Lego attraction).",
+		"prompt": "Pick countries with a Legoland Discovery Centre in November 2026",
+		"items": [
+			"Legoland Discovery Centres"
+		],
+		"answersExpected": 9,
+		"source": "https://en.wikipedia.org/wiki/Legoland_Discovery_Centre",
+		"asOf": true,
+		"risk": "Open centres per the Wikipedia table: China (Beijing, Shanghai, Shenyang, Hong Kong), Japan (Osaka, Tokyo), Germany, UK, Belgium, Netherlands, United States, Canada, Australia (Melbourne). Closed: Istanbul, Duisburg, Hotham. The outdoor Legoland parks are a different used question (overlap 0.38). Table may be out of date: re-check each status. Expected: CHN JPN DEU GBR BEL NLD USA CAN AUS. Overlap: 0.56 tech-home-chips-intel (other category); 0.38 landmarks-legoland-parks. New in batch 8."
+	},
+	{
+		"difficulty": 3,
+		"family": "O",
+		"topic": "Council of the Baltic Sea States founders",
+		"test": "The state was a member when the Council was set up in 1992.",
+		"prompt": "Pick countries that founded the Council of the Baltic Sea States",
+		"items": [
+			"Council of the Baltic Sea States"
+		],
+		"answersExpected": 10,
+		"source": "https://en.wikipedia.org/wiki/Council_of_the_Baltic_Sea_States",
+		"asOf": false,
+		"risk": "Set up in Copenhagen in March 1992. Wikipedia lists 10 members now with Iceland joined in 1995, and Russia as a former member (left 2022). The article does not name the 1992 states in one sentence: confirm on cbss.org. Russia counts as a founder. Overlap is high with the Nature Baltic coast question (other category). Expected: DNK EST FIN DEU LVA LTU NOR POL RUS SWE. Overlap: 0.90 nature-baltic-sea-coast (other category); 0.58 landmarks-kalmar-union-lands (different family). New in batch 8.",
+		"batch": 8
 	}
 ]

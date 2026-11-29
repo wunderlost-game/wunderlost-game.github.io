@@ -184,6 +184,15 @@ Batch 7 (2026-11-29):
 - 2 prompts rest on a Wikipedia list (fjord regions and geyser fields). They end "in November 2026", because the list can change.
 - The web fact check found no note defect in 30 questions.
 
+Batch 8 (2026-11-29):
+
+- Plan 7 targets count only new questions. After batch 7 the gaps at difficulty 1, 2 and 3 were: Landmarks 29/5/21, Nature 29/13/22 and Culture 14/4/22. So batches 8 to 11 take every difficulty 1 topic they find, few difficulty 2 topics and many difficulty 3 topics.
+- New topic agents found 35 topics. 5 new difficulty 1 topics passed: the yuan, yen and won, the Arab League in Asia, the Pan-American Highway, the open Atlantic coast of Europe and mountains in Europe above 2,700 m.
+- 29 drafts. 1 was dropped: the ESA founders (0.62 overlap with the Council of Europe founders, the same family). 28 questions are approved: 5, 11 and 12. Landmarks has 1/4/3, Nature 2/5/3 and Culture 2/2/6.
+- The name rule also covers regions. Bohemian Massif (Czechia) and Indo-Gangetic Plain (India) were not used. Chinese characters and Francophonie Summit hosts were also rejected.
+- The inclusive rule added arguable answers. Examples are Taiwan (the unit of its currency is the yuan), Egypt (the Sinai Peninsula, and Giza as an honorary New 7 Wonders finalist) and Venezuela (a route of the Pan-American Highway).
+- The web fact checks found 3 note defects in 28 questions. All 3 are fixed.
+
 ### Notes: flags, food and music
 
 A separate session writes the rest of plan 7 for Flags, Food and drink, and Music and film. Its batch folder has `decisions.md` with every drop and change.

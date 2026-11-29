@@ -572,7 +572,8 @@
   "answersExpected": 14,
   "source": "https://en.wikipedia.org/wiki/10th_meridian_east",
   "asOf": false,
-  "risk": "Draft: Algeria, Austria, Cameroon, Denmark, Equatorial Guinea, Gabon, Germany, Italy, Libya, Niger, Nigeria, Norway, Switzerland, Tunisia. Draft list computed from Natural Earth 10 m borders; check tiny islands against the Wikipedia article. Near misses: Sweden, Czechia."
+  "risk": "Draft: Algeria, Austria, Cameroon, Denmark, Equatorial Guinea, Gabon, Germany, Italy, Libya, Niger, Nigeria, Norway, Switzerland, Tunisia. Draft list computed from Natural Earth 10 m borders; check tiny islands against the Wikipedia article. Near misses: Sweden, Czechia.",
+  "batch": 8
  },
  {
   "difficulty": 3,
@@ -600,7 +601,8 @@
   "answersExpected": 18,
   "source": "https://en.wikipedia.org/wiki/30th_meridian_east",
   "asOf": false,
-  "risk": "Draft: Belarus, Burundi, Democratic Republic of the Congo, Egypt, Finland, Moldova, Norway, Russia, Rwanda, South Africa, South Sudan, Sudan, Tanzania, Turkey, Uganda, Ukraine, Zambia, Zimbabwe. Draft list computed from Natural Earth 10 m borders; check tiny islands against the Wikipedia article. Moldova counts for a thin strip in the east: arguable, politics may apply."
+  "risk": "Draft: Belarus, Burundi, Democratic Republic of the Congo, Egypt, Finland, Moldova, Norway, Russia, Rwanda, South Africa, South Sudan, Sudan, Tanzania, Turkey, Uganda, Ukraine, Zambia, Zimbabwe. Draft list computed from Natural Earth 10 m borders; check tiny islands against the Wikipedia article. Moldova counts for a thin strip in the east: arguable, politics may apply.",
+  "batch": 8
  },
  {
   "difficulty": 3,
@@ -614,7 +616,8 @@
   "answersExpected": 8,
   "source": "https://en.wikipedia.org/wiki/50th_meridian_east",
   "asOf": false,
-  "risk": "Draft: Azerbaijan, Iran, Kazakhstan, Madagascar, Russia, Saudi Arabia, Somalia, Yemen. Draft list computed from Natural Earth 10 m borders; check tiny islands against the Wikipedia article. Near misses: Bahrain, Qatar."
+  "risk": "Draft: Azerbaijan, Iran, Kazakhstan, Madagascar, Russia, Saudi Arabia, Somalia, Yemen. Draft list computed from Natural Earth 10 m borders; check tiny islands against the Wikipedia article. Near misses: Bahrain, Qatar.",
+  "batch": 8
  },
  {
   "difficulty": 3,
@@ -822,7 +825,9 @@
   "answersExpected": 4,
   "source": "https://en.wikipedia.org/wiki/Bohemian_Massif",
   "asOf": false,
-  "risk": "Draft: Austria, Czechia, Germany, Poland."
+  "risk": "Draft: Austria, Czechia, Germany, Poland.",
+  "batch": 8,
+  "skip": "\"Bohemian\" points to Czechia, and the answers equal nature-elbe-river-basin (1.00, the same family)."
  },
  {
   "difficulty": 3,
@@ -882,7 +887,8 @@
   "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/Indo-Gangetic_Plain",
   "asOf": false,
-  "risk": "Draft: Bangladesh, Bhutan, India, Nepal, Pakistan. Bhutan is a southern edge: arguable."
+  "risk": "Draft: Bangladesh, Bhutan, India, Nepal, Pakistan. Bhutan is a southern edge: arguable.",
+  "skip": "The name \"Indo\" gives India away (batch 8)."
  },
  {
   "difficulty": 3,
@@ -1002,7 +1008,9 @@
   "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/Lake_Victoria",
   "asOf": false,
-  "risk": "Draft: Burundi, Kenya, Rwanda, Tanzania, Uganda. The prompt says basin. Only Kenya, Tanzania and Uganda have a shore."
+  "risk": "Draft: Burundi, Kenya, Rwanda, Tanzania, Uganda. The prompt says basin. Only Kenya, Tanzania and Uganda have a shore.",
+  "batch": 8,
+  "skip": "nature-lake-victoria-basin is live already (batch 8 draft agent)."
  },
  {
   "difficulty": 3,
@@ -1016,7 +1024,8 @@
   "answersExpected": 4,
   "source": "https://en.wikipedia.org/wiki/Nubian_Aquifer",
   "asOf": false,
-  "risk": "Draft: Chad, Egypt, Libya, Sudan. Check the article."
+  "risk": "Draft: Chad, Egypt, Libya, Sudan. Check the article.",
+  "batch": 8
  },
  {
   "difficulty": 3,
@@ -1615,6 +1624,99 @@
   "answersExpected": 8,
   "source": "https://en.wikipedia.org/wiki/List_of_waterfalls_by_flow_rate",
   "asOf": false,
-  "risk": "Ranks 1 to 10 in the table order. Victoria Falls is rank 12, so Zambia and Zimbabwe are tempting wrong picks. Inga and Livingstone are rapids; the table counts them. Do not use if the owner wants only 'true' waterfalls. Expected: COD COG LAO VEN BRA CAN USA ARG. Overlap: 0.36 sports-pan-american-games-hosts (other category). New in batch 7."
+  "risk": "Ranks 1 to 10 in the table order. Victoria Falls is rank 12, so Zambia and Zimbabwe are tempting wrong picks. Inga and Livingstone are rapids; the table counts them. Do not use if the owner wants only 'true' waterfalls. Expected: COD COG LAO VEN BRA CAN USA ARG. Overlap: 0.36 sports-pan-american-games-hosts (other category). New in batch 7.",
+  "batch": 8
+ },
+ {
+  "difficulty": 1,
+  "family": "2",
+  "topic": "Atlantic coast of Europe",
+  "test": "The Wikipedia list of countries bordering the Atlantic Ocean names the country in its Eurasia group (the North, Baltic, Mediterranean and Black Sea groups are separate)",
+  "prompt": "Pick European countries that have a coast on the Atlantic Ocean, not only on its seas.",
+  "items": [
+   "Atlantic Ocean"
+  ],
+  "answersExpected": 8,
+  "source": "https://en.wikipedia.org/wiki/List_of_countries_and_territories_bordering_the_Atlantic_Ocean",
+  "asOf": false,
+  "risk": "DNK counts only through the Faroe Islands (the source lists them in the Eurasia group; no mainland Atlantic coast). Settle in the note, or drop DNK and say so. NOR is listed by the source (Norwegian Sea). BEL, NLD, DEU, SWE, FIN are North Sea or Baltic only and are the tempting wrong picks. Prompt wording 'not only on its seas' may need a rewrite. Expected: FRA ISL IRL NOR PRT ESP GBR DNK. Overlap: 0.44 nature-iberian-peninsula. New in batch 8.",
+  "batch": 8
+ },
+ {
+  "difficulty": 2,
+  "family": "2",
+  "topic": "Danube river basin",
+  "test": "The Danube article (ICPDR data) lists the country as one the river borders or one its drainage basin extends into",
+  "prompt": "Pick countries that are in the Danube river basin.",
+  "items": [
+   "Danube"
+  ],
+  "answersExpected": 19,
+  "source": "https://en.wikipedia.org/wiki/Danube",
+  "asOf": false,
+  "risk": "Kosovo is a 20th country 'if included' (source says nine more, ten with Kosovo): leave XKX out and name it in the note. Last 5 countries have under 0.2 percent of the basin (CHE, ITA, POL, MKD, ALB). 19 answers is near the limit. Same river as nature-danube-countries (0.53, under 0.6). Expected: DEU AUT SVK HUN HRV SRB ROU BGR MDA UKR BIH CZE SVN MNE CHE ITA POL MKD ALB. Overlap: 0.53 nature-danube-countries. New in batch 8.",
+  "skip": "The Danube is used already (nature-danube-countries), and Kosovo would be a 20th answer."
+ },
+ {
+  "difficulty": 1,
+  "family": "2",
+  "topic": "Europe highest point above 2,700 m",
+  "test": "The Wikipedia table of elevation extremes by country gives the country a highest point above 2,700 m",
+  "prompt": "Pick European countries whose highest point is higher than 2,700 m.",
+  "items": [],
+  "answersExpected": 13,
+  "source": "https://en.wikipedia.org/wiki/List_of_elevation_extremes_by_country",
+  "asOf": false,
+  "risk": "Transcontinental countries: RUS counts (Elbrus is in Europe by the usual line); GEO, AZE, ARM, TUR, KAZ also have high points above 2,700 m and may count as European for the game. Settle with the game's continent data before writing. The threshold of 2,700 m keeps out Kosovo (2,656 m), Slovakia (2,654 m) and Serbia (2,169 m). Values: ALB/MKD 2,764; AND 2,943; BGR 2,925; DEU 2,962; GRC 2,918; SVN 2,864. Expected: ALB AND AUT BGR FRA DEU GRC ITA MKD SVN ESP CHE RUS. Overlap: 0.40 nature-alps-countries. New in batch 8.",
+  "batch": 8
+ },
+ {
+  "difficulty": 2,
+  "family": "2",
+  "topic": "Arabian Sea coast",
+  "test": "The Wikipedia Arabian Sea article lists the country under border and basin countries",
+  "prompt": "Pick countries that have a coast on the Arabian Sea.",
+  "items": [
+   "Arabian Sea"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/Arabian_Sea",
+  "asOf": false,
+  "risk": "The source list also names IRN (Makran coast, but 'no coastline on the Arabian Sea by IHO delineation') and MDV (west coast of its islands, 'contained by the Laccadive Sea'). Both are edge cases: leave them out and name them in the note, or drop the topic. Tempting wrong pick: SAU (name 'Arabian'). Expected: IND PAK OMN YEM SOM. Overlap: 0.29 landmarks-mughal-empire (nature: under 0.3). New in batch 8.",
+  "batch": 8
+ },
+ {
+  "difficulty": 2,
+  "family": "2",
+  "topic": "South America highest point below 3,000 m",
+  "test": "The Wikipedia table of elevation extremes by country gives the South American country a highest point below 3,000 m",
+  "prompt": "Pick South American countries whose highest point is lower than 3,000 m.",
+  "items": [],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/List_of_elevation_extremes_by_country",
+  "asOf": false,
+  "risk": "BRA is close to the limit (Pico da Neblina 2,995 m). GUY: table gives 2,772 m on Mount Roraima in land Venezuela claims; Guyana stays under 3,000 m either way. All other 7 countries have a highest point above 4,900 m. French Guiana is not a country. Expected: BRA GUY SUR PRY URY. Overlap: 0.43 nature-rio-de-la-plata-basin. New in batch 8.",
+  "batch": 8
+ },
+ {
+  "difficulty": 2,
+  "family": "3",
+  "topic": "CNN Seven Natural Wonders",
+  "test": "The Wikipedia 'Wonders of the World' article lists a site of the country on the CNN list of Seven Natural Wonders",
+  "prompt": "Pick countries with a site on the CNN list of Seven Natural Wonders.",
+  "items": [
+   "Grand Canyon",
+   "Great Barrier Reef",
+   "Harbor of Rio de Janeiro",
+   "Mount Everest",
+   "Parícutin",
+   "Victoria Falls",
+   "Aurora"
+  ],
+  "answersExpected": 8,
+  "source": "https://en.wikipedia.org/wiki/Wonders_of_the_World",
+  "asOf": false,
+  "risk": "Source says there is no consensus list and this is one of many: the prompt must name CNN. The Aurora has no country (polar regions): leave it out. Everest and Victoria Falls sit on borders, so both countries count. Check the 'Seven Natural Wonders (CNN)' article before writing. Many items are place names (Rio, Grand Canyon) that hint the answer, but none contains a country name. Expected: USA AUS BRA NPL CHN MEX ZMB ZWE. Overlap: 0.36 nature-natural-world-heritage-9-or-more. New in batch 8.",
+  "batch": 8
  }
 ]

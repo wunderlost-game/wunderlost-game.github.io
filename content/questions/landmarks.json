@@ -2123,5 +2123,218 @@
 		"asOf": "2026-11-29",
 		"status": "approved",
 		"terms": []
+	},
+	{
+		"id": "landmarks-pan-american-highway",
+		"category": "landmarks",
+		"difficulty": 1,
+		"prompt": "Pick countries that the Pan-American Highway runs through",
+		"answers": [
+			"CAN",
+			"USA",
+			"MEX",
+			"GTM",
+			"SLV",
+			"HND",
+			"NIC",
+			"CRI",
+			"PAN",
+			"COL",
+			"ECU",
+			"PER",
+			"CHL",
+			"ARG",
+			"VEN"
+		],
+		"note": "The source says the highway connects 14 countries. The United States and Canada have no single official route, but the source counts both. The source also describes a route through Venezuela, so Venezuela is arguable, and it counts. Side roads to Bolivia, Brazil, Paraguay and Uruguay do not count. Belize does not count, because the source does not list it. The Darién Gap has no road between Panama and Colombia. Both countries count, because each has a road section.",
+		"source": "https://en.wikipedia.org/wiki/Pan-American_Highway",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Pan-American Highway",
+				"definition": "A very long system of roads. Many separate roads make up the system."
+			}
+		]
+	},
+	{
+		"id": "landmarks-madame-tussauds",
+		"category": "landmarks",
+		"difficulty": 2,
+		"prompt": "Pick countries with a Madame Tussauds wax museum in November 2026",
+		"answers": [
+			"CHN",
+			"THA",
+			"SGP",
+			"ARE",
+			"GBR",
+			"NLD",
+			"DEU",
+			"AUT",
+			"CZE",
+			"HUN",
+			"USA",
+			"AUS"
+		],
+		"note": "Only open museums count. Hong Kong, Shanghai and Wuhan count as China. The museums in Tokyo, Beijing, Chongqing, Istanbul and Delhi are closed, so they do not count. The list is from Wikipedia and the official Madame Tussauds site.",
+		"source": "https://en.wikipedia.org/wiki/Madame_Tussauds",
+		"asOf": "2026-11-29",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Madame Tussauds",
+				"definition": "A museum with life-size wax figures of famous people."
+			}
+		]
+	},
+	{
+		"id": "landmarks-tall-ferris-wheels",
+		"category": "landmarks",
+		"difficulty": 2,
+		"prompt": "Pick countries with a Ferris wheel that is 135 m or taller in November 2026",
+		"answers": [
+			"ARE",
+			"USA",
+			"SGP",
+			"CHN",
+			"RUS",
+			"GBR"
+		],
+		"note": "The list has open wheels of 135 m or taller. The London Eye is exactly 135 m, so it counts. The next wheels are 133 m and 128 m, so they do not count. Ain Dubai is on the list. Some news pages say that it closed for a time in 2026, so the United Arab Emirates is arguable, and it counts.",
+		"source": "https://en.wikipedia.org/wiki/List_of_Ferris_wheels",
+		"asOf": "2026-11-29",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "landmarks-new-7-wonders-finalists",
+		"category": "landmarks",
+		"difficulty": 2,
+		"prompt": "Pick countries with a New 7 Wonders finalist that did not win",
+		"answers": [
+			"GBR",
+			"GRC",
+			"TUR",
+			"KHM",
+			"CHL",
+			"MLI",
+			"ESP",
+			"RUS",
+			"JPN",
+			"DEU",
+			"USA",
+			"FRA",
+			"AUS",
+			"EGY"
+		],
+		"note": "The source lists 13 other finalists. The 7 winners do not count. The official New7Wonders site lists the Pyramids of Giza among the 21 finalists. They got honorary status and were not one of the 7 winners. So Egypt is arguable, and it counts. The Moai stand on Easter Island, which belongs to Chile.",
+		"source": "https://en.wikipedia.org/wiki/New_7_Wonders_of_the_World",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "New 7 Wonders",
+				"definition": "A public vote that chose 7 wonders of the world."
+			},
+			{
+				"term": "finalist",
+				"definition": "A site that reached the last round of the vote."
+			}
+		]
+	},
+	{
+		"id": "landmarks-hanseatic-league-cities",
+		"category": "landmarks",
+		"difficulty": 3,
+		"prompt": "Pick countries with a city that belonged to the Hanseatic League",
+		"answers": [
+			"DEU",
+			"POL",
+			"SWE",
+			"RUS",
+			"LVA",
+			"EST",
+			"BEL",
+			"NLD"
+		],
+		"note": "The source table of Hansa Proper cities gives the country of each city today. Foreign offices (Kontore) do not count. Königsberg is now Kaliningrad, so it counts for Russia. Dinant was a member, so Belgium counts.",
+		"source": "https://en.wikipedia.org/wiki/Hanseatic_League",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Hanseatic League",
+				"definition": "A group of cities in the Middle Ages. The cities worked together to protect the trade of their merchants."
+			}
+		]
+	},
+	{
+		"id": "landmarks-pacific-islands-forum-founders",
+		"category": "landmarks",
+		"difficulty": 3,
+		"prompt": "Pick countries that founded the Pacific Islands Forum",
+		"answers": [
+			"AUS",
+			"FJI",
+			"NRU",
+			"NZL",
+			"TON",
+			"WSM"
+		],
+		"note": "Seven states met in 1971 and founded it as the South Pacific Forum. The Cook Islands were one of them, but they are not in the game. Western Samoa is now Samoa.",
+		"source": "https://forumsec.org/publications/south-pacific-forum-wellington-5-7-august-1971",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Pacific Islands Forum",
+				"definition": "A group of states whose leaders meet each year to talk about shared problems."
+			}
+		]
+	},
+	{
+		"id": "landmarks-cbss-founders",
+		"category": "landmarks",
+		"difficulty": 2,
+		"prompt": "Pick countries that founded the Council of the Baltic Sea States",
+		"answers": [
+			"DNK",
+			"EST",
+			"FIN",
+			"DEU",
+			"LVA",
+			"LTU",
+			"NOR",
+			"POL",
+			"RUS",
+			"SWE"
+		],
+		"note": "The Wikipedia article names the 11 founders in March 1992: the foreign ministers of 10 states and a member of the European Commission. Iceland joined in 1995, so it does not count. Russia counts as a founder, but it left in 2022.",
+		"source": "https://en.wikipedia.org/wiki/Council_of_the_Baltic_Sea_States",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Council of the Baltic Sea States",
+				"definition": "A group of states that work together on shared matters. Its foreign ministers meet each year."
+			}
+		]
+	},
+	{
+		"id": "landmarks-stadiums-100000",
+		"category": "landmarks",
+		"difficulty": 3,
+		"prompt": "Pick countries with a stadium that holds 100,000 people or more in November 2026",
+		"answers": [
+			"IND",
+			"PRK",
+			"USA",
+			"AUS"
+		],
+		"note": "The list has open stadiums with a capacity of 100,000 or more. The Melbourne Cricket Ground holds 100,024. Camp Nou in Spain is in a rebuild and holds fewer people now, so Spain does not count.",
+		"source": "https://en.wikipedia.org/wiki/List_of_stadiums_by_capacity",
+		"asOf": "2026-11-29",
+		"status": "approved",
+		"terms": []
 	}
 ]

@@ -2392,5 +2392,278 @@
 				"definition": "A group of states that work together on free trade and travel."
 			}
 		]
+	},
+	{
+		"id": "culture-yuan-yen-won-currencies",
+		"category": "culture",
+		"difficulty": 1,
+		"prompt": "Pick countries whose national currency is the yuan, the yen or the won in November 2026",
+		"answers": [
+			"CHN",
+			"JPN",
+			"KOR",
+			"PRK",
+			"TWN"
+		],
+		"note": "The renminbi is the name of the currency of China and the yuan is its unit, so China counts. North Korea and South Korea each have a won, so both count. Hong Kong and Macau have their own currencies. The Wikipedia article on the New Taiwan dollar says that its unit is called the yuan. So Taiwan is arguable, and it counts.",
+		"source": "https://en.wikipedia.org/wiki/List_of_circulating_currencies",
+		"asOf": "2026-11-29",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "culture-arab-league-asia",
+		"category": "culture",
+		"difficulty": 1,
+		"prompt": "Pick Asian countries that are members of the Arab League in November 2026",
+		"answers": [
+			"BHR",
+			"IRQ",
+			"JOR",
+			"KWT",
+			"LBN",
+			"OMN",
+			"PSE",
+			"QAT",
+			"SAU",
+			"SYR",
+			"ARE",
+			"YEM",
+			"EGY"
+		],
+		"note": "The source is the list of 22 members on the Arab League page of Wikipedia. The region is the UN geoscheme, as in the Africa question, so 12 members are in Asia. Egypt is in Africa in that scheme, but its Sinai Peninsula is in Asia. So Egypt is arguable, and it counts. Syria was suspended in 2011 and the League readmitted it in May 2023. Palestine is a full member, so it counts. Armenia and India are observers, so they do not count. No member joined or left in 2025 or 2026.",
+		"source": "https://en.wikipedia.org/wiki/Arab_League",
+		"asOf": "2026-11-29",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Arab League",
+				"definition": "A group of states that work together on politics, trade and culture."
+			}
+		]
+	},
+	{
+		"id": "culture-aladi-members",
+		"category": "culture",
+		"difficulty": 2,
+		"prompt": "Pick countries in the Latin American Integration Association in November 2026",
+		"answers": [
+			"ARG",
+			"BOL",
+			"BRA",
+			"CHL",
+			"COL",
+			"CUB",
+			"ECU",
+			"MEX",
+			"PRY",
+			"PAN",
+			"PER",
+			"URY",
+			"VEN"
+		],
+		"note": "The source is the member list on the website of ALADI, the Spanish short name of the group. It has 13 members. Nicaragua is not a member. Observer states do not count. No member joined or left in 2025 or 2026.",
+		"source": "https://www.aladi.org/sitioAladi/paises-miembros/",
+		"asOf": "2026-11-29",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Latin American Integration Association",
+				"definition": "A trade group of states. Its members make trade deals with each other."
+			}
+		]
+	},
+	{
+		"id": "culture-eso-members",
+		"category": "culture",
+		"difficulty": 2,
+		"prompt": "Pick countries in the European Southern Observatory in November 2026",
+		"answers": [
+			"AUT",
+			"BEL",
+			"CZE",
+			"DNK",
+			"FIN",
+			"FRA",
+			"DEU",
+			"IRL",
+			"ITA",
+			"NLD",
+			"POL",
+			"PRT",
+			"ESP",
+			"SWE",
+			"CHE",
+			"GBR"
+		],
+		"note": "The source is the ESO page with the 16 member states. Chile is the host country of the telescopes, but it is not a member. Australia is a strategic partner, not a member. Brazil is not on the list of 16 member states. No member joined or left in 2025 or 2026.",
+		"source": "https://www.eso.org/public/about-eso/memberstates/",
+		"asOf": "2026-11-29",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "European Southern Observatory",
+				"definition": "A group of states that run large telescopes together. The members pay for the telescopes."
+			}
+		]
+	},
+	{
+		"id": "culture-mercosur-associated-states",
+		"category": "culture",
+		"difficulty": 3,
+		"prompt": "Pick countries that are associated states of Mercosur in November 2026",
+		"answers": [
+			"CHL",
+			"COL",
+			"ECU",
+			"GUY",
+			"PAN",
+			"PER",
+			"SUR"
+		],
+		"note": "The source is the Wikipedia article on Mercosur. It lists 7 associated states. Panama became one on 7 December 2024. The full members do not count. They are Argentina, Bolivia, Brazil, Paraguay, Uruguay and Venezuela. Venezuela is suspended but is still a full member.",
+		"source": "https://en.wikipedia.org/wiki/Mercosur",
+		"asOf": "2026-11-29",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Mercosur",
+				"definition": "A trade group of states. Its members cut the taxes on trade between them."
+			},
+			{
+				"term": "associated states",
+				"definition": "States that have trade deals with the group. They have a voice but no vote."
+			}
+		]
+	},
+	{
+		"id": "culture-capital-not-largest-oceania",
+		"category": "culture",
+		"difficulty": 3,
+		"prompt": "Pick countries in Oceania whose capital is not the largest city in November 2026",
+		"answers": [
+			"AUS",
+			"NZL",
+			"FSM",
+			"NRU",
+			"PLW"
+		],
+		"note": "The source is the Wikipedia list of countries whose capital is not the largest city. Oceania here means the 14 countries of Oceania in the game. Canberra is smaller than Sydney, and Wellington is smaller than Auckland. Nauru has no official capital. Yaren is the de facto capital. Meneng district is larger, so Nauru counts. Palau counts because Koror is larger than Ngerulmud. Micronesia counts because Weno is larger than Palikir. No other country of Oceania is on the list.",
+		"source": "https://en.wikipedia.org/wiki/List_of_countries_whose_capital_is_not_their_largest_city",
+		"asOf": "2026-11-29",
+		"status": "approved",
+		"terms": []
+	},
+	{
+		"id": "culture-bimstec-members",
+		"category": "culture",
+		"difficulty": 3,
+		"prompt": "Pick countries in BIMSTEC in November 2026",
+		"answers": [
+			"BGD",
+			"BTN",
+			"IND",
+			"MMR",
+			"NPL",
+			"LKA",
+			"THA"
+		],
+		"note": "The source is the member list on the BIMSTEC website. It has 7 members. Observers and partners do not count. No member joined or left in 2025 or 2026.",
+		"source": "https://bimstec.org/member-states",
+		"asOf": "2026-11-29",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "BIMSTEC",
+				"definition": "A group of states that work together on trade, energy and transport."
+			}
+		]
+	},
+	{
+		"id": "culture-cairns-group-members",
+		"category": "culture",
+		"difficulty": 3,
+		"prompt": "Pick countries in the Cairns Group of farm exporters in November 2026",
+		"answers": [
+			"ARG",
+			"AUS",
+			"BRA",
+			"CAN",
+			"CHL",
+			"COL",
+			"CRI",
+			"GTM",
+			"IDN",
+			"MYS",
+			"NZL",
+			"PAK",
+			"PRY",
+			"PER",
+			"PHL",
+			"ZAF",
+			"THA",
+			"UKR",
+			"URY",
+			"VNM"
+		],
+		"note": "The site of the group blocks automated access, so the source is the Wikipedia article. It lists 20 members. The home page of the group lists Ukraine, but an older page of the group calls it an observer. So Ukraine is arguable, and it counts. Fiji and Hungary were original members but are not on the list. No member joined or left in 2025 or 2026.",
+		"source": "https://en.wikipedia.org/wiki/Cairns_Group",
+		"asOf": "2026-11-29",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Cairns Group",
+				"definition": "A group of states that sell farm goods to other states. They want fewer limits on farm trade."
+			}
+		]
+	},
+	{
+		"id": "culture-d8-members",
+		"category": "culture",
+		"difficulty": 3,
+		"prompt": "Pick countries in the D-8 Organization for Economic Cooperation in November 2026",
+		"answers": [
+			"AZE",
+			"BGD",
+			"EGY",
+			"IDN",
+			"IRN",
+			"MYS",
+			"NGA",
+			"PAK",
+			"TUR"
+		],
+		"note": "The group has 9 members, but its name says 8. Azerbaijan joined on 19 December 2024. The website of the group lists all 9. No member joined or left in 2025 or 2026.",
+		"source": "https://developing8.org/",
+		"asOf": "2026-11-29",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "D-8 Organization for Economic Cooperation",
+				"definition": "A group of states that work together on trade and development."
+			}
+		]
+	},
+	{
+		"id": "culture-commonwealth-no-empire-link",
+		"category": "culture",
+		"difficulty": 3,
+		"prompt": "Pick Commonwealth members with no link to the British Empire in November 2026",
+		"answers": [
+			"GAB",
+			"MOZ",
+			"RWA",
+			"TGO"
+		],
+		"note": "The source is the Wikipedia article on the member states. It names Gabon, Mozambique, Rwanda and Togo as members with no historical constitutional link to the United Kingdom. Cameroon is not one of them, because British-ruled Southern Cameroons united with it in 1961. Togo counts because the source says it has no constitutional link. British Togoland joined Ghana in 1957, so Togo is an edge case. A suspended member still counts.",
+		"source": "https://en.wikipedia.org/wiki/Member_states_of_the_Commonwealth_of_Nations",
+		"asOf": "2026-11-29",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Commonwealth",
+				"definition": "A group of states that work together on trade, law and culture."
+			}
+		]
 	}
 ]

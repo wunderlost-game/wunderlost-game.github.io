@@ -2223,5 +2223,207 @@
 		"asOf": true,
 		"risk": "Observer states (for example Uzbekistan, Cuba, Iran) do not count. Iran has a trade agreement only. Expected: ARM BLR KAZ KGZ RUS. Overlap: 0.67 culture-russian-official (family 4); 0.36 culture-sco-members. New in batch 7.",
 		"batch": 7
+	},
+	{
+		"difficulty": 1,
+		"family": "4",
+		"topic": "Yuan, yen and won currencies",
+		"test": "The national currency is called the yuan (renminbi), the yen or the won.",
+		"prompt": "Pick countries whose national currency is the yuan, the yen or the won",
+		"items": [
+			"yuan",
+			"yen",
+			"won"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/List_of_circulating_currencies",
+		"asOf": false,
+		"risk": "Only 4 answers. Hong Kong and Macau use their own dollar and pataca (not countries in the list). Taiwan uses the New Taiwan dollar, so it does not count. Renminbi is the name of the currency and the yuan is its unit: China counts. Expected: CHN JPN KOR PRK. Overlap: 0.67 animals-mandarin-duck-native | 0.43 culture-nobel-literature-asia. New in batch 8.",
+		"batch": 8
+	},
+	{
+		"difficulty": 2,
+		"family": "4",
+		"topic": "Official language written in Chinese characters",
+		"test": "An official language of the country is written in Chinese characters.",
+		"prompt": "Pick countries where an official language is written in Chinese characters",
+		"items": [],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Chinese_characters",
+		"asOf": false,
+		"risk": "Only 4 answers. Japan has no law that names Japanese, but it is the de facto official language and uses kanji. South Korea writes in Hangul (hanja is not official). Singapore counts for Mandarin Chinese. Taiwan counts as an answer. Checker must confirm the wording in the source. Expected: CHN JPN TWN SGP. Overlap: 0.60 landmarks-universal-theme-parks | 0.25 culture-nobel-literature-asia. New in batch 8.",
+		"skip": "The word \"Chinese\" gives China away."
+	},
+	{
+		"difficulty": 1,
+		"family": "O",
+		"topic": "Arab League members in Asia",
+		"test": "The state is a member of the League of Arab States and lies in Asia.",
+		"prompt": "Pick Asian countries that are members of the Arab League in November 2026",
+		"items": [],
+		"answersExpected": 12,
+		"source": "https://en.wikipedia.org/wiki/Arab_League",
+		"asOf": true,
+		"risk": "Difficulty 1 like culture-arab-league-africa: most players name Saudi Arabia, Iraq and Syria quickly. 0.86 overlap with culture-arabic-official-asia, another family.",
+		"batch": 8
+	},
+	{
+		"difficulty": 3,
+		"family": "4",
+		"topic": "Capital not the largest city: Oceania",
+		"test": "The capital city is not the largest city of the country.",
+		"prompt": "Pick countries in Oceania whose capital is not the largest city in November 2026",
+		"items": [],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/List_of_countries_whose_capital_is_not_their_largest_city",
+		"asOf": true,
+		"risk": "Same list as the approved Americas and Africa questions, but the Oceania answers are not in them. Nauru has no de jure capital (Yaren is de facto). Palau: Ngerulmud against Koror. FSM: Palikir against Weno. The source uses city proper population. Expected: AUS NZL FSM NRU PLW. Overlap: 0.40 flags-oceania-star | 0.33 culture-dollar-asia-oceania. New in batch 8.",
+		"batch": 8
+	},
+	{
+		"difficulty": 3,
+		"family": "O",
+		"topic": "BIMSTEC members",
+		"test": "The state is a member of BIMSTEC (Bay of Bengal Initiative for Multi-Sectoral Technical and Economic Cooperation).",
+		"prompt": "Pick countries in BIMSTEC in November 2026",
+		"items": [
+			"BIMSTEC"
+		],
+		"answersExpected": 7,
+		"source": "https://en.wikipedia.org/wiki/BIMSTEC",
+		"asOf": true,
+		"risk": "7 members (bimstec.org). Overlap 0.64 with the Brahmic scripts question, but that is family 4. Overlap with SAARC is 0.50 (batch 7). The acronym may be unknown to players. Expected: BGD BTN IND MMR NPL LKA THA. Overlap: 0.64 culture-brahmic-official-script. New in batch 8.",
+		"batch": 8
+	},
+	{
+		"difficulty": 2,
+		"family": "O",
+		"topic": "Latin American Integration Association (ALADI) members",
+		"test": "The state is a member of ALADI (LAIA).",
+		"prompt": "Pick countries in the Latin American Integration Association in November 2026",
+		"items": [
+			"ALADI"
+		],
+		"answersExpected": 13,
+		"source": "https://en.wikipedia.org/wiki/Latin_American_Integration_Association",
+		"asOf": true,
+		"risk": "13 members. Nicaragua is in the accession process and is not a member. Overlap 0.57 with culture-spanish-main-official (family 4). Difficulty 2 because players can guess South American countries. Expected: ARG BOL BRA CHL COL CUB ECU MEX PRY PAN PER URY VEN. Overlap: 0.73 landmarks-spanish-american-independence-battles | 0.57 culture-spanish-main-official. New in batch 8.",
+		"batch": 8
+	},
+	{
+		"difficulty": 3,
+		"family": "O",
+		"topic": "UN Security Council non-permanent members in 2026",
+		"test": "The country holds an elected seat on the UN Security Council in November 2026.",
+		"prompt": "Pick countries with a non-permanent seat on the UN Security Council in November 2026",
+		"items": [],
+		"answersExpected": 10,
+		"source": "https://www.un.org/securitycouncil/content/current-members",
+		"asOf": true,
+		"risk": "Terms: Denmark, Greece, Pakistan, Panama, Somalia (2025-26) and Bahrain, Colombia, DR Congo, Latvia, Liberia (2026-27). The list changes each January, so the as-of date is needed. Family O says no elections: this lists seat holders and is not an election question. The permanent five are in culture-unsc-permanent-seat. Expected: BHR COL COD LVA LBR SOM PAK PAN DNK GRC. Overlap: 0.17 music-home-films-rashomon-oldboy | 0.15 culture-capital-baltic-sea. New in batch 8.",
+		"skip": "The seats come from elections (family O rule)."
+	},
+	{
+		"difficulty": 2,
+		"family": "O",
+		"topic": "European Southern Observatory members",
+		"test": "The country is a member state of ESO.",
+		"prompt": "Pick countries in the European Southern Observatory in November 2026",
+		"items": [
+			"ESO"
+		],
+		"answersExpected": 16,
+		"source": "https://www.eso.org/public/about-eso/memberstates/",
+		"asOf": true,
+		"risk": "16 member states (ESO page checked). Chile hosts the telescopes but is not a member. Australia is a strategic partner, not a member. Difficulty 2 because players can guess West European countries. Expected: AUT BEL CZE DNK FIN FRA DEU IRL ITA NLD POL PRT ESP SWE CHE GBR. Overlap: 0.61 landmarks-thirty-years-war-battles | 0.56 culture-nobel-literature-first-20. New in batch 8.",
+		"batch": 8
+	},
+	{
+		"difficulty": 3,
+		"family": "6",
+		"topic": "Francophonie Summit hosts",
+		"test": "The country hosted a summit of the Francophonie (heads of state and government).",
+		"prompt": "Pick countries that hosted a Francophonie Summit up to 2026",
+		"items": [
+			"Francophonie Summit"
+		],
+		"answersExpected": 15,
+		"source": "https://en.wikipedia.org/wiki/Organisation_internationale_de_la_Francophonie",
+		"asOf": false,
+		"risk": "Summits I to XX: France, Canada (Quebec City, Moncton), Senegal, Mauritius, Benin, Vietnam, Lebanon, Burkina Faso, Romania, Switzerland, DR Congo, Madagascar, Armenia, Tunisia (Djerba), Cambodia (Phnom Penh, 15-16 November 2026). Checker must confirm the Phnom Penh summit took place. The 2028 summit in Ottawa does not count. Expected: FRA CAN SEN MUS BEN VNM LBN BFA ROU CHE COD MDG ARM TUN KHM. Overlap: 0.18 culture-indian-ocean-commission. New in batch 8.",
+		"skip": "The name \"Francophonie\" gives France away."
+	},
+	{
+		"difficulty": 3,
+		"family": "O",
+		"topic": "Quad members",
+		"test": "The country is in the Quadrilateral Security Dialogue.",
+		"prompt": "Pick countries in the Quad (Quadrilateral Security Dialogue) in November 2026",
+		"items": [
+			"Quad"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Quadrilateral_Security_Dialogue",
+		"asOf": true,
+		"risk": "Only 4 answers. It is a security forum, so it may touch the rule about divisive politics. Owner decision. Expected: AUS IND JPN USA. Overlap: 0.67 tech-home-telecom-vodafone. New in batch 8.",
+		"skip": "A security pact against one state is divisive politics, and the full name gives the answer count."
+	},
+	{
+		"difficulty": 3,
+		"family": "O",
+		"topic": "Cairns Group members",
+		"test": "The country is a member of the Cairns Group of agricultural exporters.",
+		"prompt": "Pick countries in the Cairns Group of farm exporters in November 2026",
+		"items": [
+			"Cairns Group"
+		],
+		"answersExpected": 20,
+		"source": "https://www.cairnsgroup.org/Pages/Introduction.aspx",
+		"asOf": true,
+		"risk": "20 members (the limit). Wikipedia lists the same 20. The official page could not be read with curl, so the checker must open it. Expected: ARG AUS BRA CAN CHL COL CRI GTM IDN MYS NZL PAK PRY PER PHL ZAF THA UKR URY VNM. Overlap: 0.33 culture-apec-members. New in batch 8.",
+		"batch": 8
+	},
+	{
+		"difficulty": 3,
+		"family": "O",
+		"topic": "D-8 members",
+		"test": "The country is a member of the D-8 Organization for Economic Cooperation.",
+		"prompt": "Pick countries in the D-8 Organization for Economic Cooperation in November 2026",
+		"items": [
+			"D-8"
+		],
+		"answersExpected": 9,
+		"source": "https://en.wikipedia.org/wiki/D-8_Organization_for_Economic_Cooperation",
+		"asOf": true,
+		"risk": "9 members since Azerbaijan joined in 2024. The intro of the Wikipedia page still says 8 members, and the infobox says 9. The checker must confirm with developing8.org. Expected: AZE BGD EGY IDN IRN MYS NGA PAK TUR. Overlap: 0.30 food-iftar-unesco | 0.27 culture-eco-members. New in batch 8.",
+		"batch": 8
+	},
+	{
+		"difficulty": 2,
+		"family": "O",
+		"topic": "Mercosur associated states",
+		"test": "The country is an associated state of Mercosur.",
+		"prompt": "Pick countries that are associated states of Mercosur in November 2026",
+		"items": [
+			"Mercosur"
+		],
+		"answersExpected": 7,
+		"source": "https://en.wikipedia.org/wiki/Mercosur",
+		"asOf": true,
+		"risk": "7 associated states (Panama since December 2024). The full members are in culture-mercosur-full-members and are wrong answers here. Difficulty 2 because players can pick the other South American countries. Expected: CHL COL ECU GUY PAN PER SUR. Overlap: 0.50 animals-arapaima-range | 0.50 culture-acto-members. New in batch 8.",
+		"batch": 8
+	},
+	{
+		"difficulty": 3,
+		"family": "O",
+		"topic": "Commonwealth members with no British Empire link",
+		"test": "The country is a Commonwealth member and had no historical constitutional link to the British Empire.",
+		"prompt": "Pick Commonwealth members with no link to the British Empire in November 2026",
+		"items": [],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Member_states_of_the_Commonwealth_of_Nations",
+		"asOf": true,
+		"risk": "Only 4 answers; the Wikipedia article names exactly these four. Cameroon (British Cameroons) and Togo (British Togoland) are edge cases: the article counts Togo but not Cameroon. It is history, not leaders or borders. Owner may drop it. Expected: GAB MOZ RWA TGO. Overlap: 0.33 landmarks-german-east-africa-lands | 0.14 culture-swahili-official. New in batch 8.",
+		"batch": 8
 	}
 ]
