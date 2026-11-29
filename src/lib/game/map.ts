@@ -91,10 +91,13 @@ const RAD = Math.PI / 180;
  * `distance` is the distance in pixels from the camera to the centre of the view (cameraToCenterDistance).
  */
 export function globeZoom(size: number, latitude: number, distance: number): number {
+	return Math.log2((2 * Math.PI * radiusFor(size / 2, distance) * Math.cos(latitude * RAD)) / 512);
+}
+
+/** The radius R of the globe (pixels) whose edge is `edge` pixels from the centre of the view on the screen. */
+function radiusFor(edge: number, distance: number): number {
 	// The edge of the globe is r = R·√(L / (L + 2R)) from the centre of the view. This is R for a given r.
-	const r = size / 2;
-	const radius = (r * r + r * Math.sqrt(r * r + distance * distance)) / distance;
-	return Math.log2((2 * Math.PI * radius * Math.cos(latitude * RAD)) / 512);
+	return (edge * edge + edge * Math.sqrt(edge * edge + distance * distance)) / distance;
 }
 
 /** The distance in pixels from the centre of the view to the edge of the globe on the screen (the inverse of globeZoom). */
@@ -129,6 +132,32 @@ export function middle(points: readonly Point[]): Point | null {
 	// shortcut: 0.5 keeps points that are on average less than 60° from the middle. Change it if the reveal turns to a bad place.
 	if (!points.length || length / points.length < 0.5) return null;
 	return [Math.atan2(sum[1], sum[0]) / RAD, Math.asin(sum[2] / length) / RAD];
+}
+
+/**
+ * The largest zoom factor (of the start size of the globe), at most `most`, at which the points stay inside 0.9 of the start
+ * circle of the globe when `center` is in the middle of the view. `size` is the width of the globe at the start, and
+ * `distance` the distance of the camera from the centre of the view, in pixels. A point 90° or more away gives 1.
+ */
+export function fitFactor(points: readonly Point[], center: Point, most: number, size: number, distance: number): number {
+	const c = vector(center);
+	const far = Math.max(0, ...points.map((p) => Math.acos(Math.max(-1, Math.min(1, vector(p).reduce((sum, n, i) => sum + n * c[i], 0))))));
+	const limit = 0.9 * (size / 2);
+	/** The distance on the screen from the middle of the view of a point `far` from the centre, when the globe is f times as large. */
+	const away = (f: number) => {
+		const R = radiusFor((f * size) / 2, distance);
+		return (distance * R * Math.sin(far)) / (distance + R * (1 - Math.cos(far)));
+	};
+	if (far >= Math.PI / 2 || away(1) >= limit) return 1;
+	if (away(most) <= limit) return most;
+	// away grows with f: halve the range 30 times.
+	let [low, high] = [1, most];
+	for (let i = 0; i < 30; i++) {
+		const f = (low + high) / 2;
+		if (away(f) <= limit) low = f;
+		else high = f;
+	}
+	return low;
 }
 
 export type Box = { x: number; y: number; w: number; h: number };

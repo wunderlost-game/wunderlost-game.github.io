@@ -57,7 +57,7 @@
 	import { cubicOut } from 'svelte/easing';
 	import { prefersReducedMotion } from 'svelte/motion';
 	import { DIAL_BOX, RH, ZOOM_SLOW, stopMotion } from '#lib/game/dial';
-	import { circleFit, drawAmount, drawStep, globeEdge, globeZoom, inkOf, isFacing, landFeatures, middle, shapeLabel, type Box, type MapShape } from '#lib/game/map';
+	import { circleFit, drawAmount, drawStep, fitFactor, globeEdge, globeZoom, inkOf, isFacing, landFeatures, middle, shapeLabel, type Box, type MapShape } from '#lib/game/map';
 	import { MARK_GAP_PX, MARK_MIN, MARK_SIZES, MARK_SPACING, MARK_STEPS, RIPPLE_FACTORS } from '#lib/game/marks.js';
 	import { ART_BOX, SEA_ART, drawSvg, rhumbLines, seaArt } from '#lib/game/sea.js';
 	import { TURN_MS, audio, revealAt } from '#lib/game/sound';
@@ -67,6 +67,8 @@
 
 	/** The deepest zoom (MapLibre zoom, owner decision 2026-11-28). */
 	const MAX_ZOOM = 8;
+	/** On the reveal, the globe turns to each pick this many times as large as at the start (owner request, 2026-11-29: zoom in a bit more). */
+	const REVEAL_ZOOM = 1.5;
 	/** One step of the zoom ring makes the globe this many times as large or as small. STEP_ZOOM is that step in MapLibre zoom. */
 	const ZOOM_FACTOR = 1.6;
 	const STEP_ZOOM = Math.log2(ZOOM_FACTOR);
@@ -338,9 +340,12 @@
 		};
 	}
 
-	/** The zoom that shows the whole globe in the free part of the screen, with its centre at `latitude`. */
-	function leastZoom(globe: GlobeMap, latitude: number): number {
-		return globeZoom(fit?.size ?? 1, latitude, cameraDistance(globe));
+	/**
+	 * The zoom that shows the whole globe in the free part of the screen, with its centre at `latitude`. With a factor, the zoom
+	 * at which the globe is that many times as large on the screen.
+	 */
+	function leastZoom(globe: GlobeMap, latitude: number, factor = 1): number {
+		return globeZoom((fit?.size ?? 1) * factor, latitude, cameraDistance(globe));
 	}
 
 	/** The view for isFacing: the centre, the radius of the globe and the camera distance (pixels). */
@@ -420,17 +425,23 @@
 		waxed = new Set(picked);
 	});
 
-	/** Turns the globe so that `center` is in the middle of the free part. The globe keeps its size on the screen. */
-	function turnTo(center: [number, number] | null) {
+	/**
+	 * Turns the globe so that `center` is in the middle of the free part. The globe keeps its size on the screen. With a
+	 * `factor` (the reveal), it gets that many times as large as the whole globe at the start.
+	 */
+	function turnTo(center: [number, number] | null, factor?: number) {
 		const globe = map;
 		if (!globe || !center) return;
 		stopSteps();
+		const size = factor ? { zoom: leastZoom(globe, center[1], factor) } : {};
+		// The clicks and the edge blur are for the zoom of the player: none while the reveal turns (zoomFrame).
+		if (factor) quietUntil = performance.now() + TURN_MS + 100;
 		if (!prefersReducedMotion.current) {
-			globe.easeTo({ center, duration: TURN_MS });
+			globe.easeTo({ center, ...size, duration: TURN_MS });
 			return;
 		}
 		const cos = (latitude: number) => Math.cos((latitude * Math.PI) / 180);
-		globe.jumpTo({ center, zoom: globe.getZoom() + Math.log2(cos(center[1]) / cos(globe.getCenter().lat)) });
+		globe.jumpTo({ center, zoom: globe.getZoom() + Math.log2(cos(center[1]) / cos(globe.getCenter().lat)), ...size });
 	}
 
 	/** A pick by the search box can be on the far side of the globe. The globe turns to it. */
@@ -715,7 +726,7 @@
 		// With reduced motion, the colours and the hatch show at once, as the seals do (no CSS animations). The globe still jumps to each pick.
 		const still = prefersReducedMotion.current;
 		picked.forEach((code, step) => {
-			at(revealAt(step) - TURN_MS, () => turnTo(pinPlaces.get(code) ?? null));
+			at(revealAt(step) - TURN_MS, () => turnTo(pinPlaces.get(code) ?? null, REVEAL_ZOOM));
 			// A right pick turns from wax red to blue-black. A wrong pick stays red.
 			if (!answerSet.has(code)) paint(code, pickColour);
 			else if (still) paint(code, blue);
@@ -729,7 +740,13 @@
 			const place = pinPlaces.get(code);
 			return place ? [place] : [];
 		});
-		at(revealAt(n) - TURN_MS, () => turnTo(middle(places)));
+		// The missed answers: as near as REVEAL_ZOOM when they all fit, else back to the whole globe.
+		const centre = middle(places);
+		at(revealAt(n) - TURN_MS, () => {
+			const { lng, lat } = globe.getCenter();
+			if (centre) turnTo(centre, fitFactor(places, centre, REVEAL_ZOOM, fit?.size ?? 1, cameraDistance(globe)));
+			else if (places.length) turnTo([lng, lat], 1);
+		});
 		// The hatch fades in (the transition in its layers).
 		at(still ? 0 : revealAt(n), () => {
 			for (const source of ['land', 'detail']) {
@@ -1357,6 +1374,8 @@
 	const zoomTicker = ticker();
 	let fx = 0;
 	let fxAt = 0;
+	/** Until this time (performance.now), a zoom from the code runs (a turn of the reveal): it makes no clicks and no edge blur. */
+	let quietUntil = 0;
 
 	/** After a move of the globe: the zoom ring shows the zoom, and the frames of the clicks and the edge blur start. */
 	function zoomMoved(globe: GlobeMap) {
@@ -1373,6 +1392,10 @@
 		const globe = map;
 		if (!globe) return;
 		const z = ringPos(globe);
+		if (now < quietUntil) {
+			Object.assign(zoomFollower, { z, v: 0, s: 0, b: 0 });
+			zoomTicker.z = z;
+		}
 		const changed = zoomFollower.z === null || Math.abs(z - zoomFollower.z) > 1e-6;
 		follow(zoomFollower, z, fxAt ? (now - fxAt) / 1000 : 1 / 60, ZOOM_SLOW);
 		fxAt = now;

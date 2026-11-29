@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import type { MultiLineString, MultiPolygon } from 'geojson';
-import { DRAW_MS, circleFit, drawAmount, drawStep, globeEdge, globeZoom, inkOf, isFacing, landFeatures, middle, shapeLabel, unwrap, type Box, type World } from './map';
+import { DRAW_MS, circleFit, drawAmount, drawStep, fitFactor, globeEdge, globeZoom, inkOf, isFacing, landFeatures, middle, shapeLabel, unwrap, type Box, type World } from './map';
 import world from '../../../static/map/world.json';
 import world10 from '../../../static/map/world-10m.json';
 
@@ -156,6 +156,44 @@ describe('isFacing', () => {
 		const near = { center: [0, 0] as [number, number], radius: 540, distance: 1 };
 		expect(isFacing([0, 0], near, 0.2)).toBe(false);
 		expect(isFacing([1, 0], near, 0.2)).toBe(false);
+	});
+});
+
+describe('fitFactor', () => {
+	// The start globe is 300 px wide. FAR: a camera so far away that the view has no perspective.
+	const [SIZE, FAR] = [300, 1e9];
+
+	it('gives the largest factor when the points are near the centre', () => {
+		expect(fitFactor([[0, 0], [5, 5]], [0, 0], 1.5, SIZE, FAR)).toBe(1.5);
+	});
+
+	it('gives a smaller factor when a point is further away, so that it stays inside the start size of the globe', () => {
+		// 45° from the centre: sin 45° of the globe radius from the middle. 0.9 of the start radius at the factor.
+		const f = fitFactor([[45, 0], [-10, 0]], [0, 0], 1.5, SIZE, FAR);
+		expect(f).toBeCloseTo(0.9 / Math.sin(Math.PI / 4));
+	});
+
+	it('keeps the point inside 0.9 of the start radius with the perspective camera of a phone (review, 2026-11-29)', () => {
+		// The globe is larger than its edge on the screen, so a point near the middle is further out than sin θ globe edges.
+		const distance = 1266;
+		const theta = Math.asin(0.6);
+		const f = fitFactor([[(theta * 180) / Math.PI, 0]], [0, 0], 1.5, SIZE, distance);
+		// The point on the screen at that factor: the globe radius from globeZoom, and the camera `distance` from the middle.
+		const R = (512 * 2 ** globeZoom(SIZE * f, 0, distance)) / (2 * Math.PI);
+		const away = (distance * R * Math.sin(theta)) / (distance + R * (1 - Math.cos(theta)));
+		expect(away).toBeLessThanOrEqual(0.9 * (SIZE / 2) + 1e-6);
+		expect(away, 'the largest factor that fits').toBeGreaterThan(0.9 * (SIZE / 2) - 0.5);
+	});
+
+	it('gives 1 (the start size) when a point is far away, or on the far side of the globe', () => {
+		expect(fitFactor([[80, 0]], [0, 0], 1.5, SIZE, FAR)).toBe(1);
+		expect(fitFactor([[0, 0], [170, 0]], [0, 0], 1.5, SIZE, FAR)).toBe(1);
+		// A point exactly opposite the centre: a rounding error must not give NaN.
+		expect(fitFactor([[180, 0]], [0, 0], 1.5, SIZE, FAR)).toBe(1);
+	});
+
+	it('gives the largest factor for no points', () => {
+		expect(fitFactor([], [0, 0], 1.5, SIZE, FAR)).toBe(1.5);
 	});
 });
 
