@@ -17,8 +17,18 @@ export const MARK_MIN = 0.881;
  */
 export const MARK_JITTER = 0.15;
 
-/** A level shows when its marks are at least this far apart on the screen, in pixels (owner pick, 2026-11-29: medium density). */
-export const MARK_GAP_PX = { peak: 12, forest: 11 };
+/**
+ * A level starts to show when its nearest two grid points are this far apart on the screen, in pixels (owner pick,
+ * 2026-11-29: medium density). Its last step (MARK_STEPS) shows at 2^0.75 × this gap (approximately 18 px and 17 px), so
+ * after the owner's zoom review the map is less dense than before, when all marks of a level showed at 12 px and 11 px.
+ */
+export const MARK_GAP_PX = { peak: 11, forest: 10 };
+
+/**
+ * Each level of marks shows in this many steps, spread over one zoom level, so the density changes smoothly (owner
+ * request, 2026-11-29). Each mark has b: its step (features.js). The marks of each step are spread over the whole map.
+ */
+export const MARK_STEPS = 4;
 
 /**
  * The zoom factors (of the start zoom) at which the ripple line of a lake can start to show. The line is inside the edge,

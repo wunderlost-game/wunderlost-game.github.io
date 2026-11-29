@@ -12,14 +12,15 @@
 //   https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_lakes.geojson
 // The output is GeoJSON in [longitude, latitude]. Each feature has k (its kind) and z: the zoom, as a factor of the start zoom,
 // from which the feature shows. Groups of marks fill the mountain ranges (Natural Earth) and the large forests (a hand list of
-// shapes). Each group feature also has l: its level. The marks of level l are MARK_SPACING[k][l] degrees apart. A forest feature
-// also has t: its tree kind (pine, broadleaf or jungle). A lake also has r: the zoom factor from which its ripple line shows.
+// shapes). Each group feature also has l: its level. The marks of level l are MARK_SPACING[k][l] degrees apart. Each group feature
+// also has b: the step in which its marks show (see MARK_STEPS). A forest feature also has t: its tree kind (pine,
+// broadleaf or jungle). A lake also has r: the zoom factor from which its ripple line shows.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import { pathToFileURL } from 'node:url';
 import { feature } from 'topojson-client';
 import { geoBounds, geoContains } from 'd3-geo';
-import { MARK_JITTER, MARK_SPACING, RIPPLE_FACTORS } from '../../src/lib/game/marks.js';
+import { MARK_JITTER, MARK_SPACING, MARK_STEPS, RIPPLE_FACTORS } from '../../src/lib/game/marks.js';
 
 /** On a phone, one degree is approximately this many pixels at the start zoom (zoom factor 1). */
 const PHONE_PX = 3;
@@ -225,7 +226,7 @@ function hash(/** @type {number} */ n) {
  * @param {(point: [number, number]) => boolean} keep a test for each point inside a shape
  * @param {number} jitter each point moves off the grid by up to this part of the finest spacing, north-south and east-west.
  *   The move of a grid point is the same in each call, so two calls still put their marks on the same points.
- * @returns {{ point: [number, number], level: number }[]}
+ * @returns {{ point: [number, number], level: number, seed: number }[]} seed: a fixed random number from 0 to 1 for each grid point
  */
 export function fillMarks(shapes, spacing, keep, jitter = 0) {
 	// The edges of the grid after s steps are 36 / 2^(s - 1) degrees long (median).
@@ -245,7 +246,7 @@ export function fillMarks(shapes, spacing, keep, jitter = 0) {
 		);
 		const rounded = /** @type {[number, number]} */ ([round(x, 2), round(y, 2)]);
 		if (!inside || !keep(rounded)) return [];
-		return [{ point: rounded, level: Math.max(0, step - (steps - spacing.length + 1)) }];
+		return [{ point: rounded, level: Math.max(0, step - (steps - spacing.length + 1)), seed: hash(i + 1e6) }];
 	});
 }
 
@@ -360,16 +361,19 @@ export function buildFeatures(folder, detail = buildDetail(folder)) {
 		.flatMap((f) => (f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates));
 	const peaks = fillMarks(ranges, MARK_SPACING.peak, isDry, MARK_JITTER);
 	const taken = new Set(peaks.map(({ point }) => point.join()));
-	const multiPoint = (/** @type {{ point: number[] }[]} */ marks) => ({ type: 'MultiPoint', coordinates: marks.map((m) => m.point) });
-	MARK_SPACING.peak.forEach((_, l) =>
-		out.push({ type: 'Feature', properties: { k: 'peak', z: 2, l }, geometry: multiPoint(peaks.filter((m) => m.level === l)) })
-	);
+	/** One feature for each level and step of the marks. */
+	const addMarks = (/** @type {{ point: number[], level: number, seed: number }[]} */ marks, /** @type {{ k: 'peak' | 'forest' }} */ properties) =>
+		MARK_SPACING[properties.k].forEach((_, l) => {
+			for (let b = 0; b < MARK_STEPS; b++) {
+				const coordinates = marks.filter((m) => m.level === l && Math.floor(m.seed * MARK_STEPS) === b).map((m) => m.point);
+				out.push({ type: 'Feature', properties: { ...properties, l, b }, geometry: { type: 'MultiPoint', coordinates } });
+			}
+		});
+	addMarks(peaks, /** @type {const} */ ({ k: 'peak', z: 2 }));
 	for (const t of ['pine', 'broadleaf', 'jungle']) {
 		const shapes = FOREST_REGIONS.filter((r) => r.t === t).map(({ ring }) => [[...ring, ring[0]]]);
 		const trees = fillMarks(shapes, MARK_SPACING.forest, (point) => !taken.has(point.join()) && isDry(point), MARK_JITTER);
-		MARK_SPACING.forest.forEach((_, l) =>
-			out.push({ type: 'Feature', properties: { k: 'forest', z: 3, l, t }, geometry: multiPoint(trees.filter((m) => m.level === l)) })
-		);
+		addMarks(trees, /** @type {const} */ ({ k: 'forest', z: 3, t }));
 	}
 	return { type: 'FeatureCollection', features: out };
 }

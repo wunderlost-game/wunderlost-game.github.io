@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import { geoDistance } from 'd3-geo';
 import { fillMarks, landTester } from './features.js';
-import { MARK_JITTER, MARK_MIN, MARK_SPACING, RIPPLE_FACTORS } from '../../src/lib/game/marks.js';
+import { MARK_JITTER, MARK_MIN, MARK_SPACING, MARK_STEPS, RIPPLE_FACTORS } from '../../src/lib/game/marks.js';
 
 const FILE = 'static/map/features.json';
 const DETAIL = 'static/map/features-10m.json';
@@ -68,7 +68,7 @@ describe(FILE, () => {
 	it('has no name or text label', () => {
 		for (const f of data.features)
 			expect(Object.keys(f.properties).sort()).toEqual(
-				f.properties.k === 'forest' ? ['k', 'l', 't', 'z'] : f.properties.k === 'peak' ? ['k', 'l', 'z'] : f.properties.k === 'lake' ? ['k', 'r', 'z'] : ['k', 'z']
+				f.properties.k === 'forest' ? ['b', 'k', 'l', 't', 'z'] : f.properties.k === 'peak' ? ['b', 'k', 'l', 'z'] : f.properties.k === 'lake' ? ['k', 'r', 'z'] : ['k', 'z']
 			);
 		expect(text).not.toMatch(/"(name|label|code)"/);
 	});
@@ -142,6 +142,20 @@ describe(FILE, () => {
 			.flatMap((f) => f.geometry.coordinates.map((/** @type {number[][][]} */ p) => p[0]));
 		const wet = [...marksOf('peak'), ...marksOf('forest')].filter(({ p }) => lakes.some((ring) => inRing(p, ring)));
 		expect(wet.map(({ p }) => p)).toEqual([]);
+	});
+
+	it('shows each level of marks in MARK_STEPS steps of approximately the same size, so the density changes smoothly (owner request, 2026-11-29)', () => {
+		for (const k of GROUPS)
+			MARK_SPACING[k].forEach((_, level) => {
+				const features = data.features.filter((f) => f.properties.k === k && f.properties.l === level);
+				const count = (/** @type {number} */ b) => features.filter((f) => /** @type {any} */ (f.properties).b === b).reduce((n, f) => n + f.geometry.coordinates.length, 0);
+				const total = features.reduce((n, f) => n + f.geometry.coordinates.length, 0);
+				expect(new Set(features.map((f) => /** @type {any} */ (f.properties).b)), `${k} level ${level}`).toEqual(new Set(Array.from({ length: MARK_STEPS }, (_, b) => b)));
+				for (let b = 0; b < MARK_STEPS; b++) {
+					expect(count(b), `${k} level ${level} step ${b}`).toBeGreaterThan((0.6 * total) / MARK_STEPS);
+					expect(count(b), `${k} level ${level} step ${b}`).toBeLessThan((1.4 * total) / MARK_STEPS);
+				}
+			});
 	});
 
 	it('gives each tree point one tree kind', () => {

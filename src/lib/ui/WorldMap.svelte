@@ -48,7 +48,7 @@
 	import { cubicOut, quadOut } from 'svelte/easing';
 	import { prefersReducedMotion } from 'svelte/motion';
 	import { globeZoom, isFacing, landFeatures, middle, screenView, shapeLabel, type MapShape } from '#lib/game/map';
-	import { MARK_GAP_PX, MARK_MIN, MARK_SPACING, RIPPLE_FACTORS } from '#lib/game/marks.js';
+	import { MARK_GAP_PX, MARK_MIN, MARK_SPACING, MARK_STEPS, RIPPLE_FACTORS } from '#lib/game/marks.js';
 	import { TURN_MS, revealAt } from '#lib/game/sound';
 	import SoundToggle from './SoundToggle.svelte';
 
@@ -506,8 +506,9 @@
 	/**
 	 * A map feature layer that shows when the globe is `z` times as large as at the start (owner rules).
 	 * A finer level of marks also has the `spacing` of its marks in degrees and the least `gap` between them in pixels.
+	 * A step of marks shows `delay` MapLibre zoom levels after the start of its level.
 	 */
-	type Feature = { z: number; spacing?: number; gap?: number; layer: FillLayerSpecification | LineLayerSpecification | SymbolLayerSpecification };
+	type Feature = { z: number; spacing?: number; gap?: number; delay?: number; layer: FillLayerSpecification | LineLayerSpecification | SymbolLayerSpecification };
 
 	/**
 	 * The lakes and rivers of one source. A lake has the sea colour, a ripple line inside its edge and an ink edge (owner pick,
@@ -537,14 +538,23 @@
 		...WATER,
 		...waterOf('features10', DETAIL_ZOOM),
 		// The mountain ranges and the forests are groups of marks. Each level adds marks between the marks before it (marks.js).
+		// A level shows in MARK_STEPS steps over one zoom level, so the density changes smoothly.
 		// Each forest has a tree kind t (pine, broadleaf or jungle): the name of its image.
 		...(['peak', 'forest'] as const).flatMap((kind) =>
-			MARK_SPACING[kind].map((spacing, level) => ({
-				z: kind === 'peak' ? 2 : 3,
-				spacing: level ? spacing : undefined,
-				gap: MARK_GAP_PX[kind],
-				layer: markOf(`${kind}-${level}`, kind === 'peak' ? 'peak' : ['get', 't'], ['all', ['==', ['get', 'k'], kind], ['==', ['get', 'l'], level]])
-			}))
+			MARK_SPACING[kind].flatMap((spacing, level) =>
+				Array.from({ length: MARK_STEPS }, (_, step): Feature => ({
+					z: kind === 'peak' ? 2 : 3,
+					spacing: level ? spacing : undefined,
+					gap: MARK_GAP_PX[kind],
+					delay: step / MARK_STEPS,
+					layer: markOf(`${kind}-${level}-${step}`, kind === 'peak' ? 'peak' : ['get', 't'], [
+						'all',
+						['==', ['get', 'k'], kind],
+						['==', ['get', 'l'], level],
+						['==', ['get', 'b'], step]
+					])
+				}))
+			)
 		),
 		{ z: 4, layer: markOf('city', 'city', ['==', ['get', 'k'], 'city']) }
 	];
@@ -581,8 +591,8 @@
 		featureBase = least;
 		// On the globe, 1° is 512 · 2^zoom / (360 · cos(latitude of the centre)) pixels.
 		const apart = (spacing: number, gap: number) => Math.log2((gap * 360 * Math.cos((latitude * Math.PI) / 180)) / (512 * MARK_MIN * spacing));
-		for (const { z, spacing, gap, layer } of FEATURES) {
-			const from = Math.max(least + Math.log2(z), spacing && gap ? apart(spacing, gap) : -Infinity);
+		for (const { z, spacing, gap, delay = 0, layer } of FEATURES) {
+			const from = Math.max(least + Math.log2(z), spacing && gap ? apart(spacing, gap) : -Infinity) + delay;
 			globe.setPaintProperty(layer.id, OPACITY[layer.type], ['step', ['zoom'], 0, from, 1]);
 		}
 	}
