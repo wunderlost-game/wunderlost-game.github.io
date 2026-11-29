@@ -13,9 +13,10 @@ export const MARK_MIN = 0.881;
 
 /**
  * Each mark moves off its grid point by up to this part of the finest spacing, in each direction (owner pick: a little
- * random offset). MARK_GAP_PX applies to the grid points, so the nearest two moved marks can be nearer.
+ * random offset; owner review, 2026-11-29: 0.15 showed the grid at deep zoom). MARK_GAP_PX applies to the grid points, so
+ * the nearest two moved marks can be nearer.
  */
-export const MARK_JITTER = 0.15;
+export const MARK_JITTER = 0.25;
 
 /**
  * A level starts to show when its nearest two grid points are this far apart on the screen, in pixels (owner pick,
@@ -29,6 +30,12 @@ export const MARK_GAP_PX = { peak: 11, forest: 10 };
  * request, 2026-11-29). Each mark has b: its step (features.js). The marks of each step are spread over the whole map.
  */
 export const MARK_STEPS = 4;
+
+/**
+ * The size of the marks of each step (MARK_STEPS). The step of each mark is random, so the marks have a little random size and
+ * their grid shows less (owner review, 2026-11-29).
+ */
+export const MARK_SIZES = [1.08, 0.9, 1, 0.94];
 
 /**
  * The zoom factors (of the start zoom) at which the ripple line of a lake can start to show. The line is inside the edge,

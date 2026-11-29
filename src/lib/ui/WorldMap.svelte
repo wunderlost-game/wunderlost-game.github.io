@@ -49,7 +49,7 @@
 	import { cubicOut, quadOut } from 'svelte/easing';
 	import { prefersReducedMotion } from 'svelte/motion';
 	import { drawStep, globeEdge, globeZoom, inkOf, isFacing, landFeatures, middle, screenView, shapeLabel, type MapShape } from '#lib/game/map';
-	import { MARK_GAP_PX, MARK_MIN, MARK_SPACING, MARK_STEPS, RIPPLE_FACTORS } from '#lib/game/marks.js';
+	import { MARK_GAP_PX, MARK_MIN, MARK_SIZES, MARK_SPACING, MARK_STEPS, RIPPLE_FACTORS } from '#lib/game/marks.js';
 	import { TURN_MS, revealAt } from '#lib/game/sound';
 	import SoundToggle from './SoundToggle.svelte';
 
@@ -688,7 +688,7 @@
 						['==', ['get', 'k'], kind],
 						['==', ['get', 'l'], level],
 						['==', ['get', 'b'], step]
-					])
+					], MARK_SIZES[step])
 				}))
 			)
 		),
@@ -699,15 +699,15 @@
 	}
 	/**
 	 * A layer of marks with the image of MARK_ART `art`. Each layer has its own images (`art:id`), because they show how much
-	 * of the layer is drawn (drawMarks).
+	 * of the layer is drawn (drawMarks). The marks show at `size` times the size of their image.
 	 */
-	function markOf(id: string, art: string | ExpressionSpecification, filter: ExpressionSpecification): SymbolLayerSpecification {
+	function markOf(id: string, art: string | ExpressionSpecification, filter: ExpressionSpecification, size = 1): SymbolLayerSpecification {
 		return {
 			id,
 			type: 'symbol',
 			source: 'features',
 			filter,
-			layout: { 'icon-image': typeof art === 'string' ? `${art}:${id}` : ['concat', art, `:${id}`], 'icon-allow-overlap': true, 'icon-ignore-placement': true },
+			layout: { 'icon-image': typeof art === 'string' ? `${art}:${id}` : ['concat', art, `:${id}`], 'icon-size': size, 'icon-allow-overlap': true, 'icon-ignore-placement': true },
 			paint: { 'icon-opacity': 0, 'icon-opacity-transition': { duration: 0 } }
 		};
 	}

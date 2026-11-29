@@ -260,6 +260,18 @@ describe(FILE, () => {
 		expect([...marksOf('peak'), ...marksOf('forest')].filter(({ p }) => p[1] < -60)).toEqual([]);
 	});
 
+	it('moves the marks enough that their grid does not show at deep zoom (owner review, 2026-11-29)', () => {
+		// The distance from each tree to the nearest tree varies by at least 15 % (coefficient of variation), in the Congo and the Amazon.
+		for (const box of [[12, -5, 30, 4], [-75, -12, -50, 2]]) {
+			const points = inBox(marksOf('forest'), box).map((m) => m.p);
+			const ground = (/** @type {number[]} */ a, /** @type {number[]} */ b) => Math.hypot((a[0] - b[0]) * Math.cos((a[1] * Math.PI) / 180), a[1] - b[1]);
+			const nearest = points.map((a, i) => Math.min(...points.filter((_, j) => j !== i).map((b) => ground(a, b))));
+			const mean = nearest.reduce((n, d) => n + d, 0) / nearest.length;
+			const spread = Math.sqrt(nearest.reduce((n, d) => n + (d - mean) ** 2, 0) / nearest.length) / mean;
+			expect(spread, `trees in ${box}`).toBeGreaterThan(0.15);
+		}
+	});
+
 	it('gives each tree point one tree kind', () => {
 		const trees = marksOf('forest').map((m) => m.p.join());
 		expect(new Set(trees).size).toBe(trees.length);
