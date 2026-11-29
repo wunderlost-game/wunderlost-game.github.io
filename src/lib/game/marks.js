@@ -19,11 +19,12 @@ export const MARK_MIN = 0.881;
 export const MARK_JITTER = 0.25;
 
 /**
- * A level starts to show when its nearest two grid points are this far apart on the screen, in pixels (owner pick,
- * 2026-11-29: medium density). Its last step (MARK_STEPS) shows at 2^0.75 × this gap (approximately 18 px and 17 px), so
- * after the owner's zoom review the map is less dense than before, when all marks of a level showed at 12 px and 11 px.
+ * A level starts to show when its nearest two grid points are this far apart on the screen, in pixels. Its last step
+ * (MARK_STEPS) shows at 2^0.75 × this gap (approximately 10 px, and 13 px for the dunes). Owner request, 2026-11-29: marks
+ * only where the range, the forest or the desert is (features.js FORMATION), and dense there at the lower zoom levels.
+ * Before, the gaps were 11, 10 and 14 px (owner pick after the zoom review: medium density).
  */
-export const MARK_GAP_PX = { peak: 11, forest: 10, dune: 14 };
+export const MARK_GAP_PX = { peak: 6, forest: 6, dune: 8 };
 
 /**
  * Each level of marks shows in this many steps, spread over one zoom level, so the density changes smoothly (owner

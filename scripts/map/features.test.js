@@ -2,7 +2,7 @@ import { beforeAll, describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import { geoDistance } from 'd3-geo';
-import { MIN_GROUP, START_GAP, START_GROUP, fillMarks, groupSpacing, landTester } from './features.js';
+import { MIN_GROUP, START_GAP, START_GROUP, fillMarks, formations, groupSpacing, landTester } from './features.js';
 import { MARK_FINE, MARK_JITTER, MARK_MIN, MARK_SPACING, MARK_STEPS, RIPPLE_FACTORS } from '../../src/lib/game/marks.js';
 
 const FILE = 'static/map/features.json';
@@ -154,7 +154,8 @@ describe(FILE, () => {
 	it('fills each mountain range and each large forest with a group of marks, all over the world (owner requests, 2026-11-29)', () => {
 		const [peaks, forests] = [marksOf('peak'), marksOf('forest')];
 		// The terrain data, not a list of shapes, decides: Japan and Taiwan had no marks.
-		expect(inBox(peaks, [129, 30, 146, 46]).length, 'mountains of Japan').toBeGreaterThanOrEqual(30);
+		// 70 before the owner asked for marks only in the ranges (2026-11-29): the Japanese Alps and the high ranges stay.
+		expect(inBox(peaks, [129, 30, 146, 46]).length, 'mountains of Japan').toBeGreaterThanOrEqual(15);
 		expect(inBox(peaks, [120, 21.8, 122.1, 25.4]).length, 'mountains of Taiwan').toBeGreaterThanOrEqual(4);
 		// [west, south, east, north] and the least number of marks at the finest level.
 		expect(inBox(peaks, [5.5, 43.8, 16.5, 48.5]).length, 'Alps').toBeGreaterThanOrEqual(25);
@@ -170,6 +171,14 @@ describe(FILE, () => {
 		expect(inBox(peaks, [-90, 31, -86, 34]).length, 'plain of Alabama and Mississippi').toBeLessThanOrEqual(1);
 		// The plain itself: the hills around it (Zhangguangcai, Greater Khingan) have marks.
 		expect(inBox(peaks, [123.5, 45, 127.5, 48]).length, 'Songnen Plain').toBeLessThanOrEqual(3);
+	});
+
+	it('puts mountain marks only in the ranges, not on the scattered hills between them (owner request, 2026-11-29)', () => {
+		const peaks = marksOf('peak');
+		// The numbers before the owner asked for marks only where the formation is.
+		expect(inBox(peaks, [-50, -25, -38, -12]).length, 'Brazilian Highlands (106 before)').toBeLessThanOrEqual(15);
+		expect(inBox(peaks, [90, 60, 115, 70]).length, 'Central Siberian Plateau (66 before)').toBeLessThanOrEqual(5);
+		expect(inBox(peaks, [105, 22, 120, 30]).length, 'hills of South China (158 before)').toBeLessThanOrEqual(45);
 	});
 
 	it('puts few marks on the high plateaus: the marks show the ranges (owner review, 2026-11-29)', () => {
@@ -327,7 +336,8 @@ describe(FILE, () => {
 		expect(share('jungle', [12, -5, 30, 4]), 'Congo').toBeGreaterThan(0.8);
 		expect(share('jungle', [110, -3, 118, 6]), 'Borneo').toBeGreaterThan(0.9);
 		expect(share('broadleaf', [-90, 33, -75, 42]), 'eastern United States').toBeGreaterThan(0.6);
-		expect(share('jungle', [-180, 30, 180, 90]) + share('jungle', [-180, -90, 180, -30]), 'no jungle trees far from the tropics').toBe(0);
+		const jungle = forests.filter((f) => f.properties.t === 'jungle').flatMap((f) => f.geometry.coordinates);
+		expect(jungle.filter(([, y]) => Math.abs(y) >= 30), 'no jungle trees far from the tropics').toEqual([]);
 	});
 
 	it('shows no group of fewer than MIN_GROUP marks at any level, so single marks do not show (owner request, 2026-11-29)', () => {
@@ -357,7 +367,7 @@ describe(FILE, () => {
 			});
 	});
 
-	// 150 KB before the marks went all over the world (owner request, 2026-11-29): approximately 14 000 mountain marks, before 5600.
+	// 150 KB before the marks went all over the world (owner request, 2026-11-29). Approximately 14 500 marks now, 3300 of them mountains.
 	it('is smaller than 200 KB after gzip', () => {
 		expect(gzipSync(text).length).toBeLessThan(200 * 1024);
 	});
@@ -410,6 +420,26 @@ describe('fillMarks', () => {
 		const north = fillMarks([square], SPACING, ([, y]) => y > 0);
 		expect(north.length).toBeGreaterThan(0);
 		expect(north.every(({ point: [, y] }) => y > 0)).toBe(true);
+	});
+});
+
+describe('formations', () => {
+	/** n marks in a row from [x, 0] to the east, `step` degrees apart. */
+	const row = (/** @type {number} */ x, /** @type {number} */ n, step = 0.5) => Array.from({ length: n }, (_, i) => ({ point: [x + i * step, 0], level: 0 }));
+
+	it('keeps the groups with at least the least number of marks, and drops the smaller groups (owner request, 2026-11-29)', () => {
+		const [range, hills] = [row(10, 5), row(30, 2)];
+		expect(formations([...range, ...hills], 0.5, 3)).toEqual(range);
+	});
+
+	it('links two marks when they are nearer than 1.5 grid steps', () => {
+		expect(formations(row(10, 3, 0.7), 0.5, 3)).toHaveLength(3);
+		expect(formations(row(10, 3, 0.8), 0.5, 3)).toEqual([]);
+	});
+
+	it('keeps a small group when one of its marks passes the test, so a small high range stays (Taiwan)', () => {
+		const [range, island] = [row(10, 2), row(30, 2)];
+		expect(formations([...range, ...island], 0.5, 3, ([x]) => x === 30.5)).toEqual(island);
 	});
 });
 

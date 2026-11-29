@@ -11,8 +11,11 @@ import { inflateSync } from 'node:zlib';
 
 /** The marks look at the terrain up to this far, in degrees (approximately half the finest spacing of the marks). */
 const RADIUS = 0.25;
-/** Land that rises this much, in metres, near the mark is mountain terrain. Sea counts as 0 m. */
-const MOUNTAIN_RELIEF = 500;
+/**
+ * Land that rises this much, in metres, near the mark is mountain terrain. Sea counts as 0 m. 500 before the owner asked for
+ * marks only in the ranges (2026-11-29): the low hills between them had marks.
+ */
+const MOUNTAIN_RELIEF = 1000;
 /**
  * The rise must also be this part of the highest land near the mark. So on a high plateau only the ranges that rise well
  * above it get marks (owner review, 2026-11-29: Tibet and the Altiplano were full of marks).

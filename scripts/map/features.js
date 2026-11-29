@@ -16,7 +16,8 @@
 //   modis/igbp-2024-0.05deg.png: NASA MODIS land cover of 2024 (NASA GIBS), every 0.05°:
 //   https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&LAYERS=MODIS_Combined_L3_IGBP_Land_Cover_Type_Annual&STYLES=&CRS=EPSG:4326&BBOX=-90,-180,90,180&WIDTH=7200&HEIGHT=3600&FORMAT=image/png&TIME=2024-01-01
 // The output is GeoJSON in [longitude, latitude]. Each feature has k (its kind) and z: the zoom, as a factor of the start zoom,
-// from which the feature shows. Groups of marks show where the terrain data shows mountains, forest or desert, all over the world. Each group feature also has l: its level. The marks of level l are MARK_SPACING[k][l] degrees apart. Each group feature
+// from which the feature shows. Groups of marks show where the terrain data shows mountains, forest or desert, all over the world,
+// but only in the large groups (FORMATION): the ranges, the large forests and the deserts. Each group feature also has l: its level. The marks of level l are MARK_SPACING[k][l] degrees apart. Each group feature
 // also has b: the step in which its marks show (see MARK_STEPS). A forest feature also has t: its tree kind (pine,
 // broadleaf or jungle). A lake also has r: the zoom factor from which its ripple line shows.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -54,6 +55,13 @@ const START_TOP = 2500;
 export const START_GAP = 4;
 /** A group of start marks smaller than this does not show, so only the biggest ranges show. */
 export const START_GROUP = 6;
+/**
+ * A group of marks is a formation when it has at least this many marks of all levels (formations). The smaller groups go
+ * (owner request, 2026-11-29: marks only where the mountain range, the forest or the desert is).
+ */
+export const FORMATION = { peak: 20, forest: 30, dune: 30 };
+/** A smaller group of mountain marks stays when land near one of its marks is at least this high, in metres (Japan, Taiwan). */
+const FORMATION_TOP = 2000;
 /** No mark goes south of this latitude: Antarctica is plain land (owner decision, 2026-11-29). */
 const PLAIN_SOUTH = -60;
 /** The smallest city rank (rank_max) that shows at z4. Rank 12 is approximately 1 million people. */
@@ -239,12 +247,53 @@ export function groupSpacing(k) {
 const WORLD = [[[-180, -90], [180, -90], [180, 90], [-180, 90], [-180, -90]]];
 
 /**
+ * The group of each point: two points are in one group when they are nearer than `near` degrees on the ground.
+ * shortcut: two points on each side of the 180° line are not in one group; there are few marks there.
+ * @param {number[][]} points [longitude, latitude]
+ * @param {number} near
+ * @returns {number[]} for each point, the index of one point of its group: the same for all points of a group
+ */
+function linked(points, near) {
+	/** @type {Map<string, number[]>} */
+	const cells = new Map();
+	const cellOf = (/** @type {number[]} */ [x, y]) => [Math.floor(x / near), Math.floor(y / near)];
+	points.forEach((p, i) => {
+		const key = cellOf(p).join();
+		cells.set(key, [...(cells.get(key) ?? []), i]);
+	});
+	const group = points.map((_, i) => i);
+	const find = (/** @type {number} */ i) => {
+		while (group[i] !== i) i = group[i] = group[group[i]];
+		return i;
+	};
+	points.forEach(([x, y], i) => {
+		const [cx, cy] = cellOf([x, y]);
+		// A degree of longitude is shorter away from the equator, so the search goes over more cells east and west.
+		const reach = Math.ceil(1 / Math.max(0.1, Math.cos((y * Math.PI) / 180)));
+		for (let dx = -reach; dx <= reach; dx++)
+			for (let dy = -1; dy <= 1; dy++)
+				for (const j of cells.get(`${cx + dx},${cy + dy}`) ?? []) {
+					const [u, v] = points[j];
+					if (j > i && Math.hypot((u - x) * Math.cos((((y + v) / 2) * Math.PI) / 180), v - y) < near) group[find(j)] = find(i);
+				}
+	});
+	return group.map((_, i) => find(i));
+}
+
+/** The number of points in each group of linked(). */
+function sizesOf(/** @type {number[]} */ group) {
+	/** @type {Map<number, number>} */
+	const sizes = new Map();
+	for (const g of group) sizes.set(g, (sizes.get(g) ?? 0) + 1);
+	return sizes;
+}
+
+/**
  * Leaves out the small groups of marks, so single marks do not show (owner request, 2026-11-29). At each level, the marks
  * that show there (this level and the coarser ones) make groups: two marks are in one group when they are nearer than 1.5
  * grid steps of the level. From the finest level to the coarsest, the marks of a group smaller than MIN_GROUP wait for the
  * next finer level, where finer marks join them. At the finest level they go. A mark that waits stays in the finer levels,
  * so their groups do not change.
- * shortcut: two marks on each side of the 180° line are not in one group; there are few marks there.
  * @template {{ point: number[], level: number }} M
  * @param {M[]} marks
  * @param {number[]} spacing the spacing of each level in degrees
@@ -254,38 +303,37 @@ const WORLD = [[[-180, -90], [180, -90], [180, 90], [-180, 90], [-180, -90]]];
 export function grouped(marks, spacing, least = MIN_GROUP) {
 	let out = marks;
 	for (let level = spacing.length - 1; level >= 0; level--) {
-		const near = 1.5 * spacing[level];
 		const shown = out.filter((m) => m.level <= level);
-		/** @type {Map<string, number[]>} */
-		const cells = new Map();
-		const cellOf = (/** @type {number[]} */ [x, y]) => [Math.floor(x / near), Math.floor(y / near)];
-		shown.forEach((m, i) => {
-			const key = cellOf(m.point).join();
-			cells.set(key, [...(cells.get(key) ?? []), i]);
-		});
-		const group = shown.map((_, i) => i);
-		const find = (/** @type {number} */ i) => {
-			while (group[i] !== i) i = group[i] = group[group[i]];
-			return i;
-		};
-		shown.forEach(({ point: [x, y] }, i) => {
-			const [cx, cy] = cellOf([x, y]);
-			// A degree of longitude is shorter away from the equator, so the search goes over more cells east and west.
-			const reach = Math.ceil(1 / Math.max(0.1, Math.cos((y * Math.PI) / 180)));
-			for (let dx = -reach; dx <= reach; dx++)
-				for (let dy = -1; dy <= 1; dy++)
-					for (const j of cells.get(`${cx + dx},${cy + dy}`) ?? []) {
-						const [u, v] = shown[j].point;
-						if (j > i && Math.hypot((u - x) * Math.cos((((y + v) / 2) * Math.PI) / 180), v - y) < near) group[find(j)] = find(i);
-					}
-		});
-		/** @type {Map<number, number>} */
-		const sizes = new Map();
-		shown.forEach((_, i) => sizes.set(find(i), (sizes.get(find(i)) ?? 0) + 1));
-		const small = new Set(shown.filter((_, i) => /** @type {number} */ (sizes.get(find(i))) < least));
+		const group = linked(
+			shown.map((m) => m.point),
+			1.5 * spacing[level]
+		);
+		const sizes = sizesOf(group);
+		const small = new Set(shown.filter((_, i) => /** @type {number} */ (sizes.get(group[i])) < least));
 		out = out.flatMap((m) => (!small.has(m) ? [m] : level + 1 < spacing.length ? [{ ...m, level: level + 1 }] : []));
 	}
 	return out;
+}
+
+/**
+ * Keeps only the formations: the groups of marks with at least `least` marks of all levels, and the groups with a mark that
+ * passes `stays`. Two marks are in one group when they are nearer than 1.5 grid steps of the finest level. So the marks show
+ * where the mountain range, the forest or the desert is, not on the scattered hills and woods (owner request, 2026-11-29).
+ * @template {{ point: number[] }} M
+ * @param {M[]} marks
+ * @param {number} spacing the finest spacing of the marks in degrees
+ * @param {number} least
+ * @param {(point: [number, number]) => boolean} [stays]
+ * @returns {M[]}
+ */
+export function formations(marks, spacing, least, stays = () => false) {
+	const group = linked(
+		marks.map((m) => m.point),
+		1.5 * spacing
+	);
+	const sizes = sizesOf(group);
+	const kept = new Set(group.filter((g, i) => /** @type {number} */ (sizes.get(g)) >= least || stays(/** @type {[number, number]} */ (marks[i].point))));
+	return marks.filter((_, i) => kept.has(group[i]));
 }
 
 /**
@@ -502,8 +550,15 @@ export function buildFeatures(folder, detail = buildDetail(folder)) {
 			marks.filter((m) => m.level < MARK_SPACING[k].length - 1 || (m.seed * MARK_STEPS) % 1 < MARK_FINE[k]),
 			groupSpacing(k)
 		);
-	// All mountain points stay taken, also the ones that the thinning leaves out: no tree or dune goes between the mountain marks.
-	const mountains = grouped(fillMarks([WORLD], MARK_SPACING.peak, (point) => isMountain(point) && isDry(point), MARK_JITTER), MARK_SPACING.peak);
+	/** The marks of a kind that are inside a formation (formations). */
+	const formed = (/** @type {'peak' | 'forest' | 'dune'} */ k, /** @type {(point: [number, number]) => boolean} */ keep, stays = () => false) =>
+		formations(fillMarks([WORLD], MARK_SPACING[k], keep, MARK_JITTER), MARK_SPACING[k][MARK_SPACING[k].length - 1], FORMATION[k], stays);
+	const mountains = grouped(
+		formed('peak', (point) => isMountain(point) && isDry(point), highTester(elevation, FORMATION_TOP)),
+		MARK_SPACING.peak
+	);
+	// All mountain points of the formations stay taken, also the ones that the thinning leaves out: no tree or dune goes
+	// between the mountain marks.
 	const taken = new Set(mountains.map(({ point }) => point.join()));
 	const peaks = thinned(mountains, 'peak');
 	/** One feature for each level and step of the marks. */
@@ -532,7 +587,7 @@ export function buildFeatures(folder, detail = buildDetail(folder)) {
 		if (t) kinds.set(point.join(), t);
 		return !!t;
 	};
-	const trees = thinned(fillMarks([WORLD], MARK_SPACING.forest, isTree, MARK_JITTER), 'forest');
+	const trees = thinned(formed('forest', isTree), 'forest');
 	for (const t of /** @type {const} */ (['pine', 'broadleaf', 'jungle']))
 		addMarks(
 			trees.filter((m) => kinds.get(m.point.join()) === t),
@@ -540,7 +595,7 @@ export function buildFeatures(folder, detail = buildDetail(folder)) {
 		);
 	const isDesert = desertTester(cover, elevation);
 	const isDune = (/** @type {[number, number]} */ point) => !taken.has(point.join()) && isDry(point) && isDesert(point);
-	const dunes = thinned(fillMarks([WORLD], MARK_SPACING.dune, isDune, MARK_JITTER), 'dune');
+	const dunes = thinned(formed('dune', isDune), 'dune');
 	addMarks(dunes, /** @type {const} */ ({ k: 'dune', z: 3 }));
 	return {
 		features: { type: 'FeatureCollection', features: out },

@@ -81,7 +81,7 @@ describe('parseLandCover', () => {
 
 describe('mountainTester', () => {
 	it('keeps a mark on steep land, and on a high range that rises well above its plateau', () => {
-		expect(mountainTester(grid((x) => 300 + 3000 * Math.max(0, x - 10)))([10, 0]), 'steep slope').toBe(true);
+		expect(mountainTester(grid((x) => 300 + 6000 * Math.max(0, x - 10)))([10, 0]), 'steep slope').toBe(true);
 		expect(mountainTester(grid((x, y) => (Math.hypot(x - 10, y) < 0.15 ? 5500 : 4000)))([10, 0]), 'high range').toBe(true);
 	});
 
@@ -94,6 +94,7 @@ describe('mountainTester', () => {
 		expect(mountainTester(grid(() => 200))([10, 0]), 'plain').toBe(false);
 		expect(mountainTester(grid((x) => 200 + 1000 * Math.max(0, x - 10)))([10, 0]), 'gentle slope').toBe(false);
 		expect(mountainTester(grid((x) => (x > 10.1 ? -4000 : 100)))([10, 0]), 'coast').toBe(false);
+		expect(mountainTester(grid((x, y) => (Math.hypot(x - 10, y) < 0.15 ? 1000 : 200)))([10, 0]), 'low hills that rise 800 m (owner request, 2026-11-29: marks only in the ranges)').toBe(false);
 	});
 
 	it('looks only near the mark, the same distance on the ground in each direction', () => {
