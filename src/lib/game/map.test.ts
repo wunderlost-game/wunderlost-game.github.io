@@ -150,6 +150,13 @@ describe('isFacing', () => {
 		expect(isFacing([61.5, 0], view, 0.2)).toBe(false);
 		expect(isFacing([0, -61.5], view, 0.2)).toBe(false);
 	});
+
+	it('with a margin larger than the visible part, is false everywhere', () => {
+		// A camera near the surface sees only 3.4° around the centre: a margin of 0.2 radians (11.46°) hides all.
+		const near = { center: [0, 0] as [number, number], radius: 540, distance: 1 };
+		expect(isFacing([0, 0], near, 0.2)).toBe(false);
+		expect(isFacing([1, 0], near, 0.2)).toBe(false);
+	});
 });
 
 describe('middle', () => {

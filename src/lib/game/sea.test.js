@@ -1,5 +1,5 @@
-import { describe, it, expect } from 'vitest';
-import { ART_BOX, SEA_ART, rhumbLines, seaArt, svgShapes } from './sea.js';
+import { describe, it, expect, vi } from 'vitest';
+import { ART_BOX, SEA_ART, drawSvg, rhumbLines, seaArt, svgShapes } from './sea.js';
 
 /** The colours of app.css. */
 const C = { ink: '#2b1f16', vellum: '#f2e8cf', sea: '#cbbe9a', sepia: '#6a4c33', blue: '#24476b', wax: '#8c1d18', paper: '#fbf6ea', gilt: '#a57c2c' };
@@ -17,6 +17,27 @@ describe('seaArt', () => {
 	it('copies the art of the chooser page (sea-art.html)', () => {
 		// The wave colour is the sea mixed with half of the ink.
 		expect(art.crest(0, 0)).toBe('<path d="M-4,0 q2,-2.6 4,0 q2,-2.6 4,0" fill="none" stroke="#7b6f58" stroke-width=".6" stroke-linecap="round"/>');
+	});
+
+	it('gives the same SVG as the chooser page for each piece', () => {
+		// The FNV-1a hash (32 bits) of the output of the chooser page (sea-art.html) at (37.3, 51.7), with these colours.
+		const PAGE = {
+			caravel: '133de1fd',
+			crest: 'b9be4099',
+			fish: '677575fc',
+			galleon: 'ccc75dab',
+			kraken: '3364103d',
+			rose: '41a17a62',
+			serpent: 'dea14c01',
+			whale: 'e2e856c1'
+		};
+		const fnv = (/** @type {string} */ text) => {
+			let h = 0x811c9dc5;
+			for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 0x01000193) >>> 0;
+			return h.toString(16).padStart(8, '0');
+		};
+		const hashes = Object.fromEntries(Object.entries(art).map(([name, draw]) => [name, fnv(draw(37.3, 51.7))]));
+		expect(hashes).toEqual(PAGE);
 	});
 
 	it('has a box for each art of SEA_ART and for the crest', () => {
@@ -45,6 +66,53 @@ describe('svgShapes', () => {
 			{ tag: 'circle', attrs: { cx: '1.5', cy: '-2', r: '.5', fill: '#2b1f16' } },
 			{ tag: 'path', attrs: { d: 'M0,0 l1,1', stroke: '#000', 'stroke-width': '.6' } }
 		]);
+	});
+});
+
+describe('drawSvg', () => {
+	/** A canvas that writes down each fill and stroke with the state of the pen at that time. */
+	function fakeCanvas() {
+		/** @type {unknown[]} */
+		const calls = [];
+		const g = {
+			fillStyle: '',
+			strokeStyle: '',
+			globalAlpha: 1,
+			lineWidth: 1,
+			lineCap: 'butt',
+			lineJoin: 'miter',
+			fill: (/** @type {any} */ shape) => calls.push(['fill', shape.d, g.fillStyle, g.globalAlpha]),
+			stroke: (/** @type {any} */ shape) => calls.push(['stroke', shape.d, g.strokeStyle, g.globalAlpha, g.lineWidth, g.lineCap, g.lineJoin])
+		};
+		return { g, calls };
+	}
+	class FakePath {
+		/** @param {string} [d] */
+		constructor(d) {
+			this.d = d ?? '';
+		}
+		/** @param {number[]} a */
+		arc(...a) {
+			this.d = `arc ${a.slice(0, 3).join(' ')}`;
+		}
+	}
+
+	it('draws as a browser draws the SVG: the fill (black by default), then the stroke', () => {
+		vi.stubGlobal('Path2D', FakePath);
+		const { g, calls } = fakeCanvas();
+		drawSvg(
+			/** @type {any} */ (g),
+			'<path d="M0,0 l1,1"/><circle cx="1" cy="2" r="3" fill="#fbf6ea" fill-opacity=".55" stroke="#2b1f16" stroke-width=".55"/>' +
+				'<path d="M0,0 L4,0" fill="none" stroke="#7b6f58" stroke-width=".6" stroke-linecap="round" stroke-linejoin="round"/>'
+		);
+		vi.unstubAllGlobals();
+		expect(calls).toEqual([
+			['fill', 'M0,0 l1,1', '#000', 1],
+			['fill', 'arc 1 2 3', '#fbf6ea', 0.55],
+			['stroke', 'arc 1 2 3', '#2b1f16', 1, 0.55, 'butt', 'miter'],
+			['stroke', 'M0,0 L4,0', '#7b6f58', 1, 0.6, 'round', 'round']
+		]);
+		expect(g.globalAlpha).toBe(1);
 	});
 });
 

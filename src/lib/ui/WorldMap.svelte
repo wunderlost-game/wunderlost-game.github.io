@@ -298,11 +298,16 @@
 		return globeZoom(fit?.size ?? 1, latitude, cameraDistance(globe));
 	}
 
-	/** True when the place is on the side of the globe that the player sees, and at least `margin` (radians) from its edge. */
-	function facing(globe: GlobeMap, place: [number, number], margin = 0): boolean {
+	/** The view for isFacing: the centre, the radius of the globe and the camera distance (pixels). */
+	function viewOf(globe: GlobeMap) {
 		const { lng, lat } = globe.getCenter();
 		const radius = (512 * 2 ** globe.getZoom()) / (2 * Math.PI) / Math.cos((lat * Math.PI) / 180);
-		return isFacing(place, { center: [lng, lat], radius, distance: cameraDistance(globe) }, margin);
+		return { center: [lng, lat] as [number, number], radius, distance: cameraDistance(globe) };
+	}
+
+	/** True when the place is on the side of the globe that the player sees. */
+	function facing(globe: GlobeMap, place: [number, number]): boolean {
+		return isFacing(place, viewOf(globe));
 	}
 
 
@@ -854,8 +859,9 @@
 	/** Hides each piece of SEA_ART near the edge of the globe or behind it, so it does not stick out of the globe (as on the chooser page). */
 	function hideFar(globe: GlobeMap) {
 		if (!globe.style || !globe.getSource('sea-art')) return;
+		const view = viewOf(globe);
 		SEA_ART.forEach(({ point, edge }, i) => {
-			const hide = !facing(globe, point as [number, number], edge);
+			const hide = !isFacing(point as [number, number], view, edge);
 			if (far[i] !== hide) globe.setFeatureState({ source: 'sea-art', id: i + 1 }, { far: (far[i] = hide) });
 		});
 	}
