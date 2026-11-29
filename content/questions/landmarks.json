@@ -2336,5 +2336,217 @@
 		"asOf": "2026-11-29",
 		"status": "approved",
 		"terms": []
+	},
+	{
+		"id": "landmarks-largest-art-museums",
+		"category": "landmarks",
+		"difficulty": 1,
+		"prompt": "Pick countries with one of the 10 largest art museums by gallery space in November 2026",
+		"answers": [
+			"FRA",
+			"GBR",
+			"RUS",
+			"CHN",
+			"USA",
+			"VAT",
+			"EGY",
+			"NLD"
+		],
+		"note": "The source ranks art museums by gallery space. Ranks 1 to 10 count. The table has no rank 8. Ranks 1 to 7, 9 and 10 give 8 countries. Vatican City counts for the Vatican Museums. Only open museums count. The Grand Egyptian Museum opened officially in November 2025. The Rijksmuseum figure may be the size of the whole building, so the Netherlands is arguable, and it counts. The source is edited often, so this is the list of 2026-11-29.",
+		"source": "https://en.wikipedia.org/wiki/List_of_largest_art_museums",
+		"asOf": "2026-11-29",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "gallery space",
+				"definition": "The floor area of a museum that visitors can enter to see art."
+			}
+		]
+	},
+	{
+		"id": "landmarks-western-union-founders",
+		"category": "landmarks",
+		"difficulty": 3,
+		"prompt": "Pick countries that founded the Western Union military alliance",
+		"answers": [
+			"BEL",
+			"FRA",
+			"LUX",
+			"NLD",
+			"GBR"
+		],
+		"note": "Five states signed the treaty that created it on 17 March 1948. Germany and Italy joined the successor organization in 1954, so they do not count. This alliance is not the American money transfer company.",
+		"source": "https://en.wikipedia.org/wiki/Western_Union_(alliance)",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Western Union",
+				"definition": "A defence alliance of five states. They agreed to help each other if an enemy attacked."
+			}
+		]
+	},
+	{
+		"id": "landmarks-five-power-naval-treaty",
+		"category": "landmarks",
+		"difficulty": 3,
+		"prompt": "Pick countries that were one of the 5 powers of the Five-Power naval treaty",
+		"answers": [
+			"USA",
+			"GBR",
+			"JPN",
+			"FRA",
+			"ITA"
+		],
+		"note": "The five powers were the United States, the British Empire, France, Italy and Japan. They signed the treaty in 1922. The British Empire counts for the United Kingdom. Canada, Australia, New Zealand, South Africa and India also signed as parts of the British Empire. They were not among the five powers, so they do not count.",
+		"source": "https://en.wikipedia.org/wiki/Washington_Naval_Treaty",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Five-Power naval treaty",
+				"definition": "A treaty of 1922. It limited the number and size of the largest warships."
+			}
+		]
+	},
+	{
+		"id": "landmarks-war-triple-alliance",
+		"category": "landmarks",
+		"difficulty": 2,
+		"prompt": "Pick countries that fought in the War of the Triple Alliance",
+		"answers": [
+			"ARG",
+			"BRA",
+			"PRY",
+			"URY"
+		],
+		"note": "The source infobox lists these four combatants. The war is also called the Paraguayan War. This is not the Triple Alliance of 1882. The Empire of Brazil counts for Brazil. Uruguay fought on both sides in 1864 and 1865 because its two political factions took different sides.",
+		"source": "https://en.wikipedia.org/wiki/Paraguayan_War",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "War of the Triple Alliance",
+				"definition": "A war of the 1860s. Several allied states fought against one state."
+			}
+		]
+	},
+	{
+		"id": "landmarks-hittite-empire-land",
+		"category": "landmarks",
+		"difficulty": 3,
+		"prompt": "Pick countries with land that was part of the Hittite Empire",
+		"answers": [
+			"TUR",
+			"SYR",
+			"LBN",
+			"CYP"
+		],
+		"note": "The source infobox lists Turkey, Syria, Lebanon and Cyprus as the countries of today. Cyprus is arguable. The source text says King Tudhaliya IV temporarily annexed the island. Israel and Iraq are not in the source list.",
+		"source": "https://en.wikipedia.org/wiki/Hittites",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Hittite Empire",
+				"definition": "A state of the Bronze Age, more than 3,000 years ago. It was one of the great powers of its time."
+			}
+		]
+	},
+	{
+		"id": "landmarks-south-pacific-commission-founders",
+		"category": "landmarks",
+		"difficulty": 3,
+		"prompt": "Pick countries that founded the South Pacific Commission",
+		"answers": [
+			"AUS",
+			"FRA",
+			"NLD",
+			"NZL",
+			"GBR",
+			"USA"
+		],
+		"note": "Six states founded the commission on 6 February 1947. They had territories in the region. The commission is now the Pacific Community. The island states that joined later do not count.",
+		"source": "https://en.wikipedia.org/wiki/Pacific_Community",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "South Pacific Commission",
+				"definition": "An organization that gives advice and help to island territories and states. It has a new name now."
+			}
+		]
+	},
+	{
+		"id": "landmarks-first-copyright-convention-signers",
+		"category": "landmarks",
+		"difficulty": 3,
+		"prompt": "Pick countries that first signed the main copyright treaty for literary works",
+		"answers": [
+			"BEL",
+			"FRA",
+			"DEU",
+			"HTI",
+			"ITA",
+			"LBR",
+			"ESP",
+			"CHE",
+			"TUN",
+			"GBR"
+		],
+		"note": "The treaty is the Berne Convention. Ten states signed the first text on 9 September 1886. Tunisia signed as a French protectorate, and the source lists it, so it counts. Haiti and Liberia also signed. States that joined later do not count.",
+		"source": "https://en.wikipedia.org/wiki/Berne_Convention",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "copyright",
+				"definition": "The legal right of an author to control the copies of a work."
+			}
+		]
+	},
+	{
+		"id": "landmarks-latin-monetary-union-founders",
+		"category": "landmarks",
+		"difficulty": 3,
+		"prompt": "Pick countries that founded the Latin Monetary Union",
+		"answers": [
+			"BEL",
+			"FRA",
+			"ITA",
+			"CHE"
+		],
+		"note": "The Monetary Convention of 23 December 1865 started the union with these four states. Greece joined later, so it does not count. Other states used the same coin system but did not join the treaty.",
+		"source": "https://en.wikipedia.org/wiki/Latin_Monetary_Union",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Latin Monetary Union",
+				"definition": "A group of states that agreed to use the same system of gold and silver coins."
+			}
+		]
+	},
+	{
+		"id": "landmarks-saadabad-pact-signers",
+		"category": "landmarks",
+		"difficulty": 3,
+		"prompt": "Pick countries that signed the Saadabad Pact",
+		"answers": [
+			"TUR",
+			"IRN",
+			"IRQ",
+			"AFG"
+		],
+		"note": "Four states signed this non-aggression pact on 8 July 1937. It was valid for five years.",
+		"source": "https://en.wikipedia.org/wiki/Treaty_of_Saadabad",
+		"asOf": "",
+		"status": "approved",
+		"terms": [
+			{
+				"term": "Saadabad Pact",
+				"definition": "A treaty of 1937. The states that signed it promised not to attack each other."
+			}
+		]
 	}
 ]

@@ -193,6 +193,16 @@ Batch 8 (2026-11-29):
 - The inclusive rule added arguable answers. Examples are Taiwan (the unit of its currency is the yuan), Egypt (the Sinai Peninsula, and Giza as an honorary New 7 Wonders finalist) and Venezuela (a route of the Pan-American Highway).
 - The web fact checks found 3 note defects in 28 questions. All 3 are fixed.
 
+Batch 9 (2026-11-29):
+
+- The gaps after batch 8 at difficulty 1, 2 and 3 were: Landmarks 28/1/18, Nature 27/8/19 and Culture 12/2/16. Batch 9 took difficulty 1 and 3 topics, and difficulty 2 topics only for Nature.
+- New topic agents found 32 topics. Only 2 new difficulty 1 topics passed: the 10 largest art museums and mountains in North America above 3,000 m. Culture found no difficulty 1 topic.
+- 27 drafts. 3 were dropped: the 40th parallel south (too alike to the live line questions), the Seven Second Summits (K2 is in the Kashmir region) and the Tripartite Pact (Yugoslavia makes Kosovo arguable). 24 questions are approved: 2, 6 and 16. Landmarks has 1/1/7, Nature 1/3/3 and Culture 0/2/6.
+- The main session asked for no 4th meridian question. The free topics for the 20th, 60th and 90th meridians east are now skip.
+- The CIA discontinued the World Factbook on 4 February 2026. The coastline question uses its last values, so it has no time limit.
+- A new Culture kind waits for the owner: countries with the seat of an organization, for example the headquarters of UN agencies.
+- The web fact checks found 2 note defects in 24 questions. Both are fixed.
+
 ### Notes: flags, food and music
 
 A separate session writes the rest of plan 7 for Flags, Food and drink, and Music and film. Its batch folder has `decisions.md` with every drop and change.

@@ -2035,5 +2035,166 @@
 				"definition": "A very large store of water in the rock under the ground."
 			}
 		]
+	},
+	{
+		"id": "nature-north-america-mountain-3000m",
+		"category": "nature",
+		"difficulty": 1,
+		"prompt": "Pick countries with a mountain in North America higher than 3,000 m",
+		"answers": [
+			"USA",
+			"CAN",
+			"MEX",
+			"GTM",
+			"CRI",
+			"PAN",
+			"DOM",
+			"DNK"
+		],
+		"note": "North America here includes Central America and the Caribbean. The source table gives the highest point of each country. Denmark counts, because Gunnbjørn Fjeld in Greenland is 3,694 m high and Greenland is part of the Kingdom of Denmark. Near misses: Honduras 2,870 m, El Salvador 2,730 m, Haiti 2,680 m and Cuba 1,974 m.",
+		"terms": [],
+		"source": "https://en.wikipedia.org/wiki/List_of_elevation_extremes_by_country",
+		"asOf": "",
+		"status": "approved"
+	},
+	{
+		"id": "nature-coastline-over-25000km",
+		"category": "nature",
+		"difficulty": 2,
+		"prompt": "Pick countries with a CIA World Factbook coastline over 25,000 km",
+		"answers": [
+			"CAN",
+			"NOR",
+			"IDN",
+			"RUS",
+			"PHL",
+			"JPN",
+			"AUS",
+			"DNK"
+		],
+		"note": "The source is the CIA column of the Wikipedia list. The CIA lists Greenland (44,087 km) apart from Denmark (7,314 km). Greenland is part of the Kingdom of Denmark, so Denmark counts. Near misses: United States 19,924 km, New Zealand 15,134 km and China 14,500 km. The CIA stopped the Factbook in February 2026, so its values no longer change.",
+		"terms": [
+			{
+				"term": "CIA World Factbook",
+				"definition": "A reference book with facts about each country. A government agency made it until 2026."
+			}
+		],
+		"source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_length_of_coastline",
+		"asOf": "",
+		"status": "approved"
+	},
+	{
+		"id": "nature-africa-highest-point-1000m",
+		"category": "nature",
+		"difficulty": 3,
+		"prompt": "Pick African countries whose highest point is lower than 1,000 m",
+		"answers": [
+			"GMB",
+			"GNB",
+			"SEN",
+			"BEN",
+			"BFA",
+			"MUS",
+			"GHA",
+			"SYC",
+			"MRT",
+			"TGO"
+		],
+		"note": "The source table gives the highest point of each country. Togo is the closest answer with 991 m. Mauritius and Seychelles are arguable as African countries, and they count. Near misses: Republic of the Congo 1,020 m, Gabon 1,070 m and Mali 1,155 m.",
+		"terms": [],
+		"source": "https://en.wikipedia.org/wiki/List_of_elevation_extremes_by_country",
+		"asOf": "",
+		"status": "approved"
+	},
+	{
+		"id": "nature-africa-below-sea-level-60m",
+		"category": "nature",
+		"difficulty": 2,
+		"prompt": "Pick African countries with land more than 60 m below sea level",
+		"answers": [
+			"DJI",
+			"EGY",
+			"ETH",
+			"ERI"
+		],
+		"note": "The source table gives the lowest point of each country. Djibouti: Lake Assal, 155 m below sea level. Egypt: Qattara Depression, 133 m. Ethiopia: Danakil Depression, 125 m. Eritrea: Lake Kulul, 75 m. Near misses: Morocco 55 m, Libya 47 m, Algeria 40 m and Tunisia 17 m.",
+		"terms": [],
+		"source": "https://en.wikipedia.org/wiki/List_of_elevation_extremes_by_country",
+		"asOf": "",
+		"status": "approved"
+	},
+	{
+		"id": "nature-mediterranean-largest-islands",
+		"category": "nature",
+		"difficulty": 2,
+		"prompt": "Pick countries with land on one of the 10 largest islands in the Mediterranean Sea",
+		"answers": [
+			"ITA",
+			"CYP",
+			"FRA",
+			"GRC",
+			"ESP",
+			"GBR"
+		],
+		"note": "The source ranks the islands by area. Italy has 2 of them (Sicily and Sardinia) and Greece has 5 (Crete, Euboea, Lesbos, Rhodes and Chios). Cyprus, France and Spain have 1 each. The source lists the Akrotiri and Dhekelia bases on Cyprus as British land, so the United Kingdom counts. Near misses: Malta and Tunisia. The next island, Cephalonia, is in Greece.",
+		"terms": [],
+		"source": "https://en.wikipedia.org/wiki/List_of_islands_in_the_Mediterranean",
+		"asOf": "",
+		"status": "approved"
+	},
+	{
+		"id": "nature-primeval-beech-forests",
+		"category": "nature",
+		"difficulty": 3,
+		"prompt": "Pick countries with a part of the Ancient and Primeval Beech Forests site in November 2026",
+		"answers": [
+			"ALB",
+			"AUT",
+			"BEL",
+			"BIH",
+			"BGR",
+			"HRV",
+			"CZE",
+			"FRA",
+			"DEU",
+			"ITA",
+			"MKD",
+			"POL",
+			"ROU",
+			"SVK",
+			"SVN",
+			"ESP",
+			"CHE",
+			"UKR"
+		],
+		"note": "The UNESCO page lists 18 countries with an inscribed part. UNESCO listed the first parts in 2007 and added more in 2011, 2017 and 2021. It made a small change in 2023. UNESCO can add more countries later.",
+		"terms": [
+			{
+				"term": "Ancient and Primeval Beech Forests",
+				"definition": "A group of old forests of beech trees. People did not cut or change them."
+			}
+		],
+		"source": "https://whc.unesco.org/en/list/1133/",
+		"asOf": "2026-11-29",
+		"status": "approved"
+	},
+	{
+		"id": "nature-longest-caves",
+		"category": "nature",
+		"difficulty": 3,
+		"prompt": "Pick countries with one of the 10 longest caves in November 2026",
+		"answers": [
+			"USA",
+			"MEX",
+			"CHN",
+			"MYS",
+			"UKR",
+			"ESP"
+		],
+		"note": "The source ranks caves by length of mapped passages. The top 10 are Mammoth Cave, Sistema Ox Bel Ha, Shuanghedong, Sistema Sac Actun, Jewel Cave, Wind Cave, Clearwater Cave, Optymistychna, Lechuguilla and Alto Tejuelo. Spain is 10th with 218.5 km. Fisher Ridge Cave System (United States) is 11th and Hölloch (Switzerland) is 12th. New surveys can change the list.",
+		"terms": [],
+		"source": "https://en.wikipedia.org/wiki/List_of_longest_caves",
+		"asOf": "2026-11-29",
+		"status": "approved"
 	}
 ]

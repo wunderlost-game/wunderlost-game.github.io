@@ -1967,5 +1967,193 @@
 		"asOf": false,
 		"risk": "Set up in Copenhagen in March 1992. Wikipedia lists 10 members now with Iceland joined in 1995, and Russia as a former member (left 2022). The article does not name the 1992 states in one sentence: confirm on cbss.org. Russia counts as a founder. Overlap is high with the Nature Baltic coast question (other category). Expected: DNK EST FIN DEU LVA LTU NOR POL RUS SWE. Overlap: 0.90 nature-baltic-sea-coast (other category); 0.58 landmarks-kalmar-union-lands (different family). New in batch 8.",
 		"batch": 8
+	},
+	{
+		"difficulty": 1,
+		"family": "3",
+		"topic": "Largest art museums by gallery space",
+		"test": "The country has a museum in the Wikipedia ranking of art museums by gallery space, ranks 1 to 10",
+		"prompt": "Pick countries with one of the 10 largest art museums by gallery space in November 2026",
+		"items": [
+			"Louvre",
+			"British Museum",
+			"State Hermitage Museum",
+			"National Museum of China",
+			"Metropolitan Museum of Art",
+			"Vatican Museums",
+			"Grand Egyptian Museum",
+			"Victoria and Albert Museum",
+			"Rijksmuseum"
+		],
+		"answersExpected": 8,
+		"source": "https://en.wikipedia.org/wiki/List_of_largest_art_museums",
+		"asOf": true,
+		"risk": "Opened the raw page. Ranks shown: 1 Louvre, 2 British Museum, 3 Hermitage, 4 National Museum of China, 5 Met, 6 Vatican Museums, 7 Grand Egyptian Museum (2023, cited Feb 2026), 9 V and A, 10 Rijksmuseum, 11 Houston. The table has NO rank 8, so the cut-off at 10 needs a check on the live page and a note. The list is edited often. Vatican City is on the map. Expected: FRA GBR RUS CHN USA VAT EGY NLD. Overlap: 0.63 culture-unsc-permanent-seat (other category); 0.50 landmarks-allied-control-council. New in batch 9.",
+		"batch": 9
+	},
+	{
+		"difficulty": 1,
+		"family": "O",
+		"topic": "Tripartite Pact members",
+		"test": "The state signed the Tripartite Pact of 1940 (original or later signer)",
+		"prompt": "Pick countries that were members of the Tripartite Pact of the Axis powers",
+		"items": [
+			"Tripartite Pact"
+		],
+		"answersExpected": 8,
+		"source": "https://en.wikipedia.org/wiki/Tripartite_Pact",
+		"asOf": false,
+		"risk": "Infobox: original Germany, Italy, Japan; later Hungary, Romania, Slovak Republic, Bulgaria, Independent State of Croatia; Yugoslavia signed 'for two days' (1941, coup). Yugoslavia gives no clean present-day country (Kosovo), so I leave it out; the note must say so. WWII alliance: family O allows it, but the owner may see it as divisive. Slovakia and Croatia count as the present-day countries of the 1940s states. Expected: DEU ITA JPN HUN ROU SVK BGR HRV. Overlap: 0.50 nature-danube-countries; 0.42 landmarks-warsaw-pact-founders. New in batch 9.",
+		"batch": 9,
+		"skip": "Dropped in batch 9: Yugoslavia signed for 2 days, so it is arguable, and its land today includes Kosovo (rule 6)."
+	},
+	{
+		"difficulty": 3,
+		"family": "7",
+		"topic": "Balkan Wars",
+		"test": "The state is a named side of the First or Second Balkan War in the infobox",
+		"prompt": "Pick countries that fought in the Balkan Wars",
+		"items": [
+			"Balkan Wars"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Balkan_Wars",
+		"asOf": false,
+		"risk": "Who test from the infobox: Ottoman Empire (Turkey), Bulgaria, Serbia, Greece, Montenegro; Romania joined the second war. Some battles were in Kosovo, but a who test names no battlefield, so it is allowed. Albania declared independence in 1912 but fought in neither war. Only the Ottoman Empire is a former state. Expected: TUR BGR SRB GRC MNE ROU. Overlap: 0.46 nature-balkan-peninsula (other category); 0.25 landmarks-ancient-wonder-sites. New in batch 9.",
+		"skip": "Battles took place in Kosovo (family 7 rule: no battlefield in land that is disputed today)."
+	},
+	{
+		"difficulty": 3,
+		"family": "O",
+		"topic": "Western Union defence alliance founders",
+		"test": "The state signed the Treaty of Brussels that founded the Western Union",
+		"prompt": "Pick countries that founded the Western Union military alliance",
+		"items": [
+			"Western Union"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Western_Union_(alliance)",
+		"asOf": false,
+		"risk": "Text: Treaty of Brussels, signed 17 March 1948 by Belgium, France, Luxembourg, the Netherlands and the UK. Later joiners (Germany, Italy) are not founders. I avoid 'Brussels' in the prompt because it points to Belgium. Overlap 0.57 with ECSC founders is the same family, so it is under the limit but close. Expected: BEL FRA LUX NLD GBR. Overlap: 0.57 landmarks-ecsc-founders; 0.50 landmarks-council-of-europe-founders. New in batch 9.",
+		"batch": 9
+	},
+	{
+		"difficulty": 3,
+		"family": "O",
+		"topic": "Washington Naval Treaty signers",
+		"test": "The state is a party to the Washington Naval Treaty (Five-Power Treaty)",
+		"prompt": "Pick countries that signed the Five-Power naval treaty",
+		"items": [
+			"Washington Naval Treaty"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/Washington_Naval_Treaty",
+		"asOf": false,
+		"risk": "Five powers named in the infobox and lead. 'Five-Power' hints at the count only. Players may confuse it with the later London naval treaties; the note must name the 1922 treaty. Expected: USA GBR JPN FRA ITA. Overlap: 0.50 landmarks-disney-theme-parks; 0.50 landmarks-allied-control-council; 0.44 landmarks-league-of-nations-first-council. New in batch 9.",
+		"batch": 9
+	},
+	{
+		"difficulty": 3,
+		"family": "7",
+		"topic": "War of the Triple Alliance",
+		"test": "The state fought in the war (infobox combatants)",
+		"prompt": "Pick countries that fought in the War of the Triple Alliance",
+		"items": [
+			"War of the Triple Alliance"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Paraguayan_War",
+		"asOf": false,
+		"risk": "Infobox: Brazil (Empire), Argentina, Uruguay vs Paraguay; Uruguay was split by faction in 1864-65. Only 4 answers, all in South America. The Wikipedia title is 'Paraguayan War', so the source page shows the name that the prompt avoids. Same 4 countries as the Mercosur founders (culture, other category). Expected: ARG BRA PRY URY. Overlap: 0.67 culture-mercosur-full-members (other category); 0.33 landmarks-garibaldi-battles. New in batch 9.",
+		"batch": 9
+	},
+	{
+		"difficulty": 3,
+		"family": "3",
+		"topic": "Hittite Empire",
+		"test": "The land of the country was part of the Hittite Empire (infobox 'today')",
+		"prompt": "Pick countries with land that was part of the Hittite Empire",
+		"items": [
+			"Hittite Empire"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Hittites",
+		"asOf": false,
+		"risk": "Infobox 'today' field: Turkey, Syria, Lebanon, Cyprus. Cyprus is the weak one (Hittite rule of Alashiya is argued); the check agent should read the body text. Israel and Iraq are not listed. Expected: TUR SYR LBN CYP. Overlap: 0.20 landmarks-arab-league-founders; 0.57 nature-mediterranean-coast-asia (other category). New in batch 9.",
+		"batch": 9
+	},
+	{
+		"difficulty": 3,
+		"family": "O",
+		"topic": "South Pacific Commission founders",
+		"test": "The state signed the Canberra Agreement that founded the South Pacific Commission (now the Pacific Community)",
+		"prompt": "Pick countries that founded the South Pacific Commission",
+		"items": [
+			"South Pacific Commission"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/Pacific_Community",
+		"asOf": false,
+		"risk": "Text: founded on 6 February 1947 by six developed countries (Australia, France, Netherlands, New Zealand, UK, USA). Only the Wikipedia text names them; an SPC page check is advised. Do not use together with the Japanese surrender signers (0.67 overlap, same family). Expected: AUS FRA NLD NZL GBR USA. Overlap: 0.50 landmarks-seato-members; 0.43 landmarks-allied-control-council; 0.57 culture-five-eyes (other category). New in batch 9.",
+		"batch": 9
+	},
+	{
+		"difficulty": 3,
+		"family": "O",
+		"topic": "Berne Convention first signers",
+		"test": "The state signed the first Berne Convention text for copyright in 1886",
+		"prompt": "Pick countries that first signed the main treaty on copyright of literary works",
+		"items": [
+			"Berne Convention"
+		],
+		"answersExpected": 10,
+		"source": "https://en.wikipedia.org/wiki/Berne_Convention",
+		"asOf": false,
+		"risk": "Text: signed 9 September 1886 by Belgium, France, Germany, Haiti, Italy, Liberia, Spain, Switzerland, Tunisia and the UK. Tunisia signed as a French protectorate, and the page still lists it. The name 'Berne' points to Switzerland, so the prompt avoids it. Expected: BEL FRA DEU HTI ITA LBR ESP CHE TUN GBR. Overlap: 0.47 culture-nobel-literature-first-20 (other category); 0.44 landmarks-caesar-battles; 0.42 landmarks-great-spa-towns. New in batch 9.",
+		"batch": 9
+	},
+	{
+		"difficulty": 3,
+		"family": "O",
+		"topic": "Paris Convention first signers",
+		"test": "The state signed the Paris Convention on industrial property in 1883",
+		"prompt": "Pick countries that first signed the main treaty on patents and trademarks",
+		"items": [
+			"Paris Convention for the Protection of Industrial Property"
+		],
+		"answersExpected": 11,
+		"source": "https://en.wikipedia.org/wiki/Paris_Convention_for_the_Protection_of_Industrial_Property",
+		"asOf": false,
+		"risk": "Text: signed 20 March 1883 by 11 countries: Belgium, Brazil, France, Guatemala, Italy, Netherlands, Portugal, El Salvador, Kingdom of Serbia, Spain, Switzerland. Guatemala, El Salvador and Serbia left later, but the question is about first signers. Serbia: the Kingdom of Serbia counts as Serbia. Shares 5 answers with the Berne topic, so the union is large (0.31), which is fine. The name 'Paris' points to France, so the prompt avoids it. Expected: BEL BRA FRA GTM ITA NLD PRT SLV SRB ESP CHE. Overlap: 0.43 sports-european-cup-winner-club-countries (other category); 0.38 landmarks-wellington-battles; 0.38 landmarks-euro-area-founders. New in batch 9."
+	},
+	{
+		"difficulty": 3,
+		"family": "O",
+		"topic": "Latin Monetary Union founders",
+		"test": "The state signed the Monetary Convention of 1865",
+		"prompt": "Pick countries that founded the Latin Monetary Union",
+		"items": [
+			"Latin Monetary Union"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Latin_Monetary_Union",
+		"asOf": false,
+		"risk": "Lead and text: initially Belgium, France, Italy and Switzerland; Greece joined in 1867 and is not a founder. Only 4 answers, at the lower limit. Other states used the franc system without joining. Expected: BEL FRA ITA CHE. Overlap: 0.60 food-home-cheesy-dishes (other category); 0.43 landmarks-ecsc-founders. New in batch 9.",
+		"batch": 9
+	},
+	{
+		"difficulty": 3,
+		"family": "O",
+		"topic": "Saadabad Pact signers",
+		"test": "The state signed the Treaty of Saadabad",
+		"prompt": "Pick countries that signed the Saadabad Pact",
+		"items": [
+			"Saadabad Pact"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Treaty_of_Saadabad",
+		"asOf": false,
+		"risk": "Lead: non-aggression pact signed by Turkey, Iran, Iraq and Afghanistan in 1937. Saadabad is a palace in Tehran, so the name is a weak hint to Iran. Only 4 answers. Overlap 0.50 with CENTO founders (same family) is under the limit. Expected: TUR IRN IRQ AFG. Overlap: 0.50 landmarks-cento-founders; 0.60 food-home-middle-east-dishes (other category). New in batch 9.",
+		"batch": 9
 	}
 ]

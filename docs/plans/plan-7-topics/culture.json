@@ -2425,5 +2425,185 @@
 		"asOf": true,
 		"risk": "Only 4 answers; the Wikipedia article names exactly these four. Cameroon (British Cameroons) and Togo (British Togoland) are edge cases: the article counts Togo but not Cameroon. It is history, not leaders or borders. Owner may drop it. Expected: GAB MOZ RWA TGO. Overlap: 0.33 landmarks-german-east-africa-lands | 0.14 culture-swahili-official. New in batch 8.",
 		"batch": 8
+	},
+	{
+		"difficulty": 1,
+		"family": "O",
+		"topic": "UN specialized agency headquarters",
+		"test": "The country hosts the headquarters of one of the 15 UN specialized agencies",
+		"prompt": "Pick countries that host the headquarters of a UN specialized agency in November 2026",
+		"items": [
+			"UN specialized agency"
+		],
+		"answersExpected": 8,
+		"source": "https://en.wikipedia.org/wiki/List_of_specialized_agencies_of_the_United_Nations",
+		"asOf": true,
+		"risk": "Might rate difficulty 2 (Switzerland, USA, France are easy; Canada, Austria, Spain are not). Table lists FAO and IFAD (Italy), ICAO (Canada), ILO, ITU, UPU, WHO, WIPO, WMO (Switzerland), IMO (UK), IMF and World Bank (USA), UNESCO (France), UNIDO (Austria), UN Tourism (Spain). IAEA (Vienna) is a related body, not a specialized agency, and adds no country. Family O is a stretch: it is a list, not members. Expected: ITA CAN CHE GBR USA FRA AUT ESP. Overlap: 0.56 food-cheese-homes (other category). New in batch 9.",
+		"skip": "A new kind (the seat of an institution) that waits for the owner."
+	},
+	{
+		"difficulty": 1,
+		"family": "O",
+		"topic": "EU institution seats",
+		"test": "The country has the seat of one of the EU institutions",
+		"prompt": "Pick countries with the headquarters of an EU institution in November 2026",
+		"items": [
+			"EU institution"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Institutions_of_the_European_Union",
+		"asOf": true,
+		"risk": "Might rate difficulty 2 (Luxembourg and the ECB in Germany are less known). The source names four seat cities: Brussels, Luxembourg, Strasbourg, Frankfurt. Strasbourg is the official seat of the Parliament. 4 answers is the minimum. Netherlands (Europol, Eurojust) is an agency, not an institution, so it does not count. Expected: BEL LUX FRA DEU. Overlap: 1.00 nature-ardennes (other category); 0.50 culture-french-official-europe. New in batch 9.",
+		"skip": "A new kind (the seat of an institution) that waits for the owner."
+	},
+	{
+		"difficulty": 3,
+		"family": "6",
+		"topic": "World Water Forum hosts",
+		"test": "The country hosted a World Water Forum",
+		"prompt": "Pick countries that hosted a World Water Forum up to 2024",
+		"items": [
+			"World Water Forum"
+		],
+		"answersExpected": 10,
+		"source": "https://en.wikipedia.org/wiki/World_Water_Forum",
+		"asOf": false,
+		"risk": "Forums: Marrakesh 1997, The Hague 2000, Kyoto 2003, Mexico City 2006, Istanbul 2009, Marseille 2012, Daegu-Gyeongbuk 2015, Brasilia 2018, Dakar 2022, Bali 2024. Riyadh 2027 is future, so Saudi Arabia does not count. Expected: IDN SEN BRA KOR FRA TUR MEX JPN NLD MAR. Overlap: 0.32 culture-g20-members. New in batch 9.",
+		"batch": 9
+	},
+	{
+		"difficulty": 3,
+		"family": "6",
+		"topic": "World Urban Forum hosts",
+		"test": "The country hosted a World Urban Forum (UN-Habitat)",
+		"prompt": "Pick countries that hosted a World Urban Forum up to 2026",
+		"items": [
+			"World Urban Forum"
+		],
+		"answersExpected": 12,
+		"source": "https://en.wikipedia.org/wiki/World_Urban_Forum",
+		"asOf": false,
+		"risk": "WUF1 to WUF13 (Nairobi to Baku, May 2026). Ecuador is a near miss: the Quito conference in 2016 replaced WUF8 and is not a WUF. Mexico hosts WUF14 in 2028 (future). Expected: KEN ESP CAN CHN BRA ITA COL MYS ARE POL EGY AZE. Overlap: 0.29 food-home-beer-brands-more (other category). New in batch 9.",
+		"batch": 9
+	},
+	{
+		"difficulty": 3,
+		"family": "O",
+		"topic": "CEMAC members",
+		"test": "The country is a member of the Economic and Monetary Community of Central Africa (CEMAC)",
+		"prompt": "Pick countries in CEMAC in November 2026",
+		"items": [
+			"Economic and Monetary Community of Central Africa"
+		],
+		"answersExpected": 6,
+		"source": "https://en.wikipedia.org/wiki/CEMAC",
+		"asOf": true,
+		"risk": "Six members on the source. The name Central Africa is a region, not the Central African Republic, but the settler may check this. Gabon was suspended in 2023 after the coup and is a member in the source list. Near miss: Angola, Burundi, DR Congo and Sao Tome are in ECCAS only. Near repeat of the landmarks question on French Equatorial Africa (other category). Expected: CMR CAF TCD COG GNQ GAB. Overlap: 0.43 culture-cfa-franc; 0.83 landmarks-french-equatorial-africa (other category). New in batch 9.",
+		"batch": 9
+	},
+	{
+		"difficulty": 3,
+		"family": "O",
+		"topic": "ICGLR members",
+		"test": "The country is a full member of the International Conference on the Great Lakes Region",
+		"prompt": "Pick countries in the International Conference on the Great Lakes Region in November 2026",
+		"items": [
+			"International Conference on the Great Lakes Region"
+		],
+		"answersExpected": 12,
+		"source": "https://en.wikipedia.org/wiki/International_Conference_on_the_Great_Lakes_Region",
+		"asOf": true,
+		"risk": "12 full members. 7 co-opted members (Botswana, Egypt, Ethiopia, Malawi, Mozambique, Namibia, Zimbabwe) do not count. Prompt is long (check 90 characters). The North American Great Lakes could confuse players, but no answer country is named. Expected: AGO BDI CAF COG COD KEN RWA SDN SSD TZA UGA ZMB. Overlap: 0.54 culture-eac-members. New in batch 9.",
+		"batch": 9
+	},
+	{
+		"difficulty": 3,
+		"family": "O",
+		"topic": "Melanesian Spearhead Group members",
+		"test": "The country is a member of the Melanesian Spearhead Group",
+		"prompt": "Pick countries in the Melanesian Spearhead Group in November 2026",
+		"items": [
+			"Melanesian Spearhead Group"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/Melanesian_Spearhead_Group",
+		"asOf": true,
+		"risk": "The article names four Melanesian states. The FLNKS of New Caledonia is a fifth member but not a country. Indonesia is an associate member only and does not count. 4 answers is the minimum. Expected: FJI PNG SLB VUT. Overlap: 0.50 nature-coral-sea-coast (other category); 0.36 culture-commonwealth-oceania. New in batch 9.",
+		"batch": 9
+	},
+	{
+		"difficulty": 3,
+		"family": "O",
+		"topic": "IGAD members",
+		"test": "The country is a member state of the Intergovernmental Authority on Development",
+		"prompt": "Pick countries in the Intergovernmental Authority on Development in November 2026",
+		"items": [
+			"Intergovernmental Authority on Development"
+		],
+		"answersExpected": 7,
+		"source": "https://en.wikipedia.org/wiki/Intergovernmental_Authority_on_Development",
+		"asOf": true,
+		"risk": "Article infobox lists 7 member states. South Sudan: suspended since December 2021 but listed. Sudan: suspended 2024, rejoined February 2026. Eritrea withdrew in December 2025 and does not count. Least stable topic: check again before use. Expected: DJI ETH KEN SOM SDN SSD UGA. Overlap: 0.38 culture-shilling-currencies; 0.63 landmarks-east-african-campaign (other category). New in batch 9.",
+		"skip": "Members joined, left or were suspended in 2025 and 2026, and the sources disagree."
+	},
+	{
+		"difficulty": 3,
+		"family": "6",
+		"topic": "UN World Conferences on Women",
+		"test": "The country hosted one of the four UN World Conferences on Women",
+		"prompt": "Pick countries that hosted a UN World Conference on Women up to 1995",
+		"items": [
+			"UN World Conference on Women"
+		],
+		"answersExpected": 4,
+		"source": "https://en.wikipedia.org/wiki/World_Conference_on_Women",
+		"asOf": false,
+		"risk": "Mexico City 1975, Copenhagen 1980, Nairobi 1985, Beijing 1995. Follow-up meetings (Beijing+5 and later) were in New York and do not count. 4 answers is the minimum. Expected: MEX DNK KEN CHN. Overlap: 0.33 food-home-more-sauces (other category). New in batch 9.",
+		"batch": 9
+	},
+	{
+		"difficulty": 3,
+		"family": "O",
+		"topic": "GECF members",
+		"test": "The country is a full member of the Gas Exporting Countries Forum",
+		"prompt": "Pick countries that are members of the Gas Exporting Countries Forum in November 2026",
+		"items": [
+			"Gas Exporting Countries Forum"
+		],
+		"answersExpected": 12,
+		"source": "https://en.wikipedia.org/wiki/Gas_Exporting_Countries_Forum",
+		"asOf": true,
+		"risk": "12 full members. 9 observers (Angola, Azerbaijan, Iraq, Kazakhstan, Malaysia, Mauritania, Mozambique, Peru, Senegal) do not count. The lead sentence says 20 countries because it counts observers. Expected: DZA BOL EGY GNQ IRN LBY NGA QAT RUS TTO ARE VEN. Overlap: 0.35 culture-opec-members. New in batch 9.",
+		"batch": 9
+	},
+	{
+		"difficulty": 3,
+		"family": "O",
+		"topic": "Central European Initiative members",
+		"test": "The country is a member state of the Central European Initiative",
+		"prompt": "Pick countries in the Central European Initiative in November 2026",
+		"items": [
+			"Central European Initiative"
+		],
+		"answersExpected": 17,
+		"source": "https://en.wikipedia.org/wiki/Central_European_Initiative",
+		"asOf": true,
+		"risk": "17 members. Belarus is suspended but listed as a member, so check this edge case. 17 answers is large. Austria left in 2018 and does not count. Expected: ALB BLR BIH BGR HRV CZE HUN ITA MDA MNE MKD POL ROU SRB SVK SVN UKR. Overlap: 0.67 landmarks-austria-hungary-lands (other category); 0.55 culture-slavic-official. New in batch 9.",
+		"batch": 9
+	},
+	{
+		"difficulty": 3,
+		"family": "O",
+		"topic": "UN regional commission headquarters",
+		"test": "The country hosts the headquarters of one of the five UN regional commissions",
+		"prompt": "Pick countries that host the headquarters of a UN regional commission in November 2026",
+		"items": [
+			"UN regional commission"
+		],
+		"answersExpected": 5,
+		"source": "https://en.wikipedia.org/wiki/United_Nations_Economic_and_Social_Council",
+		"asOf": true,
+		"risk": "ECE in Geneva, ECA in Addis Ababa, ESCAP in Bangkok, ECLAC in Santiago, ESCWA in Beirut (each commission article gives the seat). Family O is a stretch: it is a list of five seats, not members. Expected: CHE ETH THA CHL LBN. Overlap: 0.25 food-dish-homes-famous. New in batch 9.",
+		"skip": "A new kind (the seat of an institution) that waits for the owner."
 	}
 ]

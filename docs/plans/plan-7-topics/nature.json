@@ -558,7 +558,9 @@
   "answersExpected": 4,
   "source": "https://en.wikipedia.org/wiki/40th_parallel_south",
   "asOf": false,
-  "risk": "Draft: Argentina, Australia, Chile, New Zealand. Draft list computed from Natural Earth 10 m borders; check tiny islands against the Wikipedia article. Australia counts for King Island and the Furneaux Group: arguable, check the article."
+  "risk": "Draft: Argentina, Australia, Chile, New Zealand. Draft list computed from Natural Earth 10 m borders; check tiny islands against the Wikipedia article. Australia counts for King Island and the Furneaux Group: arguable, check the article.",
+  "batch": 9,
+  "skip": "Dropped in batch 9: a 30th parallel south question and 3 meridian questions are live, and the main session wants no more line questions that look alike."
  },
  {
   "difficulty": 3,
@@ -587,7 +589,8 @@
   "answersExpected": 19,
   "source": "https://en.wikipedia.org/wiki/20th_meridian_east",
   "asOf": false,
-  "risk": "Draft: Albania, Angola, Botswana, Central African Republic, Chad, Democratic Republic of the Congo, Finland (Aland), Greece, Hungary, Libya, Montenegro, Namibia, Norway, Poland, Russia (Kaliningrad), Serbia, Slovakia, South Africa, Sweden. Draft list computed from Natural Earth 10 m borders; check tiny islands against the Wikipedia article. Kosovo is a near miss: check its western edge."
+  "risk": "Draft: Albania, Angola, Botswana, Central African Republic, Chad, Democratic Republic of the Congo, Finland (Aland), Greece, Hungary, Libya, Montenegro, Namibia, Norway, Poland, Russia (Kaliningrad), Serbia, Slovakia, South Africa, Sweden. Draft list computed from Natural Earth 10 m borders; check tiny islands against the Wikipedia article. Kosovo is a near miss: check its western edge.",
+  "skip": "Batch 8 has 3 meridian questions; the main session asked for no 4th (2026-11-29)."
  },
  {
   "difficulty": 3,
@@ -631,7 +634,8 @@
   "answersExpected": 5,
   "source": "https://en.wikipedia.org/wiki/60th_meridian_east",
   "asOf": false,
-  "risk": "Draft: Iran, Kazakhstan, Russia, Turkmenistan, Uzbekistan. Draft list computed from Natural Earth 10 m borders; check tiny islands against the Wikipedia article. Near miss: Afghanistan."
+  "risk": "Draft: Iran, Kazakhstan, Russia, Turkmenistan, Uzbekistan. Draft list computed from Natural Earth 10 m borders; check tiny islands against the Wikipedia article. Near miss: Afghanistan.",
+  "skip": "Batch 8 has 3 meridian questions; the main session asked for no 4th (2026-11-29)."
  },
  {
   "difficulty": 3,
@@ -645,7 +649,8 @@
   "answersExpected": 6,
   "source": "https://en.wikipedia.org/wiki/90th_meridian_east",
   "asOf": false,
-  "risk": "Draft: Bangladesh, Bhutan, China, India, Mongolia, Russia. Draft list computed from Natural Earth 10 m borders; check tiny islands against the Wikipedia article. Near miss: Nepal."
+  "risk": "Draft: Bangladesh, Bhutan, China, India, Mongolia, Russia. Draft list computed from Natural Earth 10 m borders; check tiny islands against the Wikipedia article. Near miss: Nepal.",
+  "skip": "Batch 8 has 3 meridian questions; the main session asked for no 4th (2026-11-29)."
  },
  {
   "difficulty": 3,
@@ -1054,7 +1059,8 @@
   "answersExpected": 18,
   "source": "https://en.wikipedia.org/wiki/Ancient_and_Primeval_Beech_Forests_of_the_Carpathians_and_Other_Regions_of_Europe",
   "asOf": true,
-  "risk": "Draft: Albania, Austria, Belgium, Bosnia and Herzegovina, Bulgaria, Croatia, Czechia, France, Germany, Italy, North Macedonia, Poland, Romania, Slovakia, Slovenia, Spain, Switzerland, Ukraine. Count only inscribed parts. UNESCO can add countries: asOf set."
+  "risk": "Draft: Albania, Austria, Belgium, Bosnia and Herzegovina, Bulgaria, Croatia, Czechia, France, Germany, Italy, North Macedonia, Poland, Romania, Slovakia, Slovenia, Spain, Switzerland, Ukraine. Count only inscribed parts. UNESCO can add countries: asOf set.",
+  "batch": 9
  },
  {
   "difficulty": 3,
@@ -1557,7 +1563,9 @@
   "answersExpected": 4,
   "source": "https://en.wikipedia.org/wiki/List_of_waterfalls_by_height",
   "asOf": false,
-  "risk": "List heights: Angel 979 m, Tugela 947 m, Tres Hermanas 914 m, Olo'upena 900 m (Hawaii). Heights are disputed (Wikipedia shows an alternative Angel value). Norway, Switzerland and Canada are at 840-875 m. Olo'upena sits exactly on the cut-off; consider 'taller than 890 m'. Expected: VEN ZAF PER USA. Overlap: 0.33 landmarks-bolivar-battles. New in batch 7."
+  "risk": "List heights: Angel 979 m, Tugela 947 m, Tres Hermanas 914 m, Olo'upena 900 m (Hawaii). Heights are disputed (Wikipedia shows an alternative Angel value). Norway, Switzerland and Canada are at 840-875 m. Olo'upena sits exactly on the cut-off; consider 'taller than 890 m'. Expected: VEN ZAF PER USA. Overlap: 0.33 landmarks-bolivar-battles. New in batch 7.",
+  "batch": 9,
+  "skip": "The United States rests on Olo'upena Falls at exactly 900 m, an unofficial height (batch 9 draft agent)."
  },
  {
   "difficulty": 3,
@@ -1601,7 +1609,8 @@
   "answersExpected": 6,
   "source": "https://en.wikipedia.org/wiki/List_of_longest_caves",
   "asOf": true,
-  "risk": "Rank 10 (Alto Tejuelo, Spain, 218.5 km) is close to Hirlatzhoehle and others; new surveys change the list. Ukraine is Optymistychna, in the Dniester canyon. Check the list again before use. Expected: USA MEX CHN MYS UKR ESP. Overlap: 0.43 tech-home-cars-seat (other category). New in batch 7."
+  "risk": "Rank 10 (Alto Tejuelo, Spain, 218.5 km) is close to Hirlatzhoehle and others; new surveys change the list. Ukraine is Optymistychna, in the Dniester canyon. Check the list again before use. Expected: USA MEX CHN MYS UKR ESP. Overlap: 0.43 tech-home-cars-seat (other category). New in batch 7.",
+  "batch": 9
  },
  {
   "difficulty": 2,
@@ -1718,5 +1727,129 @@
   "asOf": false,
   "risk": "Source says there is no consensus list and this is one of many: the prompt must name CNN. The Aurora has no country (polar regions): leave it out. Everest and Victoria Falls sit on borders, so both countries count. Check the 'Seven Natural Wonders (CNN)' article before writing. Many items are place names (Rio, Grand Canyon) that hint the answer, but none contains a country name. Expected: USA AUS BRA NPL CHN MEX ZMB ZWE. Overlap: 0.36 nature-natural-world-heritage-9-or-more. New in batch 8.",
   "batch": 8
+ },
+ {
+  "difficulty": 1,
+  "family": "2",
+  "topic": "North America highest point above 3,000 m",
+  "test": "The highest point of the country is higher than 3,000 m above sea level. Countries in North America, Central America and the Caribbean.",
+  "prompt": "Pick North American countries whose highest point is higher than 3,000 m.",
+  "items": [],
+  "answersExpected": 7,
+  "source": "https://en.wikipedia.org/wiki/List_of_elevation_extremes_by_country",
+  "asOf": false,
+  "risk": "Highest points: USA 6,190; CAN 5,959; MEX 5,636; GTM 4,203; CRI 3,821; PAN 3,475; DOM 3,101 (Pico Duarte, 98 m margin). Near misses: Honduras 2,870, El Salvador 2,730, Haiti 2,680. The note must say that North America here includes Central America and the Caribbean (check the game's continent data). Strict d1 is possible because the United States, Canada and Mexico are easy, but wrong picks like Cuba (1,974) can cost points. Expected: USA CAN MEX GTM CRI PAN DOM. Overlap: 0.55 animals-coyote-range (other category); 0.43 nature-pacific-coast-americas. New in batch 9.",
+  "batch": 9
+ },
+ {
+  "difficulty": 2,
+  "family": "2",
+  "topic": "Africa highest point below 1,000 m",
+  "test": "The highest point of the country is lower than 1,000 m above sea level. African countries.",
+  "prompt": "Pick African countries whose highest point is lower than 1,000 m.",
+  "items": [],
+  "answersExpected": 10,
+  "source": "https://en.wikipedia.org/wiki/List_of_elevation_extremes_by_country",
+  "asOf": false,
+  "risk": "Values: Gambia 51; Guinea-Bissau 266; Senegal 638; Benin 658; Burkina Faso 749; Mauritius 828; Ghana 900; Seychelles 905; Mauritania 915; Togo 991 (Mont Atilakoutse; some sources give Mont Agou 986 m, still below 1,000). Near misses: Congo 1,020, Gabon 1,070, Mali 1,155. Togo and Congo are close to the cut-off, so settle the source table. Mauritius and Seychelles count as African countries. Expected: GMB GNB SEN BEN BFA MUS GHA SYC MRT TGO. Overlap: 0.47 landmarks-ecowas-founders (other category). New in batch 9.",
+  "batch": 9
+ },
+ {
+  "difficulty": 2,
+  "family": "2",
+  "topic": "Africa lowest point below -50 m",
+  "test": "The country has land more than 50 m below sea level. African countries.",
+  "prompt": "Pick African countries with land more than 50 m below sea level.",
+  "items": [],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/List_of_elevation_extremes_by_country",
+  "asOf": false,
+  "risk": "Values: Djibouti -155 (Lake Assal); Egypt -133 (Qattara Depression); Ethiopia -125 (Danakil); Eritrea -75 (Kobar Sink); Morocco -55 (Sebkha Tah). Near misses: Libya -47, Algeria -40. Morocco is only 5 m past the cut-off. Only 5 answers; players may know only Egypt and Djibouti, so d2 is the lower bound (could be d3). Expected: DJI EGY ETH ERI MAR. Overlap: 0.38 landmarks-east-african-campaign (other category). New in batch 9.",
+  "batch": 9
+ },
+ {
+  "difficulty": 1,
+  "family": "2",
+  "topic": "Coastline longer than 25,000 km",
+  "test": "The CIA World Factbook gives the country a coastline longer than 25,000 km.",
+  "prompt": "Pick countries with a coastline longer than 25,000 km in the CIA World Factbook.",
+  "items": [],
+  "answersExpected": 7,
+  "source": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_length_of_coastline",
+  "asOf": true,
+  "risk": "Use the CIA column, not the WRI column (the two differ a lot: Chile 6,435 CIA, 78,563 WRI). CIA km: Canada 202,080; Norway 83,281; Indonesia 54,716; Russia 37,653; Philippines 36,289; Japan 29,751; Australia 25,760. Big gap below: United States 19,924. Problem: the CIA lists Greenland (44,087 km) apart from Denmark (7,314 km). If the game rule 'a territory counts for its country' is applied, Denmark would be an 8th answer. Settle this in the note. CIA values are edited from time to time (India now shows 11,098 on the page), so asOf is set. Strict d1 is possible (Canada, Russia, Australia, Indonesia). Expected: CAN NOR IDN RUS PHL JPN AUS. Overlap: 0.44 animals-polar-bear-range with DNK (other category). New in batch 9.",
+  "batch": 9
+ },
+ {
+  "difficulty": 2,
+  "family": "2",
+  "topic": "Oceania highest point above 2,000 m",
+  "test": "The highest point of the country is higher than 2,000 m above sea level. Countries in Oceania.",
+  "prompt": "Pick countries in Oceania whose highest point is higher than 2,000 m.",
+  "items": [],
+  "answersExpected": 4,
+  "source": "https://en.wikipedia.org/wiki/List_of_elevation_extremes_by_country",
+  "asOf": false,
+  "risk": "Values: Papua New Guinea 4,509; New Zealand 3,724; Solomon Islands 2,335; Australia 2,228 (Mount Kosciuszko). Near misses: Vanuatu 1,879, Samoa 1,858, Fiji 1,324. Indonesia holds the highest peak of New Guinea (Puncak Jaya, 4,884), so it counts only if the game puts Indonesia in Oceania; it is Asia in most data, so it is out. Only 4 answers, the minimum. Least sure topic. Expected: AUS NZL PNG SLB. Overlap: 0.50 nature-coral-sea-coast. New in batch 9.",
+  "skip": "Only 4 answers, and the batch already adds 2 height cut-off questions that look alike."
+ },
+ {
+  "difficulty": 2,
+  "family": "3",
+  "topic": "Ten largest Mediterranean islands",
+  "test": "The country has land on one of the 10 largest islands of the Mediterranean Sea by area.",
+  "prompt": "Pick countries with one of the 10 largest islands in the Mediterranean Sea.",
+  "items": [
+   "Sicily",
+   "Sardinia",
+   "Cyprus",
+   "Corsica",
+   "Crete",
+   "Euboea",
+   "Mallorca",
+   "Lesbos",
+   "Rhodes",
+   "Chios"
+  ],
+  "answersExpected": 5,
+  "source": "https://en.wikipedia.org/wiki/List_of_islands_in_the_Mediterranean",
+  "asOf": false,
+  "risk": "Top 10 by area: Sicily 25,834 and Sardinia (Italy); Cyprus 9,251; Corsica (France); Crete, Euboea, Lesbos, Rhodes and Chios (Greece); Mallorca (Spain). Rank 11 is Cephalonia (Greece) so no tie. The source lists the UK Akrotiri and Dhekelia bases on Cyprus, so United Kingdom is a tempting extra; the note should keep it out. Malta (246 km2) and Tunisia (Djerba) do not count. Items Cyprus and Corsica are names that hint at answers: show no items in the prompt, or drop them. Not a clean d1 because wrong picks like Malta, Croatia and Turkey are tempting. Expected: ITA CYP FRA GRC ESP. Overlap: 0.56 landmarks-league-of-nations-first-council if GBR added (other category); 0.50 food-cheese-homes. New in batch 9.",
+  "batch": 9
+ },
+ {
+  "difficulty": 2,
+  "family": "3",
+  "topic": "Seven Second Summits",
+  "test": "The country has a peak on the Bass list or the Messner list of the Seven Second Summits (second-highest peak of each continent).",
+  "prompt": "Pick countries with a peak on a Seven Second Summits list.",
+  "items": [
+   "K2",
+   "Ojos del Salado",
+   "Mount Logan",
+   "Dykh-Tau",
+   "Mount Kenya",
+   "Sumantri",
+   "Mount Townsend"
+  ],
+  "answersExpected": 9,
+  "source": "https://en.wikipedia.org/wiki/Seven_Second_Summits",
+  "asOf": false,
+  "risk": "Peaks: K2 (Pakistan and China), Ojos del Salado (Argentina and Chile), Mount Logan (Canada), Dykh-Tau (Russia), Mount Kenya (Kenya), Mount Tyree (Antarctica, no country). The Australia peak differs: Bass list Mount Townsend (Australia), Messner list Sumantri (Indonesia). Same union approach as the existing Seven Summits question. The item Mount Kenya gives Kenya away, so show no items in the prompt. Same-family overlap is only 0.33 with nature-seven-summits. Expected: PAK CHN ARG CHL CAN RUS KEN IDN AUS. Overlap: 0.33 nature-seven-summits. New in batch 9.",
+  "batch": 9,
+  "skip": "Dropped in batch 9: K2 is the only peak for Pakistan and China, and it is in the Kashmir region."
+ },
+ {
+  "difficulty": 2,
+  "family": "2",
+  "topic": "Africa highest point above 5,000 m",
+  "test": "The highest point of the country is higher than 5,000 m above sea level. African countries.",
+  "prompt": "Pick African countries whose highest point is higher than 5,000 m.",
+  "items": [],
+  "answersExpected": 4,
+  "source": "https://en.wikipedia.org/wiki/List_of_elevation_extremes_by_country",
+  "asOf": false,
+  "risk": "Values: Tanzania 5,895 (Kilimanjaro); Kenya 5,199; Uganda and DR Congo 5,109 (Margherita Peak on the border, Rwenzori). Next is Ethiopia 4,550. Only 4 answers, the minimum. Overlap 0.50 with nature-africa-highest-point-4000m (same family, below the 0.6 limit). Uganda and DR Congo are the hard part, so d2. Expected: TZA KEN UGA COD. Overlap: 0.50 nature-africa-highest-point-4000m. New in batch 9.",
+  "skip": "All 4 answers are in nature-africa-highest-point-4000m, the same kind."
  }
 ]

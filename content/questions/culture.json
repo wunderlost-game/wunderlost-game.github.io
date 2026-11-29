@@ -2665,5 +2665,226 @@
 				"definition": "A group of states that work together on trade, law and culture."
 			}
 		]
+	},
+	{
+		"id": "culture-world-water-forum-hosts",
+		"category": "culture",
+		"difficulty": 3,
+		"prompt": "Pick countries that hosted a World Water Forum up to 2024",
+		"answers": [
+			"MAR",
+			"NLD",
+			"JPN",
+			"MEX",
+			"TUR",
+			"FRA",
+			"KOR",
+			"BRA",
+			"SEN",
+			"IDN"
+		],
+		"note": "Ten forums took place, in 1997, 2000, 2003, 2006, 2009, 2012, 2015, 2018, 2022 and 2024. A host counts for the country of its city. Daegu-Gyeongbuk counts for South Korea. Saudi Arabia will host the 11th forum in 2027, so it does not count.",
+		"source": "https://en.wikipedia.org/wiki/World_Water_Forum",
+		"asOf": "",
+		"terms": [
+			{
+				"term": "World Water Forum",
+				"definition": "A large meeting about water. Leaders and experts from many countries go to it."
+			}
+		],
+		"status": "approved"
+	},
+	{
+		"id": "culture-world-urban-forum-hosts",
+		"category": "culture",
+		"difficulty": 3,
+		"prompt": "Pick countries that hosted a World Urban Forum up to 2026",
+		"answers": [
+			"KEN",
+			"ESP",
+			"CAN",
+			"CHN",
+			"BRA",
+			"ITA",
+			"COL",
+			"MYS",
+			"ARE",
+			"POL",
+			"EGY",
+			"AZE"
+		],
+		"note": "The 13th forum took place in Baku from 17 to 22 May 2026. A host counts for the country of its city. In 2016 a UN conference in Ecuador replaced the 8th forum, so Ecuador does not count. Mexico will host the 14th forum in 2028, so it does not count.",
+		"source": "https://en.wikipedia.org/wiki/World_Urban_Forum",
+		"asOf": "",
+		"terms": [
+			{
+				"term": "World Urban Forum",
+				"definition": "A large meeting about cities and housing. The United Nations runs it every two years."
+			}
+		],
+		"status": "approved"
+	},
+	{
+		"id": "culture-cemac-members",
+		"category": "culture",
+		"difficulty": 3,
+		"prompt": "Pick countries in CEMAC in November 2026",
+		"answers": [
+			"CMR",
+			"CAF",
+			"TCD",
+			"COG",
+			"GNQ",
+			"GAB"
+		],
+		"note": "CEMAC is the Economic and Monetary Community of Central Africa. It has six members. Angola, Burundi, DR Congo and Sao Tome and Principe are in a different group, ECCAS. They do not count.",
+		"source": "https://en.wikipedia.org/wiki/CEMAC",
+		"asOf": "2026-11-29",
+		"terms": [
+			{
+				"term": "CEMAC",
+				"definition": "A group of six states that share one currency and one customs union."
+			}
+		],
+		"status": "approved"
+	},
+	{
+		"id": "culture-icglr-members",
+		"category": "culture",
+		"difficulty": 3,
+		"prompt": "Pick countries in the International Conference on the Great Lakes Region in November 2026",
+		"answers": [
+			"AGO",
+			"BDI",
+			"CAF",
+			"COG",
+			"COD",
+			"KEN",
+			"RWA",
+			"SDN",
+			"SSD",
+			"TZA",
+			"UGA",
+			"ZMB"
+		],
+		"note": "The 12 member states count. The 7 co-opted members do not count: Botswana, Egypt, Ethiopia, Malawi, Mozambique, Namibia and Zimbabwe. The source lists both groups.",
+		"source": "https://en.wikipedia.org/wiki/International_Conference_on_the_Great_Lakes_Region",
+		"asOf": "2026-11-29",
+		"terms": [
+			{
+				"term": "International Conference on the Great Lakes Region",
+				"definition": "A group of states that work together on peace, security and development."
+			}
+		],
+		"status": "approved"
+	},
+	{
+		"id": "culture-msg-members",
+		"category": "culture",
+		"difficulty": 3,
+		"prompt": "Pick countries in the Melanesian Spearhead Group in November 2026",
+		"answers": [
+			"FJI",
+			"PNG",
+			"SLB",
+			"VUT"
+		],
+		"note": "The group has four member states. A fifth member is a political movement that is not a country in the game, so it does not count. An associate member and the observers do not count.",
+		"source": "https://en.wikipedia.org/wiki/Melanesian_Spearhead_Group",
+		"asOf": "2026-11-29",
+		"terms": [
+			{
+				"term": "Melanesian Spearhead Group",
+				"definition": "A group of states that work together on trade and shared goals."
+			}
+		],
+		"status": "approved"
+	},
+	{
+		"id": "culture-un-women-conference-hosts",
+		"category": "culture",
+		"difficulty": 3,
+		"prompt": "Pick countries that hosted a UN World Conference on Women up to 1995",
+		"answers": [
+			"MEX",
+			"DNK",
+			"KEN",
+			"CHN"
+		],
+		"note": "The four conferences took place in Mexico City in 1975, Copenhagen in 1980, Nairobi in 1985 and Beijing in 1995. Later review meetings do not count.",
+		"source": "https://www.unwomen.org/en/how-we-work/intergovernmental-support/world-conferences-on-women",
+		"asOf": "",
+		"terms": [
+			{
+				"term": "UN World Conference on Women",
+				"definition": "A large meeting of the United Nations about the rights of women. Four of them took place."
+			}
+		],
+		"status": "approved"
+	},
+	{
+		"id": "culture-gecf-members",
+		"category": "culture",
+		"difficulty": 2,
+		"prompt": "Pick countries that are members of the Gas Exporting Countries Forum in November 2026",
+		"answers": [
+			"DZA",
+			"BOL",
+			"EGY",
+			"GNQ",
+			"IRN",
+			"LBY",
+			"NGA",
+			"QAT",
+			"RUS",
+			"TTO",
+			"ARE",
+			"VEN"
+		],
+		"note": "The 12 full members count. The observers do not count.",
+		"source": "https://en.wikipedia.org/wiki/Gas_Exporting_Countries_Forum",
+		"asOf": "2026-11-29",
+		"terms": [
+			{
+				"term": "Gas Exporting Countries Forum",
+				"definition": "A group of states that sell natural gas. The members share plans and information."
+			}
+		],
+		"status": "approved"
+	},
+	{
+		"id": "culture-cei-members",
+		"category": "culture",
+		"difficulty": 2,
+		"prompt": "Pick countries in the Central European Initiative in November 2026",
+		"answers": [
+			"ALB",
+			"BLR",
+			"BIH",
+			"BGR",
+			"HRV",
+			"CZE",
+			"HUN",
+			"ITA",
+			"MDA",
+			"MNE",
+			"MKD",
+			"POL",
+			"ROU",
+			"SRB",
+			"SVK",
+			"SVN",
+			"UKR"
+		],
+		"note": "The initiative lists 17 member states on its own site. Belarus is suspended, but it is still a member, so it counts. Austria is not on the current list, so it does not count.",
+		"source": "https://www.cei.int/member-states",
+		"asOf": "2026-11-29",
+		"terms": [
+			{
+				"term": "Central European Initiative",
+				"definition": "A group of states that work together on trade, culture and other topics."
+			}
+		],
+		"status": "approved"
 	}
 ]
