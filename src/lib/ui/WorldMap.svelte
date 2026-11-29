@@ -73,6 +73,7 @@
 	/** Ripple lines on the sea side of each coast: the distance from the coast, largest first, and the line width. */
 	const RIPPLE_PX = [6.2, 3.2];
 	const RIPPLE_W = 0.6;
+	const ROUND = { 'line-join': 'round' } as const;
 	/** The dashed sepia country borders. */
 	const BORDER_PX = 0.6;
 	const DASH_PX = [2.4, 1.8];
@@ -412,12 +413,13 @@
 				const landLayers = (source: string, minzoom = 0): { under: LayerSpecification[]; over: LayerSpecification[] } => {
 					const layers: { under: LayerSpecification[]; over: LayerSpecification[] } = {
 					under: [
-						// Each ripple line is a wide ink line under a narrower sea line. The land covers the inner half.
+						// Each ripple line is a wide ink line under a narrower sea line. The land covers the inner half. Round joins:
+						// a wide line with sharp (miter) joins makes spikes at sharp corners and diamonds around small islands.
 						...RIPPLE_PX.flatMap((gap): LayerSpecification[] => [
-							{ id: `${source}-ripple-${gap}`, type: 'line', source, paint: { 'line-color': mix(sea, ink, 0.5), 'line-width': 2 * gap + RIPPLE_W } },
-							{ id: `${source}-wash-${gap}`, type: 'line', source, paint: { 'line-color': sea, 'line-width': 2 * gap - RIPPLE_W } }
+							{ id: `${source}-ripple-${gap}`, type: 'line', source, layout: ROUND, paint: { 'line-color': mix(sea, ink, 0.5), 'line-width': 2 * gap + RIPPLE_W } },
+							{ id: `${source}-wash-${gap}`, type: 'line', source, layout: ROUND, paint: { 'line-color': sea, 'line-width': 2 * gap - RIPPLE_W } }
 						]),
-						{ id: `${source}-coast`, type: 'line', source, paint: { 'line-color': ink, 'line-width': 2 * COAST_PX } },
+						{ id: `${source}-coast`, type: 'line', source, layout: ROUND, paint: { 'line-color': ink, 'line-width': 2 * COAST_PX } },
 						{ id: `${source}-land`, type: 'fill', source, paint: { 'fill-color': fill } }
 					],
 					over: [
