@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import type { MultiLineString, MultiPolygon } from 'geojson';
-import { drawStep, globeEdge, globeZoom, inkOf, isFacing, landFeatures, middle, screenView, shapeLabel, unwrap, type World } from './map';
+import { circleFit, drawStep, globeEdge, globeZoom, inkOf, isFacing, landFeatures, middle, shapeLabel, unwrap, type Box, type World } from './map';
 import world from '../../../static/map/world.json';
 import world10 from '../../../static/map/world-10m.json';
 
@@ -190,33 +190,42 @@ describe('middle', () => {
 	});
 });
 
-describe('screenView', () => {
-	const map = { x: 0, y: 0, w: 100, h: 50 };
-	const all = (width: number, height: number) => ({ x: 0, y: 0, w: width, h: height });
+describe('circleFit', () => {
+	/** The distance from the point to the box, 0 inside. */
+	const away = (x: number, y: number, c: Box) => Math.hypot(Math.max(c.x - x, 0, x - c.x - c.w), Math.max(c.y - y, 0, y - c.y - c.h));
 
-	it('is the map box when the screen has the same shape and no overlays', () => {
-		expect(screenView(map, 200, 100, [all(200, 100)])).toEqual(map);
+	it('puts the largest circle in the middle of the free part', () => {
+		expect(circleFit([{ x: 0, y: 100, w: 200, h: 300 }])).toEqual({ x: 100, y: 250, r: 100 });
 	});
 
-	it('fills a wide screen and puts the map in the middle', () => {
-		expect(screenView(map, 400, 100, [all(400, 100)])).toEqual({ x: -50, y: 0, w: 200, h: 50 });
+	it('uses the free part that shows the circle largest', () => {
+		const left = { x: 0, y: 0, w: 200, h: 300 };
+		const below = { x: 0, y: 250, w: 400, h: 50 };
+		expect(circleFit([below, left])).toEqual({ x: 100, y: 150, r: 100 });
 	});
 
-	it('puts the map in the middle of the free part', () => {
-		// 2 px for each map unit. The free part is 200 px high: map units -25 to 75.
-		const free = { x: 0, y: 100, w: 200, h: 200 };
-		expect(screenView(map, 200, 400, [free])).toEqual({ x: 0, y: -75, w: 100, h: 200 });
+	it('stays in the middle when a cover in a corner does not touch the circle', () => {
+		expect(circleFit([{ x: 0, y: 0, w: 400, h: 400 }], [{ x: 0, y: 0, w: 40, h: 40 }])).toEqual({ x: 200, y: 200, r: 200 });
 	});
 
-	it('uses the free part that shows the map largest', () => {
-		const left = { x: 0, y: 0, w: 200, h: 300 }; // 2 px for each map unit
-		const below = { x: 0, y: 250, w: 400, h: 50 }; // 1 px for each map unit
-		expect(screenView(map, 400, 300, [below, left])).toEqual({ x: 0, y: -50, w: 200, h: 150 });
+	it('keeps the circle off a cover, and uses the room beside it', () => {
+		// A phone: the free part between the question and the picks, the zoom ring at its top left, the sound button at its bottom right.
+		const free = { x: 8, y: 141, w: 374, h: 410 };
+		const covers = [
+			{ x: 0, y: 133, w: 134, h: 100 },
+			{ x: 330, y: 491, w: 60, h: 60 }
+		];
+		const { x, y, r } = circleFit([free], covers);
+		for (const c of covers) expect(away(x, y, c)).toBeGreaterThanOrEqual(r);
+		expect(x - r).toBeGreaterThanOrEqual(free.x);
+		expect(y + r).toBeLessThanOrEqual(free.y + free.h);
+		// Larger than a circle below the ring: (410 − 92) / 2.
+		expect(r).toBeGreaterThan(159);
 	});
 
-	it('still gives a view when the overlays fill the screen', () => {
-		const view = screenView(map, 200, 100, [{ x: 0, y: 0, w: -20, h: -60 }]);
-		expect([view.w, view.h].every((n) => Number.isFinite(n) && n > 0)).toBe(true);
+	it('still gives a circle when the overlays fill the screen', () => {
+		const { r } = circleFit([{ x: 0, y: 0, w: -20, h: -60 }]);
+		expect(Number.isFinite(r) && r > 0).toBe(true);
 	});
 });
 

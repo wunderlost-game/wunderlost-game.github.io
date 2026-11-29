@@ -57,19 +57,25 @@ export function setSoundOn(on: boolean) {
 	}
 }
 
-/** Plays a cue after `delay` seconds. `step` makes each right pick of a reveal a little higher. */
-export function play(cue: Cue, step = 0, delay = 0) {
+/** The audio of the game, or null when the sound is off or the browser cannot play it now. */
+export function audio(): AudioContext | null {
 	// A browser keeps the audio off until the first tap. A cue before it is dropped, so cues never wait and play together.
-	if (typeof AudioContext === 'undefined' || !soundOn() || navigator.userActivation?.hasBeenActive === false) return;
+	if (typeof AudioContext === 'undefined' || !soundOn() || navigator.userActivation?.hasBeenActive === false) return null;
 	try {
 		context ??= new AudioContext();
 	} catch {
-		return;
+		return null;
 	}
 	// iOS can stop the audio, for example during a call.
 	if (context.state !== 'running') void context.resume();
+	return context;
+}
+
+/** Plays a cue after `delay` seconds. `step` makes each right pick of a reveal a little higher. */
+export function play(cue: Cue, step = 0, delay = 0) {
+	const c = audio();
 	// The audio clock plays a delayed cue, so the tap still starts the audio.
-	VOICES[cue](context, context.currentTime + 0.01 + delay, step);
+	if (c) VOICES[cue](c, c.currentTime + 0.01 + delay, step);
 }
 
 /** One note that slides from `from` Hz to `to` Hz and fades out in `length` seconds. */

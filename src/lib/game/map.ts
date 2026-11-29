@@ -134,19 +134,25 @@ export function middle(points: readonly Point[]): Point | null {
 export type Box = { x: number; y: number; w: number; h: number };
 
 /**
- * The view (in map units) for a map that fills a screen of width × height pixels.
- * `free` lists the parts of the screen (in pixels) that no overlay covers.
- * At the start zoom, the whole map box is in the middle of the free part that shows it largest.
+ * The largest circle (the globe at the start zoom) in one of the `free` parts of the screen, with no `covers` box over it,
+ * in screen pixels. A cover is a control on the map, such as the zoom ring. Of the largest circles, it takes the one nearest
+ * the middle of its free part. The search goes over centres `step` pixels apart.
  */
-export function screenView(map: Box, width: number, height: number, free: [Box, ...Box[]]): Box {
-	// Screen pixels for one map unit in a free part.
-	const fit = (f: Box) => Math.min(Math.max(1, f.w) / map.w, Math.max(1, f.h) / map.h);
-	const best = free.reduce((a, b) => (fit(b) > fit(a) ? b : a));
-	const s = fit(best);
-	// The centre of the map box goes to the centre of the free part.
-	const x = map.x + map.w / 2 - (best.x + best.w / 2) / s;
-	const y = map.y + map.h / 2 - (best.y + best.h / 2) / s;
-	return { x, y, w: width / s, h: height / s };
+export function circleFit(free: [Box, ...Box[]], covers: Box[] = [], step = 2): { x: number; y: number; r: number } {
+	let best = { x: 0, y: 0, r: -Infinity, off: Infinity };
+	for (const f of free) {
+		const [mx, my] = [f.x + f.w / 2, f.y + f.h / 2];
+		const [nx, ny] = [Math.max(0, Math.floor(f.w / 2 / step)), Math.max(0, Math.floor(f.h / 2 / step))];
+		for (let i = -nx; i <= nx; i++)
+			for (let j = -ny; j <= ny; j++) {
+				const [x, y] = [mx + i * step, my + j * step];
+				let r = Math.min(x - f.x, f.x + f.w - x, y - f.y, f.y + f.h - y);
+				for (const c of covers) r = Math.min(r, Math.hypot(Math.max(c.x - x, 0, x - c.x - c.w), Math.max(c.y - y, 0, y - c.y - c.h)));
+				const off = Math.hypot(i, j);
+				if (r > best.r || (r === best.r && off < best.off)) best = { x, y, r, off };
+			}
+	}
+	return { x: best.x, y: best.y, r: Math.max(1, best.r) };
 }
 
 /** The next drawn part (from 0 to 1) of a layer of marks: it moves by `amount` toward `target`. */

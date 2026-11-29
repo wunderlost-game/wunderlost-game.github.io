@@ -3,8 +3,11 @@
 	import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 	import 'maplibre-gl/dist/maplibre-gl.css';
 	import type { World } from '#lib/game/map';
+	import type { Click } from '#lib/game/ticks';
 
 	const files = new Map<string, Promise<unknown>>();
+	/** The ratchet clicks of the zoom: one player for the audio of the page, also when a new map mounts for each question. */
+	let clicks: { audio: AudioContext; play: (click: Click) => void } | undefined;
 
 	/** Loads a file of static/map once for the whole visit. */
 	function load<T>(file: 'world.json' | 'world-10m.json'): Promise<T> {
@@ -46,18 +49,22 @@
 		MapMouseEvent,
 		SymbolLayerSpecification
 	} from 'maplibre-gl';
-	import { cubicOut, quadOut } from 'svelte/easing';
+	import { cubicOut } from 'svelte/easing';
 	import { prefersReducedMotion } from 'svelte/motion';
-	import { drawStep, globeEdge, globeZoom, inkOf, isFacing, landFeatures, middle, screenView, shapeLabel, type MapShape } from '#lib/game/map';
+	import { DIAL_BOX, ZOOM_SLOW, stopMotion } from '#lib/game/dial';
+	import { circleFit, drawStep, globeEdge, globeZoom, inkOf, isFacing, landFeatures, middle, shapeLabel, type Box, type MapShape } from '#lib/game/map';
 	import { MARK_GAP_PX, MARK_MIN, MARK_SIZES, MARK_SPACING, MARK_STEPS, RIPPLE_FACTORS } from '#lib/game/marks.js';
 	import { ART_BOX, SEA_ART, drawSvg, rhumbLines, seaArt } from '#lib/game/sea.js';
-	import { TURN_MS, revealAt } from '#lib/game/sound';
+	import { TURN_MS, audio, revealAt } from '#lib/game/sound';
+	import { clickPlayer, dueClicks, edgeLook, follow, follower, ticker } from '#lib/game/ticks';
 	import SoundToggle from './SoundToggle.svelte';
+	import ZoomDial, { type DialMove } from './ZoomDial.svelte';
 
 	/** The deepest zoom (MapLibre zoom, owner decision 2026-11-28). */
 	const MAX_ZOOM = 8;
-	/** A zoom button makes the globe this many times as large or as small. */
+	/** One step of the zoom ring makes the globe this many times as large or as small. STEP_ZOOM is that step in MapLibre zoom. */
 	const ZOOM_FACTOR = 1.6;
+	const STEP_ZOOM = Math.log2(ZOOM_FACTOR);
 	/** From this MapLibre zoom, the map uses the detailed shapes (Natural Earth 10m, owner decision 2026-11-28). */
 	const DETAIL_ZOOM = 4;
 	/** The centre of the globe at the start: Europe and Africa. */
@@ -86,9 +93,11 @@
 	const HATCH_TILE = 9;
 	/** The ink dot in the middle of a town mark. */
 	const PIP_PX = 1.2;
-	/** A button zoom moves in 4 held steps, 12 each second, like a hand-drawn film (stop motion). The steps get smaller at the end. */
-	const STOP_MOTION = [1, 2, 3, 4].map((n) => quadOut(n / 4));
+	/** A zoom of the ring or of a group tap moves in held steps (stopMotion), 12 each second, like a hand-drawn film. */
 	const STEP_MS = 1000 / 12;
+	/** The MapLibre zoom rates of the mouse wheel and of the trackpad (its defaults). */
+	const WHEEL_RATE = 1 / 450;
+	const TRACKPAD_RATE = 1 / 100;
 	/** The colour changes of the land, in ms: a pick, a right pick on the reveal, the hatch of a missed answer. */
 	const PICK_MS = 180;
 	const VERIFY_MS = 400;
@@ -138,7 +147,12 @@
 	let contentHeight = $state(0);
 	let headHeight = $state(0);
 	let bodyHeight = $state(0);
+	let zoomWidth = $state(44);
 	let zoomHeight = $state(44);
+	let dial = $state<ReturnType<typeof ZoomDial>>();
+	/** The deepest zoom in steps of the ring. It changes with the latitude of the centre. */
+	let dialMax = $state(10);
+	let edge = $state<HTMLDivElement>();
 	let label = $state('');
 	let container = $state<HTMLDivElement>();
 	let map = $state.raw<GlobeMap>();
@@ -160,22 +174,24 @@
 	/** The column is too high for the screen. It stops above the zoom buttons and scrolls. */
 	const tight = $derived(!stacked && boxHeight > 0 && contentHeight + zoomHeight + 3 * GAP_PX > boxHeight);
 	/** The globe at the start zoom: its diameter and its centre in screen pixels.
-	    It shows whole, left of the column or below it. Stacked, it shows between the question and the zoom buttons. */
+	    It shows whole, left of the column or below it, and not under the zoom ring. Stacked, it shows between the question and the
+	    picks, and not under the zoom ring or the sound button. */
 	const fit = $derived.by(() => {
 		if (!boxWidth || !boxHeight) return null;
-		const view = screenView(
-			{ x: 0, y: 0, w: 1, h: 1 },
-			boxWidth,
-			boxHeight,
+		const grow = ({ x, y, w, h }: Box) => ({ x: x - GAP_PX, y: y - GAP_PX, w: w + 2 * GAP_PX, h: h + 2 * GAP_PX });
+		const top = stacked ? headHeight + 2 * GAP_PX : GAP_PX;
+		const covers = [grow({ x: GAP_PX + DIAL_BOX.x, y: top + DIAL_BOX.y, w: DIAL_BOX.w, h: DIAL_BOX.h })];
+		if (stacked) covers.push(grow({ x: boxWidth - GAP_PX - zoomWidth, y: boxHeight - bodyHeight - 2 * GAP_PX - zoomHeight, w: zoomWidth, h: zoomHeight }));
+		const { x, y, r } = circleFit(
 			stacked
-				? [{ x: GAP_PX, y: headHeight + 2 * GAP_PX, w: boxWidth - 2 * GAP_PX, h: between - zoomHeight - GAP_PX }]
+				? [{ x: GAP_PX, y: top, w: boxWidth - 2 * GAP_PX, h: between }]
 				: [
 						{ x: GAP_PX, y: GAP_PX, w: boxWidth - panelWidth - 3 * GAP_PX, h: boxHeight - 2 * GAP_PX },
 						{ x: GAP_PX, y: panelHeight + 2 * GAP_PX, w: boxWidth - 2 * GAP_PX, h: below }
-					]
+					],
+			covers
 		);
-		const size = boxWidth / view.w;
-		return { size, x: (0.5 - view.x) * size, y: (0.5 - view.y) * size };
+		return { size: 2 * r, x, y };
 	});
 	const answerSet = $derived(new Set(answers ?? []));
 	const pickedSet = $derived(new Set(picked));
@@ -329,6 +345,7 @@
 	);
 	/** The art of the sea (sea.js) in the colours of the page. */
 	const SEA_DRAW = seaArt({ ink, vellum, sea, sepia, blue, wax, paper, gilt });
+	const DIAL_COLOURS = { ink, paper, sea, wax };
 	/** Picked land is a little lighter than its wax seal, so the seal shows. */
 	const pickColour = mix(wax, vellum, 0.1);
 
@@ -555,6 +572,10 @@
 					}
 				});
 				globe.touchZoomRotate.disableRotation();
+				// The zoom is ZOOM_SLOW times as slow (owner request, 2026-11-29): a wheel notch zooms less. A pinch stays with the
+				// fingers. (The map has no double-tap zoom: a tap picks a country.)
+				globe.scrollZoom.setWheelZoomRate(WHEEL_RATE / ZOOM_SLOW);
+				globe.scrollZoom.setZoomRate(TRACKPAD_RATE / ZOOM_SLOW);
 				// The canvas takes no focus: the page buttons and the search box do the work of a keyboard.
 				globe.getCanvas().tabIndex = -1;
 				globe.setMissingStyleImageResolver((id) => {
@@ -566,6 +587,7 @@
 					moved = ++moves;
 					showFeatures(globe);
 					hideFar(globe);
+					zoomMoved(globe);
 				});
 				globe.on('movestart', (event: { originalEvent?: Event }) => {
 					// A finger, the mouse or the wheel stops a button zoom.
@@ -644,6 +666,8 @@
 			cancelAnimationFrame(drawFrame);
 			stopSteps();
 			map?.remove();
+			// After the removal: a last move of the map must not start the frames of the clicks and the edge blur again.
+			cancelAnimationFrame(fx);
 		};
 	});
 
@@ -1226,14 +1250,14 @@
 		goal = undefined;
 	}
 
-	/** Zooms to `zoom` in held steps (STOP_MOTION). With `center`, the globe also turns there. */
+	/** Zooms to `zoom` in held steps (stopMotion). With `center`, the globe also turns there. */
 	function stepTo(zoom: number, center?: [number, number]) {
 		const globe = map;
 		if (!globe) return;
 		const [from, start] = [globe.getZoom(), globe.getCenter().toArray()];
 		// The short way round: across the 180° line when that is nearer.
 		const east = center ? ((center[0] - start[0] + 540) % 360) - 180 : 0;
-		const parts = prefersReducedMotion.current ? [1] : STOP_MOTION;
+		const parts = prefersReducedMotion.current ? [1] : stopMotion();
 		stopSteps();
 		goal = zoom;
 		const step = (i: number) => {
@@ -1248,16 +1272,67 @@
 		step(0);
 	}
 
-	function zoomBy(factor: number) {
-		if (!map) return;
-		const now = goal ?? map.getZoom();
-		const zoom = Math.max(leastZoom(map, map.getCenter().lat), Math.min(MAX_ZOOM, now + Math.log2(factor)));
-		// At a zoom limit, a tap changes nothing. A zoom in progress continues.
-		if (Math.abs(zoom - now) > 1e-6) stepTo(zoom);
+	/** The zoom of the globe in steps of the zoom ring: 0 at the start view. */
+	const ringPos = (globe: GlobeMap) => (globe.getZoom() - leastZoom(globe, globe.getCenter().lat)) / STEP_ZOOM;
+
+	/** One frame of a move of the zoom ring. The map goes a little soft and comes sharp again as the step lands (focus, owner pick C). */
+	function dialMove({ pos, i, n, home }: DialMove) {
+		const globe = map;
+		if (!globe) return;
+		if (!home) {
+			stopSteps();
+			globe.jumpTo({ zoom: leastZoom(globe, globe.getCenter().lat) + pos * STEP_ZOOM });
+		} else if (i === 0) stepTo(leastZoom(globe, START[1]), START);
+		const k = n > 1 ? i / (n - 1) : 1;
+		globe.getCanvas().style.filter = !prefersReducedMotion.current && k < 1 ? `blur(${[1.6, 1, 0.45][Math.min(2, Math.round(k * 2))]}px)` : '';
 	}
 
-	function reset() {
-		if (map) stepTo(leastZoom(map, START[1]), START);
+	/** The ratchet clicks and the edge blur follow the zoom on each frame, for every kind of zoom (owner picks H, E, D and C, 2026-11-29). */
+	const zoomFollower = follower();
+	const zoomTicker = ticker();
+	let fx = 0;
+	let fxAt = 0;
+
+	/** After a move of the globe: the zoom ring shows the zoom, and the frames of the clicks and the edge blur start. */
+	function zoomMoved(globe: GlobeMap) {
+		// The move can come from an effect (jumpTo): the effect must not depend on the ring.
+		untrack(() => {
+			dialMax = (MAX_ZOOM - leastZoom(globe, globe.getCenter().lat)) / STEP_ZOOM;
+			dial?.sync(ringPos(globe));
+		});
+		fx ||= requestAnimationFrame(zoomFrame);
+	}
+
+	function zoomFrame(now: number) {
+		fx = 0;
+		const globe = map;
+		if (!globe) return;
+		const z = ringPos(globe);
+		const changed = zoomFollower.z === null || Math.abs(z - zoomFollower.z) > 1e-6;
+		follow(zoomFollower, z, fxAt ? (now - fxAt) / 1000 : 1 / 60, ZOOM_SLOW);
+		fxAt = now;
+		if (changed) {
+			const c = audio();
+			// With no sound, the clicks start again from this zoom when the sound comes on. A held audio clock does not move, so
+			// clicks for it would all play at once later.
+			if (c?.state !== 'running') zoomTicker.z = z;
+			else {
+				if (clicks?.audio !== c) clicks = { audio: c, play: clickPlayer(c, c.destination) };
+				for (const click of dueClicks(zoomTicker, z, zoomFollower.dir, zoomFollower.s, c.currentTime)) clicks.play(click);
+			}
+		}
+		const look = edgeLook(prefersReducedMotion.current ? 0 : zoomFollower.b, zoomFollower.way);
+		if (edge) {
+			edge.hidden = look.opacity < 0.01;
+			if (!edge.hidden) {
+				edge.style.opacity = String(look.opacity);
+				edge.style.setProperty('--b', `${look.blur}px`);
+				edge.style.setProperty('--c0', `${look.sharp}%`);
+				edge.style.setProperty('--c1', `${look.full}%`);
+			}
+		}
+		if (changed || zoomFollower.s > 0.002 || !edge?.hidden) fx = requestAnimationFrame(zoomFrame);
+		else fxAt = 0;
 	}
 
 	/** A pin lifts out of the map when the player removes it. Most of the lift comes first, so it starts with the tap. */
@@ -1338,12 +1413,13 @@
 				</g>
 			{/each}
 		</svg>
+		<div class="edge" bind:this={edge} hidden></div>
 		<div class="vignette"></div>
-		<div class="zoom" bind:offsetHeight={zoomHeight}>
+		<div class="zoom-ring">
+			<ZoomDial bind:this={dial} max={dialMax} colours={DIAL_COLOURS} onmove={dialMove} />
+		</div>
+		<div class="zoom" bind:offsetWidth={zoomWidth} bind:offsetHeight={zoomHeight}>
 			<SoundToggle />
-			<button class="button" onclick={() => zoomBy(ZOOM_FACTOR)} aria-label="Zoom in">+</button>
-			<button class="button" onclick={() => zoomBy(1 / ZOOM_FACTOR)} aria-label="Zoom out">−</button>
-			<button class="button" onclick={reset}>Reset</button>
 		</div>
 	{:else}
 		<p class="muted status">Wait for the map.</p>
@@ -1365,6 +1441,21 @@
 	.globe {
 		position: absolute;
 		inset: 0;
+	}
+
+	/* The edges of the map go soft while the zoom moves (owner picks D and C): the faster, the stronger. The middle of the screen
+	   stays sharp to --c0 and the blur is full from --c1 (% of the distance to a corner). edgeLook in ticks.ts sets them. */
+	.edge {
+		--b: 4px;
+		--c0: 34%;
+		--c1: 78%;
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+		-webkit-backdrop-filter: blur(var(--b));
+		backdrop-filter: blur(var(--b));
+		-webkit-mask-image: radial-gradient(circle at 50% 50%, transparent var(--c0), #000 var(--c1));
+		mask-image: radial-gradient(circle at 50% 50%, transparent var(--c0), #000 var(--c1));
 	}
 
 	/* The screen edges get darker, as on old paper. */
@@ -1461,6 +1552,7 @@
 	/* Own layers: a new map frame does not paint the cards, the buttons and the name again. */
 	.card,
 	.zoom,
+	.zoom-ring,
 	.label {
 		will-change: transform;
 	}
@@ -1537,6 +1629,13 @@
 		stroke-width: 4.2;
 	}
 
+	/* The zoom ring, at the top left. Stacked, it is below the question. */
+	.zoom-ring {
+		position: absolute;
+		top: 8px;
+		left: 8px;
+	}
+
 	.zoom {
 		position: absolute;
 		right: 8px;
@@ -1597,10 +1696,15 @@
 		width: 40px;
 		height: 45px;
 	}
+	.stacked .zoom-ring {
+		top: calc(var(--head) + 16px);
+	}
+	/* Right of the zoom ring and the tap areas of its caps (DIAL_BOX: 119 px). */
 	.stacked .label {
 		top: calc(var(--head) + 16px);
 		bottom: auto;
-		max-width: calc(100% - 16px);
+		left: 135px;
+		max-width: calc(100% - 143px);
 	}
 
 	@keyframes press {
