@@ -34,7 +34,7 @@
 
 <script lang="ts">
 	import { onMount, untrack, type Snippet } from 'svelte';
-	import type { FeatureCollection } from 'geojson';
+	import type { FeatureCollection, Point } from 'geojson';
 	import type {
 		CustomLayerInterface,
 		ExpressionSpecification,
@@ -55,6 +55,8 @@
 
 	/** The deepest zoom (MapLibre zoom, owner decision 2026-11-28). */
 	const MAX_ZOOM = 8;
+	/** A zoom button makes the globe this many times as large or as small. */
+	const ZOOM_FACTOR = 1.6;
 	/** From this MapLibre zoom, the map uses the detailed shapes (Natural Earth 10m, owner decision 2026-11-28). */
 	const DETAIL_ZOOM = 4;
 	/** The centre of the globe at the start: Europe and Africa. */
@@ -64,6 +66,8 @@
 	/** Dot radius and tap radius in screen pixels, the same at every zoom (roadmap Plan 4, note 7). */
 	const DOT_PX = 5;
 	const TAP_PX = 12;
+	/** Small countries nearer than this to each other join a group mark (MapLibre cluster radius, in pixels of a 512 px tile). */
+	const GROUP_PX = 18;
 	/** Screen pixels between the screen edge, the overlays and the map at the start zoom. The CSS uses 8px too. */
 	const GAP_PX = 8;
 	/** On a portrait screen narrower than this, the question is at the top, the map in the middle and the picks at the bottom. */
@@ -329,7 +333,7 @@
 	/** Gives the land and the dot of a country a colour. Its territories share its code, so they get the colour too. */
 	function paint(code: string, color: string) {
 		colours.set(code, color);
-		if (ready) for (const source of ['land', 'detail', 'dots']) map?.setFeatureState({ source, id: code }, { color });
+		if (ready) for (const source of ['land', 'detail', 'dots', 'shown']) map?.setFeatureState({ source, id: code }, { color });
 	}
 
 	/** Changes the colour of a country to `to` in `duration` ms from `start` ms after mountedAt. */
@@ -393,12 +397,19 @@
 				if (gone || !container) return;
 				const geometries = world.objects.land.geometries;
 				pinPlaces = new Map(geometries.flatMap(({ properties: p }) => (p.code && p.pin ? [[p.code, p.pin]] : [])));
-				const dots: FeatureCollection = {
+				// On the reveal, the picks and the answers join no group: their rings and the hatch show.
+				const shown = new Set(answers ? [...answers, ...picked] : []);
+				const dotsOf = (isShown: boolean): FeatureCollection => ({
 					type: 'FeatureCollection',
 					features: geometries.flatMap(({ properties: { dot, ...properties } }) =>
-						dot ? [{ type: 'Feature', properties, geometry: { type: 'Point', coordinates: dot } }] : []
+						dot && shown.has(properties.code ?? '') === isShown
+							? [{ type: 'Feature', properties, geometry: { type: 'Point', coordinates: dot } }]
+							: []
 					)
-				};
+				});
+				const isGroup: ExpressionSpecification = ['has', 'point_count'];
+				const pip = { 'circle-radius': PIP_PX, 'circle-color': ink };
+				const tap = { 'circle-radius': TAP_PX, 'circle-opacity': 0 };
 				const empty: FeatureCollection = { type: 'FeatureCollection', features: [] };
 				const fill: ExpressionSpecification = [
 					'case',
@@ -406,6 +417,7 @@
 					mix(vellum, sepia, 0.18),
 					['to-color', ['coalesce', ['feature-state', 'color'], vellum]]
 				];
+				const town = { 'circle-radius': DOT_PX, 'circle-color': fill, 'circle-stroke-color': ink, 'circle-stroke-width': 1 };
 				const isMissed: ExpressionSpecification = ['in', ['get', 'code'], ['literal', missed]];
 				const hatchFade = { duration: prefersReducedMotion.current ? 0 : HATCH_MS, delay: 0 };
 
@@ -463,7 +475,9 @@
 						sources: {
 							land: { type: 'geojson', data: { type: 'FeatureCollection', features: landFeatures(world) }, promoteId: 'code' },
 							detail: { type: 'geojson', data: empty, promoteId: 'code' },
-							dots: { type: 'geojson', data: dots, promoteId: 'code' },
+							// Small countries near each other on the screen join a group mark (MapLibre clusters). A tap on a group zooms in to it.
+							dots: { type: 'geojson', data: dotsOf(false), promoteId: 'code', cluster: true, clusterRadius: GROUP_PX },
+							shown: { type: 'geojson', data: dotsOf(true), promoteId: 'code' },
 							// The features load when the player first zooms near them, the 10m rivers and lakes with the 10m shapes (loadOnce).
 							features: { type: 'geojson', data: empty },
 							features10: { type: 'geojson', data: empty }
@@ -471,32 +485,37 @@
 						layers: [
 							{ id: 'sea', type: 'background', paint: { 'background-color': sea } },
 							// Tap areas go under the land: a tap on a neighbour's land picks the neighbour.
-							{ id: 'dot-tap', type: 'circle', source: 'dots', paint: { 'circle-radius': TAP_PX, 'circle-opacity': 0 } },
+							{ id: 'dot-tap', type: 'circle', source: 'dots', paint: tap },
+							{ id: 'shown-tap', type: 'circle', source: 'shown', paint: tap },
 							...base.under,
 							...detail.under,
 							...FEATURES.map((f) => f.layer),
 							...base.over,
 							...detail.over,
-							// A small country is a town mark: a ring with an ink dot.
+							// A small country is a town mark: a ring with an ink dot. A group of small countries is three small rings.
+							{ id: 'dot', type: 'circle', source: 'dots', filter: ['!', isGroup], paint: town },
+							{ id: 'dot-pip', type: 'circle', source: 'dots', filter: ['!', isGroup], paint: pip },
 							{
-								id: 'dot',
-								type: 'circle',
+								id: 'dot-group',
+								type: 'symbol',
 								source: 'dots',
-								paint: { 'circle-radius': DOT_PX, 'circle-color': fill, 'circle-stroke-color': ink, 'circle-stroke-width': 1 }
+								filter: isGroup,
+								layout: { 'icon-image': 'dot-group', 'icon-allow-overlap': true, 'icon-ignore-placement': true }
 							},
+							{ id: 'shown', type: 'circle', source: 'shown', paint: town },
 							...(answers
 								? ([
 										{
 											id: 'dot-hatch',
 											type: 'symbol',
-											source: 'dots',
+											source: 'shown',
 											filter: isMissed,
 											layout: { 'icon-image': 'dot-hatch', 'icon-allow-overlap': true, 'icon-ignore-placement': true },
 											paint: { 'icon-opacity': 0, 'icon-opacity-transition': hatchFade }
 										}
 									] satisfies LayerSpecification[])
 								: []),
-							{ id: 'dot-pip', type: 'circle', source: 'dots', paint: { 'circle-radius': PIP_PX, 'circle-color': ink } }
+							{ id: 'shown-pip', type: 'circle', source: 'shown', paint: pip }
 						]
 					}
 				});
@@ -527,20 +546,32 @@
 					if (globe.getZoom() >= featureBase + FEATURE_LOAD) loadOnce(globe, 'features');
 				});
 
-				const shapeAt = (event: MapMouseEvent): MapShape | undefined => {
-					const layers = ['dot', 'land-land', 'detail-land', 'dot-tap'].filter((id) => globe.getLayer(id));
-					return globe.queryRenderedFeatures(event.point, { layers })[0]?.properties as MapShape | undefined;
+				const hitAt = (event: MapMouseEvent) => {
+					const layers = ['dot', 'shown', 'dot-group', 'land-land', 'detail-land', 'dot-tap', 'shown-tap'].filter((id) => globe.getLayer(id));
+					const hit = globe.queryRenderedFeatures(event.point, { layers })[0];
+					return hit?.properties.cluster ? { group: hit } : { shape: hit?.properties as MapShape | undefined };
 				};
 				globe.on('click', (event: MapMouseEvent) => {
-					const shape = shapeAt(event);
+					const { group, shape } = hitAt(event);
+					if (group) {
+						// A tap on a group zooms in until its countries are apart: at least as far as the zoom button does.
+						const center = (group.geometry as Point).coordinates as [number, number];
+						(globe.getSource('dots') as GeoJSONSource)
+							.getClusterExpansionZoom(group.properties.cluster_id)
+							.then((zoom) => {
+								// The player can leave the page before the answer comes.
+								if (!gone) stepTo(Math.min(MAX_ZOOM, Math.max(zoom, (goal ?? globe.getZoom()) + Math.log2(ZOOM_FACTOR))), center);
+							});
+						return;
+					}
 					if (!shape) return;
 					label = shapeLabel(shape);
 					if (shape.code && onpick) onpick(shape.code);
 				});
 				globe.on('mousemove', (event: MapMouseEvent) => {
-					const shape = shapeAt(event);
+					const { group, shape } = hitAt(event);
 					if (shape) label = shapeLabel(shape);
-					globe.getCanvas().style.cursor = shape?.code ? 'pointer' : shape ? 'default' : '';
+					globe.getCanvas().style.cursor = group || shape?.code ? 'pointer' : shape ? 'default' : '';
 				});
 				// After a lost WebGL context, MapLibre loads the style again without custom layers: the outline comes back here.
 				globe.on('style.load', () => {
@@ -956,7 +987,7 @@
 	function drawImage(id: string, progress?: number): ImageData | undefined {
 		const [art, layer] = id.split(':');
 		if (MARK_ART[art] && progress === undefined) return markImage(art, drawn.get(layer) ?? 0);
-		const size = id === 'hatch' ? [HATCH_TILE, HATCH_TILE] : id === 'dot-hatch' ? [24, 24] : MARK_ART[art]?.size;
+		const size = id === 'hatch' ? [HATCH_TILE, HATCH_TILE] : id === 'dot-hatch' ? [24, 24] : id === 'dot-group' ? [32, 32] : MARK_ART[art]?.size;
 		if (!size) return undefined;
 		const canvas = document.createElement('canvas');
 		[canvas.width, canvas.height] = size;
@@ -983,6 +1014,22 @@
 			g.strokeStyle = blue;
 			g.lineWidth = 2;
 			g.stroke();
+		} else if (id === 'dot-group') {
+			// Three small town rings, the top one last. Each has the radius 3.25 and the centre 3.5 from the middle, in screen pixels.
+			for (const a of [210, 330, 90].map((deg) => (deg * Math.PI) / 180)) {
+				const [x, y] = [16 + 7 * Math.cos(a), 16 - 7 * Math.sin(a)];
+				g.beginPath();
+				g.arc(x, y, 6.5, 0, 2 * Math.PI);
+				g.fillStyle = vellum;
+				g.fill();
+				g.strokeStyle = ink;
+				g.lineWidth = 2;
+				g.stroke();
+				g.beginPath();
+				g.arc(x, y, 1.6 * PIP_PX, 0, 2 * Math.PI);
+				g.fillStyle = ink;
+				g.fill();
+			}
 		} else {
 			// Each line shows from its start for the drawn part of a length longer than any line of the mark; then the colour.
 			const { line, fill } = inkOf(progress ?? 1);
@@ -1154,8 +1201,8 @@
 		<div class="vignette"></div>
 		<div class="zoom" bind:offsetHeight={zoomHeight}>
 			<SoundToggle />
-			<button class="button" onclick={() => zoomBy(1.6)} aria-label="Zoom in">+</button>
-			<button class="button" onclick={() => zoomBy(1 / 1.6)} aria-label="Zoom out">−</button>
+			<button class="button" onclick={() => zoomBy(ZOOM_FACTOR)} aria-label="Zoom in">+</button>
+			<button class="button" onclick={() => zoomBy(1 / ZOOM_FACTOR)} aria-label="Zoom out">−</button>
 			<button class="button" onclick={reset}>Reset</button>
 		</div>
 	{:else}
