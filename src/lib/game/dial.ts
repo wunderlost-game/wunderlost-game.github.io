@@ -5,11 +5,11 @@
 
 /**
  * The zoom is this many times as slow as before (owner request, 2026-11-29: "maybe twice as slow or 1.5x as slow"; the owner
- * tried 1, 1.5 and 2 in the zoom lab and picked 2). A wheel notch zooms less. A step of the ring, a cap or a group tap zooms as much as before, in
+ * tried 1, 1.5 and 2 in the zoom lab and picked 2; live, 2 was too slow on desktops, so 1.5). A wheel notch zooms less. A step of the ring, a cap or a group tap zooms as much as before, in
  * more time. A pinch stays with the fingers. The lab build changes this value while the map runs, so read it
  * where it is used.
  */
-export const ZOOM_SLOW = 2;
+export const ZOOM_SLOW = 1.5;
 /** The next notch from the step `from` in the way `dir` (1 = in): never more than one step, also from between two notches. */
 export const nextNotch = (from: number, dir: number) => (dir > 0 ? Math.floor(from + 1e-6) + 1 : Math.ceil(from - 1e-6) - 1);
 /** The held frames of one move of the zoom, 12 each second, smaller at the end (quadOut): 4 at the old speed, more when slower. */

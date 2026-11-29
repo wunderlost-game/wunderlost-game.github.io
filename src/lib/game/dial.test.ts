@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { factorText, nextNotch, ringSvg, stopMotion, tapStep, valueAngle } from './dial';
+import { ZOOM_SLOW, factorText, nextNotch, ringSvg, stopMotion, tapStep, valueAngle } from './dial';
 
 const C = { ink: '#2b1f16', paper: '#fbf6ea', sea: '#cbbe9a', wax: '#8c1d18' };
 
@@ -56,6 +56,11 @@ describe('stopMotion', () => {
 		expect(stopMotion(1.5)).toHaveLength(6);
 		expect(stopMotion(2)).toHaveLength(8);
 		expect(stopMotion(2).at(-1)).toBe(1);
+	});
+
+	it('zooms 1.5 times as slow in the game: 6 held frames for each step (owner change from 2, 2026-11-29)', () => {
+		expect(ZOOM_SLOW).toBe(1.5);
+		expect(stopMotion()).toHaveLength(6);
 	});
 });
 
