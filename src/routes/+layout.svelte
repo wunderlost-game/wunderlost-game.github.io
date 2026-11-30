@@ -13,6 +13,7 @@
 	import { asset, resolve } from '$app/paths';
 	import { goto } from '$app/navigation';
 	import { onMount, tick } from 'svelte';
+	import { FRIEND_KEY, readFriend } from '#lib/game/boards';
 	import { DEBUG_KEY, TESTER_KEY, readDebug, readTester } from '#lib/game/debug';
 	import DebugBar from '#lib/ui/DebugBar.svelte';
 	import type { LayoutProps } from './$types';
@@ -36,14 +37,22 @@
 		} catch {
 			tester = readTester(location.search, null);
 		}
-		hideTester();
+		// A friend link: the score screen of today offers to add the friend (plan 2026-11-30-names-and-friends).
+		try {
+			const friend = readFriend(location.search);
+			if (friend) localStorage.setItem(FRIEND_KEY, friend);
+		} catch {
+			// No storage: the link does nothing.
+		}
+		hideParams();
 	});
 
-	// The tester code must not stay in the address bar.
-	async function hideTester() {
+	// The tester code and a friend code must not stay in the address bar.
+	async function hideParams() {
 		const url = new URL(location.href);
-		if (!url.searchParams.has('tester')) return;
+		if (!url.searchParams.has('tester') && !url.searchParams.has('friend')) return;
 		url.searchParams.delete('tester');
+		url.searchParams.delete('friend');
 		await tick(); // The router must be ready.
 		try {
 			await goto(url, { shallow: true, replace: true });
