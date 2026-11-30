@@ -1,4 +1,5 @@
 import type { MultiLineString, MultiPolygon, Polygon } from 'geojson';
+import { geoArea, geoClipCircle, geoRotation } from 'd3-geo';
 import { feature } from 'topojson-client';
 import { countries } from './countries';
 
@@ -219,4 +220,44 @@ export function drawStep(progress: number, target: 0 | 1, amount: number): numbe
 export function inkOf(progress: number): { line: number; fill: number } {
 	const p = Math.min(1, Math.max(0, progress));
 	return { line: 1 - (1 - Math.min(1, p / 0.7)) ** 2, fill: Math.max(0, (p - 0.5) / 0.5) };
+}
+
+/** The angle (degrees) from the centre of the view to the horizon that the camera sees. The same edge as in isFacing. */
+export const horizonAngle = (view: { radius: number; distance: number }) => Math.acos(view.radius / (view.distance + view.radius)) / RAD;
+
+/** The polygon in the winding of d3-geo. A polygon that d3-geo reads as more than half the globe (the world without it) turns round. */
+export function d3Winding(polygon: Point[][]): Point[][] {
+	return geoArea({ type: 'Polygon', coordinates: polygon } as Polygon) > 2 * Math.PI ? polygon.map((ring) => [...ring].reverse()) : polygon;
+}
+
+/**
+ * The rings of a polygon (in the winding of d3Winding) on the cap of the globe within `angle` degrees of `center`. A part that goes
+ * over the edge of the cap is cut along the edge (owner report of 2026-11-30: the sweep of a pick stopped for a country that went
+ * over the horizon of a zoomed-in view). The rings leave out the closing point.
+ */
+export function clipToCap(polygon: Point[][], center: Point, angle: number): Point[][] {
+	// geoClipCircle clips round [0, 0] and works in radians, so the points turn to the centre first and back after.
+	const turn = geoRotation([-center[0], -center[1]]);
+	const rings: Point[][] = [];
+	let ring: Point[] = [];
+	const clip = geoClipCircle(angle * RAD)({
+		point: (x, y) => void ring.push(turn.invert([x / RAD, y / RAD])),
+		lineStart: () => void (ring = []),
+		lineEnd: () => void (ring.length > 2 && rings.push(ring)),
+		polygonStart() {},
+		polygonEnd() {},
+		sphere() {}
+	});
+	clip.polygonStart();
+	for (const points of polygon) {
+		clip.lineStart();
+		// As geoStream: a ring of GeoJSON repeats its first point at the end, and d3-geo leaves it out.
+		for (const point of points.slice(0, -1)) {
+			const [x, y] = turn(point);
+			clip.point(x * RAD, y * RAD);
+		}
+		clip.lineEnd();
+	}
+	clip.polygonEnd();
+	return rings;
 }

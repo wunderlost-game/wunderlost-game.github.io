@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import type { MultiLineString, MultiPolygon } from 'geojson';
-import { DRAW_MS, drawAmount, drawStep, fitFactor, globeEdge, globeZoom, inkOf, isFacing, landFeatures, middle, middleFit, shapeLabel, unwrap, washOf, type World } from './map';
+import { geoDistance } from 'd3-geo';
+import { DRAW_MS, clipToCap, d3Winding, drawAmount, drawStep, fitFactor, globeEdge, globeZoom, horizonAngle, inkOf, isFacing, landFeatures, middle, middleFit, shapeLabel, unwrap, washOf, type World } from './map';
 import world from '../../../static/map/world.json';
 import world10 from '../../../static/map/world-10m.json';
 
@@ -323,5 +324,55 @@ describe('inkOf', () => {
 		expect(late.line).toBe(1);
 		expect(late.fill).toBeGreaterThan(0);
 		expect(late.fill).toBeLessThan(1);
+	});
+});
+
+describe('clipToCap (the sweep of a pick, owner report of 2026-11-30)', () => {
+	type P = [number, number];
+	const square = (w: number, s: number, e: number, n: number): P[][] => [[[w, s], [e, s], [e, n], [w, n], [w, s]]];
+	const degrees = (a: P, b: P) => (geoDistance(a, b) * 180) / Math.PI;
+	const inCap = (rings: P[][], angle: number) => rings.flat().every((p) => degrees(p, [0, 0]) <= angle + 0.01);
+
+	it('keeps a part inside the cap as it is, without the closing point', () => {
+		const rings = clipToCap(d3Winding(square(-2, -2, 2, 2)), [0, 0], 10);
+		expect(rings).toHaveLength(1);
+		expect(rings[0]).toHaveLength(4);
+		for (const corner of [[-2, -2], [2, -2], [2, 2], [-2, 2]] as P[]) expect(rings[0].some((p) => degrees(p, corner) < 1e-6)).toBe(true);
+	});
+
+	it('cuts a part that goes over the edge of the cap along the edge, and keeps the part in the cap', () => {
+		const rings = clipToCap(d3Winding(square(5, -5, 40, 5)), [0, 0], 10);
+		expect(rings).toHaveLength(1);
+		expect(inCap(rings, 10)).toBe(true);
+		expect(rings[0].some((p) => degrees(p, [5, -5]) < 1e-6)).toBe(true);
+		expect(rings[0].some((p) => Math.abs(degrees(p, [0, 0]) - 10) < 0.01)).toBe(true);
+	});
+
+	it('gives the whole cap when the cap is inside the part', () => {
+		const rings = clipToCap(d3Winding(square(-30, -30, 30, 30)), [0, 0], 10);
+		expect(rings).toHaveLength(1);
+		expect(rings[0].length).toBeGreaterThan(20);
+		expect(rings[0].every((p) => Math.abs(degrees(p, [0, 0]) - 10) < 0.01)).toBe(true);
+	});
+
+	it('gives nothing for a part outside the cap, also on the far side of the globe', () => {
+		expect(clipToCap(d3Winding(square(100, -5, 110, 5)), [0, 0], 10)).toEqual([]);
+		expect(clipToCap(d3Winding(square(175, -5, -175, 5)), [0, 0], 60)).toEqual([]);
+	});
+
+	it('reads a part the same way in either winding', () => {
+		const ring = square(5, -5, 40, 5)[0];
+		const turned = [[...ring].reverse()];
+		expect(clipToCap(d3Winding(turned), [0, 0], 10).flat().length).toBe(clipToCap(d3Winding([ring]), [0, 0], 10).flat().length);
+	});
+});
+
+describe('horizonAngle', () => {
+	it('is 90° far from the globe and gets smaller as the camera comes near, as for isFacing', () => {
+		expect(horizonAngle({ radius: 1, distance: 1e9 })).toBeCloseTo(90, 3);
+		expect(horizonAngle({ radius: 1000, distance: 1000 })).toBeCloseTo(60, 6);
+		const view = { center: [0, 0] as [number, number], radius: 1000, distance: 1000 };
+		expect(isFacing([59.9, 0], view)).toBe(true);
+		expect(isFacing([60.1, 0], view)).toBe(false);
 	});
 });

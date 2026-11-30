@@ -64,7 +64,8 @@
 	import { cubicOut } from 'svelte/easing';
 	import { prefersReducedMotion } from 'svelte/motion';
 	import { CAPS, RH, RING_R, RX, RY, ZOOM_SLOW, stopMotion } from '#lib/game/dial';
-	import { drawAmount, drawStep, fitFactor, globeEdge, globeZoom, inkOf, isFacing, landFeatures, middle, middleFit, shapeLabel, washOf, type MapShape, type Wash } from '#lib/game/map';
+	import { geoDistance } from 'd3-geo';
+	import { clipToCap, d3Winding, drawAmount, drawStep, fitFactor, globeEdge, globeZoom, horizonAngle, inkOf, isFacing, landFeatures, middle, middleFit, shapeLabel, washOf, type MapShape, type Wash } from '#lib/game/map';
 	import { MARK_GAP_PX, MARK_MIN, MARK_SIZES, MARK_SPACING, MARK_STEPS, RIPPLE_FACTORS } from '#lib/game/marks.js';
 	import { ART_BOX, SEA_ART, drawSvg, rhumbLines, seaArt } from '#lib/game/sea.js';
 	import { PASSES, SETTLED, cover, hatchLines, ochreWindow, shadeAt, strength, sweepBox, type Box, type Shade } from '#lib/game/charcoal';
@@ -494,12 +495,15 @@
 	let passPatterns: CanvasPattern[] = [];
 	/** The size of a hatch tile in screen pixels. */
 	const CHAR_TILE = 128;
-	type Outline = { polygons: [number, number][][][]; points: number };
+	/** `wound`: the polygons in the winding of d3-geo, for clipToCap (made on the first sweep of the country). */
+	type Outline = { polygons: [number, number][][][]; wound?: [number, number][][][] };
 	/** The polygons of each country code, of the base shapes and of the detailed shapes. Its territories share the code. */
 	const outlines: { land: Map<string, Outline>; detail: Map<string, Outline> } = { land: new Map(), detail: new Map() };
 	/**
-	 * A country with more points gets the fade, not the sweep: each frame projects all its points. The base shapes have at most
-	 * approximately 4000 (Canada); 11 detailed shapes have more than 8000 (Canada 68 000).
+	 * A country with more points on the screen gets the fade, not the sweep: each frame of a map move projects them all. The sweep
+	 * clips each country to the screen first, so a zoomed-in view keeps few points even of Canada (68 000 in the detailed shapes).
+	 * The clip reads all the points of the country on each frame of a map move in the sweep (420 ms): Canada approximately 15 ms
+	 * on a desktop, Russia and the United States approximately 7 ms.
 	 */
 	const SWEEP_POINTS = 8000;
 
@@ -509,8 +513,7 @@
 			const code = f.properties.code;
 			if (!code || f.geometry.type !== 'MultiPolygon') continue;
 			const polygons = f.geometry.coordinates as [number, number][][][];
-			const old = found.get(code) ?? { polygons: [], points: 0 };
-			found.set(code, { polygons: [...old.polygons, ...polygons], points: old.points + polygons.flat(2).length });
+			found.set(code, { polygons: [...(found.get(code)?.polygons ?? []), ...polygons] });
 		}
 		return found;
 	}
@@ -544,24 +547,43 @@
 	}
 
 	/**
-	 * The outline of a country on the screen now, and its box: only its parts in the view. Null when no part is in the view, when a
-	 * part goes over the horizon, or when the box is too small (a dot country): then there is no sweep.
+	 * The cap of the globe (degrees from the centre of the view) that covers the canvas, never past the horizon. Half a degree stays
+	 * inside the horizon, so each point in the cap projects on the side that the camera sees.
+	 */
+	function screenCap(globe: GlobeMap, view: ReturnType<typeof viewOf>, w: number, h: number): number {
+		const horizon = horizonAngle(view) - 0.5;
+		let far = 0;
+		for (const corner of [[0, 0], [w, 0], [0, h], [w, h]] as [number, number][]) {
+			const { lng, lat } = globe.unproject(corner);
+			far = Math.max(far, (geoDistance([lng, lat], view.center) * 180) / Math.PI);
+		}
+		// One degree more, so the cut is off the screen. A corner with no real point gives the horizon.
+		return Number.isFinite(far) ? Math.min(horizon, far + 1) : horizon;
+	}
+
+	/**
+	 * The outline of a country on the screen now, and its box: only its parts in the view, cut at the edge of the screen and at the
+	 * horizon (owner report of 2026-11-30: zoomed in, a country that went past the horizon had no sweep). Null when no part is in the
+	 * view, when the view has too many of its points, or when the box is too small (a dot country): then there is no sweep.
 	 */
 	function outlineOf(globe: GlobeMap, code: string, w: number, h: number): Projected | null {
 		const detailed = globe.getZoom() >= DETAIL_ZOOM && detailState === 'done';
 		const outline = (detailed ? outlines.detail : outlines.land).get(code);
-		if (!outline || outline.points > SWEEP_POINTS) return null;
+		if (!outline) return null;
 		const view = viewOf(globe);
+		const cap = screenCap(globe, view, w, h);
+		outline.wound ??= outline.polygons.map(d3Winding);
 		const path = new Path2D();
 		const boxes: Box[] = [];
-		for (const polygon of outline.polygons) {
-			let [front, back] = [false, false];
-			for (const ring of polygon) for (const point of ring) if (isFacing(point, view)) front = true; else back = true;
-			if (!front) continue;
-			if (back) return null;
+		let points = 0;
+		for (const polygon of outline.wound) {
+			const rings = clipToCap(polygon, view.center, cap);
+			if (!rings.length) continue;
+			points += rings.reduce((n, ring) => n + ring.length, 0);
+			if (points > SWEEP_POINTS) return null;
 			const part = new Path2D();
 			const box = { x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity };
-			for (const ring of polygon)
+			for (const ring of rings)
 				ring.forEach((point, i) => {
 					const { x, y } = globe.project(point);
 					[box.x0, box.y0, box.x1, box.y1] = [Math.min(box.x0, x), Math.min(box.y0, y), Math.max(box.x1, x), Math.max(box.y1, y)];
