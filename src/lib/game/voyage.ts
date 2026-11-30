@@ -82,10 +82,12 @@ export const clampZoom = (zoom: number) => Math.min(MAX_ZOOM, Math.max(1, zoom))
 
 /**
  * The centre after a drag of (dx, dy) pixels on a globe of `radius` pixels: the surface follows the finger, and a drag of one
- * radius turns the globe one radian. The latitude stops at 85°, so the globe never turns upside down.
+ * radius turns the globe one radian. A parallel is shorter away from the equator, so a sideways drag turns more degrees there,
+ * at most 4 times as many near a pole. The latitude stops at 85°, so the globe never turns upside down.
  */
 export function turnBy(centre: [number, number], dx: number, dy: number, radius: number): [number, number] {
 	const degrees = 180 / Math.PI / radius;
-	const lon = (((centre[0] - dx * degrees + 180) % 360) + 360) % 360 - 180;
+	const parallel = Math.max(Math.cos((centre[1] * Math.PI) / 180), 0.25);
+	const lon = (((centre[0] - (dx * degrees) / parallel + 180) % 360) + 360) % 360 - 180;
 	return [lon, Math.min(85, Math.max(-85, centre[1] + dy * degrees))];
 }

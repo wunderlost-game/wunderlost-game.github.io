@@ -99,6 +99,12 @@ describe('turnBy and clampZoom', () => {
 		expect(turnBy([0, -80], 0, -50, 100)[1]).toBe(-85);
 	});
 
+	it('follows the finger along a parallel away from the equator, but turns at most 4 times faster near a pole', () => {
+		// At 60° a parallel is half as long, so the same drag turns twice as many degrees.
+		expect(turnBy([0, 60], 100, 0, 100)[0]).toBeCloseTo(-114.5916, 3);
+		expect(turnBy([0, 85], 100, 0, 100)[0]).toBeCloseTo(-229.1831 + 360, 3);
+	});
+
 	it('zooms from the whole globe (1) to 8 times', () => {
 		expect([clampZoom(0.5), clampZoom(2.5), clampZoom(20)]).toEqual([1, 2.5, 8]);
 	});

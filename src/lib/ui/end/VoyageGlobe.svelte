@@ -75,7 +75,8 @@
 	};
 
 	function down(e: PointerEvent) {
-		if (!view) return;
+		// Only the main mouse button drags.
+		if (!view || (e.pointerType === 'mouse' && e.button !== 0)) return;
 		stopTour();
 		turn = null;
 		canvas?.setPointerCapture(e.pointerId);
@@ -95,19 +96,27 @@
 
 	function up(e: PointerEvent) {
 		pointers.delete(e.pointerId);
-		pinch = null;
+		// When a third finger lifts, the two that stay start a new pinch.
+		pinch = pointers.size === 2 && view ? { spread: spread(), zoom: view.zoom } : null;
 	}
 
-	/** The wheel zooms. At the end of the zoom range, the wheel scrolls the page again. */
-	function wheel(e: WheelEvent) {
-		if (!view) return;
-		const zoom = clampZoom(view.zoom * Math.exp(-e.deltaY * 0.002));
-		if (zoom === view.zoom) return;
-		e.preventDefault();
+	/** Zooms by `factor`. False when the zoom is already at its end. */
+	function zoomBy(factor: number): boolean {
+		if (!view) return false;
+		const zoom = clampZoom(view.zoom * factor);
+		if (zoom === view.zoom) return false;
 		stopTour();
 		turn = null;
 		view = { ...view, zoom };
 		redraw();
+		return true;
+	}
+
+	/** The wheel zooms. At the end of the zoom range, the wheel scrolls the page again. */
+	function wheel(e: WheelEvent) {
+		// Firefox gives lines (deltaMode 1) or pages (2) for a mouse wheel, and not pixels.
+		const pixels = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 400 : 1);
+		if (zoomBy(Math.exp(-pixels * 0.002))) e.preventDefault();
 	}
 
 	/** The hatch of a missed answer, in the right seal colour (as on the reveal). */
@@ -247,6 +256,7 @@
 	}
 
 	onMount(() => {
+		const c = canvas;
 		let alive = true;
 		let visible = false;
 		fetch(asset('map/world.json'))
@@ -261,11 +271,11 @@
 			.catch((error) => console.error(error));
 		const watch = new IntersectionObserver(([e]) => (visible = e.isIntersecting));
 		const size = new ResizeObserver(redraw);
-		if (canvas) {
-			watch.observe(canvas);
-			size.observe(canvas);
+		if (c) {
+			watch.observe(c);
+			size.observe(c);
 			// Not passive: the wheel zooms the globe and does not scroll the page.
-			canvas.addEventListener('wheel', wheel, { passive: false });
+			c.addEventListener('wheel', wheel, { passive: false });
 		}
 		// The tour runs one round and stops when it is back at the first question.
 		if (!reduced)
@@ -276,7 +286,7 @@
 			}, STAY_MS);
 		return () => {
 			alive = false;
-			canvas?.removeEventListener('wheel', wheel);
+			c?.removeEventListener('wheel', wheel);
 			watch.disconnect();
 			size.disconnect();
 			clearInterval(timer);
@@ -296,16 +306,24 @@
 		onpointerup={up}
 		onpointercancel={up}
 	></canvas>
-	{#if stops.length > 1}
-		<!-- Owner, 2026-11-30: "a button to select a specific question to view the answers. don't change questions on click." -->
-		<div class="questions" role="group" aria-label="Show a question on the globe">
-			{#each stops as s, i (s.question)}
-				<button type="button" class="button" aria-pressed={i === index} aria-label="Question {s.question}: {category(s.category).short}" onclick={() => choose(i)}>
-					{NUMERALS[s.question - 1] ?? s.question}
-				</button>
-			{/each}
+	<div class="controls">
+		{#if stops.length > 1}
+			<!-- Owner, 2026-11-30: "a button to select a specific question to view the answers. don't change questions on click." -->
+			<div class="questions" role="group" aria-label="Show a question on the globe">
+				{#each stops as s, i (s.question)}
+					{@const numeral = NUMERALS[s.question - 1] ?? String(s.question)}
+					<button type="button" class="button" aria-pressed={i === index} aria-label="Question {numeral}, {category(s.category).short}" onclick={() => choose(i)}>
+						{numeral}
+					</button>
+				{/each}
+			</div>
+		{/if}
+		<!-- A zoom without a pinch or a wheel, also for the keyboard. -->
+		<div class="questions" role="group" aria-label="Zoom">
+			<button type="button" class="button" aria-label="Zoom out" onclick={() => zoomBy(1 / 1.5)}>−</button>
+			<button type="button" class="button" aria-label="Zoom in" onclick={() => zoomBy(1.5)}>+</button>
 		</div>
-	{/if}
+	</div>
 	<ul class="key">
 		<li><i class="right"></i>Correct</li>
 		<li><i class="wrong"></i>Wrong</li>
@@ -338,10 +356,20 @@
 		/* The globe takes the drag and the pinch. Outside the globe, a finger scrolls the page. */
 		touch-action: none;
 		cursor: grab;
+		/* A mouse drag on the globe does not select the text around it. */
+		user-select: none;
+		-webkit-user-select: none;
 	}
 
 	canvas:active {
 		cursor: grabbing;
+	}
+
+	.controls {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 0.4rem 1rem;
 	}
 
 	.questions {
