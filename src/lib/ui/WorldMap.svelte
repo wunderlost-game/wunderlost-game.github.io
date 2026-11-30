@@ -67,6 +67,7 @@
 	import { drawAmount, drawStep, fitFactor, globeEdge, globeZoom, inkOf, isFacing, landFeatures, middle, middleFit, shapeLabel, washOf, type MapShape, type Wash } from '#lib/game/map';
 	import { MARK_GAP_PX, MARK_MIN, MARK_SIZES, MARK_SPACING, MARK_STEPS, RIPPLE_FACTORS } from '#lib/game/marks.js';
 	import { ART_BOX, SEA_ART, drawSvg, rhumbLines, seaArt } from '#lib/game/sea.js';
+	import { ERASE_MS, PASSES, SETTLED, SHADE_MS, cover, hatchLines, shadeAt, strength, sweepBox, type Box, type Shade } from '#lib/game/charcoal';
 	import { TURN_MS, audio, revealAt } from '#lib/game/sound';
 	import { clickPlayer, dueClicks, edgeLook, follow, follower, ticker } from '#lib/game/ticks';
 	import SoundToggle from './SoundToggle.svelte';
@@ -422,7 +423,7 @@
 		(name) => css?.getPropertyValue(name).trim() || '#000000'
 	);
 	/** The washes of the answers (owner picks "Map Washes" O and G, 2026-11-30): the land of a pick, a right and a wrong pick, and the hatch. */
-	const [pickLand, rightLand, wrongLand, rightSeal] = ['--pick-land', '--right-land', '--wrong-land', '--right-seal'].map(
+	const [pickLand, rightLand, wrongLand, rightSeal, charcoalInk] = ['--pick-land', '--right-land', '--wrong-land', '--right-seal', '--charcoal'].map(
 		(name) => css?.getPropertyValue(name).trim() || '#000000'
 	);
 	/** The art of the sea (sea.js) in the colours of the page. */
@@ -472,6 +473,176 @@
 		fade(code, now ? LAND[now] : vellum, start, duration);
 	}
 
+	/*
+	 * K1 "Hatch strokes" (owner pick, 2026-11-30; rules in charcoal.ts). MapLibre cannot clip a moving edge, so the sweep draws on
+	 * a 2D canvas over the map, with the outline projected again in each frame. The ochre stays in MapLibre (wash), and so does the
+	 * faint hatch at the end: a fill-pattern layer with the feature state `char`.
+	 */
+	/** The sweeps that draw now, by country code. `done`: the last frame, which stays one frame while MapLibre takes over. */
+	const sweeps = new Map<string, Shade & { done?: boolean }>();
+	/** The faint hatch of each country (1: a pick), also before the map is ready. */
+	const chars = new Map<string, number>();
+	let charCanvas = $state<HTMLCanvasElement>();
+	let charFrame = 0;
+	/** The hatch tile of each pass, at 2 pixels for each screen pixel, and its pattern on the sweep canvas (made once). */
+	let passTiles: HTMLCanvasElement[] = [];
+	let passPatterns: CanvasPattern[] = [];
+	/** The size of a hatch tile in screen pixels. */
+	const CHAR_TILE = 128;
+	type Outline = number[][][][];
+	/** The polygons of each country code, of the base shapes and of the detailed shapes. Its territories share the code. */
+	const outlines: { land: Map<string, Outline>; detail: Map<string, Outline> } = { land: new Map(), detail: new Map() };
+
+	function outlinesOf(features: ReturnType<typeof landFeatures>): Map<string, Outline> {
+		const found = new Map<string, Outline>();
+		for (const f of features) {
+			const code = f.properties.code;
+			if (!code || f.geometry.type !== 'MultiPolygon') continue;
+			found.set(code, [...(found.get(code) ?? []), ...f.geometry.coordinates]);
+		}
+		return found;
+	}
+
+	/** A hatch tile with the lines of the passes `passes` (each at its strength when there are more). The lines join at the edges. */
+	function charTile(passes: number[]): HTMLCanvasElement {
+		const tile = document.createElement('canvas');
+		tile.width = tile.height = 2 * CHAR_TILE;
+		const g = tile.getContext('2d')!;
+		g.scale(2, 2);
+		g.strokeStyle = charcoalInk;
+		g.lineCap = 'round';
+		for (const i of passes)
+			for (const line of hatchLines(CHAR_TILE, CHAR_TILE, PASSES[i].angle, i + 1))
+				for (const dx of [-CHAR_TILE, 0, CHAR_TILE])
+					for (const dy of [-CHAR_TILE, 0, CHAR_TILE]) {
+						g.globalAlpha = line.alpha * (passes.length > 1 ? PASSES[i].alpha : 1);
+						g.lineWidth = line.width;
+						g.beginPath();
+						g.moveTo(line.x0 + dx, line.y0 + dy);
+						g.lineTo(line.x1 + dx, line.y1 + dy);
+						g.stroke();
+					}
+		return tile;
+	}
+
+	/** Shows or hides the faint hatch of a country. */
+	function setChar(code: string, on: number) {
+		chars.set(code, on);
+		if (ready) for (const source of ['land', 'detail']) map?.setFeatureState({ source, id: code }, { char: on });
+	}
+
+	/**
+	 * The outline of a country on the screen now, and its box: only its parts in the view. Null when no part is in the view, when a
+	 * part goes over the horizon, or when the box is too small (a dot country): then there is no sweep.
+	 */
+	function outlineOf(globe: GlobeMap, code: string, w: number, h: number): { path: Path2D; box: Box } | null {
+		const detailed = globe.getZoom() >= DETAIL_ZOOM && detailState === 'done';
+		const view = viewOf(globe);
+		const path = new Path2D();
+		const boxes: Box[] = [];
+		for (const polygon of (detailed ? outlines.detail : outlines.land).get(code) ?? []) {
+			const facing = polygon.flat().map((point) => isFacing(point as [number, number], view));
+			if (!facing.includes(true)) continue;
+			if (facing.includes(false)) return null;
+			const rings = polygon.map((ring) => ring.map((point) => globe.project(point as [number, number])));
+			const all = rings.flat();
+			const box = { x0: Math.min(...all.map((p) => p.x)), y0: Math.min(...all.map((p) => p.y)), x1: Math.max(...all.map((p) => p.x)), y1: Math.max(...all.map((p) => p.y)) };
+			if (box.x1 < 0 || box.x0 > w || box.y1 < 0 || box.y0 > h) continue;
+			for (const ring of rings) ring.forEach((p, i) => (i ? path.lineTo(p.x, p.y) : path.moveTo(p.x, p.y)));
+			boxes.push(box);
+		}
+		const box = sweepBox(boxes, w, h);
+		return box && { path, box };
+	}
+
+	/**
+	 * A pick (`on`) or a removed pick. With a sweep: three passes of lines from the west, and the ochre under the last pass; or the
+	 * ochre goes and an eraser takes the lines away. With no sweep (reduced motion, a dot country, the far side): a fade, as before.
+	 */
+	function charcoal(code: string, on: boolean) {
+		const now = performance.now();
+		const old = sweeps.get(code);
+		const from = old ? shadeAt(old, now, false).p : on ? 0 : 1;
+		const [globe, canvas] = [map, charCanvas];
+		const outline = !prefersReducedMotion.current && ready && globe && canvas && passTiles.length ? outlineOf(globe, code, canvas.clientWidth, canvas.clientHeight) : null;
+		if (!on) setChar(code, 0);
+		if (!outline) {
+			sweeps.delete(code);
+			wash(code, elapsed(), PICK_MS);
+			if (on) setChar(code, 1);
+			charFrame ||= requestAnimationFrame(drawCharcoal);
+			return;
+		}
+		sweeps.set(code, { on, from, at: now });
+		// The ochre (ochre in charcoal.ts): on a pick from the time the shade gets to 0.45 to the end; on an erase until it gets to 0.45.
+		if (on) {
+			const start = (Math.max(0, 0.45 - from) / (1 - from)) * SHADE_MS;
+			wash(code, elapsed() + start, SHADE_MS - start);
+		} else wash(code, elapsed(), from > 0.45 ? (1 - 0.45 / from) * ERASE_MS : 0);
+		charFrame ||= requestAnimationFrame(drawCharcoal);
+	}
+
+	/** The patterns of the passes on the sweep canvas, with the tiles at 2 pixels for each screen pixel. */
+	function makePatterns(g: CanvasRenderingContext2D) {
+		passPatterns = passTiles.flatMap((tile) => {
+			const pattern = g.createPattern(tile, 'repeat');
+			pattern?.setTransform(new DOMMatrix().scale(0.5));
+			return pattern ? [pattern] : [];
+		});
+	}
+
+	/** Draws the sweeps of this frame on the canvas over the map. */
+	function drawCharcoal() {
+		charFrame = 0;
+		const [globe, canvas] = [map, charCanvas];
+		if (!globe || !canvas) return;
+		const [w, h] = [canvas.clientWidth, canvas.clientHeight];
+		const dpr = Math.min(2, devicePixelRatio || 1);
+		if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) [canvas.width, canvas.height] = [Math.round(w * dpr), Math.round(h * dpr)];
+		const g = canvas.getContext('2d');
+		if (!g) return;
+		g.setTransform(dpr, 0, 0, dpr, 0, 0);
+		g.clearRect(0, 0, w, h);
+		if (!passPatterns.length) makePatterns(g);
+		const now = performance.now();
+		for (const [code, s] of sweeps) {
+			if (s.done) {
+				sweeps.delete(code);
+				continue;
+			}
+			const { p, moving } = shadeAt(s, now, false);
+			const outline = globe.style ? outlineOf(globe, code, w, h) : null;
+			if (!moving || !outline) {
+				// The end: MapLibre shows the faint hatch from its next frame, so this frame stays once more.
+				if (s.on) setChar(code, 1);
+				s.done = true;
+				if (!outline) continue;
+			}
+			const { path, box } = outline;
+			const width = box.x1 - box.x0;
+			g.save();
+			g.clip(path, 'evenodd');
+			PASSES.forEach((pass, i) => {
+				const k = cover(moving ? p : s.on ? 1 : 0, i);
+				const pattern = passPatterns[i];
+				if (!k || !pattern) return;
+				g.save();
+				// A pick hatches from the west edge. The eraser keeps the east part longest, as in the chooser the owner saw.
+				const edge = s.on ? box.x0 + width * k : box.x1 - width * k;
+				g.beginPath();
+				if (s.on) g.rect(box.x0 - 2, box.y0 - 2, edge - box.x0 + 2, box.y1 - box.y0 + 4);
+				else g.rect(edge, box.y0 - 2, box.x1 - edge + 2, box.y1 - box.y0 + 4);
+				g.clip();
+				g.globalAlpha = pass.alpha * strength(s.on, moving ? p : s.on ? 1 : 0);
+				g.fillStyle = pattern;
+				g.fillRect(box.x0 - 2, box.y0 - 2, width + 4, box.y1 - box.y0 + 4);
+				g.restore();
+			});
+			g.restore();
+		}
+		if (sweeps.size) charFrame = requestAnimationFrame(drawCharcoal);
+	}
+
 	/** Question: a pick turns ochre. A removed pick turns back to vellum. */
 	let waxed = new Set<string>();
 	/** True while the map shows a reveal. On the map of the day (MapHost), the answers come with Lock in and go with Next question. */
@@ -483,9 +654,11 @@
 			untrack(revealing ? startReveal : endReveal);
 		}
 		if (answers) return;
-		const now = untrack(elapsed);
-		for (const code of picked) if (!waxed.has(code)) wash(code, now, PICK_MS);
-		for (const code of waxed) if (!pickedSet.has(code)) wash(code, now, PICK_MS);
+		// K1: a pick hatches in, a removed pick is erased (charcoal).
+		untrack(() => {
+			for (const code of picked) if (!waxed.has(code)) charcoal(code, true);
+			for (const code of waxed) if (!pickedSet.has(code)) charcoal(code, false);
+		});
 		waxed = new Set(picked);
 	});
 
@@ -578,7 +751,9 @@
 							{ id: `${source}-wash-${gap}`, type: 'line', source, filter: notPoleFill, layout: ROUND, paint: { 'line-color': sea, 'line-width': 2 * gap - RIPPLE_W } }
 						]),
 						{ id: `${source}-coast`, type: 'line', source, filter: notPoleFill, layout: ROUND, paint: { 'line-color': ink, 'line-width': 2 * COAST_PX } },
-						{ id: `${source}-land`, type: 'fill', source, filter: notPoleLine, paint: { 'fill-color': fill } }
+						{ id: `${source}-land`, type: 'fill', source, filter: notPoleLine, paint: { 'fill-color': fill } },
+						// K1: the faint hatch of a pick (feature state `char`, setChar), over the ochre and under the borders.
+						{ id: `${source}-charcoal`, type: 'fill', source, filter: notPoleLine, paint: { 'fill-pattern': 'charcoal', 'fill-opacity': ['*', SETTLED, ['coalesce', ['feature-state', 'char'], 0]] } }
 					],
 					over: [
 						{
@@ -606,6 +781,8 @@
 				// The detailed shapes show from DETAIL_ZOOM, when they are loaded (loadDetail). Their layers start one level before
 				// with opacity 0 (levelOpacity).
 				const [base, detail] = [landLayers('land'), landLayers('detail', DETAIL_ZOOM - 1)];
+				const baseFeatures = landFeatures(world);
+				outlines.land = outlinesOf(baseFeatures);
 				const globe = new library.Map({
 					container,
 					attributionControl: false,
@@ -624,7 +801,7 @@
 						// No sky and no air around the globe: the paper of the page shows there.
 						sky: { 'atmosphere-blend': 0 },
 						sources: {
-							land: { type: 'geojson', data: { type: 'FeatureCollection', features: landFeatures(world) }, promoteId: 'code' },
+							land: { type: 'geojson', data: { type: 'FeatureCollection', features: baseFeatures }, promoteId: 'code' },
 							detail: { type: 'geojson', data: empty, promoteId: 'code' },
 							// Small countries near each other on the screen join a group mark (MapLibre clusters). A tap on a group zooms in to it.
 							dots: { type: 'geojson', data: dotsOf(false), promoteId: 'code', cluster: true, clusterRadius: GROUP_PX },
@@ -769,6 +946,11 @@
 					ready = true;
 					shownAt = elapsed();
 					for (const [code, color] of colours) paint(code, color);
+					for (const [code, on] of chars) setChar(code, on);
+					// The tiles and the patterns of the sweep are made now, so the first pick does not wait for them.
+					passTiles = PASSES.map((_, i) => charTile([i]));
+					const g = charCanvas?.getContext('2d');
+					if (g) makePatterns(g);
 					frame ||= requestAnimationFrame(tick);
 					showFeatures(globe);
 					hideFar(globe);
@@ -786,6 +968,7 @@
 			clearTimeout(steerTimer);
 			cancelAnimationFrame(frame);
 			cancelAnimationFrame(drawFrame);
+			cancelAnimationFrame(charFrame);
 			stopSteps();
 			map?.remove();
 			// After the removal: a last move of the map must not start the frames of the clicks and the edge blur again.
@@ -834,6 +1017,10 @@
 	/** Lock in: the answers come. The reveal starts from the view of the player. */
 	function startReveal() {
 		revealFrom = elapsed();
+		// The faint hatch and the sweeps of the picks go: the reveal has its own colours.
+		for (const code of [...chars.keys()]) setChar(code, 0);
+		sweeps.clear();
+		charFrame ||= requestAnimationFrame(drawCharcoal);
 		const globe = map;
 		// Before the map is ready, its load starts the reveal.
 		if (!globe || !ready) return;
@@ -1199,7 +1386,9 @@
 					handOver(globe, baseLayers, 'land');
 				};
 				globe.on('sourcedata', done);
-				void source.setData({ type: 'FeatureCollection', features: landFeatures(world) });
+				const features = landFeatures(world);
+				outlines.detail = outlinesOf(features);
+				void source.setData({ type: 'FeatureCollection', features });
 			})
 			.catch((error: unknown) => {
 				console.error(error);
@@ -1400,6 +1589,10 @@
 	 */
 	function drawImage(id: string, progress?: number): ImageData | undefined {
 		if (id.startsWith('sea-')) return seaImage(id.slice(4));
+		if (id === 'charcoal') {
+			const tile = charTile(PASSES.map((_, i) => i));
+			return tile.getContext('2d')!.getImageData(0, 0, tile.width, tile.height);
+		}
 		const [art, layer] = id.split(':');
 		if (MARK_ART[art] && progress === undefined) return markImage(art, drawn.get(layer) ?? 0);
 		const size = id === 'hatch' ? [HATCH_TILE, HATCH_TILE] : id === 'dot-hatch' ? [24, 24] : id === 'dot-group' ? [32, 32] : MARK_ART[art]?.size;
@@ -1704,6 +1897,8 @@
 			? 'World map with the correct countries'
 			: 'World map. Tap a country to pick it, or use the search box.'}
 	></div>
+	<!-- K1: the sweep of the charcoal hatch on a pick, over the map and under the seals. -->
+	<canvas class="charcoal" bind:this={charCanvas} aria-hidden="true"></canvas>
 	{#if failed}
 		<p class="message status">The map did not load. Use the search box to pick countries.</p>
 	{:else if ready}
@@ -1881,6 +2076,14 @@
 		max-width: calc(100% - 16px);
 		padding: 0.3rem 0.7rem;
 		background: var(--card);
+	}
+
+	.charcoal {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		pointer-events: none;
 	}
 
 	.pins {
