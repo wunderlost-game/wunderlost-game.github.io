@@ -19,7 +19,8 @@
 		canRetry,
 		onchange,
 		onlockin,
-		onretry
+		onretry,
+		late = null
 	}: {
 		question: PuzzleQuestion;
 		total: number;
@@ -30,6 +31,8 @@
 		onchange: (picks: string[]) => void;
 		onlockin: () => void;
 		onretry: () => void;
+		/** The "Late voyage" line of a past day (plan 2026-11-30-past-days), or null. */
+		late?: string | null;
 	} = $props();
 
 	let heading = $state<HTMLHeadingElement>();
@@ -51,6 +54,7 @@
 
 <MapPanel picked={picks} onpick={(code) => change(togglePick(picks, code))}>
 	{#snippet head()}
+		{#if late}<p class="late">{late}</p>{/if}
 		<header>
 			<a class="home display" href={resolve('/')}>Wunderlost</a>
 			<span class="chip">{category(question.category).label}</span>

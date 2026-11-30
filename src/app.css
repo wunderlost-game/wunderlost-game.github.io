@@ -243,6 +243,16 @@ h1:focus {
 	color: var(--sepia);
 }
 
+/* F (plan 2026-11-30-past-days): the line above the question of a past day. */
+.late {
+	margin: 0 0 0.3rem;
+	padding: 0.1rem 0;
+	border-block: 1.5px dashed var(--wax);
+	color: var(--wax);
+	font-size: 0.95rem;
+	font-style: italic;
+}
+
 .ok {
 	color: var(--right-text);
 }

@@ -57,9 +57,9 @@ function calls(): GameApi {
 
 /** The game functions for this browser. Each call signs in first when necessary. */
 export const api: GameApi = {
-	async getPuzzle() {
+	async getPuzzle(date) {
 		await signedIn();
-		return calls().getPuzzle();
+		return calls().getPuzzle(date);
 	},
 	async submitPicks(date, question, picks) {
 		await signedIn();
@@ -72,6 +72,10 @@ export const api: GameApi = {
 	async getEndScreen() {
 		await signedIn();
 		return calls().getEndScreen();
+	},
+	async getMyMonth(month) {
+		await signedIn();
+		return calls().getMyMonth(month);
 	}
 };
 

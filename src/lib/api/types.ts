@@ -54,6 +54,14 @@ export type EndScreen = {
 	tomorrow: string[];
 };
 
+/** The days of one month up to today (get_my_month, plan 2026-11-30-past-days). */
+export type Month = {
+	/** The date of puzzle #1. Null when no puzzle has started yet. */
+	first: string | null;
+	/** Each puzzle day of the month up to today, in order. Score: the player's total, or null when not finished. */
+	days: { date: string; number: number; score: number | null }[];
+};
+
 /** The error names of the game functions (Plan 2, decision 1), and "offline" for every other failure. */
 export const ERROR_KINDS = [
 	'not_signed_in',
@@ -80,8 +88,11 @@ export class GameError extends Error {
 
 /** The 3 game functions of spec section 8.5. Every failure is a GameError. */
 export type GameApi = {
-	getPuzzle(): Promise<Puzzle | null>;
+	/** Today's puzzle, or the puzzle of a past date. */
+	getPuzzle(date?: string): Promise<Puzzle | null>;
 	submitPicks(date: string, question: number, picks: string[]): Promise<Reveal>;
 	getMyStats(): Promise<Stats>;
 	getEndScreen(): Promise<EndScreen | null>;
+	/** The days of the month of `month` (any date in it). */
+	getMyMonth(month: string): Promise<Month>;
 };

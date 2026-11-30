@@ -17,8 +17,17 @@
 		total,
 		reveal,
 		nextLabel,
-		onnext
-	}: { question: PuzzleQuestion; total: number; reveal: Reveal; nextLabel: string; onnext: () => void } = $props();
+		onnext,
+		late = null
+	}: {
+		question: PuzzleQuestion;
+		total: number;
+		reveal: Reveal;
+		nextLabel: string;
+		onnext: () => void;
+		/** The "Late voyage" line of a past day (plan 2026-11-30-past-days), or null. */
+		late?: string | null;
+	} = $props();
 
 	let heading = $state<HTMLHeadingElement>();
 	// A new screen moves focus here, so a screen reader reads the new reveal. The map of the day shows the heading after the view starts.
@@ -51,6 +60,7 @@
 
 <MapPanel {picked} answers={reveal.answers}>
 	{#snippet head()}
+		{#if late}<p class="late">{late}</p>{/if}
 		<header>
 			<a class="home display" href={resolve('/')}>Wunderlost</a>
 			<span class="chip">{category(question.category).label}</span>

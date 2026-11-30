@@ -1,12 +1,14 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import type { EndScreen, Puzzle, Stats } from '#lib/api/types';
+	import { resolve } from '$app/paths';
+	import type { EndScreen, Month, Puzzle, Stats } from '#lib/api/types';
 	import { category } from '#lib/game/categories';
 	import { RANKS, firstView, logEntries, rankOf } from '#lib/game/end';
 	import { formatScore } from '#lib/game/score';
 	import { shareText, totalScore } from '#lib/game/share';
 	import { formatDate } from '#lib/game/time';
 	import Countdown from '#lib/ui/Countdown.svelte';
+	import Calendar from './Calendar.svelte';
 	import DaysChart from './DaysChart.svelte';
 	import Logbook from './Logbook.svelte';
 	import OthersChart from './OthersChart.svelte';
@@ -14,7 +16,25 @@
 	import VoyageGlobe from './VoyageGlobe.svelte';
 	import { playStamps } from './stamp';
 
-	let { puzzle, stats, end, onzero }: { puzzle: Puzzle; stats: Stats; end: EndScreen | null; onzero: () => void } = $props();
+	/**
+	 * Today's score screen gets stats, end, onzero and getMonth (the calendar). A past day (plan 2026-11-30-past-days) gets
+	 * `past`: then it shows the score, the rank, the globe and the logbook only.
+	 */
+	let {
+		puzzle,
+		stats = null,
+		end = null,
+		onzero = () => {},
+		getMonth = null,
+		past = false
+	}: {
+		puzzle: Puzzle;
+		stats?: Stats | null;
+		end?: EndScreen | null;
+		onzero?: () => void;
+		getMonth?: ((month: string) => Promise<Month>) | null;
+		past?: boolean;
+	} = $props();
 
 	const total = $derived(totalScore(puzzle));
 	const rank = $derived(rankOf(total));
@@ -35,9 +55,10 @@
 		return () => queries.forEach((q) => q.removeEventListener('change', update));
 	});
 
-	// E1: the end screen stamps in once a day, and not with reduced motion.
+	// E1: the end screen stamps in once a day, and not with reduced motion. The stamp key holds one date, so a past day does
+	// not stamp: else today's screen stamps in again after it.
 	onMount(() => {
-		if (!root || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+		if (past || !root || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 		if (!firstView(puzzle.date, () => localStorage)) return;
 		return playStamps(root, total, (n) => (shown = n));
 	});
@@ -84,21 +105,33 @@
 {/snippet}
 
 {#snippet share()}
-	<h2 class="sr-only">Share</h2>
-	<ShareMenu text={shareText(puzzle)} />
-{/snippet}
-
-{#snippet days()}
-	{#if end}
-		<h2 class="sr-only">Your last {end.days.length} days</h2>
-		<DaysChart days={end.days} streak={stats.currentStreak} best={stats.bestStreak} />
-	{:else}
-		<h2 class="sr-only">Your streak</h2>
-		<p>Streak: {stats.currentStreak} · Best streak: {stats.bestStreak}</p>
+	{#if !past}
+		<h2 class="sr-only">Share</h2>
+		<ShareMenu text={shareText(puzzle)} />
 	{/if}
 {/snippet}
 
+{#snippet days()}
+	{#if end && stats}
+		<h2 class="sr-only">Your last {end.days.length} days</h2>
+		<DaysChart days={end.days} streak={stats.currentStreak} best={stats.bestStreak} />
+	{:else if stats}
+		<h2 class="sr-only">Your streak</h2>
+		<p>Streak: {stats.currentStreak} · Best streak: {stats.bestStreak}</p>
+	{/if}
+	{#if getMonth}<Calendar today={puzzle.date} {getMonth} />{/if}
+{/snippet}
+
 {#snippet next()}
+	{#if past}
+		<p class="muted">Days played late go in your Last 14 days. They do not change your streak.</p>
+		<p><a class="button primary" href={resolve('/')}>Back to today</a></p>
+	{:else}
+		{@render tomorrow()}
+	{/if}
+{/snippet}
+
+{#snippet tomorrow()}
 	<!-- H1 (owner pick, 2026-11-30): tomorrow's five categories above the countdown. -->
 	{#if end?.tomorrow.length}
 		<div class="tomorrow" data-stamp>

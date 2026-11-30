@@ -96,6 +96,8 @@
 		gap: 1rem;
 		min-width: 0;
 		overflow-y: auto;
+		/* The text for screen readers is absolutely placed. Without this, it can stick out of main and scroll the window. */
+		position: relative;
 		/* Room for the focus outline. */
 		padding: 0.3rem;
 	}

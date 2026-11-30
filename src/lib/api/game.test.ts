@@ -32,6 +32,19 @@ describe('gameApi', () => {
 		expect(calls).toEqual([['get_puzzle', undefined]]);
 	});
 
+	it('sends the date of a past day to get_puzzle', async () => {
+		const { client, calls } = fakeClient({ data: null, error: null });
+		await gameApi(client).getPuzzle('2026-11-28');
+		expect(calls).toEqual([['get_puzzle', { p_date: '2026-11-28' }]]);
+	});
+
+	it('calls get_my_month with a date in the month and gives its data', async () => {
+		const month = { first: '2026-11-28', days: [{ date: '2026-11-28', number: 1, score: 120 }] };
+		const { client, calls } = fakeClient({ data: month, error: null });
+		expect(await gameApi(client).getMyMonth('2026-11-01')).toEqual(month);
+		expect(calls).toEqual([['get_my_month', { p_month: '2026-11-01' }]]);
+	});
+
 	it('sends the picks of one question to submit_picks', async () => {
 		const { client, calls } = fakeClient({ data: { score: 100 }, error: null });
 		await gameApi(client).submitPicks('2026-11-28', 2, ['FRA', 'DEU']);

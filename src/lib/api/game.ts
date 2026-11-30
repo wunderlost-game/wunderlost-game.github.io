@@ -4,6 +4,7 @@ import {
 	type EndScreen,
 	type GameApi,
 	type GameErrorKind,
+	type Month,
 	type PracticeStats,
 	type Puzzle,
 	type Reveal,
@@ -43,11 +44,12 @@ function caller(client: RpcClient) {
 export function gameApi(client: RpcClient): GameApi {
 	const call = caller(client);
 	return {
-		getPuzzle: () => call<Puzzle | null>('get_puzzle'),
+		getPuzzle: (date) => call<Puzzle | null>('get_puzzle', date ? { p_date: date } : undefined),
 		submitPicks: (date, question, picks) =>
 			call<Reveal>('submit_picks', { p_date: date, p_question: question, p_picks: picks }),
 		getMyStats: () => call<Stats>('get_my_stats'),
-		getEndScreen: () => call<EndScreen | null>('get_end_screen')
+		getEndScreen: () => call<EndScreen | null>('get_end_screen'),
+		getMyMonth: (month) => call<Month>('get_my_month', { p_month: month })
 	};
 }
 

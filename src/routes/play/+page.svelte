@@ -5,12 +5,20 @@
 	import { api } from '#lib/api/client';
 	import { load, loading, lockIn, next, type Play } from '#lib/game/play';
 	import Countdown from '#lib/ui/Countdown.svelte';
+	import EndScreenView from '#lib/ui/end/EndScreen.svelte';
 	import MapHost from '#lib/ui/MapHost.svelte';
 	import QuestionView from '#lib/ui/QuestionView.svelte';
 	import RevealView from '#lib/ui/RevealView.svelte';
 
 	let play = $state<Play>(loading);
 	let busy = $state(false);
+	/** A past day from the calendar (plan 2026-11-30-past-days), or null for today. */
+	let date = $state<string | null>(null);
+	const late = $derived(
+		date && play.puzzle
+			? `Late voyage · ${new Date(`${play.puzzle.date}T00:00:00Z`).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' })}`
+			: null
+	);
 
 	async function run(step: () => Promise<Play>) {
 		if (busy) return;
@@ -22,24 +30,31 @@
 		}
 	}
 
-	const start = () => run(() => load(api));
+	const start = () => run(() => load(api, date ?? undefined));
 	const submit = () => run(() => lockIn(api, $state.snapshot(play)));
 	const retry = () => (play.retry === 'lockIn' ? submit() : start());
 
-	// After the last question, the results are on the home page.
+	// After the last question of today, the results are on the home page. A past day shows its results here.
 	$effect(() => {
-		if (play.phase.kind === 'done') void goto(resolve('/'), { replaceState: true });
+		if (play.phase.kind === 'done' && !date) void goto(resolve('/'), { replaceState: true });
 	});
 
-	onMount(start);
+	onMount(() => {
+		// The site is prerendered, so the date comes from the address in the browser.
+		const param = new URLSearchParams(location.search).get('date');
+		date = param && /^\d{4}-\d{2}-\d{2}$/.test(param) ? param : null;
+		start();
+	});
 </script>
 
 <svelte:head><title>Play · Wunderlost</title></svelte:head>
 
 <!-- One map for the whole day: the questions and the reveals show on it. -->
 <MapHost>
-	{#if play.phase.kind === 'loading' || play.phase.kind === 'done'}
-		<p class="muted">Wait for today's puzzle.</p>
+	{#if play.phase.kind === 'loading' || (play.phase.kind === 'done' && !date)}
+		<p class="muted">{date ? 'Wait for the puzzle.' : "Wait for today's puzzle."}</p>
+	{:else if play.phase.kind === 'done' && play.puzzle}
+		<EndScreenView puzzle={play.puzzle} past />
 	{:else if play.phase.kind === 'failed'}
 		<p class="message" role="alert">{play.message}</p>
 		<p><button class="button" onclick={retry} disabled={busy}>Retry</button></p>
@@ -59,6 +74,7 @@
 				onchange={(picks) => (play.picks = picks)}
 				onlockin={submit}
 				onretry={retry}
+				{late}
 			/>
 		{/key}
 	{:else if play.puzzle && play.phase.kind === 'reveal'}
@@ -71,6 +87,7 @@
 					reveal={question.reveal}
 					nextLabel={play.puzzle.questions.some((q) => !q.reveal) ? 'Next question' : 'See results'}
 					onnext={() => (play = next($state.snapshot(play)))}
+					{late}
 				/>
 			{/key}
 		{/if}

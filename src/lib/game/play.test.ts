@@ -37,6 +37,7 @@ function fakeApi(api: Partial<GameApi>): GameApi {
 		submitPicks: () => Promise.reject(new Error('submitPicks is not part of this test')),
 		getMyStats: () => Promise.reject(new Error('getMyStats is not part of this test')),
 		getEndScreen: () => Promise.reject(new Error('getEndScreen is not part of this test')),
+		getMyMonth: () => Promise.reject(new Error('getMyMonth is not part of this test')),
 		...api
 	};
 }
@@ -76,6 +77,13 @@ describe('load', () => {
 			1,
 			null
 		]);
+	});
+
+	it('loads the day of the date when it has one', async () => {
+		const getPuzzle = vi.fn(async () => puzzle(0, '2026-11-27'));
+		const play = await load(fakeApi({ getPuzzle }), '2026-11-27');
+		expect(getPuzzle).toHaveBeenCalledWith('2026-11-27');
+		expect([play.puzzle?.date, play.phase]).toEqual(['2026-11-27', { kind: 'question', index: 0 }]);
 	});
 
 	it('says when there is no puzzle today', async () => {
@@ -123,6 +131,14 @@ describe('lockIn', () => {
 		const play = await lockIn(api, atQuestion(0, ['DEU']));
 		expect(play.phase).toEqual({ kind: 'reveal', index: 0 });
 		expect(play.puzzle?.questions[0].reveal).toEqual(revealOf(1));
+	});
+
+	it('loads the same past day again when its question was already submitted', async () => {
+		const getPuzzle = vi.fn(async () => puzzle(1, '2026-11-27'));
+		const api = fakeApi({ submitPicks: fail('already_submitted'), getPuzzle });
+		const play = await lockIn(api, { ...atQuestion(0, ['DEU']), puzzle: puzzle(0, '2026-11-27') });
+		expect(getPuzzle).toHaveBeenCalledWith('2026-11-27');
+		expect([play.puzzle?.date, play.phase]).toEqual(['2026-11-27', { kind: 'reveal', index: 0 }]);
 	});
 
 	it("loads today's puzzle when the old puzzle closed", async () => {

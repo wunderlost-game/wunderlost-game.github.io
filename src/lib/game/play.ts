@@ -47,10 +47,10 @@ export function firstOpen(puzzle: Puzzle): Phase {
 	return index < 0 ? { kind: 'done' } : { kind: 'question', index };
 }
 
-/** Loads today's puzzle. The server decides which day is today (spec section 8.6). */
-export async function load(api: Pick<GameApi, 'getPuzzle'>): Promise<Play> {
+/** Loads today's puzzle, or the puzzle of a past date. The server decides which day is today (spec section 8.6). */
+export async function load(api: Pick<GameApi, 'getPuzzle'>, date?: string): Promise<Play> {
 	try {
-		const puzzle = await api.getPuzzle();
+		const puzzle = await api.getPuzzle(date);
 		if (!puzzle) return { ...loading, phase: { kind: 'empty' }, message: MESSAGES.empty };
 		return { ...loading, puzzle, phase: firstOpen(puzzle) };
 	} catch (error) {
@@ -83,7 +83,7 @@ export async function lockIn(api: DayApi, play: Play): Promise<Play> {
 	} catch (error) {
 		const kind = kindOf(error);
 		if (kind === 'already_submitted') {
-			const fresh = await load(api);
+			const fresh = await load(api, puzzle.date);
 			const saved = fresh.puzzle?.questions[phase.index]?.reveal;
 			return saved ? { ...fresh, phase: { kind: 'reveal', index: phase.index } } : fresh;
 		}

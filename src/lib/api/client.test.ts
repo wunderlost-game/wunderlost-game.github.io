@@ -6,6 +6,7 @@ const fake = vi.hoisted(() => ({
 	signIns: 0,
 	signOutOptions: [] as unknown[],
 	signOutError: null as { message: string } | null,
+	rpcs: [] as [string, unknown][],
 	options: undefined as { auth?: { detectSessionInUrl?: boolean } } | undefined
 }));
 
@@ -27,10 +28,10 @@ vi.mock('@supabase/supabase-js', () => ({
 					return { data: {}, error: null };
 				}
 			},
-			rpc: async () => ({
-				data: { finished: 0, currentStreak: 0, bestStreak: 0 },
-				error: null
-			})
+			rpc: async (fn: string, args: unknown) => {
+				fake.rpcs.push([fn, args]);
+				return { data: { finished: 0, currentStreak: 0, bestStreak: 0 }, error: null };
+			}
 		};
 	}
 }));
@@ -46,6 +47,19 @@ beforeEach(async () => {
 	fake.signIns = 0;
 	fake.signOutOptions = [];
 	fake.signOutError = null;
+	fake.rpcs = [];
+});
+
+describe('the game calls of client.ts', () => {
+	it('sign in, then pass the date of a past day and the month on', async () => {
+		await api.getPuzzle('2026-11-28');
+		await api.getMyMonth('2026-11-01');
+		expect(fake.signIns).toBe(1);
+		expect(fake.rpcs).toEqual([
+			['get_puzzle', { p_date: '2026-11-28' }],
+			['get_my_month', { p_month: '2026-11-01' }]
+		]);
+	});
 });
 
 describe('the sign-in of client.ts', () => {
