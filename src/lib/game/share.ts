@@ -1,5 +1,6 @@
 import type { Puzzle } from '../api/types';
 import { category } from './categories';
+import { rankOf } from './end';
 import { formatScore } from './score';
 
 export const SITE = 'wunderlost-game.github.io';
@@ -27,18 +28,14 @@ export function totalScore(puzzle: Puzzle): number {
 	return puzzle.questions.reduce((sum, q) => sum + (q.reveal?.score ?? 0), 0);
 }
 
-/** A line score has no thousands separator ("1200"), as in spec section 3.3. */
-function lineScore(score: number): string {
-	return score < 0 ? `−${-score}` : String(score);
-}
-
-/** The text that the Share button copies (spec section 3.3 and decision 2 of this plan). */
+/** D1 (owner pick, 2026-11-30): the title with the rank, a green or red square for each pick, and the site. */
 export function shareText(puzzle: Puzzle): string {
-	const lines = resultLines(puzzle).map(
-		(l) =>
-			`${l.label.padEnd(10)}${l.marks.padEnd(8)}${l.multiplier.padEnd(2)}${lineScore(l.score).padStart(6)}`
-	);
-	return [`Wunderlost #${puzzle.number} · ${formatScore(totalScore(puzzle))}`, ...lines, SITE].join(
-		'\n'
-	);
+	const total = totalScore(puzzle);
+	const lines = puzzle.questions.flatMap((q) => {
+		if (!q.reveal) return [];
+		const squares = q.reveal.picks.map((p) => (p.correct ? '🟩' : '🟥')).join('');
+		const multiplier = q.reveal.multiplier === 1 ? '' : ` ×${q.reveal.multiplier}`;
+		return [`${squares} ${category(q.category).short}${multiplier}`];
+	});
+	return [`Wunderlost #${puzzle.number} · ${formatScore(total)} · ${rankOf(total).name}`, ...lines, SITE].join('\n');
 }

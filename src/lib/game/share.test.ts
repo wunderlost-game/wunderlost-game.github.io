@@ -30,7 +30,7 @@ function puzzle(reveals: (Reveal | null)[], categories = ['sports', 'food', 'ani
 }
 
 describe('shareText', () => {
-	it('gives the text of spec section 3.3, with a 10-character label column', () => {
+	it('gives the title with the rank, a line of squares for each question, and the site', () => {
 		const day = puzzle(
 			[
 				reveal(1, [true, true, true], 2, 60),
@@ -42,34 +42,29 @@ describe('shareText', () => {
 			['sports', 'food', 'animals', 'nature', 'culture']
 		);
 		expect(shareText(day).split('\n')).toEqual([
-			'Wunderlost #12 · 200',
-			'Sports    ✓✓✓     ×2    60',
-			'Food      ✓✓✗           15',
-			'Animals   ✓✓✓✓    ×3   120',
-			'Nature    ✗             −5',
-			'Culture   ✓             10',
+			'Wunderlost #12 · 200 · Captain',
+			'🟩🟩🟩 Sports ×2',
+			'🟩🟩🟥 Food',
+			'🟩🟩🟩🟩 Animals ×3',
+			'🟥 Nature',
+			'🟩 Culture',
 			'wunderlost-game.github.io'
 		]);
 	});
 
-	it('shows a lost gamble as ×0 with its negative score', () => {
+	it('shows a lost gamble as ×0, and a total under 0 with a real minus sign', () => {
 		const day = puzzle([
 			reveal(1, [true, true, true, false], 0, -5),
 			reveal(2, [false], 1, -5),
-			reveal(3, [true], 1, 10)
+			reveal(3, [false], 1, -5)
 		]);
 		expect(shareText(day).split('\n')).toEqual([
-			'Wunderlost #12 · 0',
-			'Sports    ✓✓✓✗    ×0    −5',
-			'Food      ✗             −5',
-			'Animals   ✓             10',
+			'Wunderlost #12 · −15 · Deckhand',
+			'🟩🟩🟩🟥 Sports ×0',
+			'🟥 Food',
+			'🟥 Animals',
 			'wunderlost-game.github.io'
 		]);
-	});
-
-	it('keeps the 9-letter label "Landmarks" apart from the marks', () => {
-		const day = puzzle([reveal(1, [true, true, true], 2, 60)], ['landmarks']);
-		expect(shareText(day).split('\n')[1]).toBe('Landmarks ✓✓✓     ×2    60');
 	});
 });
 
