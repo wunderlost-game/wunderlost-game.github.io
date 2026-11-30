@@ -47,19 +47,18 @@
 	}
 
 	/* On a phone (stacked), only the question shows, so the map gets the room (owner, 2026-11-30: "Make the header smaller, only
-	   show the question"). The late line, the name of the game (the link to the home page), the category and the question
-	   number stay for screen readers (as .sr-only in app.css). With the keyboard focus on the link, its line shows again. */
-	:global(.stacked) :is(header:not(:focus-within), .late) {
+	   show the question"). The name of the game goes: the map has a home control there (WorldMap). The late line, the category
+	   and the question number stay for screen readers (as .sr-only in app.css). */
+	:global(.stacked) .home {
+		display: none;
+	}
+
+	:global(.stacked) :is(header, .late) {
 		position: absolute;
 		width: 1px;
 		height: 1px;
 		overflow: hidden;
 		clip-path: inset(50%);
 		white-space: nowrap;
-	}
-
-	:global(.stacked) .home {
-		padding: 0.2rem 0;
-		font-size: 1.1rem;
 	}
 </style>

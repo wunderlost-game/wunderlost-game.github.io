@@ -11,6 +11,8 @@
 	/** The picks box is closed. It stays so for the whole visit, also on the next question (owner requests, 2026-11-29: the phone,
 	    then the desktop column too). */
 	let folded = $state(false);
+	/** A phone closed the box at its start (once for the visit). After that, the choice of the player stays. */
+	let foldSet = false;
 
 	/** Loads a file of static/map once for the whole visit. */
 	function load<T>(file: 'world.json' | 'world-10m.json'): Promise<T> {
@@ -61,6 +63,7 @@
 		MapMouseEvent,
 		SymbolLayerSpecification
 	} from 'maplibre-gl';
+	import { resolve } from '$app/paths';
 	import { cubicOut } from 'svelte/easing';
 	import { prefersReducedMotion } from 'svelte/motion';
 	import { CAPS, RH, RING_R, RX, RY, ZOOM_SLOW, stopMotion } from '#lib/game/dial';
@@ -226,6 +229,13 @@
 	/** With a bar, the picks box can close. */
 	const foldable = $derived(!!bar);
 	const shut = $derived(foldable && folded);
+	// A phone starts with the picks box closed, so the circle of the map starts large (owner, 2026-11-30). The player picks on
+	// the map, and a tap on the count or on the fold button opens the box.
+	$effect(() => {
+		if (!stacked || foldSet) return;
+		foldSet = true;
+		folded = true;
+	});
 	/** The height of the column for the globe: no higher than the screen lets it be (tight). */
 	const fitPanel = $derived(Math.min(panelHeight, boxHeight - zoomHeight - 3 * GAP_PX));
 	/** Screen pixels between the bottom of the column and the zoom buttons. */
@@ -246,6 +256,8 @@
 		const floor = stacked ? boxHeight - bodyHeight - 2 * GAP_PX : boxHeight - GAP_PX;
 		const dial = { x: GAP_PX, y: floor - RH };
 		const round = [{ x: dial.x + RX, y: dial.y + RY, r: RING_R }, ...CAPS.map((c) => ({ x: dial.x + c.x, y: dial.y + c.y, r: c.r }))];
+		// The home control of a phone: a circle of 13.5 px in the middle of its 44 px tap area, at the top left of the free part.
+		if (stacked) round.push({ x: GAP_PX + 22, y: top + 22, r: 13.5 });
 		// The fold button: a circle of 13.5 px in the middle of its 44 px tap area, 8 px past the edge of the picks box (.fold).
 		if (foldable) round.push({ x: stacked ? boxWidth / 2 : boxWidth - GAP_PX - panelWidth / 2, y: stacked ? floor : fitPanel + 2 * GAP_PX, r: 13.5 });
 		const buttons = [{ x: boxWidth - GAP_PX - zoomWidth, y: floor - zoomHeight, w: zoomWidth, h: zoomHeight }];
@@ -1988,6 +2000,15 @@
 	style:--between="{Math.max(0, between)}px"
 	style:--lens={lens && `circle(${lens.r + 0.5}px at ${lens.x}px ${lens.y}px)`}
 >
+	{#if stacked}
+		<!-- A phone shows only the question in its header (QuestionHead), so the link to the home page is here (owner, 2026-11-30). -->
+		<a class="home-control" href={resolve('/')} aria-label="Home">
+			<svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true">
+				<circle cx="14" cy="14" r="13" />
+				<path d="M8.2 14.4 14 8.8l5.8 5.6M10 13.2v6h8v-6" />
+			</svg>
+		</a>
+	{/if}
 	<div
 		class="panel"
 		class:tight
@@ -2376,12 +2397,12 @@
 		width: 40px;
 		height: 45px;
 	}
-	/* Left of the rose (40 px wide, 16 px from the right edge). */
+	/* Between the home control at the left and the rose at the right (40 px wide, 16 px from the right edge). */
 	.stacked .label {
-		top: calc(var(--head) + 16px);
+		top: calc(var(--head) + 20px);
 		bottom: auto;
-		left: 8px;
-		max-width: calc(100% - 72px);
+		left: 56px;
+		max-width: calc(100% - 56px - 64px);
 	}
 	/* The fold button of the picks box: a round tab on its edge toward the map, mostly outside the box. Its tap area is 44 × 44 px.
 	   In the column at the top right it is on the bottom edge; stacked, on the top edge. */
@@ -2413,12 +2434,29 @@
 		cursor: pointer;
 		-webkit-tap-highlight-color: transparent;
 	}
-	.fold circle {
+	/* The link to the home page on a phone: a circle as the fold button, in a tap area of 44 px, at the top left of the free
+	   part. The circle of the map stays clear of it (fit). */
+	.home-control {
+		position: absolute;
+		top: calc(var(--head) + 16px);
+		left: 8px;
+		z-index: 1;
+		display: grid;
+		place-items: center;
+		width: 44px;
+		height: 44px;
+		border-radius: 50%;
+		color: var(--ink);
+		-webkit-tap-highlight-color: transparent;
+	}
+	.fold circle,
+	.home-control circle {
 		fill: var(--card);
 		stroke: var(--ink);
 		stroke-width: 1;
 	}
-	.fold path {
+	.fold path,
+	.home-control path {
 		fill: none;
 		stroke: currentColor;
 		stroke-width: 1.8;
