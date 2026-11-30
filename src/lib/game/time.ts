@@ -22,3 +22,11 @@ export function formatDate(iso: string): string {
 		timeZone: 'UTC'
 	});
 }
+
+/** The date of a past day in the address (plan 2026-11-30-past-days): a real YYYY-MM-DD date, or null. */
+export function dayParam(text: string | null): string | null {
+	if (!text || !/^\d{4}-\d{2}-\d{2}$/.test(text)) return null;
+	// "2026-02-30" becomes 2 March, so a date that does not exist does not come back the same.
+	const day = new Date(`${text}T00:00:00Z`);
+	return !Number.isNaN(day.getTime()) && day.toISOString().startsWith(text) ? text : null;
+}

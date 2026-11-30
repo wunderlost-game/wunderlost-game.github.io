@@ -4,6 +4,7 @@
 	import { resolve } from '$app/paths';
 	import { api } from '#lib/api/client';
 	import { load, loading, lockIn, next, type Play } from '#lib/game/play';
+	import { dayParam } from '#lib/game/time';
 	import Countdown from '#lib/ui/Countdown.svelte';
 	import EndScreenView from '#lib/ui/end/EndScreen.svelte';
 	import MapHost from '#lib/ui/MapHost.svelte';
@@ -41,8 +42,7 @@
 
 	onMount(() => {
 		// The site is prerendered, so the date comes from the address in the browser.
-		const param = new URLSearchParams(location.search).get('date');
-		date = param && /^\d{4}-\d{2}-\d{2}$/.test(param) ? param : null;
+		date = dayParam(new URLSearchParams(location.search).get('date'));
 		start();
 	});
 </script>

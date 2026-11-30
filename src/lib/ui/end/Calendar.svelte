@@ -15,17 +15,33 @@
 	// The calendar starts at the month of today. A new day mounts a new end screen (the key of the home page).
 	let month = $state(untrack(() => monthOf(today)));
 	let shown = $state<{ month: string; data: Month } | null>(null);
+	/** Each tap of an arrow loads again, also the same month after a failed call. */
+	let tries = $state(0);
+	let failed = $state(false);
 
 	$effect(() => {
+		void tries;
 		const wanted = month;
 		let live = true;
 		// When the call fails, the calendar keeps its month, or does not show at all.
 		getMonth(wanted).then(
-			(data) => live && (shown = { month: wanted, data }),
-			(error: unknown) => console.error(error)
+			(data) => {
+				if (!live) return;
+				shown = { month: wanted, data };
+				failed = false;
+			},
+			(error: unknown) => {
+				console.error(error);
+				if (live) failed = true;
+			}
 		);
 		return () => (live = false);
 	});
+
+	function go(from: string, n: number) {
+		month = shiftMonth(from, n);
+		tries++;
+	}
 
 	const weeks = $derived.by(() => {
 		if (!shown) return [];
@@ -43,11 +59,14 @@
 {#if shown}
 	{@const first = shown.data.first}
 	{@const from = shown.month}
+	<!-- aria-disabled, not disabled: a disabled button loses the keyboard focus when it is the last month. -->
+	{@const atFirst = !first || from <= monthOf(first)}
+	{@const atToday = from >= monthOf(today)}
 	<div class="calendar" data-stamp>
 		<div class="pager">
-			<button class="button arrow" aria-label="Month before" disabled={!first || from <= monthOf(first)} onclick={() => (month = shiftMonth(from, -1))}>‹</button>
+			<button class="button arrow" aria-label="Month before" aria-disabled={atFirst} onclick={() => atFirst || go(from, -1)}>‹</button>
 			<h2 aria-live="polite">{monthTitle(from)}</h2>
-			<button class="button arrow" aria-label="Month after" disabled={from >= monthOf(today)} onclick={() => (month = shiftMonth(from, 1))}>›</button>
+			<button class="button arrow" aria-label="Month after" aria-disabled={atToday} onclick={() => atToday || go(from, 1)}>›</button>
 		</div>
 		<table>
 			<thead>
@@ -76,6 +95,7 @@
 				{/each}
 			</tbody>
 		</table>
+		{#if failed}<p class="muted" role="status">The month did not load. Try the arrow again.</p>{/if}
 		<ul class="key" aria-label="The outline colour of each rank">
 			{#each RANKS as name, i (name)}<li class="r{i}">{name}</li>{/each}
 		</ul>
@@ -106,6 +126,12 @@
 		padding: 0 0.7rem;
 		font-size: 1.4rem;
 		line-height: 1;
+	}
+
+	/* As .button:disabled. No pointer events, so the hover look does not show. */
+	.arrow[aria-disabled='true'] {
+		opacity: 0.45;
+		pointer-events: none;
 	}
 
 	table {
