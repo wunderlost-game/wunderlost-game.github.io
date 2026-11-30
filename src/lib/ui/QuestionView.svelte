@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
 	import { resolve } from '$app/paths';
 	import type { PuzzleQuestion } from '#lib/api/types';
 	import { category } from '#lib/game/categories';
@@ -9,7 +8,7 @@
 	import CountrySearch from './CountrySearch.svelte';
 	import PickSlots from './PickSlots.svelte';
 	import Prompt from './Prompt.svelte';
-	import WorldMap from './WorldMap.svelte';
+	import MapPanel from './MapPanel.svelte';
 
 	let {
 		question,
@@ -34,8 +33,8 @@
 	} = $props();
 
 	let heading = $state<HTMLHeadingElement>();
-	// A new screen moves focus here, so a screen reader reads the new question.
-	onMount(() => heading?.focus());
+	// A new screen moves focus here, so a screen reader reads the new question. The map of the day shows the heading after the view starts.
+	$effect(() => heading?.focus());
 
 	function change(next: string[]) {
 		const cue = pickCue(picks, next);
@@ -50,7 +49,7 @@
 	}
 </script>
 
-<WorldMap picked={picks} onpick={(code) => change(togglePick(picks, code))}>
+<MapPanel picked={picks} onpick={(code) => change(togglePick(picks, code))}>
 	{#snippet head()}
 		<header>
 			<a class="home display" href={resolve('/')}>Wunderlost</a>
@@ -76,7 +75,7 @@
 		</div>
 		{@render problem()}
 	{/snippet}
-</WorldMap>
+</MapPanel>
 
 {#snippet problem()}
 	{#if message}

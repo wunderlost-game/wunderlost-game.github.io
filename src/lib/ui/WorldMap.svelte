@@ -55,7 +55,7 @@
 	import { cubicOut } from 'svelte/easing';
 	import { prefersReducedMotion } from 'svelte/motion';
 	import { CAPS, RH, RING_R, RX, RY, ZOOM_SLOW, stopMotion } from '#lib/game/dial';
-	import { drawAmount, drawStep, fitFactor, globeEdge, globeZoom, inkOf, isFacing, landFeatures, middle, middleFit, shapeLabel, washOf, type MapShape } from '#lib/game/map';
+	import { drawAmount, drawStep, fitFactor, globeEdge, globeZoom, inkOf, isFacing, landFeatures, middle, middleFit, shapeLabel, washOf, type MapShape, type Wash } from '#lib/game/map';
 	import { MARK_GAP_PX, MARK_MIN, MARK_SIZES, MARK_SPACING, MARK_STEPS, RIPPLE_FACTORS } from '#lib/game/marks.js';
 	import { ART_BOX, SEA_ART, drawSvg, rhumbLines, seaArt } from '#lib/game/sea.js';
 	import { TURN_MS, audio, revealAt } from '#lib/game/sound';
@@ -112,6 +112,14 @@
 	const PICK_MS = 180;
 	const VERIFY_MS = 400;
 	const HATCH_MS = 600;
+	/**
+	 * On Next question, the picks, the seals and the hatch of the reveal fade out in FADE_MS. Then the globe moves back to the start
+	 * view in HOME_MS (owner, 2026-11-30: "when the map "resets" can we make it smoother?"). With reduced motion, the globe does not
+	 * move: it fades out and in again, CROSS_MS each way.
+	 */
+	const FADE_MS = 400;
+	const HOME_MS = 1200;
+	const CROSS_MS = 150;
 	/** The wax seal of a pick, in screen pixels: an edge with 12 lobes, a ring and a small star with 4 points. */
 	const SEAL_R = 7;
 	const SEAL = Array.from({ length: 72 }, (_, i) => {
@@ -150,9 +158,15 @@
 		bar?: Snippet<[() => void]>;
 	} = $props();
 
-	/** The reveal times (revealAt) count from here. */
+	/** The times of the colour changes and the timers count from here. */
 	const mountedAt = performance.now();
 	const elapsed = () => performance.now() - mountedAt;
+	/** The reveal times (revealAt) count from here: the time (ms after mountedAt) when the answers came. */
+	let revealFrom = $state(0);
+	/** The timers of the reveal. Next question stops them. */
+	const timers: ReturnType<typeof setTimeout>[] = [];
+	/** Does `act` at `ms` after mountedAt. */
+	const at = (ms: number, act: () => void) => timers.push(setTimeout(act, Math.max(0, ms - elapsed())));
 
 	let failed = $state(false);
 	let ready = $state(false);
@@ -186,6 +200,16 @@
 	let stepper: ReturnType<typeof setTimeout> | undefined;
 	/** The zoom at the end of the button zoom in progress. A second tap continues from there. */
 	let goal: number | undefined;
+	/**
+	 * A move of the globe by the code: a turn, a fold, the way back to the start view. `to` gives its end in the free part of now.
+	 * With no `to`, the globe waits for a move. While a move waits or runs, a change of the free part (a new panel) goes into the
+	 * move, so the globe does not jump.
+	 */
+	type Target = () => { center?: [number, number]; zoom?: number };
+	let steer: { to?: Target; end?: number } | undefined;
+	let steerTimer: ReturnType<typeof setTimeout> | undefined;
+	/** True from Next question until the seals of the reveal have faded out: they fade instead of lifting (lift). */
+	let clearing = false;
 
 	const stacked = $derived(boxWidth > 0 && boxWidth < STACK_PX && boxHeight > boxWidth);
 	/** With a bar, the picks box can close. */
@@ -226,6 +250,15 @@
 		);
 		return { size: 2 * r, x, y };
 	});
+	/** The map padding that puts the centre of the globe at the centre of the fit. */
+	const padding = $derived(
+		fit && {
+			left: Math.max(0, 2 * fit.x - boxWidth),
+			right: Math.max(0, boxWidth - 2 * fit.x),
+			top: Math.max(0, 2 * fit.y - boxHeight),
+			bottom: Math.max(0, boxHeight - 2 * fit.y)
+		}
+	);
 	const answerSet = $derived(new Set(answers ?? []));
 	const pickedSet = $derived(new Set(picked));
 	/** On the reveal: the correct countries that the player did not pick. */
@@ -419,13 +452,31 @@
 		if (fades.length) frame = requestAnimationFrame(tick);
 	}
 
+	/** The land of each wash (washOf). A missed answer keeps its vellum land: it gets the hatch. */
+	const LAND: Record<Wash, string> = { pick: pickLand, right: rightLand, wrong: wrongLand, missed: vellum };
+	/**
+	 * Gives a country the land of its wash now: ochre for a pick, sap green or rose madder on the reveal, else vellum. The colour
+	 * changes in `duration` ms from `start` (ms after mountedAt). Each change of the colour of a pick goes through here.
+	 */
+	function wash(code: string, start: number, duration: number) {
+		const now = washOf(code, picked, answers);
+		fade(code, now ? LAND[now] : vellum, start, duration);
+	}
+
 	/** Question: a pick turns ochre. A removed pick turns back to vellum. */
 	let waxed = new Set<string>();
-	$effect(() => {
+	/** True while the map shows a reveal. On the map of the day (MapHost), the answers come with Lock in and go with Next question. */
+	let revealing = untrack(() => !!answers);
+	// Before the DOM changes: the seals must know their stamp times (shownAt) on Lock in, and that they fade out (clearing) on Next question.
+	$effect.pre(() => {
+		if (!!answers !== revealing) {
+			revealing = !!answers;
+			untrack(revealing ? startReveal : endReveal);
+		}
 		if (answers) return;
 		const now = untrack(elapsed);
-		for (const code of picked) if (!waxed.has(code)) fade(code, pickLand, now, PICK_MS);
-		for (const code of waxed) if (!pickedSet.has(code)) fade(code, vellum, now, PICK_MS);
+		for (const code of picked) if (!waxed.has(code)) wash(code, now, PICK_MS);
+		for (const code of waxed) if (!pickedSet.has(code)) wash(code, now, PICK_MS);
 		waxed = new Set(picked);
 	});
 
@@ -437,15 +488,42 @@
 		const globe = map;
 		if (!globe || !center) return;
 		stopSteps();
-		const size = factor ? { zoom: leastZoom(globe, center[1], factor) } : {};
+		const size = () => (factor ? { zoom: leastZoom(globe, center[1], factor) } : {});
 		// The clicks and the edge blur are for the zoom of the player: none while the reveal turns (zoomFrame).
 		if (factor) quietUntil = performance.now() + TURN_MS + 100;
 		if (!prefersReducedMotion.current) {
-			globe.easeTo({ center, ...size, duration: TURN_MS });
+			steerTo(() => ({ center, ...size() }), TURN_MS);
 			return;
 		}
 		const cos = (latitude: number) => Math.cos((latitude * Math.PI) / 180);
-		globe.jumpTo({ center, zoom: globe.getZoom() + Math.log2(cos(center[1]) / cos(globe.getCenter().lat)), ...size });
+		if (steer) endSteer();
+		globe.jumpTo({ center, zoom: globe.getZoom() + Math.log2(cos(center[1]) / cos(globe.getCenter().lat)), ...size() });
+	}
+
+	/** Moves the globe to `to()` in `duration` ms, in the free part of the screen (see steer). */
+	function steerTo(to: Target, duration: number) {
+		const globe = map;
+		if (!globe || !padding) return;
+		const move = { to, end: performance.now() + duration };
+		steer = move;
+		globe.easeTo({ ...to(), padding, duration });
+		clearTimeout(steerTimer);
+		steerTimer = setTimeout(() => steer === move && endSteer(), duration + 50);
+	}
+
+	/** The end of a move of the code: the globe gets the least size and the padding of the free part of now. */
+	function endSteer() {
+		steer = undefined;
+		clearTimeout(steerTimer);
+		if (!map || !fit || !padding) return;
+		leastSize = fit.size;
+		map.setPadding(padding);
+	}
+
+	/** The player moves the globe: a move of the code stops. */
+	function takeOver() {
+		stopSteps();
+		if (steer) endSteer();
 	}
 
 	/** A pick by the search box can be on the far side of the globe. The globe turns to it. */
@@ -460,22 +538,11 @@
 
 	onMount(() => {
 		let gone = false;
-		const timers: ReturnType<typeof setTimeout>[] = [];
 		Promise.all([loadLibrary(), load<World>('world.json')])
 			.then(([library, world]) => {
 				if (gone || !container) return;
-				const geometries = world.objects.land.geometries;
+				geometries = world.objects.land.geometries;
 				pinPlaces = new Map(geometries.flatMap(({ properties: p }) => (p.code && p.pin ? [[p.code, p.pin]] : [])));
-				// On the reveal, the picks and the answers join no group: their rings and the hatch show.
-				const shown = new Set(answers ? [...answers, ...picked] : []);
-				const dotsOf = (isShown: boolean): FeatureCollection => ({
-					type: 'FeatureCollection',
-					features: geometries.flatMap(({ properties: { dot, ...properties } }) =>
-						dot && shown.has(properties.code ?? '') === isShown
-							? [{ type: 'Feature', properties, geometry: { type: 'Point', coordinates: dot } }]
-							: []
-					)
-				});
 				const isGroup: ExpressionSpecification = ['has', 'point_count'];
 				const pip = { 'circle-radius': PIP_PX, 'circle-color': ink };
 				const tap = { 'circle-radius': TAP_PX, 'circle-opacity': 0 };
@@ -487,11 +554,9 @@
 					['to-color', ['coalesce', ['feature-state', 'color'], vellum]]
 				];
 				const town = { 'circle-radius': DOT_PX, 'circle-color': fill, 'circle-stroke-color': ink, 'circle-stroke-width': 1 };
-				const isMissed: ExpressionSpecification = ['in', ['get', 'code'], ['literal', missed]];
 				// Antarctica around the South Pole is a fill closed through the pole and a coast line (landFeatures): each layer takes one.
 				const notPoleFill: ExpressionSpecification = ['!=', ['get', 'pole'], 'fill'];
 				const notPoleLine: ExpressionSpecification = ['!=', ['get', 'pole'], 'line'];
-				const hatchFade = { duration: prefersReducedMotion.current ? 0 : HATCH_MS, delay: 0 };
 
 				/** The land layers of one source: ripple lines, coast, land and borders. */
 				const landLayers = (source: string, minzoom = 0): { under: LayerSpecification[]; over: LayerSpecification[] } => {
@@ -514,13 +579,9 @@
 							filter: notPoleFill,
 							paint: { 'line-color': sepia, 'line-width': BORDER_PX, 'line-dasharray': DASH_PX.map((n) => n / BORDER_PX) }
 						},
-						// On the reveal, each missed answer gets a hatch and an edge in the colour of a right seal.
-						...(answers
-							? ([
-									{ id: `${source}-hatch`, type: 'fill', source, filter: isMissed, paint: { 'fill-pattern': 'hatch', 'fill-opacity': 0, 'fill-opacity-transition': hatchFade } },
-									{ id: `${source}-hatch-edge`, type: 'line', source, filter: isMissed, paint: { 'line-color': rightSeal, 'line-width': 1, 'line-opacity': 0, 'line-opacity-transition': hatchFade } }
-								] satisfies LayerSpecification[])
-							: [])
+						// On the reveal, each missed answer gets a hatch and an edge in the colour of a right seal (showHatch).
+						{ id: `${source}-hatch`, type: 'fill', source, filter: missedFilter(), paint: { 'fill-pattern': 'hatch', 'fill-opacity': 0 } },
+						{ id: `${source}-hatch-edge`, type: 'line', source, filter: missedFilter(), paint: { 'line-color': rightSeal, 'line-width': 1, 'line-opacity': 0 } }
 					]
 					};
 					const from = (list: LayerSpecification[]) =>
@@ -608,18 +669,14 @@
 								layout: { 'icon-image': 'dot-group', 'icon-pitch-alignment': 'map', 'icon-allow-overlap': true, 'icon-ignore-placement': true }
 							},
 							{ id: 'shown', type: 'circle', source: 'shown', paint: town },
-							...(answers
-								? ([
-										{
-											id: 'dot-hatch',
-											type: 'symbol',
-											source: 'shown',
-											filter: isMissed,
-											layout: { 'icon-image': 'dot-hatch', 'icon-allow-overlap': true, 'icon-ignore-placement': true },
-											paint: { 'icon-opacity': 0, 'icon-opacity-transition': hatchFade }
-										}
-									] satisfies LayerSpecification[])
-								: []),
+							{
+								id: 'dot-hatch',
+								type: 'symbol',
+								source: 'shown',
+								filter: missedFilter(),
+								layout: { 'icon-image': 'dot-hatch', 'icon-allow-overlap': true, 'icon-ignore-placement': true },
+								paint: { 'icon-opacity': 0 }
+							},
 							{ id: 'shown-pip', type: 'circle', source: 'shown', paint: pip }
 						]
 					}
@@ -643,8 +700,8 @@
 					zoomMoved(globe);
 				});
 				globe.on('movestart', (event: { originalEvent?: Event }) => {
-					// A finger, the mouse or the wheel stops a button zoom.
-					if (event.originalEvent) stopSteps();
+					// A finger, the mouse or the wheel stops a button zoom and a move of the code.
+					if (event.originalEvent) takeOver();
 				});
 				globe.on('moveend', () => {
 					// While the WebGL context is lost, there is no style.
@@ -706,7 +763,7 @@
 					frame ||= requestAnimationFrame(tick);
 					showFeatures(globe);
 					hideFar(globe);
-					if (answers) reveal(globe, timers);
+					if (answers) reveal(globe);
 				});
 				map = globe;
 			})
@@ -717,6 +774,7 @@
 		return () => {
 			gone = true;
 			timers.forEach(clearTimeout);
+			clearTimeout(steerTimer);
 			cancelAnimationFrame(frame);
 			cancelAnimationFrame(drawFrame);
 			stopSteps();
@@ -726,20 +784,118 @@
 		};
 	});
 
+	/** The countries of world.json, for the dots of the small countries. */
+	let geometries: World['objects']['land']['geometries'] = [];
+	/** The dots of the small countries: in groups, or (`isShown`) on the reveal the picks and the answers, so their rings and the hatch show. */
+	function dotsOf(isShown: boolean): FeatureCollection {
+		const apart = new Set(answers ? [...answers, ...picked] : []);
+		return {
+			type: 'FeatureCollection',
+			features: geometries.flatMap(({ properties: { dot, ...properties } }) =>
+				dot && apart.has(properties.code ?? '') === isShown ? [{ type: 'Feature', properties, geometry: { type: 'Point', coordinates: dot } }] : []
+			)
+		};
+	}
+
+	/** Puts the dots of the small countries in groups or apart, as the answers and the picks are now (dotsOf). */
+	function showDots(globe: GlobeMap) {
+		(globe.getSource('dots') as GeoJSONSource).setData(dotsOf(false));
+		(globe.getSource('shown') as GeoJSONSource).setData(dotsOf(true));
+	}
+
+	/** The missed answers, for the filter of the hatch layers. */
+	const missedFilter = (): ExpressionSpecification => ['in', ['get', 'code'], ['literal', missed]];
+	/** The hatch layers of the missed answers and their opacity properties. */
+	const HATCH = [
+		['land-hatch', 'fill-opacity'],
+		['land-hatch-edge', 'line-opacity'],
+		['detail-hatch', 'fill-opacity'],
+		['detail-hatch-edge', 'line-opacity'],
+		['dot-hatch', 'icon-opacity']
+	] as const;
+	/** Shows or hides the hatch on the missed answers in `ms`. */
+	function showHatch(globe: GlobeMap, on: boolean, ms: number) {
+		for (const [id, key] of HATCH) {
+			globe.setPaintProperty(id, `${key}-transition`, { duration: prefersReducedMotion.current ? 0 : ms, delay: 0 });
+			const source = id.split('-')[0];
+			globe.setPaintProperty(id, key, !on ? 0 : source === 'dot' ? 1 : levelOpacity(source, 1));
+		}
+	}
+
+	/** Lock in: the answers come. The reveal starts from the view of the player. */
+	function startReveal() {
+		revealFrom = elapsed();
+		const globe = map;
+		// Before the map is ready, its load starts the reveal.
+		if (!globe || !ready) return;
+		shownAt = revealFrom;
+		// The globe waits for the first turn of the reveal: the change of the free part (the new panel) goes into that turn. With
+		// reduced motion, the turn is a jump: the change of the free part comes in the same jump. If no turn comes, it ends later.
+		const wait = {};
+		steer = wait;
+		at(revealFrom + revealAt(0), () => steer === wait && endSteer());
+		reveal(globe);
+	}
+
+	/**
+	 * Next question: the answers go. The picks, the seals and the hatch of the reveal fade out, then the globe moves back to the
+	 * start view. With reduced motion, the globe fades out, changes and fades in again.
+	 */
+	function endReveal() {
+		timers.forEach(clearTimeout);
+		timers.length = 0;
+		waxed = new Set();
+		label = '';
+		const still = prefersReducedMotion.current;
+		const codes = new Set([...colours.keys(), ...fades.map((f) => f.code)]);
+		const clear = () => {
+			for (const code of codes) wash(code, elapsed(), FADE_MS);
+			if (map && ready) showHatch(map, false, FADE_MS);
+		};
+		const [globe, box] = [map, container];
+		if (!globe || !ready || !box) {
+			clear();
+			return;
+		}
+		clearing = true;
+		// The globe waits until the picks have faded: the change of the free part (the new panel) goes into the move back.
+		const wait = {};
+		steer = wait;
+		const home: Target = () => ({ center: START, zoom: leastZoom(globe, START[1]) });
+		// The opacity animations of the page (Web Animations): the CSS of the page stops CSS animations with reduced motion.
+		if (still) box.animate([{ opacity: 1 }, { opacity: 0 }], { duration: CROSS_MS, fill: 'forwards' });
+		else clear();
+		at(elapsed() + (still ? CROSS_MS + 20 : FADE_MS), () => {
+			clearing = false;
+			if (still) clear();
+			showDots(globe);
+			// The player can take the globe in the meantime (takeOver): then it stays with the player.
+			if (steer === wait && still) {
+				endSteer();
+				globe.jumpTo(home());
+			} else if (steer === wait) {
+				quietUntil = performance.now() + HOME_MS + 100;
+				steerTo(home, HOME_MS);
+			}
+			if (!still) return;
+			const shown = box.animate([{ opacity: 0 }, { opacity: 1 }], { duration: CROSS_MS });
+			for (const fade of box.getAnimations()) if (fade !== shown) fade.cancel();
+		});
+	}
+
 	/** The reveal: the globe turns to each pick in turn, and its colour changes when its seal stamps. Then the missed answers show. */
-	function reveal(globe: GlobeMap, timers: ReturnType<typeof setTimeout>[]) {
-		const at = (ms: number, act: () => void) => timers.push(setTimeout(act, Math.max(0, ms - elapsed())));
+	function reveal(globe: GlobeMap) {
+		// The picks and the answers leave the groups of dots, and the hatch layers get the missed answers.
+		showDots(globe);
+		for (const [id] of HATCH) globe.setFilter(id, missedFilter());
 		// With reduced motion, the colours and the hatch show at once, as the seals do (no CSS animations). The globe still jumps to each pick.
 		const still = prefersReducedMotion.current;
 		picked.forEach((code, step) => {
-			at(revealAt(step) - TURN_MS, () => turnTo(pinPlaces.get(code) ?? null, REVEAL_ZOOM));
-			// When its seal stamps, a right pick turns from ochre to sap green, a wrong pick to rose madder.
-			const to = washOf(code, picked, answers) === 'right' ? rightLand : wrongLand;
-			if (still) paint(code, to);
-			else {
-				paint(code, pickLand);
-				fade(code, to, revealAt(step), VERIFY_MS);
-			}
+			at(revealFrom + revealAt(step) - TURN_MS, () => turnTo(pinPlaces.get(code) ?? null, REVEAL_ZOOM));
+			// When its seal stamps, a right pick turns from ochre to sap green, a wrong pick to rose madder. It is ochre until then,
+			// also when the map was not ready for the fade of the pick.
+			if (!still) paint(code, LAND.pick);
+			wash(code, revealFrom + (still ? 0 : revealAt(step)), VERIFY_MS);
 		});
 		const n = picked.length;
 		const places = missed.flatMap((code) => {
@@ -748,19 +904,13 @@
 		});
 		// The missed answers: as near as REVEAL_ZOOM when they all fit, else back to the whole globe.
 		const centre = middle(places);
-		at(revealAt(n) - TURN_MS, () => {
+		at(revealFrom + revealAt(n) - TURN_MS, () => {
 			const { lng, lat } = globe.getCenter();
 			if (centre) turnTo(centre, fitFactor(places, centre, REVEAL_ZOOM, fit?.size ?? 1, cameraDistance(globe)));
 			else if (places.length) turnTo([lng, lat], 1);
 		});
-		// The hatch fades in (the transition in its layers).
-		at(still ? 0 : revealAt(n), () => {
-			for (const source of ['land', 'detail']) {
-				globe.setPaintProperty(`${source}-hatch`, 'fill-opacity', levelOpacity(source, 1));
-				globe.setPaintProperty(`${source}-hatch-edge`, 'line-opacity', levelOpacity(source, 1));
-			}
-			globe.setPaintProperty('dot-hatch', 'icon-opacity', 1);
-		});
+		// The hatch fades in.
+		at(revealFrom + (still ? 0 : revealAt(n)), () => showHatch(globe, true, HATCH_MS));
 	}
 
 	/**
@@ -1324,49 +1474,40 @@
 
 	/** The zoom limits and the start view follow the free part of the screen. */
 	let fitted: { size: number; distance: number } | undefined;
-	/** The size of the globe at the start zoom for the zoom limit. While the globe moves after a fold, the smaller of the two. */
+	/** The size of the globe at the start zoom for the zoom limit. While a move of the code waits or runs (steer), the smaller of the two. */
 	let leastSize = 1;
-	/** While the globe moves after a fold: the zoom factor of the player from before the move. */
-	let folding: { factor: number } | undefined;
 	$effect(() => {
-		if (!map || !fit) return;
+		if (!map || !fit || !padding) return;
 		const globe = map;
-		const { size, x, y } = fit;
-		const [w, h] = [boxWidth, boxHeight];
+		const { size } = fit;
 		const latitude = globe.getCenter().lat;
 		const distance = cameraDistance(globe);
 		// The zoom of the player as a factor of the old start zoom at this latitude. It stays the same with the new start zoom.
-		const factor = folding ? folding.factor : fitted ? globe.getZoom() - globeZoom(fitted.size, latitude, fitted.distance) : 0;
-		const padding = { left: Math.max(0, 2 * x - w), right: Math.max(0, w - 2 * x), top: Math.max(0, 2 * y - h), bottom: Math.max(0, h - 2 * y) };
+		const factor = fitted ? globe.getZoom() - globeZoom(fitted.size, latitude, fitted.distance) : 0;
 		// The globe is never smaller than at the start. MapLibre keeps its size on the screen when the centre moves to another latitude.
 		globe.setTransformConstrain((center, zoom) => {
 			const next = center.wrap();
 			next.lat = Math.max(-MAX_LATITUDE, Math.min(MAX_LATITUDE, next.lat));
 			return { center: next, zoom: Math.max(globeZoom(leastSize, next.lat, cameraDistance(globe)), Math.min(MAX_ZOOM, zoom)) };
 		});
-		const zoom = globeZoom(size, latitude, distance) + factor;
-		// After the picks box opens or closes, the globe moves smoothly into the new free part (owner bug, 2026-11-29: with the
-		// box closed, the globe stayed in the small space above the open box, high and to the right).
-		// A second change during the move (the box gets its height later) starts the move again to the new place.
-		if (fitted && performance.now() - foldAt < FOLD_WAIT_MS && !prefersReducedMotion.current && (folding || !globe.isMoving())) {
-			folding = { factor };
+		if (fitted && steer) {
+			// A move of the code waits or runs: it goes to its end in the new free part, in the time that is left. A second
+			// change during a fold (the box gets its height later) moves it again to the new place.
+			leastSize = Math.min(leastSize, size);
+			const { to, end } = steer;
+			if (to && end) globe.easeTo({ ...to(), padding, duration: Math.max(0, end - performance.now()) });
+		} else if (fitted && performance.now() - foldAt < FOLD_WAIT_MS && !prefersReducedMotion.current && !globe.isMoving()) {
+			// After the picks box opens or closes, the globe moves smoothly into the new free part (owner bug, 2026-11-29: with the
+			// box closed, the globe stayed in the small space above the open box, high and to the right).
 			// The zoom factor of the player stays the same: no clicks and no edge blur (zoomFrame).
 			quietUntil = performance.now() + FOLD_MS + 100;
-			// A move in progress stops here, and its moveend comes at once: so the callback of this move goes on after it.
-			globe.easeTo({ padding, zoom, duration: FOLD_MS });
 			leastSize = Math.min(size, fitted.size);
-			globe.once('moveend', () => {
-				if (fit?.size !== size) return;
-				folding = undefined;
-				leastSize = size;
-				// A finger or the wheel can stop the move half way: the globe gets the padding of the free part.
-				globe.setPadding(padding);
-			});
+			steerTo(() => ({ zoom: globeZoom(fit!.size, globe.getCenter().lat, cameraDistance(globe)) + factor }), FOLD_MS);
 		} else {
 			leastSize = size;
 			globe.setPadding(padding);
 			if (!fitted) globe.jumpTo({ center: START, zoom: leastZoom(globe, START[1]) });
-			else if (!globe.isMoving()) globe.jumpTo({ zoom });
+			else if (!globe.isMoving()) globe.jumpTo({ zoom: globeZoom(size, latitude, distance) + factor });
 		}
 		fitted = { size, distance };
 		showFeatures(globe);
@@ -1385,7 +1526,7 @@
 		// The short way round: across the 180° line when that is nearer.
 		const east = center ? ((center[0] - start[0] + 540) % 360) - 180 : 0;
 		const parts = prefersReducedMotion.current ? [1] : stopMotion();
-		stopSteps();
+		takeOver();
 		goal = zoom;
 		const step = (i: number) => {
 			const t = parts[i];
@@ -1414,7 +1555,7 @@
 		const globe = map;
 		if (!globe) return;
 		if (!home) {
-			stopSteps();
+			takeOver();
 			globe.jumpTo({ zoom: leastZoom(globe, globe.getCenter().lat) + pos * STEP_ZOOM });
 		} else if (i === 0) stepTo(leastZoom(globe, START[1]), START);
 		const k = n > 1 ? i / (n - 1) : 1;
@@ -1475,8 +1616,12 @@
 		else fxAt = 0;
 	}
 
-	/** A pin lifts out of the map when the player removes it. Most of the lift comes first, so it starts with the tap. */
-	function lift(_pin: Element) {
+	/**
+	 * A pin lifts out of the map when the player removes it. Most of the lift comes first, so it starts with the tap. On Next
+	 * question, the seals of the reveal fade out (clearing), also with reduced motion: so it sets the opacity on each frame.
+	 */
+	function lift(pin: Element) {
+		if (clearing) return { duration: prefersReducedMotion.current ? CROSS_MS : FADE_MS, tick: (t: number) => pin.setAttribute('opacity', String(t)) };
 		const duration = prefersReducedMotion.current ? 0 : 180;
 		return { duration, easing: cubicOut, css: (t: number, u: number) => `transform: translateY(${-12 * u}px); opacity: ${t}` };
 	}
@@ -1559,7 +1704,7 @@
 			{#each pins as pin (pin.code)}
 				{@const state = answers ? (answerSet.has(pin.code) ? 'ok' : 'bad') : ''}
 				<g transform="translate({pin.x} {pin.y})" visibility={pin.facing ? null : 'hidden'}>
-					<g class="pin {state}" style:--at={answers ? `${revealAt(pin.step) - shownAt}ms` : undefined} out:lift>
+					<g class="pin {state}" style:--at={answers ? `${revealFrom + revealAt(pin.step) - shownAt}ms` : undefined} out:lift>
 						<ellipse class="shadow" cx={SEAL_R * 0.12} cy={SEAL_R * 0.22} rx={SEAL_R} ry={SEAL_R * 0.96} />
 						<polygon class="wax" points={SEAL} />
 						<circle class="ring" r={SEAL_R * 0.72} />

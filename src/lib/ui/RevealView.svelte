@@ -9,7 +9,7 @@
 	import { SCORE_MS, play, revealAt, revealCues } from '#lib/game/sound';
 	import { formatDate } from '#lib/game/time';
 	import Prompt from './Prompt.svelte';
-	import WorldMap from './WorldMap.svelte';
+	import MapPanel from './MapPanel.svelte';
 
 	let {
 		question,
@@ -20,9 +20,9 @@
 	}: { question: PuzzleQuestion; total: number; reveal: Reveal; nextLabel: string; onnext: () => void } = $props();
 
 	let heading = $state<HTMLHeadingElement>();
-	// A new screen moves focus here, so a screen reader reads the new reveal.
+	// A new screen moves focus here, so a screen reader reads the new reveal. The map of the day shows the heading after the view starts.
+	$effect(() => heading?.focus());
 	onMount(() => {
-		heading?.focus();
 		// Each cue plays when its pin changes on the map.
 		const timers = revealCues(reveal).map(({ cue, at, step }) => setTimeout(() => play(cue, step), at));
 		return () => timers.forEach(clearTimeout);
@@ -48,7 +48,7 @@
 	});
 </script>
 
-<WorldMap {picked} answers={reveal.answers}>
+<MapPanel {picked} answers={reveal.answers}>
 	{#snippet head()}
 		<header>
 			<a class="home display" href={resolve('/')}>Wunderlost</a>
@@ -94,7 +94,7 @@
 			</div>
 		</details>
 	{/snippet}
-</WorldMap>
+</MapPanel>
 
 <style>
 	header {
