@@ -17,8 +17,16 @@
 	let canvas = $state<HTMLCanvasElement>();
 	let stops = $state<Stop[]>([]);
 	let index = $state(0);
+	/** After the first tap the tour stops for good and the caption is read aloud. */
+	let tapped = $state(false);
 	let land: Land[] = [];
-	let from: Stop | null = null;
+	/** The colours and the hatch of a missed answer, read once when the map data loads. */
+	let ink: Record<string, string> = {};
+	let missed: CanvasPattern | string = '';
+	/** The last centre and zoom that the game drew, so a turn that a tap interrupts starts from there. */
+	let shown: { centre: [number, number]; zoom: number } | null = null;
+	let from: { centre: [number, number]; zoom: number } | null = null;
+	let timer = 0;
 	let at = 0;
 	let frame = 0;
 
@@ -31,7 +39,7 @@
 
 	function next() {
 		if (stops.length < 2) return;
-		from = stops[index];
+		from = shown ?? stops[index];
 		index = (index + 1) % stops.length;
 		// With reduced motion, the globe jumps to the next question.
 		at = reduced ? -Infinity : performance.now();
@@ -57,6 +65,15 @@
 		return g.createPattern(tile, 'repeat') ?? colour;
 	}
 
+	/** Reads the colours and makes the hatch once. */
+	function setup(c: HTMLCanvasElement) {
+		const css = getComputedStyle(c);
+		for (const name of ['sea', 'sepia', 'vellum', 'ink', 'right-land', 'wrong-land', 'right-seal', 'wrong-seal', 'on-wax'])
+			ink[name] = css.getPropertyValue(`--${name}`).trim();
+		const g = c.getContext('2d');
+		if (g) missed = hatch(g, ink['right-seal']);
+	}
+
 	function draw(now: number) {
 		const c = canvas;
 		if (!c || !stops.length) return;
@@ -64,21 +81,20 @@
 		const h = Math.round(w * 0.86);
 		const dpr = Math.min(2, devicePixelRatio || 1);
 		if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)) {
-			c.style.height = `${h}px`;
 			c.width = Math.round(w * dpr);
 			c.height = Math.round(h * dpr);
 		}
 		const g = c.getContext('2d');
 		if (!g || !w) return;
-		const css = getComputedStyle(c);
-		const col = (name: string) => css.getPropertyValue(name).trim();
+		const col = (name: string) => ink[name.slice(2)];
 		g.setTransform(dpr, 0, 0, dpr, 0, 0);
 		g.clearRect(0, 0, w, h);
 
 		const to = stops[index];
-		const k = from ? ease(Math.min(1, (now - at) / TURN_MS)) : 1;
+		const k = from ? ease(Math.max(0, Math.min(1, (now - at) / TURN_MS))) : 1;
 		const centre = from && k < 1 ? geoInterpolate(from.centre, to.centre)(k) : to.centre;
 		const zoom = from && k < 1 ? from.zoom + (to.zoom - from.zoom) * k : to.zoom;
+		shown = { centre, zoom };
 		const base = Math.min(w, h) / 2 - 6;
 		const proj = geoOrthographic().rotate([-centre[0], -centre[1]]).scale(base * zoom).translate([w / 2, h / 2]).clipAngle(90);
 		const path = geoPath(proj, g);
@@ -102,7 +118,6 @@
 		for (const f of land) path(f);
 		g.fillStyle = col('--vellum');
 		g.fill();
-		const missed = hatch(g, col('--right-seal'));
 		for (const f of land) {
 			const shade = to.states.get(f.properties.code ?? '');
 			if (!shade) continue;
@@ -135,15 +150,15 @@
 				const p = proj(s.pin);
 				if (!p) continue;
 				g.beginPath();
-				g.arc(p[0] + 0.8, p[1] + 1.2, 6, 0, 2 * Math.PI);
+				g.arc(p[0] + 0.8, p[1] + 1.2, 7, 0, 2 * Math.PI);
 				g.fillStyle = 'rgb(43 31 22 / 0.3)';
 				g.fill();
 				g.beginPath();
-				g.arc(p[0], p[1], 6, 0, 2 * Math.PI);
+				g.arc(p[0], p[1], 7, 0, 2 * Math.PI);
 				g.fillStyle = col(s.correct ? '--right-seal' : '--wrong-seal');
 				g.fill();
 				g.fillStyle = col('--on-wax');
-				g.font = "700 8px 'Alegreya', Georgia, serif";
+				g.font = "700 10px 'Alegreya', Georgia, serif";
 				g.textAlign = 'center';
 				g.textBaseline = 'middle';
 				g.fillText(s.correct ? '✓' : '✗', p[0], p[1] + 0.5);
@@ -157,6 +172,12 @@
 		if (k < 1) frame = requestAnimationFrame(draw);
 	}
 
+	function tap() {
+		tapped = true;
+		clearInterval(timer);
+		next();
+	}
+
 	onMount(() => {
 		let alive = true;
 		let visible = false;
@@ -165,6 +186,7 @@
 			.then((world: World) => {
 				if (!alive) return;
 				land = sphereLand(world);
+				if (canvas) setup(canvas);
 				stops = voyageStops(puzzle, pinsOf(land));
 				redraw();
 			})
@@ -175,11 +197,13 @@
 			watch.observe(canvas);
 			size.observe(canvas);
 		}
-		const timer = reduced
-			? 0
-			: window.setInterval(() => {
-					if (visible && document.visibilityState === 'visible') next();
-				}, STAY_MS);
+		// The tour runs one round and stops when it is back at the first question.
+		if (!reduced)
+			timer = window.setInterval(() => {
+				if (!visible || document.visibilityState !== 'visible') return;
+				next();
+				if (index === 0) clearInterval(timer);
+			}, STAY_MS);
 		return () => {
 			alive = false;
 			watch.disconnect();
@@ -192,7 +216,8 @@
 
 <!-- A1 (owner pick, 2026-11-30). The figure stays hidden when the map data does not load. -->
 <figure class="voyage" data-stamp hidden={!stops.length}>
-	<button type="button" class="globe" onclick={next} aria-label="Show the next question on the globe">
+	<h2 class="sr-only">The voyage on the globe</h2>
+	<button type="button" class="globe" onclick={tap} disabled={stops.length < 2} aria-label="Show the next question on the globe">
 		<canvas bind:this={canvas} aria-hidden="true"></canvas>
 	</button>
 	<ul class="key">
@@ -201,10 +226,10 @@
 		<li><i class="miss"></i>Missed</li>
 	</ul>
 	<figcaption>
-		<span aria-live="polite">
-			Question {index + 1} of {stops.length}{stops[index] ? ` · ${category(stops[index].category).short}` : ''}
+		<span aria-live={tapped ? 'polite' : 'off'}>
+			{#if stops[index]}Question {stops[index].question} of {puzzle.questions.length} · {category(stops[index].category).short}{/if}
 		</span>
-		<span class="muted">Tap the globe for the next question.</span>
+		{#if stops.length > 1}<span class="muted">Tap the globe for the next question.</span>{/if}
 	</figcaption>
 </figure>
 
@@ -229,9 +254,14 @@
 		cursor: pointer;
 	}
 
+	.globe:disabled {
+		cursor: default;
+	}
+
 	canvas {
 		display: block;
 		width: 100%;
+		aspect-ratio: 1 / 0.86;
 	}
 
 	figcaption {

@@ -19,8 +19,8 @@ export type Stop = {
 };
 
 /**
- * The land of world.json for d3-geo. d3-geo reads the rings the other way round from GeoJSON, so it sees a country as the
- * whole world without it (more than half the sphere). Such a polygon is turned round.
+ * The land of world.json for d3-geo. The data has the d3-geo winding already. A polygon with more than half the sphere is
+ * the whole world without a country, so this guard turns it round.
  */
 export function sphereLand(world: World): Land[] {
 	return feature(world, world.objects.land)
@@ -42,6 +42,18 @@ export function pinsOf(land: Land[]): Map<string, Point> {
 	return pins;
 }
 
+/** For spread points: the point with most other points within 80°. A tie goes to the point with the smaller farthest distance. */
+function crowd(points: Point[]): Point | null {
+	const rank = (c: Point) => {
+		const d = points.map((p) => geoDistance(c, p));
+		return [d.filter((x) => x > 0 && x < (80 * Math.PI) / 180).length, Math.max(...d)];
+	};
+	return points.reduce<[Point, number[]] | null>((best, c) => {
+		const r = rank(c);
+		return !best || r[0] > best[1][0] || (r[0] === best[1][0] && r[1] < best[1][1]) ? [c, r] : best;
+	}, null)?.[0] ?? null;
+}
+
 /** One stop of the tour for each answered question: where the globe looks, how near, the colours and the seals. */
 export function voyageStops(puzzle: Puzzle, pins: Map<string, Point>): Stop[] {
 	return puzzle.questions.flatMap((q) => {
@@ -52,10 +64,10 @@ export function voyageStops(puzzle: Puzzle, pins: Map<string, Point>): Stop[] {
 			...q.reveal.answers.filter((code) => !picked.has(code)).map((code): [string, Shade] => [code, 'miss'])
 		]);
 		const points = [...states.keys()].map((code) => pins.get(code)).filter((p): p is Point => p !== undefined);
-		const centre = middle(points) ?? points[0] ?? [0, 20];
+		const centre = middle(points) ?? crowd(points) ?? [0, 20];
 		const far = Math.max(0, ...points.map((p) => geoDistance(centre, p)));
-		// Near points: zoom in so that the farthest point is near the edge (at most ×3.2). Far points: the whole globe.
-		const zoom = far < 1.4 ? Math.max(1, Math.min(3.2, 0.78 / Math.sin(Math.max(far, 0.05)))) : 1;
+		// Near points: zoom in so that the farthest point is near the edge (at most ×3.2). Far points, or no points: the whole globe.
+		const zoom = points.length && far < 1.4 ? Math.max(1, Math.min(3.2, 0.78 / Math.sin(Math.max(far, 0.05)))) : 1;
 		const seals = q.reveal.picks.flatMap((p) => {
 			const pin = pins.get(p.code);
 			return pin ? [{ pin, correct: p.correct }] : [];

@@ -9,6 +9,21 @@ const land = sphereLand(world as unknown as World);
 const pins = pinsOf(land);
 
 describe('sphereLand', () => {
+	it('turns a small ring in the wrong winding, so it stays small', () => {
+		// A 10° square. One winding is small for d3-geo, the other is most of the sphere.
+		const ring = [[0, 0], [0, 10], [10, 10], [10, 0], [0, 0]];
+		const area = (r: number[][]) => geoArea({ type: 'Polygon', coordinates: [r] } as never);
+		const wrong = area(ring) > 2 * Math.PI ? ring : [...ring].reverse();
+		expect(area(wrong)).toBeGreaterThan(2 * Math.PI);
+		const small = {
+			type: 'Topology',
+			arcs: [wrong],
+			objects: { land: { type: 'GeometryCollection', geometries: [{ type: 'Polygon', arcs: [[0]], properties: {} }] } }
+		};
+		const [f] = sphereLand(small as unknown as World);
+		expect(geoArea(f)).toBeLessThan(2 * Math.PI);
+	});
+
 	it('turns the rings round for d3-geo, so a country is small and not the whole world without it', () => {
 		const france = land.find((f) => f.properties.code === 'FRA' && f.properties.pin);
 		expect(geoArea(france!)).toBeLessThan(0.1);
@@ -48,6 +63,21 @@ describe('voyageStops', () => {
 		expect(europe.centre[1]).toBeGreaterThan(40);
 		expect(europe.centre[1]).toBeLessThan(55);
 		expect(spread.zoom).toBe(1);
+	});
+
+	it('centres a spread question on the region with most points, not on the first point', () => {
+		const [stop] = voyageStops(
+			day([reveal([['BRA', true], ['JPN', true]], ['BRA', 'JPN', 'NZL', 'FRA', 'DEU', 'SWE', 'NOR'])]),
+			pins
+		);
+		expect(stop.zoom).toBe(1);
+		const europe = ['FRA', 'DEU', 'SWE', 'NOR'].map((c) => pins.get(c)!);
+		expect(europe).toContainEqual(stop.centre);
+	});
+
+	it('does not zoom in on empty sea when no answer has a pin', () => {
+		const [stop] = voyageStops(day([reveal([['ZZZ', true]], ['ZZZ'])]), pins);
+		expect(stop.zoom).toBe(1);
 	});
 
 	it('has no stop for a question with no answer yet', () => {
