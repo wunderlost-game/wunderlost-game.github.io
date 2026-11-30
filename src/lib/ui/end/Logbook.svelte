@@ -1,6 +1,7 @@
 <script lang="ts">
 	import type { LogEntry } from '#lib/game/end';
 	import { bonusLine, formatScore } from '#lib/game/score';
+	import Mark from '../Mark.svelte';
 
 	let { entries }: { entries: LogEntry[] } = $props();
 </script>
@@ -15,7 +16,7 @@
 				<span class="cat">{e.label}</span>
 				<span class="marks">
 					<span class="sr-only">{right} right, {e.picks.length - right} wrong.</span>
-					<span aria-hidden="true">{#each e.picks as p (p.code)}<span class={p.correct ? 'ok' : 'bad'}>{p.correct ? '✓' : '✗'}</span>{/each}</span>
+					<span aria-hidden="true">{#each e.picks as p (p.code)}<span class={p.correct ? 'ok' : 'bad'}><Mark ok={p.correct} /></span>{/each}</span>
 				</span>
 				<span class="mult">
 					{#if e.multiplier}<span class="sr-only">{e.multiplier.replace('×', 'times ')}.</span>{/if}
@@ -31,7 +32,7 @@
 				<p class="prompt">{e.prompt}</p>
 				<ul class="picks" aria-label="Your picks">
 					{#each e.picks as p (p.code)}
-						<li class={p.correct ? 'ok' : 'bad'}>{p.correct ? '✓' : '✗'} {p.name}</li>
+						<li class={p.correct ? 'ok' : 'bad'}><Mark ok={p.correct} /><span class="sr-only">{p.correct ? 'Correct:' : 'Wrong:'}</span> {p.name}</li>
 					{/each}
 				</ul>
 				{#if e.missed.length}

@@ -10,6 +10,7 @@
 	import { formatDate } from '#lib/game/time';
 	import Prompt from './Prompt.svelte';
 	import MapPanel from './MapPanel.svelte';
+	import Mark from './Mark.svelte';
 
 	let {
 		question,
@@ -61,7 +62,7 @@
 		<ul class="picks">
 			{#each reveal.picks as pick, i (pick.code)}
 				<li class={pick.correct ? 'ok' : 'bad'} style:--at="{revealAt(i)}ms">
-					<span aria-hidden="true">{pick.correct ? '✓' : '✗'}</span>
+					<span aria-hidden="true"><Mark ok={pick.correct} /></span>
 					<span class="sr-only">{pick.correct ? 'Correct:' : 'Wrong:'}</span>
 					{nameOf(pick.code)}
 					<span class="points">{signed(points[i])}</span>

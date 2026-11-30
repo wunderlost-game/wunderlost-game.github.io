@@ -9,6 +9,7 @@
 	import { formatScore } from '#lib/game/score';
 	import { resultLines, totalScore } from '#lib/game/share';
 	import MapHost from '#lib/ui/MapHost.svelte';
+	import Mark from '#lib/ui/Mark.svelte';
 	import QuestionView from '#lib/ui/QuestionView.svelte';
 	import RevealView from '#lib/ui/RevealView.svelte';
 
@@ -125,9 +126,8 @@
 						<tr>
 							<th scope="row">{line.label}</th>
 							<td>
-								{#each [...line.marks] as mark, j (j)}<span class={mark === '✓' ? 'ok' : 'bad'}
-										>{mark}</span
-									>{/each}
+								{#each [...line.marks] as mark, j (j)}<span class={mark === '✓' ? 'ok' : 'bad'}><Mark ok={mark === '✓'} /></span>{/each}
+								<span class="sr-only">{[...line.marks].map((m) => (m === '✓' ? 'correct' : 'wrong')).join(', ')}</span>
 							</td>
 							<td>{line.multiplier}</td>
 							<td class="num">{formatScore(line.score)}</td>

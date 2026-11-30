@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
+	import Mark from '#lib/ui/Mark.svelte';
 </script>
 
 <svelte:head><title>How to play · Wunderlost</title></svelte:head>
@@ -36,10 +37,10 @@
 				<tr><th scope="col">Your picks</th><th scope="col">Result</th><th scope="col">Score</th></tr>
 			</thead>
 			<tbody>
-				<tr><td>Brazil, Germany, Mexico</td><td>✓ ✓ ✗</td><td>10 + 10 − 5 = 15</td></tr>
-				<tr><td>Brazil, Germany, Italy</td><td>✓ ✓ ✓</td><td>30 × 2 = 60</td></tr>
-				<tr><td>Brazil, Germany, Italy, France</td><td>✓ ✓ ✓ ✓</td><td>40 × 3 = 120</td></tr>
-				<tr><td>Brazil, Germany, Italy, Mexico</td><td>✓ ✓ ✓ ✗</td><td>You lost the gamble: −5</td></tr>
+				<tr><td>Brazil, Germany, Mexico</td><td><Mark ok /> <Mark ok /> <Mark ok={false} /><span class="sr-only">correct, correct, wrong</span></td><td>10 + 10 − 5 = 15</td></tr>
+				<tr><td>Brazil, Germany, Italy</td><td><Mark ok /> <Mark ok /> <Mark ok /><span class="sr-only">correct, correct, correct</span></td><td>30 × 2 = 60</td></tr>
+				<tr><td>Brazil, Germany, Italy, France</td><td><Mark ok /> <Mark ok /> <Mark ok /> <Mark ok /><span class="sr-only">correct, correct, correct, correct</span></td><td>40 × 3 = 120</td></tr>
+				<tr><td>Brazil, Germany, Italy, Mexico</td><td><Mark ok /> <Mark ok /> <Mark ok /> <Mark ok={false} /><span class="sr-only">correct, correct, correct, wrong</span></td><td>You lost the gamble: −5</td></tr>
 			</tbody>
 		</table>
 	</div>

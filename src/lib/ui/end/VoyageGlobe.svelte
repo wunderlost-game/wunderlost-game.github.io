@@ -6,6 +6,7 @@
 	import { category } from '#lib/game/categories';
 	import type { World } from '#lib/game/map';
 	import { pinsOf, sphereLand, voyageStops, type Land, type Stop } from '#lib/game/voyage';
+	import { CHECK, CROSS } from '../Mark.svelte';
 
 	let { puzzle }: { puzzle: Puzzle } = $props();
 
@@ -157,11 +158,16 @@
 				g.arc(p[0], p[1], 7, 0, 2 * Math.PI);
 				g.fillStyle = col(s.correct ? '--right-seal' : '--wrong-seal');
 				g.fill();
-				g.fillStyle = col('--on-wax');
-				g.font = "700 10px 'Alegreya', Georgia, serif";
-				g.textAlign = 'center';
-				g.textBaseline = 'middle';
-				g.fillText(s.correct ? '✓' : '✗', p[0], p[1] + 0.5);
+				// The mark of the seal: the pen strokes of Mark.svelte (16 × 16) at half size.
+				g.save();
+				g.translate(p[0] - 4, p[1] - 4);
+				g.scale(0.5, 0.5);
+				g.strokeStyle = col('--on-wax');
+				g.lineWidth = 3.4;
+				g.lineCap = 'round';
+				g.lineJoin = 'round';
+				for (const d of s.correct ? CHECK : CROSS) g.stroke(new Path2D(d));
+				g.restore();
 			}
 		g.restore();
 		g.beginPath();
