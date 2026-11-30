@@ -1,0 +1,117 @@
+<script lang="ts">
+	import { onMount } from 'svelte';
+	import { asset } from '$app/paths';
+	import { geoGraticule10, geoOrthographic, geoPath } from 'd3-geo';
+	import type { World } from '#lib/game/map';
+	import { sphereLand, type Land } from '#lib/game/voyage';
+
+	/** The turn in degrees a second, the view in degrees north, and the longest time between two frames. */
+	const TURN = 6;
+	const TILT = 20;
+	const FRAME_MS = 50;
+
+	let canvas = $state<HTMLCanvasElement>();
+
+	onMount(() => {
+		const c = canvas;
+		const g = c?.getContext('2d');
+		if (!c || !g) return;
+		const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+		// The colours are read once.
+		const css = getComputedStyle(c);
+		const col = Object.fromEntries(['sea', 'sepia', 'vellum', 'ink'].map((n) => [n, css.getPropertyValue(`--${n}`).trim()]));
+		let land: Land[] = [];
+		let alive = true;
+		let visible = false;
+		let last = -Infinity;
+		let frame = 0;
+
+		function draw(now: number) {
+			const w = c!.clientWidth;
+			if (!g || !w || !land.length) return;
+			const dpr = Math.min(2, devicePixelRatio || 1);
+			if (c!.width !== Math.round(w * dpr)) c!.width = c!.height = Math.round(w * dpr);
+			g.setTransform(dpr, 0, 0, dpr, 0, 0);
+			g.clearRect(0, 0, w, w);
+			const r = w / 2 - 2;
+			const lon = reduced ? 10 : (now * TURN) / 1000;
+			const proj = geoOrthographic().rotate([-lon, -TILT]).scale(r).translate([w / 2, w / 2]).clipAngle(90);
+			const path = geoPath(proj, g);
+			g.save();
+			g.beginPath();
+			g.arc(w / 2, w / 2, r, 0, 2 * Math.PI);
+			g.clip();
+			g.beginPath();
+			path({ type: 'Sphere' });
+			g.fillStyle = col.sea;
+			g.fill();
+			g.beginPath();
+			path(geoGraticule10());
+			g.strokeStyle = col.sepia;
+			g.globalAlpha = 0.2;
+			g.lineWidth = 0.5;
+			g.stroke();
+			g.globalAlpha = 1;
+			g.beginPath();
+			for (const f of land) path(f);
+			g.fillStyle = col.vellum;
+			g.fill();
+			g.strokeStyle = col.ink;
+			g.globalAlpha = 0.5;
+			g.stroke();
+			g.restore();
+			g.globalAlpha = 1;
+			g.beginPath();
+			g.arc(w / 2, w / 2, r, 0, 2 * Math.PI);
+			g.strokeStyle = col.ink;
+			g.lineWidth = 1.4;
+			g.stroke();
+		}
+
+		/** A turning frame at most 20 times a second, and none when the globe is off the screen or the tab is hidden. */
+		function loop(now: number) {
+			frame = requestAnimationFrame(loop);
+			if (!visible || document.visibilityState !== 'visible' || now - last < FRAME_MS) return;
+			last = now;
+			draw(now);
+		}
+
+		const redraw = () => visible && document.visibilityState === 'visible' && draw(performance.now());
+		const watch = new IntersectionObserver(([e]) => {
+			visible = e.isIntersecting;
+			if (reduced) redraw();
+		});
+		watch.observe(c);
+		const size = new ResizeObserver(redraw);
+		size.observe(c);
+		if (!reduced) frame = requestAnimationFrame(loop);
+
+		fetch(asset('map/world.json'))
+			.then((r) => r.json())
+			.then((world: World) => {
+				if (!alive) return;
+				land = sphereLand(world);
+				redraw();
+			})
+			.catch((error) => console.error(error));
+
+		return () => {
+			alive = false;
+			cancelAnimationFrame(frame);
+			watch.disconnect();
+			size.disconnect();
+		};
+	});
+</script>
+
+<!-- S1 (owner pick, 2026-11-30). Decoration only. The box keeps its size before the map data loads. -->
+<canvas bind:this={canvas} aria-hidden="true"></canvas>
+
+<style>
+	canvas {
+		display: block;
+		width: min(100%, 26rem, 40dvh);
+		aspect-ratio: 1;
+		margin: 0 auto;
+	}
+</style>

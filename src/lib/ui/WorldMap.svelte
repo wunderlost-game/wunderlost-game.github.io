@@ -36,6 +36,15 @@
 			library.setWorkerUrl(workerUrl);
 			return library;
 		});
+
+	/** Warms the map of the first question while the start screen shows. A failure does nothing: /play loads again. */
+	export function preloadMap(): void {
+		const quiet = (p: Promise<unknown>) => p.catch(() => {});
+		void quiet(loadLibrary());
+		void quiet(load('world.json'));
+		// A plain fetch fills the HTTP cache for the files that MapLibre loads later.
+		for (const url of [asset('map/start.json'), asset('map/sea.json')]) void quiet(fetch(url));
+	}
 </script>
 
 <script lang="ts">
