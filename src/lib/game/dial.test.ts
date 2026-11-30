@@ -15,6 +15,13 @@ describe('nextNotch', () => {
 		expect(nextNotch(3 - 1e-9, 1)).toBe(4);
 		expect(nextNotch(3 + 1e-9, -1)).toBe(2);
 	});
+
+	it('counts a step up to 0.01 off a notch as that notch: the ring follows the map only to 0.002 (bug 2026-11-30: after a fold, the first + did nothing)', () => {
+		expect(nextNotch(-0.001, 1)).toBe(1);
+		expect(nextNotch(2.995, 1)).toBe(4);
+		expect(nextNotch(3.005, -1)).toBe(2);
+		expect(nextNotch(2.98, 1)).toBe(3);
+	});
 });
 
 describe('stopMotion', () => {

@@ -1799,7 +1799,7 @@
 		gap: 0.4rem;
 	}
 
-	/* The name of the last tapped country, at the bottom, right of the zoom ring and the tap areas of its caps (DIAL_BOX: 119 px),
+	/* The name of the last tapped country, at the bottom, right of the zoom ring and the tap areas of its caps (119 px),
 	   and left of the symbols and sound buttons. */
 	.label {
 		position: absolute;

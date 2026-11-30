@@ -11,8 +11,12 @@
  * where it is used.
  */
 export const ZOOM_SLOW = 1.5;
-/** The next notch from the step `from` in the way `dir` (1 = in): never more than one step, also from between two notches. */
-export const nextNotch = (from: number, dir: number) => (dir > 0 ? Math.floor(from + 1e-6) + 1 : Math.ceil(from - 1e-6) - 1);
+/**
+ * The next notch from the step `from` in the way `dir` (1 = in): never more than one step, also from between two notches.
+ * A step up to 0.01 off a notch counts as that notch: the ring follows the map only to 0.002 (ZoomDial sync), so after a fold
+ * it could stay a hair below the notch, and + went to that notch with no zoom (bug 2026-11-30).
+ */
+export const nextNotch = (from: number, dir: number) => (dir > 0 ? Math.floor(from + 0.01) + 1 : Math.ceil(from - 0.01) - 1);
 /** The held frames of one move of the zoom, 12 each second, smaller at the end (quadOut): 4 at the old speed, more when slower. */
 export const stopMotion = (slow = ZOOM_SLOW) => {
 	const n = Math.round(4 * slow);
@@ -25,8 +29,6 @@ export const RY = 42;
 export const RW = 84;
 export const RH = 84;
 export const DIAL_W = RW + 26;
-/** The dial with the tap areas of its caps (each 44 × 44, ZoomDial.svelte), from the top left of the dial. */
-export const DIAL_BOX = { x: 0, y: -2, w: 119, h: 88 };
 /** The outer radius of the ring, and the + and − caps (circles in the column at the right), from the top left of the dial. */
 export const RING_R = 37.2;
 export const CAPS = [

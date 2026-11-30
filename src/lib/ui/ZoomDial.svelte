@@ -268,7 +268,7 @@
 		border-radius: 50%;
 	}
 
-	/* No look of their own: the ring drawing shows the caps. Each cap takes taps in 44 × 44 pixels (DIAL_BOX in dial.ts). */
+	/* No look of their own: the ring drawing shows the caps. Each cap takes taps in 44 × 44 pixels, to 119 px from the left of the dial. */
 	button {
 		position: absolute;
 		margin: 0;
