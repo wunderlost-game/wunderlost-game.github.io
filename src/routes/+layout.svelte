@@ -102,9 +102,41 @@
 		padding: 0.3rem;
 	}
 
-	/* The end screen uses the full width of the window (owner, 2026-11-30). */
+	/* The end screen uses the full width of the window (owner, 2026-11-30). It is a dashboard: the links go to the right of the
+	   logo, so no band is under the columns (owner, 2026-11-30: "remove the footer background from the score screen"). */
 	.page:has(:global(.voyage-end)) {
 		max-width: none;
+		grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) auto;
+		padding-bottom: 0.75rem;
+	}
+
+	.page:has(:global(.voyage-end)) > :is(main, .debug) {
+		grid-column: 1 / -1;
+	}
+
+	.page:has(:global(.voyage-end)) > footer {
+		grid-area: 1 / 2;
+		align-self: center;
+	}
+
+	/* A small phone: the logo and the links get smaller, so they fit on one line. */
+	@media (max-width: 24rem) {
+		.page:has(:global(.voyage-end)) .logo {
+			font-size: 1.6rem;
+		}
+
+		.page:has(:global(.voyage-end)) > footer {
+			font-size: 0.85rem;
+		}
+
+		.page:has(:global(.voyage-end)) footer a {
+			padding-inline: 0.2rem;
+		}
+	}
+
+	/* Two or three columns: the page does not scroll. Each column scrolls by itself (EndScreen.svelte). */
+	.page:has(:global(.voyage-end:is(.two, .three))) main {
+		grid-template-rows: minmax(0, 1fr);
 	}
 
 	/* A map screen fills the window, so the frame around it hides. */

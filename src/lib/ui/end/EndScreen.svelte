@@ -179,6 +179,20 @@
 		gap: 2rem;
 	}
 
+	/* A dashboard (owner, 2026-11-30: "no scrollbars for the whole page and only scroll bars for the components"). */
+	.two > .col,
+	.three > .col {
+		overflow-y: auto;
+		/* The stamp-in grows a part for a moment: no sideways scroll for that. */
+		overflow-x: hidden;
+		/* The text for screen readers (sr-only) is absolutely placed: it must scroll and clip with its column, not stick out of main. */
+		position: relative;
+		/* Room for the focus outline. */
+		padding: 0.3rem;
+		scrollbar-width: thin;
+		scrollbar-color: var(--sepia) transparent;
+	}
+
 	.end p,
 	h1 {
 		margin: 0;
