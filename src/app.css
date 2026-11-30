@@ -120,6 +120,12 @@ h1 {
 	margin: 0;
 }
 
+/* Font fix 5: no short word alone on the last line (the hint showed "−5." alone). */
+p,
+li {
+	text-wrap: pretty;
+}
+
 h2 {
 	font-size: 1.45rem;
 	margin: 1.2rem 0 0.3rem;
