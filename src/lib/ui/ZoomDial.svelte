@@ -9,7 +9,7 @@
 	import '@fontsource/alegreya-sans/500.css';
 	import { onMount } from 'svelte';
 	import { prefersReducedMotion } from 'svelte/motion';
-	import { DIAL_W, NOTCH, RH, RX, RY, factorText, nextNotch, ringSvg, stopMotion, tapStep, type DialColours } from '#lib/game/dial';
+	import { DIAL_W, FIGURE_EM, NOTCH, RH, RX, RY, TIMES, factorText, nextNotch, numberSize, ringSvg, stopMotion, type DialColours } from '#lib/game/dial';
 
 	/** A move of the ring is in held frames (stopMotion), 12 each second, smaller at the end, as the zoom buttons before. */
 	const FRAME_MS = 1000 / 12;
@@ -38,8 +38,10 @@
 	const id = $props.id();
 	let box = $state<HTMLDivElement>();
 	let svg = $state<SVGSVGElement>();
-	/** The step of the ring now, for the screen reader. */
+	/** The step of the ring now, for the screen reader and the number in the middle. */
 	let now = $state(0);
+	const factor = $derived(factorText(now));
+	const size = $derived(numberSize(factor));
 	let timer: ReturnType<typeof setTimeout> | undefined;
 	let lift: ReturnType<typeof setTimeout> | undefined;
 	const d = {
@@ -53,16 +55,15 @@
 	};
 
 	/** The drawing now: its cap that is down, and its parts that turn (ringSvg). */
-	let drawn: { pressed: 'in' | 'out' | null; turn: Element[]; up: Element[] } | undefined;
+	let drawn: { pressed: 'in' | 'out' | null; turn: Element[] } | undefined;
 	const draw = () => {
 		if (svg && drawn?.pressed !== d.pressed) {
 			svg.innerHTML = ringSvg(id, d.rot, d.pressed, colours);
-			drawn = { pressed: d.pressed, turn: [...svg.querySelectorAll('.turn')], up: [...svg.querySelectorAll('.up')] };
+			drawn = { pressed: d.pressed, turn: [...svg.querySelectorAll('.turn')] };
 		} else if (drawn) {
-			// Only the transforms change: the ring turns, and the values turn back so they stay upright.
+			// Only the transforms change: the ring turns.
 			const rot = Math.round(d.rot * 100) / 100;
 			for (const g of drawn.turn) g.setAttribute('transform', `rotate(${rot} ${RX} ${RY})`);
-			for (const t of drawn.up) t.setAttribute('transform', `rotate(${-rot} ${t.getAttribute('x')} ${t.getAttribute('y')})`);
 		}
 		now = d.step;
 	};
@@ -172,12 +173,8 @@
 		const { moved, start } = d.drag;
 		d.drag = null;
 		if (!cancelled && moved < DEAD) {
-			// A tap: in the middle, back to the start view; on the ring, that value turns to the triangle.
+			// A tap in the middle goes back to the start view. The ring has no values to tap.
 			if (start.dist < MIDDLE) go(0, true);
-			else {
-				const s = tapStep(d.rot, start.deg, max);
-				if (s !== null) go(s);
-			}
 			return;
 		}
 		if (!d.busy) {
@@ -212,6 +209,13 @@
 	onpointercancel={() => release(true)}
 >
 	<svg viewBox="0 0 {DIAL_W} {RH}" aria-hidden="true" bind:this={svg}></svg>
+	<!-- The zoom now, upright in the middle of the ring (owner, 2026-11-30). The slider gives it to a screen reader. The
+	     baseline is half the figure height below the middle, so the figures are in the middle. The small × goes up to their middle. -->
+	<svg class="factor" viewBox="0 0 {DIAL_W} {RH}" aria-hidden="true">
+		<text x={RX} y={RY + (FIGURE_EM / 2) * size} font-size={size} fill={colours.ink}
+			><tspan font-size={TIMES * size} dy={-0.14 * size}>×</tspan><tspan dy={0.14 * size}>{factor}</tspan></text
+		>
+	</svg>
 	<div
 		class="ring"
 		role="slider"
@@ -220,7 +224,7 @@
 		aria-valuemin={0}
 		aria-valuemax={Math.round(max * 100) / 100}
 		aria-valuenow={Math.round(now * 100) / 100}
-		aria-valuetext="×{factorText(now)}"
+		aria-valuetext="×{factor}"
 		onkeydown={key}
 	></div>
 	<!-- A tap in the middle goes to the start view through the pointer code. The button is for the keyboard. -->
@@ -246,6 +250,13 @@
 		height: 100%;
 		overflow: visible;
 		pointer-events: none;
+	}
+
+	.factor text {
+		font-family: 'Alegreya Sans', system-ui, sans-serif;
+		font-weight: 500;
+		font-variant-numeric: lining-nums tabular-nums;
+		text-anchor: middle;
 	}
 
 	.ring {

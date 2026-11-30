@@ -1,7 +1,8 @@
-// The zoom ring M "Bauhaus" with large numbers and the + and − caps (owner picks, 2026-11-29, on the page zoom-dial.html).
+// The zoom ring M "Bauhaus" with the + and − caps (owner picks, 2026-11-29, on the page zoom-dial.html).
 // The ring turns as a camera zoom ring: one step of the zoom (×1.6) is 30° of ring, and clockwise zooms in. A fixed red
-// triangle at the bottom left points at the zoom. The drawing is copied from the page: rp, circle, ringLabels (large
-// numbers), ringTicks, radial, indexMark, ringDefs (only the dish), shadow, pairCaps and RINGS.M.
+// triangle at the bottom left points at the zoom. The drawing is copied from the page: rp, circle, ringTicks, radial,
+// indexMark, ringDefs (only the dish), shadow, pairCaps and RINGS.M. The ring has no values on it: one number in the middle
+// shows the zoom (owner, 2026-11-30: "the different numbers are to dmall for an iphone").
 
 /**
  * The zoom is this many times as slow as before (owner request, 2026-11-29: "maybe twice as slow or 1.5x as slow"; the owner
@@ -37,29 +38,26 @@ export const INDEX = 225;
 export const NOTCH = 30;
 /** One step makes the globe this many times as large. */
 export const STEP = 1.6;
-/** The values on the ring: fewer, larger and upright, so they read at the real size. */
-const BIG_LABELS = [1, 4, 16, 64];
 /** The ticks go to this step: the deepest zoom of the page (approximately ×110). */
 const MAX_TICK = 10;
 
-/** The step of a zoom factor. */
-export const stepOf = (v: number) => Math.log(v) / Math.log(STEP);
 /** The text of the zoom factor of a step: one decimal below 10. */
 export const factorText = (s: number) => {
 	const v = STEP ** s;
 	return v < 10 ? (Math.round(v * 10) / 10).toString() : Math.round(v).toString();
 };
-/** The screen angle of the value `v` when the ring has turned `rot` degrees. */
-export const valueAngle = (v: number, rot: number) => INDEX + rot - NOTCH * stepOf(v);
 
 /**
- * The step at the screen angle `deg` (a tap on the ring) when the ring has turned `rot` degrees, or null when the tap is
- * outside the values (more than half a step before the first or after `max`).
+ * The zoom number in the middle of the ring: Alegreya Sans 500 with lining, tabular figures, each 0.48 em wide and 0.7 em
+ * high (the point is 0.23 em). A small × (TIMES of the size) comes before it. Up to three figures it is NUMBER_PX.
  */
-export function tapStep(rot: number, deg: number, max: number): number | null {
-	const raw = (((INDEX + rot - deg) % 360) + 360) % 360;
-	const s = raw > 330 ? raw - 360 : raw;
-	return s >= -15 && s <= NOTCH * max + 15 ? s / NOTCH : null;
+export const NUMBER_PX = 20;
+export const TIMES = 0.6;
+export const FIGURE_EM = 0.7;
+/** The size (px) of the zoom number `text`: NUMBER_PX, or smaller so that a long number fits in the dish (r 21), 1.5 px in. */
+export function numberSize(text: string): number {
+	const em = TIMES * 0.48 + [...text].reduce((w, c) => w + (c === '.' ? 0.23 : 0.48), 0);
+	return Math.min(NUMBER_PX, (2 * 19.5) / Math.hypot(em, FIGURE_EM));
 }
 
 export type DialColours = { ink: string; paper: string; sea: string; wax: string };
@@ -75,20 +73,10 @@ const circle = (r: number, attrs: string) => `<circle cx="${RX}" cy="${RY}" r="$
 
 /**
  * The SVG of the ring turned `rot` degrees, with the caps (`pressed`: the cap that is down now). `id` keeps the gradient of
- * each ring apart on the page. The parts that turn are drawn at 0° in groups of class "turn" with a rotate transform, and each
- * value (class "up") turns back, so it stays upright. To turn the ring, change only these transforms (ZoomDial): a new
- * drawing on each frame of a zoom cost 3 to 4 ms on a slow phone.
+ * each ring apart on the page. The parts that turn are drawn at 0° in groups of class "turn" with a rotate transform. To turn
+ * the ring, change only these transforms (ZoomDial): a new drawing on each frame of a zoom cost 3 to 4 ms on a slow phone.
  */
 export function ringSvg(id: number | string, rot: number, pressed: 'in' | 'out' | null, C: DialColours): string {
-	/** The values on the ring, upright. */
-	const ringLabels = (
-		r: number,
-		{ size = 4.4, fill = C.ink, family = 'IM Fell English SC, Georgia, serif', weight = 400, first = fill }: { size?: number; fill?: string; family?: string; weight?: number; first?: string } = {}
-	) =>
-		BIG_LABELS.map((v) => {
-			const [x, y] = rp(valueAngle(v, 0), r);
-			return `<text class="up" x="${f(x)}" y="${f(y)}" transform="rotate(${f(-rot)} ${f(x)} ${f(y)})" text-anchor="middle" dominant-baseline="central" font-family="${family}" font-weight="${weight}" font-size="${f(size * 1.6)}" fill="${v === 1 ? first : fill}">${v}</text>`;
-		}).join('');
 	/** A mark for each step on the ring, and a short one for each half step. */
 	const ringTicks = (r1: number, r2: number, stroke: string, w = 0.45) => {
 		let d = '';
@@ -132,10 +120,7 @@ export function ringSvg(id: number | string, rot: number, pressed: 'in' | 'out' 
 		shadow(RING_R) +
 		circle(RING_R, `fill="${mix(C.paper, C.sea, 0.45)}" stroke="${mix(C.ink, C.paper, 0.5)}" stroke-width=".5"`) +
 		circle(34, `fill="${C.paper}" stroke="${mix(C.ink, C.paper, 0.55)}" stroke-width=".4"`) +
-		turn(
-			ringTicks(29, 30.1, mix(C.ink, C.paper, 0.3), 0.35) +
-				ringLabels(31.8, { size: 4, fill: C.ink, family: 'Alegreya Sans, system-ui, sans-serif', weight: 500 })
-		) +
+		turn(ringTicks(29, 30.1, mix(C.ink, C.paper, 0.3), 0.35)) +
 		circle(28.6, `fill="${mix(C.paper, C.sea, 0.15)}" stroke="${mix(C.ink, C.paper, 0.6)}" stroke-width=".3"`) +
 		turn(radial(120, 21.3, 28.3, mix(C.paper, C.ink, 0.17), 0.3)) +
 		circle(21, `fill="url(#dish-${id})" stroke="${mix(C.ink, C.paper, 0.6)}" stroke-width=".3"`) +
