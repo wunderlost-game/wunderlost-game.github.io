@@ -28,8 +28,9 @@
 	--gilt: #a57c2c; /* small ornaments only. Never text. */
 	/* The thin second rule inside a card. */
 	--rule: inset 0 0 0 4px var(--card), inset 0 0 0 5px rgb(106 76 51 / 0.6);
-	--font-display: 'IM Fell English SC', Georgia, serif;
-	--font-prompt: 'IM Fell English', Georgia, serif;
+	/* The Fell files have Latin-1 only. Alegreya gives the other letters ("Huế", "Pączek") and the minus sign. */
+	--font-display: 'IM Fell English SC', 'Alegreya', Georgia, serif;
+	--font-prompt: 'IM Fell English', 'Alegreya', Georgia, serif;
 	--font-body: 'Alegreya', Georgia, serif;
 	color-scheme: light;
 	scrollbar-color: var(--sepia) transparent;
