@@ -12,7 +12,7 @@
 	const TALL = 60;
 	const bw = W / BAND_COUNT;
 
-	const top = $derived(Math.max(1, ...end.bands));
+	const top = $derived(Math.max(1, ...(end.bands ?? [])));
 	const mine = $derived(bandOf(end.score));
 	const share = $derived(betterThan(end));
 	const height = (n: number) => (n / top) * TALL;
@@ -20,7 +20,7 @@
 
 <!-- F2 (owner pick, 2026-11-30): the scores of all players today, with the player's bar marked. -->
 <div class="others" data-stamp>
-	{#if end.players >= CHART_FROM}
+	{#if end.bands && end.players >= CHART_FROM}
 		<svg viewBox="0 -10 {W} 100" role="img" aria-label="The scores of all {end.players} players today. Your score is in the marked bar.">
 			{#each end.bands as n, i (i)}
 				{#if n > 0}<rect x={i * bw + 1} y={BASE - height(n)} width={bw - 2} height={height(n)} class:mine={i === mine} />{/if}
@@ -36,8 +36,7 @@
 		{#if share === null}
 			You are the first explorer to finish today.
 		{:else}
-			Better than <b>{share}%</b> of {end.players === 2 ? 'the other explorer' : `the other ${formatScore(end.players - 1)} explorers`} today. Average {formatScore(end.average)} ·
-			Best {formatScore(end.best)}.
+			Better than <b>{share}%</b> of {end.players === 2 ? 'the other explorer' : `the other ${formatScore(end.players - 1)} explorers`} today.{#if end.average !== null && end.best !== null}{' '}Average {formatScore(end.average)} · Best {formatScore(end.best)}.{/if}
 		{/if}
 	</p>
 </div>

@@ -1,7 +1,7 @@
 -- get_end_screen: the scores of all players today (F2), the last 14 days (G1) and tomorrow's categories (H1).
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(15);
+select plan(18);
 
 -- Fixture: empty game tables, 5 questions, and a puzzle each day from 13 days ago to tomorrow.
 delete from private.plays;
@@ -55,14 +55,10 @@ select is(public.get_end_screen(), null::jsonb, 'a player who has not finished t
 set local request.jwt.claims to '{"sub": "11111111-1111-1111-1111-111111111111", "role": "authenticated"}';
 select is(
 	public.get_end_screen() - 'bands' - 'days' - 'tomorrow',
-	'{"score": 100, "players": 3, "below": 1, "average": 92, "best": 200}'::jsonb,
-	'only finished players count: 100, 200 and −25'
+	'{"score": 100, "players": 3, "below": 1, "average": null, "best": null}'::jsonb,
+	'only finished players count: 100, 200 and −25; with fewer than 5 players, no average and no best (owner, 2026-11-30)'
 );
-select is(
-	public.get_end_screen() -> 'bands',
-	'[0, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0]'::jsonb,
-	'bands of 50 points from −100: −25 in band 1, 100 in band 4, 200 in band 6'
-);
+select is(public.get_end_screen() -> 'bands', 'null'::jsonb, 'with fewer than 5 players, no bands (owner, 2026-11-30)');
 select is(jsonb_array_length(public.get_end_screen() -> 'days'), 14, 'the last 14 days');
 select is(
 	public.get_end_screen() -> 'days' -> 0,
@@ -98,6 +94,26 @@ select is(public.get_end_screen() -> 'bands' -> 13, '1'::jsonb, 'a total of exac
 select is(public.get_end_screen() -> 'bands' -> 0, '1'::jsonb, 'a total of −150 goes to band 0');
 select is((public.get_end_screen() ->> 'players')::int, 6, 'the new players count');
 select is((public.get_end_screen() ->> 'below')::int, 2, 'a player with the same total is not below (strict)');
+select is(
+	public.get_end_screen() - 'bands' - 'days' - 'tomorrow' - 'score' - 'players' - 'below',
+	'{"average": 138, "best": 600}'::jsonb,
+	'from 5 players, the average (825 / 6, rounded) and the best show'
+);
+select is(
+	public.get_end_screen() -> 'bands',
+	'[1, 1, 0, 0, 2, 0, 1, 0, 0, 0, 0, 0, 0, 1]'::jsonb,
+	'bands of 50 points from −100: −150 in band 0, −25 in band 1, 100 twice in band 4, 200 in band 6, 600 in band 13'
+);
+
+-- Exactly 5 players: player 7 goes. Totals 100, 200, −25, 600 and −150.
+reset role;
+delete from private.plays where user_id = '77777777-7777-7777-7777-777777777777';
+set local role authenticated;
+select is(
+	(public.get_end_screen() - 'days' - 'tomorrow' - 'score' - 'below') || jsonb_build_object('bands', jsonb_typeof(public.get_end_screen() -> 'bands')),
+	'{"players": 5, "average": 145, "best": 600, "bands": "array"}'::jsonb,
+	'exactly 5 players: the average, the best and the bands show'
+);
 
 reset role;
 delete from private.puzzles where date = (now() at time zone 'utc')::date + 1;

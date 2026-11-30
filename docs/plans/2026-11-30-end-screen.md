@@ -25,6 +25,8 @@ The owner picked these on https://claude.ai/artifact/Kjmz3RPENtZKnUqxhJHxFX (db 
 | G, your voyage so far | **G1 Bars** | A bar for each of the last 14 days. A day that you did not finish is a gap. |
 | H, tomorrow | **H1 All five** | Tomorrow's five categories above the countdown. |
 
+Later the same day the owner picked "B: hide, then push": with fewer than 5 players, `get_end_screen` gives null for `average`, `best` and `bands`, and the screen hides "Average · Best". The code and tests below are older than this decision.
+
 Every version removes the duplicate title. The layout header says "Wunderlost", so the end screen heading becomes "Puzzle #N".
 
 ## Decisions in this plan

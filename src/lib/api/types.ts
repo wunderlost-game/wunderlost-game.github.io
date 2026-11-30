@@ -43,10 +43,11 @@ export type EndScreen = {
 	players: number;
 	/** The players who finished today with a lower total. */
 	below: number;
-	average: number;
-	best: number;
-	/** 14 counts of totals, in bands of 50 points from −100 (bandOf in game/end.ts). */
-	bands: number[];
+	/** Null with fewer than 5 players: then these give the total of another player (owner, 2026-11-30). */
+	average: number | null;
+	best: number | null;
+	/** 14 counts of totals, in bands of 50 points from −100 (bandOf in game/end.ts). Null with fewer than 5 players. */
+	bands: number[] | null;
 	/** The last 14 days, oldest first. Today is last. Null: the player did not finish that day. */
 	days: { date: string; score: number | null }[];
 	/** The category ids of tomorrow's questions, in order. Empty when tomorrow has no puzzle yet. */

@@ -49,9 +49,10 @@ begin
 			'score', v_score,
 			'players', (select count(*) from totals),
 			'below', (select count(*) from totals where total < v_score),
-			'average', (select round(avg(total))::integer from totals),
-			'best', (select max(total) from totals),
-			'bands', (select jsonb_agg(n order by i) from bands),
+			-- With fewer than 5 players, these show the total of another player or its band, so they are null (owner, 2026-11-30).
+			'average', (select round(avg(total))::integer from totals having count(*) >= 5),
+			'best', (select max(total) from totals having count(*) >= 5),
+			'bands', case when (select count(*) from totals) >= 5 then (select jsonb_agg(n order by i) from bands) end,
 			'days', (select jsonb_agg(jsonb_build_object('date', date, 'score', score) order by date) from days),
 			'tomorrow', coalesce((
 				select jsonb_agg(q.category order by t.i)
