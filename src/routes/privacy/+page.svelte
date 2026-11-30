@@ -10,7 +10,12 @@
 		<li>Your picks and your score for each question, and the time of each play.</li>
 		<li>
 			If you save a name: the name, a friend code and the list of your friends. Players who finish the puzzle of the day see
-			your name and your points on the world board. Your friends see your name and your points of each day.
+			your name and your points of that day on the world board. You can stay off the world board. Your friends see your
+			name, your points of the day and your friend code.
+		</li>
+		<li>
+			A player who has your friend code can see your name and can add you as a friend. The game does not ask you first.
+			You can remove a friend, and you can get a new code.
 		</li>
 		<li>The IP address and the browser name of each sign-in. Supabase keeps them with your player ID.</li>
 	</ul>

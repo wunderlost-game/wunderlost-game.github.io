@@ -252,7 +252,9 @@ begin
 		then
 			raise exception 'too_many_friends';
 		end if;
-		insert into private.friends (user_id, friend_id) values (v_user, v_owner), (v_owner, v_user)
+		-- The row of the smaller ID first: two players who add each other at the same time do not block each other (no deadlock).
+		insert into private.friends (user_id, friend_id)
+		values (least(v_user, v_owner), greatest(v_user, v_owner)), (greatest(v_user, v_owner), least(v_user, v_owner))
 		on conflict do nothing;
 	end if;
 	return jsonb_build_object('name', (select p.name from private.profiles p where p.user_id = v_owner));
