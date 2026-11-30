@@ -287,6 +287,43 @@
 		});
 	});
 
+	/**
+	 * The lens (owner request, 2026-11-30, as on the globe of the score screen): the ink ring stays the size of the globe at the
+	 * start zoom, and a larger globe shows only inside it. Its centre is the centre of the view. The seals and the hatch use it.
+	 */
+	const lens = $derived.by(() => {
+		void moved;
+		const globe = map;
+		if (!globe || !ready || !fit) return null;
+		const { x, y } = globe.project(globe.getCenter());
+		return { x, y, r: lensRadius(globe) };
+	});
+	type LensAt = { x: number; y: number; r: number };
+	/**
+	 * A change of the free part while the globe moves into it (a fold, Lock in, Next question): the centre and the radius of the
+	 * lens before and after. endSteer ends it.
+	 */
+	let lensMove: { from: LensAt; to: LensAt } | undefined;
+
+	/**
+	 * The radius of the lens in screen pixels: the edge of the globe at the start zoom. It uses the size that the globe was fitted to
+	 * last (fitted), not the new fit: the fit changes one frame before the globe starts to move into it. While the globe moves into
+	 * a new free part, the radius changes as the centre moves, so it does not jump.
+	 */
+	function lensRadius(globe: GlobeMap): number {
+		const size = fitted?.size ?? fit?.size;
+		if (!lensMove) return size ? size / 2 : Infinity;
+		const { from, to } = lensMove;
+		const span = Math.hypot(to.x - from.x, to.y - from.y);
+		// The centre stays: the larger radius, so the globe is never cut.
+		if (span < 1) return Math.max(from.r, to.r);
+		const now = globe.project(globe.getCenter());
+		const t = Math.min(1, Math.hypot(now.x - from.x, now.y - from.y) / span);
+		// MapLibre moves the centre in a straight line and the zoom at the same rate, so the size of the globe at the start zoom changes
+		// in a geometric series. A straight line from size to size is never smaller than that.
+		return from.r + (to.r - from.r) * t;
+	}
+
 	/** The distance in pixels from the camera to the centre of the view, as MapLibre computes it. `height`: of the map in pixels. */
 	function cameraDistance(globe: GlobeMap, height = globe.getContainer().clientHeight): number {
 		return (0.5 / Math.tan((globe.getVerticalFieldOfView() * Math.PI) / 360)) * height;
@@ -318,15 +355,34 @@
 			gl_FragColor = vec4(u_colour * a, a);
 		}`;
 
+	/** A quad over the whole map. */
+	const LENS_VERTEX = `
+		attribute vec2 a_corner;
+		void main() {
+			gl_Position = vec4(a_corner, 0.0, 1.0);
+		}`;
+	/** Outside the lens, the map goes: each pixel keeps only the part of it inside the circle. */
+	const LENS_FRAGMENT = `
+		precision highp float;
+		uniform vec2 u_centre;
+		uniform float u_radius;
+		void main() {
+			gl_FragColor = vec4(0.0, 0.0, 0.0, clamp(length(gl_FragCoord.xy - u_centre) - u_radius + 0.5, 0.0, 1.0));
+		}`;
+
 	/**
 	 * The thin ink outline on the edge of the globe, so the globe stands apart from the paper (owner request, 2026-11-29).
+	 * Zoomed in, it stays on the edge of the lens, and the map outside the lens goes.
 	 * The map draws it as its last layer, in the same frame as the globe. An SVG circle on the page cost approximately 1 ms
 	 * for each frame on a desktop, because the browser painted it again at each move.
 	 */
 	function edgeLayer(globe: GlobeMap): CustomLayerInterface {
 		let program: WebGLProgram | null = null;
 		let buffer: WebGLBuffer | null = null;
+		let lensProgram: WebGLProgram | null = null;
+		let quad: WebGLBuffer | null = null;
 		const at: Record<string, WebGLUniformLocation | null> = {};
+		const lensAt: Record<string, WebGLUniformLocation | null> = {};
 		const colour = [1, 3, 5].map((i) => parseInt(ink.slice(i, i + 2), 16) / 255);
 		return {
 			id: 'edge',
@@ -339,13 +395,22 @@
 					gl.compileShader(made);
 					return made;
 				};
-				program = gl.createProgram()!;
-				gl.attachShader(program, shader(gl.VERTEX_SHADER, EDGE_VERTEX));
-				gl.attachShader(program, shader(gl.FRAGMENT_SHADER, EDGE_FRAGMENT));
-				gl.bindAttribLocation(program, 0, 'a_ring');
-				gl.linkProgram(program);
-				if (!gl.getProgramParameter(program, gl.LINK_STATUS)) console.error(gl.getProgramInfoLog(program));
+				const link = (vertex: string, fragment: string, attribute: string) => {
+					const made = gl.createProgram()!;
+					gl.attachShader(made, shader(gl.VERTEX_SHADER, vertex));
+					gl.attachShader(made, shader(gl.FRAGMENT_SHADER, fragment));
+					gl.bindAttribLocation(made, 0, attribute);
+					gl.linkProgram(made);
+					if (!gl.getProgramParameter(made, gl.LINK_STATUS)) console.error(gl.getProgramInfoLog(made));
+					return made;
+				};
+				program = link(EDGE_VERTEX, EDGE_FRAGMENT, 'a_ring');
 				for (const name of ['u_centre', 'u_radius', 'u_pad', 'u_size', 'u_width', 'u_colour']) at[name] = gl.getUniformLocation(program, name);
+				lensProgram = link(LENS_VERTEX, LENS_FRAGMENT, 'a_corner');
+				for (const name of ['u_centre', 'u_radius']) lensAt[name] = gl.getUniformLocation(lensProgram, name);
+				quad = gl.createBuffer();
+				gl.bindBuffer(gl.ARRAY_BUFFER, quad);
+				gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
 				const ring = new Float32Array((EDGE_SEGMENTS + 1) * 4);
 				for (let i = 0; i <= EDGE_SEGMENTS; i++) {
 					const angle = (2 * Math.PI * i) / EDGE_SEGMENTS;
@@ -356,13 +421,30 @@
 				gl.bufferData(gl.ARRAY_BUFFER, ring, gl.STATIC_DRAW);
 			},
 			render(gl) {
-				if (!program) return;
+				if (!program || !lensProgram) return;
 				// MapLibre draws a canvas larger than 4096 px at a lower pixel ratio than the screen: use the ratio of the drawing buffer.
 				const ratio = gl.drawingBufferWidth / parseFloat(globe.getCanvas().style.width);
 				const center = globe.getCenter();
 				const { x, y } = globe.project(center);
 				// The height of the drawing buffer, not of the page element: no layout read in the frame.
-				const radius = globeEdge(globe.getZoom(), center.lat, cameraDistance(globe, gl.drawingBufferHeight / ratio)) * ratio;
+				const distance = cameraDistance(globe, gl.drawingBufferHeight / ratio);
+				const edge = globeEdge(globe.getZoom(), center.lat, distance) * ratio;
+				const lensEdge = lensRadius(globe) * ratio;
+				const radius = Math.min(edge, lensEdge);
+				// The depth of the globe must not hide the erase or the ring. MapLibre sets its state again after this layer.
+				gl.disable(gl.DEPTH_TEST);
+				// At the start zoom, the globe is the lens: no erase. One pixel more, because the two sizes differ by a rounding error.
+				if (edge > lensEdge + 1) {
+					gl.useProgram(lensProgram);
+					gl.uniform2f(lensAt.u_centre, x * ratio, gl.drawingBufferHeight - y * ratio);
+					gl.uniform1f(lensAt.u_radius, lensEdge);
+					gl.blendFunc(gl.ZERO, gl.ONE_MINUS_SRC_ALPHA);
+					gl.bindBuffer(gl.ARRAY_BUFFER, quad);
+					gl.enableVertexAttribArray(0);
+					gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+					gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+					gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+				}
 				gl.useProgram(program);
 				gl.uniform2f(at.u_centre, x * ratio, gl.drawingBufferHeight - y * ratio);
 				gl.uniform1f(at.u_radius, radius);
@@ -371,8 +453,7 @@
 				gl.uniform2f(at.u_size, gl.drawingBufferWidth, gl.drawingBufferHeight);
 				gl.uniform1f(at.u_width, ratio);
 				gl.uniform3fv(at.u_colour, colour);
-				// The line lies half on the globe: the depth of the globe must not hide that half. MapLibre sets its state again after this layer.
-				gl.disable(gl.DEPTH_TEST);
+				// The line lies half on the globe: the depth of the globe must not hide that half (DEPTH_TEST is off).
 				gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
 				gl.enableVertexAttribArray(0);
 				gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
@@ -382,6 +463,8 @@
 			onRemove(_map, gl) {
 				gl.deleteProgram(program);
 				gl.deleteBuffer(buffer);
+				gl.deleteProgram(lensProgram);
+				gl.deleteBuffer(quad);
 			}
 		};
 	}
@@ -745,6 +828,7 @@
 	/** The end of a move of the code: the globe gets the least size and the padding of the free part of now. */
 	function endSteer() {
 		steer = undefined;
+		lensMove = undefined;
 		clearTimeout(steerTimer);
 		if (!map || !fit || !padding) return;
 		leastSize = fit.size;
@@ -951,6 +1035,9 @@
 
 				const hitAt = (event: MapMouseEvent) => {
 					if (!globe.style) return { shape: undefined };
+					// The land outside the lens does not show: a tap there picks nothing. A drag there still turns the globe.
+					const centre = globe.project(globe.getCenter());
+					if (Math.hypot(event.point.x - centre.x, event.point.y - centre.y) > lensRadius(globe)) return { shape: undefined };
 					// Only the land of the level that shows: the other level has its layers near DETAIL_ZOOM too, with opacity 0.
 					const detailed = globe.getZoom() >= DETAIL_ZOOM;
 					const land = [...(detailed && detailState === 'done' ? [] : ['land-land']), ...(detailed ? ['detail-land'] : [])];
@@ -1745,10 +1832,14 @@
 			next.lat = Math.max(-MAX_LATITUDE, Math.min(MAX_LATITUDE, next.lat));
 			return { center: next, zoom: Math.max(globeZoom(leastSize, next.lat, cameraDistance(globe)), Math.min(MAX_ZOOM, zoom)) };
 		});
+		// The lens now and in the new free part, for a move into it (lensMove). Before `fitted` changes.
+		const now = globe.project(globe.getCenter());
+		const lensChange = { from: { x: now.x, y: now.y, r: lensRadius(globe) }, to: { x: fit.x, y: fit.y, r: size / 2 } };
 		if (fitted && steer) {
 			// A move of the code waits or runs: it goes to its end in the new free part, in the time that is left. A second
 			// change during a fold (the box gets its height later) moves it again to the new place.
 			leastSize = Math.min(leastSize, size);
+			lensMove = lensChange;
 			const { to, end } = steer;
 			if (to && end) globe.easeTo({ ...to(), padding, duration: Math.max(0, end - performance.now()) });
 		} else if (fitted && performance.now() - foldAt < FOLD_WAIT_MS && !prefersReducedMotion.current && !globe.isMoving()) {
@@ -1757,9 +1848,11 @@
 			// The zoom factor of the player stays the same: no clicks and no edge blur (zoomFrame).
 			quietUntil = performance.now() + FOLD_MS + 100;
 			leastSize = Math.min(size, fitted.size);
+			lensMove = lensChange;
 			steerTo(() => ({ zoom: globeZoom(fit!.size, globe.getCenter().lat, cameraDistance(globe)) + factor }), FOLD_MS);
 		} else {
 			leastSize = size;
+			lensMove = undefined;
 			globe.setPadding(padding);
 			if (!fitted) globe.jumpTo({ center: START, zoom: leastZoom(globe, START[1]) });
 			else if (!globe.isMoving()) globe.jumpTo({ zoom: globeZoom(size, latitude, distance) + factor });
@@ -1890,6 +1983,7 @@
 	style:--head="{headHeight}px"
 	style:--body="{bodyHeight}px"
 	style:--between="{Math.max(0, between)}px"
+	style:--lens={lens && `circle(${lens.r + 0.5}px at ${lens.x}px ${lens.y}px)`}
 >
 	<div
 		class="panel"
@@ -2137,6 +2231,7 @@
 		width: 100%;
 		height: 100%;
 		pointer-events: none;
+		clip-path: var(--lens, none);
 	}
 
 	.pins {
@@ -2146,6 +2241,7 @@
 		height: 100%;
 		overflow: visible;
 		pointer-events: none;
+		clip-path: var(--lens, none);
 	}
 
 	/* A seal presses into the map when the player adds a pick. The sound plays at 140 ms (PIN_HIT in sound.ts) (spec section 9.4, item 1). */
