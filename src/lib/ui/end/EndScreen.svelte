@@ -44,6 +44,11 @@
 	} = $props();
 
 	const total = $derived(totalScore(puzzle));
+	/** The numbers of the answered questions: the logbook has a line for each, in this order. */
+	const answered = $derived(puzzle.questions.filter((q) => q.reveal).map((q) => q.question));
+	/** The open line of the logbook (its index), or null. */
+	let openAnswer = $state<number | null>(0);
+	let globe = $state<ReturnType<typeof VoyageGlobe>>();
 	/** The streak, the last days and the calendar: not on the score screen of a past day. */
 	const record = $derived(!!stats || !!getMonth);
 	/**
@@ -124,13 +129,15 @@
 	{#if end}<h2 class="sr-only">All players today</h2><OthersChart {end} row={band} />{/if}
 {/snippet}
 
+<!-- Owner, 2026-11-30: a tap on an answer in the logbook shows its question on the globe, and a question button of the globe
+     opens its answer. -->
 {#snippet voyage()}
-	<VoyageGlobe {puzzle} />
+	<VoyageGlobe {puzzle} bind:this={globe} first={openAnswer ? answered[openAnswer] : null} onpick={(question) => (openAnswer = answered.indexOf(question))} />
 {/snippet}
 
 {#snippet log(prompts = false)}
 	<h2 class="sr-only">Logbook</h2>
-	<Logbook entries={logEntries(puzzle)} {prompts} />
+	<Logbook entries={logEntries(puzzle)} {prompts} bind:open={openAnswer} onopen={(i) => globe?.show(answered[i])} />
 {/snippet}
 
 {#snippet share()}
@@ -336,11 +343,12 @@
 		container-type: size;
 	}
 
-	/* The globe is as large as the height of the panel lets it be: 10.1rem are its buttons, its key, its caption and the
-	   padding (room for the focus outline and the stamp). Its column is never narrower than one line of its buttons (24.6rem
-	   and the padding). In a very low window, the column scrolls. */
+	/* The globe is as large as the height of the panel lets it be: 11.8rem are its buttons, its key, its caption (a line with the
+	   question number and two lines for the question) and the padding (room for the focus outline and the stamp). Its column is
+	   never narrower than one line of its buttons (24.6rem and the padding). In a very low window, or with a question of three
+	   lines, the column scrolls. */
 	.globe {
-		width: clamp(25.2rem, (100cqh - 10.1rem) / 0.86 + 0.6rem, 56cqw);
+		width: clamp(25.2rem, (100cqh - 11.8rem) / 0.86 + 0.6rem, 56cqw);
 		min-height: 0;
 		overflow: hidden auto;
 		position: relative;
@@ -350,13 +358,8 @@
 	}
 
 	.globe :global(canvas) {
-		width: min(100%, max(10rem, (100cqh - 10.1rem) / 0.86));
+		width: min(100%, max(10rem, (100cqh - 11.8rem) / 0.86));
 		margin-inline: auto;
-	}
-
-	/* The two lines of the caption stay two lines also in a wide column, so the height under the globe is always the same. */
-	.globe :global(figcaption) {
-		display: grid;
 	}
 
 	.next {

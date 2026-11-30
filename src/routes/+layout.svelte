@@ -75,7 +75,7 @@
 	<header><a class="logo display" href={resolve('/')}>Wunderlost</a></header>
 	<main>{@render children()}</main>
 	<footer class="muted">
-		<a href={resolve('/how-to-play')}>How to play</a> · <a href={resolve('/privacy')}>Privacy</a> · <span>v{versionLabel(__APP_VERSION__)}</span>
+		<a href={resolve('/how-to-play')}>How to play</a> · <a href={resolve('/privacy')}>Privacy</a><span class="version"> · <span>v{versionLabel(__APP_VERSION__)}</span></span>
 	</footer>
 	{#if debug}<div class="debug"><DebugBar tester={tester !== null} /></div>{/if}
 </div>
@@ -166,7 +166,15 @@
 	}
 
 	/* The version: the same space at the sides as the links. */
-	footer span {
+	footer .version span {
 		padding: 0 0.4rem;
+	}
+
+	/* On a phone, the header line of the score screen has no room for the version next to the logo and the links: the logo was
+	   over the links. The version does not show there. The other pages show it in the footer. */
+	@media (max-width: 34rem) {
+		.page:has(:global(.voyage-end)) > footer .version {
+			display: none;
+		}
 	}
 </style>

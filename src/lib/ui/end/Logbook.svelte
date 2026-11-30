@@ -4,15 +4,35 @@
 	import Mark from '../Mark.svelte';
 
 	/** `prompts`: each line shows its question, also when it is closed (the wide score screen). */
-	let { entries, prompts = false }: { entries: LogEntry[]; prompts?: boolean } = $props();
+	/** `open`: the index of the open line, or null. `onopen`: the player opened a line. */
+	let {
+		entries,
+		prompts = false,
+		open = $bindable(0),
+		onopen = () => {}
+	}: { entries: LogEntry[]; prompts?: boolean; open?: number | null; onopen?: (index: number) => void } = $props();
+
+	/**
+	 * One line is open at a time (owner, 2026-11-30): a tap on a line opens it and closes the others, and a second tap closes
+	 * it. The game opens and closes the lines itself (not the browser), so two lines are never open in the same frame. The
+	 * Enter and Space keys on a line also come here.
+	 */
+	function toggle(i: number, event: Event) {
+		event.preventDefault();
+		if (open === i) open = null;
+		else {
+			open = i;
+			onopen(i);
+		}
+	}
 </script>
 
-<!-- C1 (owner pick, 2026-11-30): the score table as lines that open. The first line is open. -->
+<!-- C1 (owner pick, 2026-11-30): the score table as lines that open. The first line is open. One line is open at a time. -->
 <div class="log">
 	{#each entries as e, i (e.numeral)}
 		{@const right = e.picks.filter((p) => p.correct).length}
-		<details class="entry" open={i === 0} data-stamp data-gilt={e.multiplier === '×3' ? '' : undefined}>
-			<summary>
+		<details class="entry" open={i === open} data-stamp data-gilt={e.multiplier === '×3' ? '' : undefined}>
+			<summary onclick={(event) => toggle(i, event)}>
 				<span class="n" aria-hidden="true">{e.numeral}</span>
 				<span class="cat">{e.label}</span>
 				<span class="marks">

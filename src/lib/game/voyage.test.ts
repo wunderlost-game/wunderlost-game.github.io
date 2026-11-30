@@ -1,9 +1,9 @@
 import { describe, it, expect } from 'vitest';
-import { geoArea } from 'd3-geo';
+import { geoArea, geoDistance } from 'd3-geo';
 import type { Puzzle, Reveal } from '../api/types';
 import type { World } from './map';
 import world from '../../../static/map/world.json';
-import { clampZoom, pinsOf, sphereLand, turnBy, voyageStops } from './voyage';
+import { capOf, clampZoom, lightLand, onShow, pinsOf, sphereLand, turnBy, voyageStops } from './voyage';
 
 const land = sphereLand(world as unknown as World);
 const pins = pinsOf(land);
@@ -107,5 +107,73 @@ describe('turnBy and clampZoom', () => {
 
 	it('zooms from the whole globe (1) to 8 times', () => {
 		expect([clampZoom(0.5), clampZoom(2.5), clampZoom(20)]).toEqual([1, 2.5, 8]);
+	});
+});
+
+describe('lightLand', () => {
+	const deg = Math.PI / 180;
+	const points = (f: (typeof land)[number]) => f.geometry.coordinates.flat(2).length;
+
+	it('keeps every country and closes every ring', () => {
+		const light = lightLand(land, 0.3 * deg);
+		expect(light).toHaveLength(land.length);
+		for (const f of light) for (const rings of f.geometry.coordinates) for (const r of rings) expect(r[r.length - 1]).toEqual(r[0]);
+	});
+
+	it('keeps the area of each polygon, so no thin ring turns inside out', () => {
+		const light = lightLand(land, 0.3 * deg);
+		land.forEach((f, i) =>
+			f.geometry.coordinates.forEach((rings, j) => {
+				const area = (c: number[][][]) => geoArea({ type: 'Polygon', coordinates: c } as never);
+				const a = area(rings);
+				expect(Math.abs(area(light[i].geometry.coordinates[j]) - a), `${f.properties.code} polygon ${j}`).toBeLessThanOrEqual(0.25 * a + 1e-6);
+			})
+		);
+	});
+
+	it('keeps at least 4 points in a ring that had 4 or more', () => {
+		const light = lightLand(land, 0.3 * deg);
+		land.forEach((f, i) =>
+			f.geometry.coordinates.forEach((rings, j) =>
+				rings.forEach((r, k) => {
+					if (r.length >= 4) expect(light[i].geometry.coordinates[j][k].length).toBeGreaterThanOrEqual(4);
+				})
+			)
+		);
+	});
+
+	it('has no two kept points closer than the step, but the last one', () => {
+		const light = lightLand(land, 0.3 * deg);
+		const ring = light.flatMap((f) => f.geometry.coordinates.flat()).sort((a, b) => b.length - a.length)[0];
+		for (let i = 1; i < ring.length - 1; i++) expect(geoDistance(ring[i - 1] as [number, number], ring[i] as [number, number])).toBeGreaterThanOrEqual(0.3 * deg);
+	});
+
+	it('removes many points of the whole world', () => {
+		const all = land.reduce((n, f) => n + points(f), 0);
+		const some = lightLand(land, 0.3 * deg).reduce((n, f) => n + points(f), 0);
+		expect(some).toBeLessThan(all * 0.7);
+	});
+});
+
+describe('capOf and onShow', () => {
+	it('holds every point of a country in its cap', () => {
+		for (const f of land) {
+			const cap = capOf(f);
+			for (const p of f.geometry.coordinates.flat(2)) expect(geoDistance(cap.centre, p as [number, number])).toBeLessThanOrEqual(cap.radius + 1e-9);
+		}
+	});
+
+	it('shows a country in the view, and not one on the other side', () => {
+		const malta = capOf(land.find((f) => f.properties.code === 'MLT')!);
+		expect(onShow(malta, [14, 36], 1)).toBe(true);
+		expect(onShow(malta, [14, 36], 8)).toBe(true);
+		expect(onShow(malta, [-120, -30], 8)).toBe(false);
+		expect(onShow(malta, [-166, -36], 1)).toBe(false);
+	});
+
+	it('cuts a country by its angle: a cap of 0.1 rad at zoom 8 (view angle 0.1253 rad)', () => {
+		const cap = { centre: [0, 0] as [number, number], radius: 0.1 };
+		expect(onShow(cap, [12.5, 0], 8)).toBe(true);
+		expect(onShow(cap, [13.5, 0], 8)).toBe(false);
 	});
 });

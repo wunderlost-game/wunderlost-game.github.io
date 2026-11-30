@@ -9,9 +9,11 @@ declare module 'd3-geo' {
 		scale(scale: number): GeoProjection;
 		translate(point: Point): GeoProjection;
 		clipAngle(angle: number): GeoProjection;
+		precision(precision: number): GeoProjection;
 	};
 	export function geoOrthographic(): GeoProjection;
-	export function geoPath(projection: GeoProjection, context: CanvasRenderingContext2D): (object: GeoObject) => void;
+	export function geoPath(projection: GeoProjection, context: CanvasRenderingContext2D | Path2D): (object: GeoObject) => void;
+	export function geoCentroid(object: GeoObject): Point;
 	export function geoGraticule10(): import('geojson').MultiLineString;
 	export function geoInterpolate(a: Point, b: Point): (t: number) => Point;
 	export function geoArea(object: GeoObject): number;

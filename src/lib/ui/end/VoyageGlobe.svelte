@@ -6,10 +6,14 @@
 	import { category } from '#lib/game/categories';
 	import { NUMERALS } from '#lib/game/end';
 	import type { World } from '#lib/game/map';
-	import { clampZoom, pinsOf, sphereLand, turnBy, voyageStops, type Land, type Stop } from '#lib/game/voyage';
+	import { clampZoom, LIGHT_ZOOM, onShow, pinsOf, shapesOf, sphereLand, turnBy, voyageStops, type Land, type Stop } from '#lib/game/voyage';
 	import { CHECK, CROSS } from '../Mark.svelte';
 
-	let { puzzle }: { puzzle: Puzzle } = $props();
+	/**
+	 * `onpick`: the player chose a question with a button under the globe (the question number).
+	 * `first`: the globe starts with this question and with no tour (a new layout keeps the question of the open answer).
+	 */
+	let { puzzle, onpick = () => {}, first = null }: { puzzle: Puzzle; onpick?: (question: number) => void; first?: number | null } = $props();
 
 	/** The turn from one question to the next, and the time at each question when the tour runs by itself. */
 	const TURN_MS = 1100;
@@ -22,6 +26,9 @@
 	/** After the first touch the tour stops for good and the caption is read aloud. */
 	let tapped = $state(false);
 	let land: Land[] = [];
+	let shapes: ReturnType<typeof shapesOf> | null = null;
+	/** The graticule does not change, so it is made once. */
+	const graticule = geoGraticule10();
 	/** The colours and the hatch of a missed answer, read once when the map data loads. */
 	let ink: Record<string, string> = {};
 	let missed: CanvasPattern | string = '';
@@ -65,6 +72,15 @@
 	}
 
 	function choose(i: number) {
+		stopTour();
+		goTo(i);
+		onpick(stops[i].question);
+	}
+
+	/** Shows a question on the globe, for a tap on its answer in the logbook (owner, 2026-11-30). It stops the tour, as a button does. */
+	export function show(question: number) {
+		const i = stops.findIndex((s) => s.question === question);
+		if (i < 0) return;
 		stopTour();
 		goTo(i);
 	}
@@ -174,48 +190,58 @@
 		const { centre, zoom } = view;
 		const base = Math.min(w, h) / 2 - 6;
 		radius = base * zoom;
-		const proj = geoOrthographic().rotate([-centre[0], -centre[1]]).scale(base * zoom).translate([w / 2, h / 2]).clipAngle(90);
+		// Speed (headless Chromium, 360 px canvas at dpr 2, 4x slower CPU, a drag; before: 182 ms to draw at zoom 1 and 198 ms at
+		// zoom 4). precision(0) turns off the adaptive resampling of d3. Each country goes through the projection once, into a Path2D.
+		const proj = geoOrthographic().rotate([-centre[0], -centre[1]]).scale(base * zoom).translate([w / 2, h / 2]).clipAngle(90).precision(0);
 		const path = geoPath(proj, g);
 
 		g.save();
 		g.beginPath();
 		g.arc(w / 2, h / 2, base, 0, 2 * Math.PI);
 		g.clip();
-		g.beginPath();
-		path({ type: 'Sphere' });
+		// The sea is the whole circle: the sphere has the same size at zoom 1 and is larger than the circle above it.
 		g.fillStyle = col('--sea');
-		g.fill();
+		g.fillRect(0, 0, w, h);
 		g.beginPath();
-		path(geoGraticule10());
+		path(graticule);
 		g.strokeStyle = col('--sepia');
 		g.globalAlpha = 0.2;
 		g.lineWidth = 0.5;
 		g.stroke();
 		g.globalAlpha = 1;
-		g.beginPath();
-		for (const f of land) path(f);
-		g.fillStyle = col('--vellum');
-		g.fill();
-		for (const f of land) {
-			const shade = to.states.get(f.properties.code ?? '');
-			if (!shade) continue;
-			g.beginPath();
-			path(f);
-			g.fillStyle = shade === 'miss' ? missed : col(shade === 'ok' ? '--right-land' : '--wrong-land');
-			g.fill();
+		const all = new Path2D();
+		const shades: Record<string, Path2D> = { ok: new Path2D(), bad: new Path2D(), miss: new Path2D() };
+		if (shapes) {
+			// A light shape below LIGHT_ZOOM has half of the points, and the paint of the points was most of the time left at zoom 1.
+			// A country outside the circle of the globe is not projected at all: at zoom 4, the draw went from 198 to 12 ms.
+			const list = zoom < LIGHT_ZOOM ? shapes.light : shapes.full;
+			list.forEach((f, i) => {
+				if (!onShow(shapes!.caps[i], centre, zoom)) return;
+				const one = new Path2D();
+				geoPath(proj, one)(f);
+				all.addPath(one);
+				const shade = to.states.get(f.properties.code ?? '');
+				if (shade) shades[shade].addPath(one);
+			});
 		}
-		g.beginPath();
-		for (const f of land) path(f);
+		g.fillStyle = col('--vellum');
+		g.fill(all);
+		for (const shade of ['ok', 'bad', 'miss'] as const) {
+			g.fillStyle = shade === 'miss' ? missed : col(shade === 'ok' ? '--right-land' : '--wrong-land');
+			g.fill(shades[shade]);
+		}
 		g.strokeStyle = col('--ink');
 		g.globalAlpha = 0.5;
 		g.lineWidth = 0.5;
-		g.stroke();
+		g.stroke(all);
 		g.globalAlpha = 1;
 		// The voyage so far: a dotted line through the middle of each question up to this one.
 		const line = stops.slice(0, index + 1).map((s) => s.centre);
 		if (line.length > 1) {
 			g.beginPath();
-			path({ type: 'LineString', coordinates: line } as import('geojson').LineString);
+			// This line keeps the resampling of d3 (no precision(0)): a long line between two questions follows the great circle.
+			const curved = geoOrthographic().rotate([-centre[0], -centre[1]]).scale(base * zoom).translate([w / 2, h / 2]).clipAngle(90);
+			geoPath(curved, g)({ type: 'LineString', coordinates: line } as import('geojson').LineString);
 			g.setLineDash([3, 3]);
 			g.strokeStyle = col('--ink');
 			g.lineWidth = 1.3;
@@ -264,8 +290,10 @@
 			.then((world: World) => {
 				if (!alive) return;
 				land = sphereLand(world);
+				shapes = shapesOf(land);
 				if (canvas) setup(canvas);
 				stops = voyageStops(puzzle, pinsOf(land));
+				if (first !== null) show(first);
 				redraw();
 			})
 			.catch((error) => console.error(error));
@@ -329,11 +357,15 @@
 		<li><i class="wrong"></i>Wrong</li>
 		<li><i class="miss"></i>Missed</li>
 	</ul>
-	<figcaption>
-		<span aria-live={tapped ? 'polite' : 'off'}>
+	<!-- Owner, 2026-11-30: the question shows here, in place of the hint for the drag. A screen reader reads the caption after the
+	     first touch, not in the tour. -->
+	<figcaption aria-live={tapped ? 'polite' : 'off'}>
+		<span>
 			{#if stops[index]}Question {stops[index].question} of {puzzle.questions.length} · {category(stops[index].category).short}{/if}
 		</span>
-		<span class="muted">Drag to turn the globe. Pinch or scroll to zoom.</span>
+		<span class="prompt">
+			{#if stops[index]}{puzzle.questions.find((q) => q.question === stops[index].question)?.prompt}{/if}
+		</span>
 	</figcaption>
 </figure>
 
@@ -391,10 +423,15 @@
 	}
 
 	figcaption {
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: space-between;
-		gap: 0.2rem 1rem;
+		display: grid;
+		gap: 0.2rem;
+	}
+
+	/* The question, as in the logbook. Room for two lines, so the globe does not move when the question changes. */
+	.prompt {
+		min-height: 2lh;
+		font-family: var(--font-prompt);
+		font-style: italic;
 	}
 
 	.key {

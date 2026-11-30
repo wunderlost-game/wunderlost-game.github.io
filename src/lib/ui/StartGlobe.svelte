@@ -3,7 +3,7 @@
 	import { asset } from '$app/paths';
 	import { geoGraticule10, geoOrthographic, geoPath } from 'd3-geo';
 	import type { World } from '#lib/game/map';
-	import { sphereLand, type Land } from '#lib/game/voyage';
+	import { onShow, shapesOf, sphereLand } from '#lib/game/voyage';
 
 	/** The turn in degrees a second, the view in degrees north, and the longest time between two frames. */
 	const TURN = 6;
@@ -20,7 +20,7 @@
 		// The colours are read once.
 		const css = getComputedStyle(c);
 		const col = Object.fromEntries(['sea', 'sepia', 'vellum', 'ink'].map((n) => [n, css.getPropertyValue(`--${n}`).trim()]));
-		let land: Land[] = [];
+		let shapes: ReturnType<typeof shapesOf> | null = null;
 		const graticule = geoGraticule10();
 		let alive = true;
 		let visible = false;
@@ -29,14 +29,14 @@
 
 		function draw(now: number) {
 			const w = c!.clientWidth;
-			if (!g || !w || !land.length) return;
+			if (!g || !w || !shapes) return;
 			const dpr = Math.min(2, devicePixelRatio || 1);
 			if (c!.width !== Math.round(w * dpr)) c!.width = c!.height = Math.round(w * dpr);
 			g.setTransform(dpr, 0, 0, dpr, 0, 0);
 			g.clearRect(0, 0, w, w);
 			const r = w / 2 - 2;
 			const lon = reduced ? 10 : (now * TURN) / 1000;
-			const proj = geoOrthographic().rotate([-lon, -TILT]).scale(r).translate([w / 2, w / 2]).clipAngle(90);
+			const proj = geoOrthographic().rotate([-lon, -TILT]).scale(r).translate([w / 2, w / 2]).clipAngle(90).precision(0);
 			const path = geoPath(proj, g);
 			g.save();
 			g.beginPath();
@@ -53,13 +53,16 @@
 			g.lineWidth = 0.5;
 			g.stroke();
 			g.globalAlpha = 1;
-			g.beginPath();
-			for (const f of land) path(f);
+			// Speed: the same fix as on the score screen globe (VoyageGlobe.svelte). One projection of each country into a Path2D, with
+			// no adaptive resampling, a light shape (the globe is at zoom 1), and no projection of a country on the far side.
+			const all = new Path2D();
+			const centre: [number, number] = [lon, TILT];
+			shapes.light.forEach((f, i) => onShow(shapes!.caps[i], centre, 1) && geoPath(proj, all)(f));
 			g.fillStyle = col.vellum;
-			g.fill();
+			g.fill(all);
 			g.strokeStyle = col.ink;
 			g.globalAlpha = 0.5;
-			g.stroke();
+			g.stroke(all);
 			g.restore();
 			g.globalAlpha = 1;
 			g.beginPath();
@@ -94,7 +97,7 @@
 			})
 			.then((world: World) => {
 				if (!alive) return;
-				land = sphereLand(world);
+				shapes = shapesOf(sphereLand(world));
 				redraw();
 			})
 			.catch((error) => console.error(error));

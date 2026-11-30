@@ -2,6 +2,13 @@
 
 The newest version is at the top. The rules for the version numbers are in `CLAUDE.md` (Versions).
 
+## 0.4.1 (2026-11-30)
+
+- The globe of the score screen draws faster: approximately 3 to 4 times with the whole globe in view, and 7 to 12 times when you zoom in. The home globe has the same change.
+- A tap on an answer in the logbook opens it, closes the others and shows its question on the globe. A question button under the globe opens its answer.
+- The question shows under the globe of the score screen, in place of the hint for the drag.
+- On a phone, the logo of the score screen is no longer over the links. The version does not show in that line on a phone.
+
 ## 0.4 (2026-11-30)
 
 The first version with a number. It has all the work up to this date:

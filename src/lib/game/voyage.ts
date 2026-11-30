@@ -1,5 +1,5 @@
 // A1 "Globe tour" (owner pick, 2026-11-30): the data of the small globe on the end screen.
-import { geoArea, geoDistance } from 'd3-geo';
+import { geoArea, geoCentroid, geoDistance } from 'd3-geo';
 import type { Feature, MultiPolygon, Polygon } from 'geojson';
 import { feature } from 'topojson-client';
 import type { Puzzle } from '../api/types';
@@ -91,3 +91,41 @@ export function turnBy(centre: [number, number], dx: number, dy: number, radius:
 	const lon = (((centre[0] - (dx * degrees) / parallel + 180) % 360) + 360) % 360 - 180;
 	return [lon, Math.min(85, Math.max(-85, centre[1] + dy * degrees))];
 }
+
+/**
+ * A light copy of the land for a globe at zoom 1. In each ring, a point stays only when it is at least `step` radians from the
+ * last point that stayed. At 0.3° this is less than 1 pixel at zoom 1, and it removes about half of the points. The paint of
+ * the points was most of the draw time at zoom 1 (4x slower CPU: 35 ms of 89 ms a frame). A ring keeps its first point and
+ * closes, and a ring that would get fewer than 4 points, or that would change its area by more than 10 %, stays as it is, so every country still shows.
+ */
+export function lightLand(land: Land[], step: number): Land[] {
+	const thin = (ring: number[][]) => {
+		const kept = [ring[0]];
+		for (let i = 1; i < ring.length - 1; i++) if (geoDistance(kept[kept.length - 1] as Point, ring[i] as Point) >= step) kept.push(ring[i]);
+		kept.push(ring[0]);
+		// A small ring can thin to a flat ring, which d3 reads as the whole sphere. Such a ring, and one that loses its area, stays whole.
+		const area = (r: number[][]) => geoArea({ type: 'Polygon', coordinates: [r] } as Polygon);
+		const a = area(ring);
+		return kept.length < 4 || Math.abs(area(kept) - a) > 0.1 * a + 1e-9 ? ring : kept;
+	};
+	return land.map((f) => ({ ...f, geometry: { ...f.geometry, coordinates: f.geometry.coordinates.map((rings) => rings.map(thin)) } }));
+}
+
+/** A circle on the sphere that holds a country: its centre, and the angle in radians to its farthest point. */
+export type Cap = { centre: Point; radius: number };
+
+export function capOf(f: Land): Cap {
+	const centre = geoCentroid(f);
+	const radius = Math.max(...f.geometry.coordinates.flat(2).map((p) => geoDistance(centre, p as Point)));
+	// A country with no centre (a point or a line) never leaves the draw: an infinite radius is always in the view.
+	return Number.isFinite(centre[0]) && Number.isFinite(radius) ? { centre, radius } : { centre: [0, 0], radius: Infinity };
+}
+
+/** False when the cap is fully outside the circle of the globe (the angle asin(1 / zoom) around the view centre). */
+export function onShow(cap: Cap, view: Point, zoom: number): boolean {
+	return geoDistance(cap.centre, view) - cap.radius <= Math.asin(1 / zoom) + 0.01;
+}
+
+/** The land in two shapes, and the cap of each country. Make it once after the load. Use `light` below LIGHT_ZOOM. */
+export const LIGHT_ZOOM = 1.5;
+export const shapesOf = (land: Land[]) => ({ full: land, light: lightLand(land, (0.25 * Math.PI) / 180), caps: land.map(capOf) });
