@@ -157,7 +157,7 @@
 	.total {
 		font-size: 3rem;
 		line-height: 1;
-		font-variant-numeric: tabular-nums;
+		font-variant-numeric: lining-nums tabular-nums;
 	}
 
 	.rank {

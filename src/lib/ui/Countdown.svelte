@@ -24,6 +24,6 @@
 
 <style>
 	.countdown {
-		font-variant-numeric: tabular-nums;
+		font-variant-numeric: lining-nums tabular-nums;
 	}
 </style>

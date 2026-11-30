@@ -170,6 +170,6 @@
 
 	.num {
 		text-align: right;
-		font-variant-numeric: tabular-nums;
+		font-variant-numeric: lining-nums tabular-nums;
 	}
 </style>

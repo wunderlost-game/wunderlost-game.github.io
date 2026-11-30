@@ -77,6 +77,7 @@
 		fill: var(--sepia);
 		/* The chart is 320 units wide and shows at 333 to 384 px, so 11 units are 11 to 14 px. */
 		font: 11px var(--font-body);
+		font-variant-numeric: lining-nums tabular-nums;
 	}
 
 	text.end {
