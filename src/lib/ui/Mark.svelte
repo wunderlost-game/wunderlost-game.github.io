@@ -17,6 +17,8 @@
 		width: 0.8em;
 		height: 0.8em;
 		vertical-align: -0.05em;
+		/* The old ✓ and ✗ had side bearings. Marks in a row need the same small space. */
+		margin: 0 0.05em;
 		overflow: visible;
 	}
 </style>

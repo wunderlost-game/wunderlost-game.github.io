@@ -64,7 +64,7 @@
 			{rank.name}
 		</p>
 		<p class="ladder muted">
-			{#each RANKS as name, i (name)}{#if i > 0}{' · '}{/if}{#if i === rank.index}<b>{name}</b>{:else}{name}{/if}{/each}
+			{#each RANKS as name, i (name)}{#if i > 0}{'\u00a0· '}{/if}{#if i === rank.index}<b>{name}</b>{:else}{name}{/if}{/each}
 		</p>
 		{#if rank.next}<p class="muted">{rank.next.need} more points to {rank.next.name}.</p>{/if}
 	</div>
