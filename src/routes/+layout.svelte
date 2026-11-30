@@ -95,6 +95,11 @@
 		padding: 0.3rem;
 	}
 
+	/* The end screen uses the full width of the window (owner, 2026-11-30). */
+	.page:has(:global(.voyage-end)) {
+		max-width: none;
+	}
+
 	/* A map screen fills the window, so the frame around it hides. */
 	.page:has(:global(.stage)) > :not(main) {
 		display: none;

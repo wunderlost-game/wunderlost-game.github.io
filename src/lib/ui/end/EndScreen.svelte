@@ -21,14 +21,18 @@
 	/** The points that show now. Null: the total. */
 	let shown = $state<number | null>(null);
 	let root = $state<HTMLElement>();
-	/** Two columns from the width of the page. Read before the first render, so the stamps see the final layout. */
-	const query = typeof matchMedia === 'undefined' ? null : matchMedia('(min-width: 46rem)');
-	let wide = $state(query?.matches ?? false);
+	/**
+	 * Two columns from 46rem and three from 75rem: the end screen uses the full width (owner, 2026-11-30). Read before the
+	 * first render, so the stamps see the final layout.
+	 */
+	const queries = typeof matchMedia === 'undefined' ? [] : [matchMedia('(min-width: 46rem)'), matchMedia('(min-width: 75rem)')];
+	const count = () => 1 + queries.filter((q) => q.matches).length;
+	let cols = $state(count());
 
 	onMount(() => {
-		const update = () => (wide = query?.matches ?? false);
-		query?.addEventListener('change', update);
-		return () => query?.removeEventListener('change', update);
+		const update = () => (cols = count());
+		for (const q of queries) q.addEventListener('change', update);
+		return () => queries.forEach((q) => q.removeEventListener('change', update));
 	});
 
 	// E1: the end screen stamps in once a day, and not with reduced motion.
@@ -107,8 +111,12 @@
 	<p>The next puzzle starts in <Countdown {onzero} /></p>
 {/snippet}
 
-<div class="end" class:wide bind:this={root}>
-	{#if wide}
+<div class="end voyage-end" class:two={cols === 2} class:three={cols === 3} bind:this={root}>
+	{#if cols === 3}
+		<div class="col">{@render head()}{@render score()}{@render others()}{@render share()}</div>
+		<div class="col">{@render voyage()}{@render days()}{@render next()}</div>
+		<div class="col">{@render log()}</div>
+	{:else if cols === 2}
 		<div class="col">
 			{@render head()}{@render score()}{@render others()}{@render share()}{@render days()}{@render next()}
 		</div>
@@ -127,9 +135,14 @@
 		min-width: 0;
 	}
 
-	.end.wide {
-		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	.end.two {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: 1.5rem;
+	}
+
+	.end.three {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 2rem;
 	}
 
 	.end p,
