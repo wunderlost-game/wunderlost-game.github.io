@@ -15,6 +15,7 @@
 	import { onMount, tick } from 'svelte';
 	import { FRIEND_KEY, readFriend } from '#lib/game/boards';
 	import { DEBUG_KEY, TESTER_KEY, readDebug, readTester } from '#lib/game/debug';
+	import { versionLabel } from '#lib/game/version';
 	import DebugBar from '#lib/ui/DebugBar.svelte';
 	import type { LayoutProps } from './$types';
 
@@ -74,7 +75,7 @@
 	<header><a class="logo display" href={resolve('/')}>Wunderlost</a></header>
 	<main>{@render children()}</main>
 	<footer class="muted">
-		<a href={resolve('/how-to-play')}>How to play</a> · <a href={resolve('/privacy')}>Privacy</a>
+		<a href={resolve('/how-to-play')}>How to play</a> · <a href={resolve('/privacy')}>Privacy</a> · <span>v{versionLabel(__APP_VERSION__)}</span>
 	</footer>
 	{#if debug}<div class="debug"><DebugBar tester={tester !== null} /></div>{/if}
 </div>
@@ -162,5 +163,10 @@
 	footer a {
 		display: inline-block;
 		padding: 0.7rem 0.4rem;
+	}
+
+	/* The version: the same space at the sides as the links. */
+	footer span {
+		padding: 0 0.4rem;
 	}
 </style>

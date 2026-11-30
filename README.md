@@ -43,6 +43,8 @@ Add `?debug` to the address of any page, for example `https://wunderlost-game.gi
 
 Each push to `main` starts `.github/workflows/publish.yml`. The workflow runs all the checks. Then it publishes the site to GitHub Pages. The workflow reads `PUBLIC_SUPABASE_URL` and `PUBLIC_SUPABASE_PUBLISHABLE_KEY` from the repository variables.
 
+A push that changes the game also changes the version. The rules are in `CLAUDE.md` (Versions), and the list of versions is in `CHANGELOG.md`.
+
 The workflow does not change the live database. Before you push a change that needs a new migration or new content, do these steps:
 
 1. Make sure that `DATABASE_URL` in `.env` is the session pooler connection string of the live project, with no quotes. See `.env.example`.

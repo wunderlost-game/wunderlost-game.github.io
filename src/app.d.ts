@@ -1,6 +1,8 @@
 // See https://svelte.dev/docs/kit/types#app.d.ts
 // for information about these interfaces
 declare global {
+	/** The version of package.json (vite.config.ts). */
+	const __APP_VERSION__: string;
 	namespace App {
 		// interface Error {}
 		// interface Locals {}

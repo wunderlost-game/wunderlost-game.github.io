@@ -1,8 +1,11 @@
 import { defineConfig } from 'vitest/config';
 import adapter from '@sveltejs/adapter-static';
 import { sveltekit } from '@sveltejs/kit/vite';
+import pkg from './package.json' with { type: 'json' };
 
 export default defineConfig({
+	// The version of package.json, for the footer (src/lib/game/version.ts).
+	define: { __APP_VERSION__: JSON.stringify(pkg.version) },
 	plugins: [
 		sveltekit({
 			compilerOptions: {
