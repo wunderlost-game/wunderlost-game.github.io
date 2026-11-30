@@ -176,16 +176,19 @@ export function washOf(code: string, picked: readonly string[], answers: readonl
 }
 
 export type Circle = { x: number; y: number; r: number };
+/** The parts of a ring set outside its circle of radius `r` round (0, 0) (outside of dial.ts): circles and boxes. */
+export type Attached = (r: number) => { round: Circle[]; boxes: Box[] };
 
 /**
  * The globe at the start zoom, in screen pixels: a circle in the exact middle of one of the `free` parts of the screen, as large
- * as that part lets it be with `gap` pixels clear of each control on the map. A `round` control (the zoom ring, a cap, the fold
- * button) counts as a circle, the others as boxes. Of the free parts, the one with the largest circle.
+ * as that part lets it be with `gap` pixels clear of each control on the map. A `round` control (a cap, the fold button) counts
+ * as a circle, the others as boxes. Of the free parts, the one with the largest circle. With `attached`, the parts of the ring
+ * set outside the circle (the caps and the zoom plate) also stay in the free part and clear of each control.
  */
-export function middleFit(free: [Box, ...Box[]], round: Circle[] = [], boxes: Box[] = [], gap = 0): Circle {
+export function middleFit(free: [Box, ...Box[]], round: Circle[] = [], boxes: Box[] = [], gap = 0, attached?: Attached): Circle {
 	const fits = free.map((f) => {
 		const [x, y] = [f.x + f.w / 2, f.y + f.h / 2];
-		return { x, y, r: Math.max(1, clear(x, y, Math.min(f.w, f.h) / 2, round, boxes, gap)) };
+		return { x, y, r: Math.max(1, withParts(x, y, clear(x, y, Math.min(f.w, f.h) / 2, round, boxes, gap), f, round, boxes, gap, attached)) };
 	});
 	return fits.reduce((best, fit) => (fit.r > best.r ? fit : best));
 }
@@ -197,20 +200,54 @@ function clear(x: number, y: number, r: number, round: Circle[], boxes: Box[], g
 	return r;
 }
 
+/** The space between two boxes (0 when they touch or overlap). */
+const boxSpace = (a: Box, b: Box) => Math.hypot(Math.max(a.x - b.x - b.w, 0, b.x - a.x - a.w), Math.max(a.y - b.y - b.h, 0, b.y - a.y - a.h));
+
+/**
+ * The radius `r` at (x, y), made smaller until the parts of the ring set (`attached`) are in the free part `f` and `gap` pixels
+ * clear of each control. The parts move in and get smaller with the circle, so the radius halves its range 30 times.
+ */
+function withParts(x: number, y: number, r: number, f: Box, round: Circle[], boxes: Box[], gap: number, attached?: Attached): number {
+	if (!attached || r <= 0) return r;
+	const inside = (b: Box) => b.x >= f.x && b.y >= f.y && b.x + b.w <= f.x + f.w && b.y + b.h <= f.y + f.h;
+	const fits = (radius: number) => {
+		const parts = attached(radius);
+		return (
+			parts.round.every((p) => inside({ x: x + p.x - p.r, y: y + p.y - p.r, w: 2 * p.r, h: 2 * p.r }) && clear(x + p.x, y + p.y, Infinity, round, boxes, gap) >= p.r) &&
+			parts.boxes.every((p) => {
+				const b = { x: x + p.x, y: y + p.y, w: p.w, h: p.h };
+				return inside(b) && round.every((c) => clear(c.x, c.y, Infinity, [], [b], 0) >= c.r + gap) && boxes.every((c) => boxSpace(b, c) >= gap);
+			})
+		);
+	};
+	if (fits(r)) return r;
+	let [low, high] = [0, r];
+	for (let i = 0; i < 30; i++) {
+		const mid = (low + high) / 2;
+		if (fits(mid)) low = mid;
+		else high = mid;
+	}
+	return low;
+}
+
 /**
  * As middleFit for one free part, but the centre can go up or down on the middle line of the part, to the place with the largest
- * circle (owner, 2026-11-30: "I want the circle to be larger on a phone"). On a phone the controls are at the bottom corners
- * of the free part, so the circle goes up, away from them. Of the places with the largest circle, the nearest to the middle.
+ * circle (owner, 2026-11-30: "I want the circle to be larger on a phone"). On a phone the controls are at the corners of the
+ * free part, so the circle goes away from them. Of the places with the largest circle, the nearest to the middle.
  */
-export function tallFit(free: Box, round: Circle[] = [], boxes: Box[] = [], gap = 0): Circle {
+export function tallFit(free: Box, round: Circle[] = [], boxes: Box[] = [], gap = 0, attached?: Attached): Circle {
 	const x = free.x + free.w / 2;
 	const mid = free.y + free.h / 2;
-	let best = middleFit([free], round, boxes, gap);
+	let best = middleFit([free], round, boxes, gap, attached);
+	// A circle must be this much larger to count as larger: the search of withParts gives radii a few 1e-7 px apart.
+	const more = 1e-3;
 	// Steps of 1 pixel from the middle: so of two places with the same circle, the nearer comes first and stays.
 	for (let step = 1; step <= free.h / 2; step++)
 		for (const y of [mid - step, mid + step]) {
-			const r = clear(x, y, Math.min(free.w / 2, y - free.y, free.y + free.h - y), round, boxes, gap);
-			if (r > best.r + 1e-9) best = { x, y, r };
+			let r = clear(x, y, Math.min(free.w / 2, y - free.y, free.y + free.h - y), round, boxes, gap);
+			// The parts of the ring set can only make the circle smaller: no search when the circle alone is not larger.
+			if (r > best.r + more) r = withParts(x, y, r, free, round, boxes, gap, attached);
+			if (r > best.r + more) best = { x, y, r };
 		}
 	return best;
 }

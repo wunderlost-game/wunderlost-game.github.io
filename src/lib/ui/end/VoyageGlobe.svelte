@@ -4,10 +4,13 @@
 	import { geoDistance, geoGraticule10, geoInterpolate, geoOrthographic, geoPath } from 'd3-geo';
 	import type { Puzzle } from '#lib/api/types';
 	import { category } from '#lib/game/categories';
+	import { STEP, lensRing, outside } from '#lib/game/dial';
 	import { NUMERALS } from '#lib/game/end';
-	import type { World } from '#lib/game/map';
-	import { clampZoom, LIGHT_ZOOM, onShow, pinsOf, shapesOf, sphereLand, turnBy, voyageStops, type Land, type Stop } from '#lib/game/voyage';
+	import { middleFit, type Circle, type World } from '#lib/game/map';
+	import { clampZoom, LIGHT_ZOOM, MAX_ZOOM, onShow, pinsOf, shapesOf, sphereLand, turnBy, voyageStops, type Land, type Stop } from '#lib/game/voyage';
+	import LensRing, { type DialMove } from '../LensRing.svelte';
 	import { CHECK, CROSS } from '../Mark.svelte';
+	import SoundToggle from '../SoundToggle.svelte';
 
 	/**
 	 * `onpick`: the player chose a question with a button under the globe (the question number).
@@ -44,6 +47,16 @@
 	let pinch: { spread: number; zoom: number } | null = null;
 	let timer = 0;
 	let frame = 0;
+	/** The circle of the ring (lens ring, 2026-11-30) in the box of the canvas, for its size, and the size of the sound button. */
+	let fit = $state.raw<(Circle & { w: number; h: number; sound: number }) | null>(null);
+	let soundSize = $state(44);
+	// The ring set fits again when the sound button gets its real size.
+	$effect(() => void (soundSize && redraw()));
+	let ring = $state<ReturnType<typeof LensRing>>();
+	/** The centre of the globe at the start of a move back to the start view (the plate of the ring). */
+	let homeFrom: [number, number] = [0, 0];
+	/** The view jumped by the code (the first view, a question with reduced motion): the ring makes no clicks for it. */
+	let jumped = true;
 
 	const ease = (k: number) => (k < 0.5 ? 4 * k ** 3 : 1 - (-2 * k + 2) ** 3 / 2);
 
@@ -57,7 +70,10 @@
 		index = i;
 		const to = { centre: stops[i].centre, zoom: stops[i].zoom };
 		turn = reduced || !view ? null : { from: view, to, at: performance.now() };
-		if (!turn) view = to;
+		if (!turn) {
+			view = to;
+			jumped = true;
+		}
 		redraw();
 	}
 
@@ -114,6 +130,18 @@
 		pointers.delete(e.pointerId);
 		// When a third finger lifts, the two that stay start a new pinch.
 		pinch = pointers.size === 2 && view ? { spread: spread(), zoom: view.zoom } : null;
+	}
+
+	/** One frame of a move of the ring: the zoom, and on the way back to the start view the centre of the question at ×1. */
+	function ringMove({ pos, t, i, home }: DialMove) {
+		if (!view) return;
+		if (i === 0) {
+			stopTour();
+			turn = null;
+			homeFrom = view.centre;
+		}
+		view = { centre: home ? geoInterpolate(homeFrom, stops[index].centre)(t) : view.centre, zoom: clampZoom(STEP ** pos) };
+		redraw();
 	}
 
 	/** Zooms by `factor`. False when the zoom is already at its end. */
@@ -180,6 +208,9 @@
 		g.clearRect(0, 0, w, h);
 
 		const to = stops[index];
+		// A move of the code (the tour, a question button) makes no clicks.
+		const quiet = !!turn || jumped;
+		jumped = false;
 		if (turn) {
 			const k = ease(Math.max(0, Math.min(1, (now - turn.at) / TURN_MS)));
 			const { from, to: end } = turn;
@@ -188,16 +219,20 @@
 		}
 		view ??= { centre: to.centre, zoom: to.zoom };
 		const { centre, zoom } = view;
-		const base = Math.min(w, h) / 2 - 6;
+		// The ring set fits in the box of the canvas, clear of the sound button at the top right. The map shows inside the ring.
+		if (!fit || fit.w !== w || fit.h !== h || fit.sound !== soundSize)
+			fit = { ...middleFit([{ x: 0, y: 0, w, h }], [], [{ x: w - soundSize, y: 0, w: soundSize, h: soundSize }], 6, outside), w, h, sound: soundSize };
+		const base = lensRing(fit.r).r0;
 		radius = base * zoom;
+		ring?.sync(Math.log(zoom) / Math.log(STEP), quiet);
 		// Speed (headless Chromium, 360 px canvas at dpr 2, 4x slower CPU, a drag; before: 182 ms to draw at zoom 1 and 198 ms at
 		// zoom 4). precision(0) turns off the adaptive resampling of d3. Each country goes through the projection once, into a Path2D.
-		const proj = geoOrthographic().rotate([-centre[0], -centre[1]]).scale(base * zoom).translate([w / 2, h / 2]).clipAngle(90).precision(0);
+		const proj = geoOrthographic().rotate([-centre[0], -centre[1]]).scale(base * zoom).translate([fit.x, fit.y]).clipAngle(90).precision(0);
 		const path = geoPath(proj, g);
 
 		g.save();
 		g.beginPath();
-		g.arc(w / 2, h / 2, base, 0, 2 * Math.PI);
+		g.arc(fit.x, fit.y, base, 0, 2 * Math.PI);
 		g.clip();
 		// The sea is the whole circle: the sphere has the same size at zoom 1 and is larger than the circle above it.
 		g.fillStyle = col('--sea');
@@ -240,7 +275,7 @@
 		if (line.length > 1) {
 			g.beginPath();
 			// This line keeps the resampling of d3 (no precision(0)): a long line between two questions follows the great circle.
-			const curved = geoOrthographic().rotate([-centre[0], -centre[1]]).scale(base * zoom).translate([w / 2, h / 2]).clipAngle(90);
+			const curved = geoOrthographic().rotate([-centre[0], -centre[1]]).scale(base * zoom).translate([fit.x, fit.y]).clipAngle(90);
 			geoPath(curved, g)({ type: 'LineString', coordinates: line } as import('geojson').LineString);
 			g.setLineDash([3, 3]);
 			g.strokeStyle = col('--ink');
@@ -274,7 +309,7 @@
 			}
 		g.restore();
 		g.beginPath();
-		g.arc(w / 2, h / 2, base, 0, 2 * Math.PI);
+		g.arc(fit.x, fit.y, base, 0, 2 * Math.PI);
 		g.strokeStyle = col('--ink');
 		g.lineWidth = 1.4;
 		g.stroke();
@@ -326,16 +361,25 @@
 <!-- A1 (owner pick, 2026-11-30). The figure stays hidden when the map data does not load. -->
 <figure class="voyage" data-stamp hidden={!stops.length}>
 	<h2 class="sr-only">The voyage on the globe</h2>
-	<canvas
-		bind:this={canvas}
-		aria-hidden="true"
-		onpointerdown={down}
-		onpointermove={move}
-		onpointerup={up}
-		onpointercancel={up}
-	></canvas>
-	<div class="controls">
-		{#if stops.length > 1}
+	<!-- The first touch of the ring, its plate or its caps also stops the tour. -->
+	<div class="globe-stage" role="presentation" onpointerdown={stopTour}>
+		<canvas
+			bind:this={canvas}
+			aria-hidden="true"
+			onpointerdown={down}
+			onpointermove={move}
+			onpointerup={up}
+			onpointercancel={up}
+		></canvas>
+		{#if fit && stops.length}
+			<!-- The zoom ring round the globe, as on the map (lens ring, 2026-11-30). It replaces the − and + buttons. -->
+			<!-- First, so the Tab order follows the screen: the sound button is at the top right. -->
+			<div class="sound" bind:offsetWidth={soundSize}><SoundToggle /></div>
+			<LensRing bind:this={ring} x={fit.x} y={fit.y} r={fit.r} max={Math.log(MAX_ZOOM) / Math.log(STEP)} onmove={ringMove} />
+		{/if}
+	</div>
+	{#if stops.length > 1}
+		<div class="controls">
 			<!-- Owner, 2026-11-30: "a button to select a specific question to view the answers. don't change questions on click." -->
 			<div class="questions" role="group" aria-label="Show a question on the globe">
 				{#each stops as s, i (s.question)}
@@ -345,13 +389,8 @@
 					</button>
 				{/each}
 			</div>
-		{/if}
-		<!-- A zoom without a pinch or a wheel, also for the keyboard. -->
-		<div class="questions" role="group" aria-label="Zoom">
-			<button type="button" class="button" aria-label="Zoom out" onclick={() => zoomBy(1 / 1.5)}>−</button>
-			<button type="button" class="button" aria-label="Zoom in" onclick={() => zoomBy(1.5)}>+</button>
 		</div>
-	</div>
+	{/if}
 	<ul class="key">
 		<li><i class="right"></i>Correct</li>
 		<li><i class="wrong"></i>Wrong</li>
@@ -381,6 +420,17 @@
 		display: none;
 	}
 
+	/* The box of the globe: the canvas, the ring set over it and the sound button at its top right. */
+	.globe-stage {
+		position: relative;
+	}
+
+	.sound {
+		position: absolute;
+		top: 0;
+		right: 0;
+	}
+
 	canvas {
 		display: block;
 		width: 100%;
@@ -404,7 +454,10 @@
 		gap: 0.4rem 1rem;
 	}
 
+	/* Above the ring: the drag area of the ring goes 14 px past it, over the top of these buttons. */
 	.questions {
+		position: relative;
+		z-index: 1;
 		display: flex;
 		flex-wrap: wrap;
 		gap: 0.4rem;

@@ -2,6 +2,14 @@
 
 The newest version is at the top. The rules for the version numbers are in `CLAUDE.md` (Versions).
 
+## 0.5 (2026-11-30)
+
+- The zoom dial in the corner goes. Each globe has a zoom ring round its edge. The ring turns when you zoom, as the zoom ring of a camera lens.
+- Drag the ring round the globe to zoom: clockwise zooms in. The + and − buttons are at the bottom right of the ring and are larger.
+- One number on a plate beside the red mark shows the zoom. A tap on the plate goes back to the start view.
+- The globe of the score screen and the home globe have the same ring, buttons, click and sound button as the map. The home globe turns by itself until you touch it.
+- On the map, the symbols and sound buttons are at the top right. The map inside the ring is approximately 27 px smaller on a phone.
+
 ## 0.4.1 (2026-11-30)
 
 - The globe of the score screen draws faster: approximately 3 to 4 times with the whole globe in view, and 7 to 12 times when you zoom in. The home globe has the same change.

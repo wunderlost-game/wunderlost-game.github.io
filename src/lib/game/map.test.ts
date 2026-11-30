@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import type { MultiLineString, MultiPolygon } from 'geojson';
 import { geoDistance } from 'd3-geo';
+import { outside } from './dial';
 import { DRAW_MS, clipToCap, d3Winding, drawAmount, drawStep, fitFactor, globeEdge, globeZoom, horizonAngle, inkOf, isFacing, landFeatures, middle, middleFit, shapeLabel, tallFit, unwrap, washOf, type World } from './map';
 import world from '../../../static/map/world.json';
 import world10 from '../../../static/map/world-10m.json';
@@ -322,6 +323,86 @@ describe('middleFit', () => {
 	it('still gives a circle when the overlays fill the screen', () => {
 		const { r } = middleFit([{ x: 0, y: 0, w: -20, h: -60 }], [{ x: 0, y: 0, r: 50 }]);
 		expect(Number.isFinite(r) && r > 0).toBe(true);
+	});
+});
+
+describe('middleFit and tallFit with the ring set (lens ring, 2026-11-30)', () => {
+	type Part = { x: number; y: number; r?: number; w?: number; h?: number };
+	/** The parts of the ring set of the fit on the screen: the caps (circles) and the plate (a box). */
+	const parts = ({ x, y, r }: { x: number; y: number; r: number }): Part[] => {
+		const o = outside(r);
+		return [...o.round.map((c) => ({ x: x + c.x, y: y + c.y, r: c.r })), ...o.boxes.map((b) => ({ x: x + b.x, y: y + b.y, w: b.w, h: b.h }))];
+	};
+	/** The box of a part. */
+	const boxOf = (p: Part) => (p.r !== undefined ? { x: p.x - p.r, y: p.y - p.r, w: 2 * p.r, h: 2 * p.r } : { x: p.x, y: p.y, w: p.w!, h: p.h! });
+	/** The space from a part to a control: a circle or a box. */
+	const space = (p: Part, c: { x: number; y: number; r?: number; w?: number; h?: number }) => {
+		if (p.r !== undefined && c.r !== undefined) return Math.hypot(p.x - c.x, p.y - c.y) - p.r - c.r;
+		const [a, b] = [boxOf(p), boxOf(c as Part)];
+		const gap = (o: number, ow: number, q: number, qw: number) => Math.max(o - (q + qw), 0, q - (o + ow));
+		// A box and a circle: the distance from the centre of the circle to the box, less the radius.
+		if (p.r !== undefined || c.r !== undefined) {
+			const [circle, box] = p.r !== undefined ? [p, b] : [c as Part, a];
+			return Math.hypot(Math.max(box.x - circle.x, 0, circle.x - box.x - box.w), Math.max(box.y - circle.y, 0, circle.y - box.y - box.h)) - circle.r!;
+		}
+		return Math.hypot(gap(a.x, a.w, b.x, b.w), gap(a.y, a.h, b.y, b.h));
+	};
+	const inFree = (p: Part, f: { x: number; y: number; w: number; h: number }) => {
+		const b = boxOf(p);
+		return b.x >= f.x - 1e-6 && b.y >= f.y - 1e-6 && b.x + b.w <= f.x + f.w + 1e-6 && b.y + b.h <= f.y + f.h + 1e-6;
+	};
+
+	it('keeps the caps and the plate in the free part: on a phone the circle gets a little smaller than the width', () => {
+		const free = { x: 8, y: 100, w: 374, h: 600 };
+		const fit = middleFit([free], [], [], 8, outside);
+		expect(parts(fit)).toHaveLength(3);
+		for (const p of parts(fit)) expect(inFree(p, free), JSON.stringify(p)).toBe(true);
+		expect(fit.r).toBeLessThan(187);
+		// As large as the parts let it be: 0.5 px more puts a cap out of the free part.
+		expect(fit.r).toBeGreaterThan(180);
+		expect(parts({ ...fit, r: fit.r + 0.5 }).every((p) => inFree(p, free))).toBe(false);
+	});
+
+	it('keeps the gap from each control to the caps and the plate, not only to the circle', () => {
+		const free = { x: 0, y: 0, w: 600, h: 600 };
+		// A box near the bottom left corner, where the plate is, and a round control near the bottom right, where the caps are.
+		const round = [{ x: 560, y: 560, r: 30 }];
+		const boxes = [{ x: 0, y: 540, w: 70, h: 60 }];
+		const plain = middleFit([free], round, boxes, 8);
+		const fit = middleFit([free], round, boxes, 8, outside);
+		expect([fit.x, fit.y]).toEqual([300, 300]);
+		expect(fit.r).toBeLessThan(plain.r);
+		for (const p of parts(fit)) {
+			expect(inFree(p, free)).toBe(true);
+			for (const c of [...round, ...boxes]) expect(space(p, c), JSON.stringify([p, c])).toBeGreaterThanOrEqual(8 - 1e-6);
+		}
+		expect(parts({ ...fit, r: fit.r + 0.5 }).some((p) => !inFree(p, free) || [...round, ...boxes].some((c) => space(p, c) < 8))).toBe(true);
+	});
+
+	it('tallFit moves the ring set up, away from a control at the bottom, and keeps all its parts clear', () => {
+		const free = { x: 8, y: 82, w: 377, h: 520 };
+		const round = [{ x: 196.5, y: 602, r: 13.5 }, { x: 30, y: 104, r: 13.5 }];
+		const boxes = [{ x: 289, y: 82, w: 96, h: 44 }];
+		const mid = middleFit([free], round, boxes, 8, outside);
+		const tall = tallFit(free, round, boxes, 8, outside);
+		expect(tall.r).toBeGreaterThanOrEqual(mid.r);
+		expect(parts(tall)).toHaveLength(3);
+		for (const p of parts(tall)) {
+			expect(inFree(p, free)).toBe(true);
+			for (const c of [...round, ...boxes]) expect(space(p, c)).toBeGreaterThanOrEqual(8 - 1e-6);
+		}
+		for (const c of round) expect(Math.hypot(c.x - tall.x, c.y - tall.y) - c.r - tall.r).toBeGreaterThanOrEqual(8 - 1e-6);
+		// The circle is as wide as the caps at the sides let it be.
+		expect(tall.r).toBeGreaterThan(180);
+	});
+
+	it('tallFit stays in the middle when the width limits the ring set everywhere (center.mjs, 2026-11-30: the circle went 120 px up for no gain)', () => {
+		// A phone of 390 x 844 with the picks box closed: the home control and the buttons at the top, the fold button at the bottom.
+		const free = { x: 8, y: 92, w: 374, h: 654 };
+		const tall = tallFit(free, [{ x: 30, y: 114, r: 13.5 }, { x: 195, y: 754, r: 13.5 }], [{ x: 286, y: 92, w: 96, h: 44 }], 8, outside);
+		const mid = middleFit([free], [{ x: 30, y: 114, r: 13.5 }, { x: 195, y: 754, r: 13.5 }], [{ x: 286, y: 92, w: 96, h: 44 }], 8, outside);
+		expect(Math.abs(tall.y - (free.y + free.h / 2))).toBeLessThanOrEqual(1);
+		expect(tall.r).toBeCloseTo(mid.r, 3);
 	});
 });
 

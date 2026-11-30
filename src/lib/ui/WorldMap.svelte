@@ -3,11 +3,8 @@
 	import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 	import 'maplibre-gl/dist/maplibre-gl.css';
 	import type { World } from '#lib/game/map';
-	import type { Click } from '#lib/game/ticks';
 
 	const files = new Map<string, Promise<unknown>>();
-	/** The ratchet clicks of the zoom: one player for the audio of the page, also when a new map mounts for each question. */
-	let clicks: { audio: AudioContext; play: (click: Click) => void } | undefined;
 	/** The picks box is closed. It stays so for the whole visit, also on the next question (owner requests, 2026-11-29: the phone,
 	    then the desktop column too). */
 	let folded = $state(false);
@@ -66,17 +63,17 @@
 	import { resolve } from '$app/paths';
 	import { cubicOut } from 'svelte/easing';
 	import { prefersReducedMotion } from 'svelte/motion';
-	import { CAPS, RH, RING_R, RX, RY, ZOOM_SLOW, stopMotion } from '#lib/game/dial';
+	import { ZOOM_SLOW, lensRing, outside, ringOf, stopMotion } from '#lib/game/dial';
 	import { geoDistance } from 'd3-geo';
-	import { clipToCap, d3Winding, drawAmount, drawStep, fitFactor, globeEdge, globeZoom, horizonAngle, inkOf, isFacing, landFeatures, middle, middleFit, shapeLabel, tallFit, washOf, type MapShape, type Wash } from '#lib/game/map';
+	import { clipToCap, d3Winding, drawAmount, drawStep, fitFactor, globeEdge, globeZoom, horizonAngle, inkOf, isFacing, landFeatures, middle, middleFit, shapeLabel, tallFit, washOf, type Circle, type MapShape, type Wash } from '#lib/game/map';
 	import { MARK_GAP_PX, MARK_MIN, MARK_SIZES, MARK_SPACING, MARK_STEPS, RIPPLE_FACTORS } from '#lib/game/marks.js';
 	import { ART_BOX, SEA_ART, drawSvg, rhumbLines, seaArt } from '#lib/game/sea.js';
 	import { PASSES, SETTLED, cover, hatchLines, ochreWindow, shadeAt, strength, sweepBox, type Box, type Shade } from '#lib/game/charcoal';
-	import { TURN_MS, audio, revealAt } from '#lib/game/sound';
-	import { clickPlayer, dueClicks, edgeLook, follow, follower, ticker } from '#lib/game/ticks';
+	import { TURN_MS, revealAt } from '#lib/game/sound';
+	import { edgeLook, follow, follower } from '#lib/game/ticks';
+	import LensRing, { type DialMove } from './LensRing.svelte';
 	import SoundToggle from './SoundToggle.svelte';
 	import SymbolsToggle, { symbolsShown } from './SymbolsToggle.svelte';
-	import ZoomDial, { type DialMove } from './ZoomDial.svelte';
 
 	/** The deepest zoom (MapLibre zoom, owner decision 2026-11-28). */
 	const MAX_ZOOM = 8;
@@ -102,6 +99,8 @@
 	const GROUP_PX = 18;
 	/** Screen pixels between the screen edge, the overlays and the map at the start zoom. The CSS uses 8px too. */
 	const GAP_PX = 8;
+	/** The room under the column for its fold button, which goes 30 px below the column (the zoom buttons had this room before). */
+	const FOLD_ROOM = 44;
 	/** On a portrait screen narrower than this, the question is at the top, the map in the middle and the picks at the bottom. */
 	const STACK_PX = 640;
 	/** The lines of the map, in screen pixels (Wayfarer). The ink coast line: half of the stroke is under the land. */
@@ -198,7 +197,7 @@
 	let symbols = $state(symbolsShown());
 	let zoomWidth = $state(44);
 	let zoomHeight = $state(44);
-	let dial = $state<ReturnType<typeof ZoomDial>>();
+	let dial = $state<ReturnType<typeof LensRing>>();
 	/** The deepest zoom in steps of the ring. It changes with the latitude of the centre. */
 	let dialMax = $state(10);
 	let edge = $state<HTMLDivElement>();
@@ -237,34 +236,36 @@
 		folded = true;
 	});
 	/** The height of the column for the globe: no higher than the screen lets it be (tight). */
-	const fitPanel = $derived(Math.min(panelHeight, boxHeight - zoomHeight - 3 * GAP_PX));
-	/** Screen pixels between the bottom of the column and the zoom buttons. */
-	const below = $derived(boxHeight - fitPanel - zoomHeight - 4 * GAP_PX);
+	const fitPanel = $derived(Math.min(panelHeight, boxHeight - FOLD_ROOM - 3 * GAP_PX));
+	/** Screen pixels between the bottom of the column and the room of its fold button. */
+	const below = $derived(boxHeight - fitPanel - FOLD_ROOM - 4 * GAP_PX);
 	/** Stacked: screen pixels between the question at the top and the picks at the bottom. */
 	const between = $derived(boxHeight - headHeight - bodyHeight - 4 * GAP_PX);
-	/** The column is too high for the screen. It stops above the zoom buttons and scrolls. */
-	const tight = $derived(!stacked && boxHeight > 0 && contentHeight + zoomHeight + 3 * GAP_PX > boxHeight);
+	/** The column is too high for the screen. It stops above the room of its fold button and scrolls. */
+	const tight = $derived(!stacked && boxHeight > 0 && contentHeight + FOLD_ROOM + 3 * GAP_PX > boxHeight);
 	/** The globe at the start zoom: its diameter and its centre in screen pixels.
 	    It is in the exact middle of the free part of the screen (owner, 2026-11-30: "Globe/map is still not 100% centered"):
 	    stacked, between the question and the picks; otherwise left of the column, or below a short column when it is larger
-	    there. It is as large as it can be there with GAP_PX clear of the zoom ring, its caps, the fold button and the sound
-	    buttons. The round controls count as circles, so the globe gets only as small as necessary. */
+	    there. It is as large as it can be there with GAP_PX clear of the fold button, the home control and the symbols and sound
+	    buttons. The round controls count as circles, so the globe gets only as small as necessary. The zoom ring (LensRing) takes
+	    the outer band of the circle, and its plate and caps outside the circle also stay clear (lens ring, 2026-11-30). */
 	const fit = $derived.by(() => {
 		if (!boxWidth || !boxHeight) return null;
 		const top = stacked ? headHeight + 2 * GAP_PX : GAP_PX;
-		/** The bottom of the free part at the left: above the picks (stacked) or the screen edge. The ring and the sound button sit on it. */
+		/** The bottom of the free part at the left: above the picks (stacked) or the screen edge. */
 		const floor = stacked ? boxHeight - bodyHeight - 2 * GAP_PX : boxHeight - GAP_PX;
-		const dial = { x: GAP_PX, y: floor - RH };
-		const round = [{ x: dial.x + RX, y: dial.y + RY, r: RING_R }, ...CAPS.map((c) => ({ x: dial.x + c.x, y: dial.y + c.y, r: c.r }))];
+		const round: Circle[] = [];
 		// The home control of a phone: a circle of 13.5 px in the middle of its 44 px tap area, at the top left of the free part.
 		if (stacked) round.push({ x: GAP_PX + 22, y: top + 22, r: 13.5 });
 		// The fold button: a circle of 13.5 px in the middle of its 44 px tap area, 8 px past the edge of the picks box (.fold).
 		if (foldable) round.push({ x: stacked ? boxWidth / 2 : boxWidth - GAP_PX - panelWidth / 2, y: stacked ? floor : fitPanel + 2 * GAP_PX, r: 13.5 });
-		const buttons = [{ x: boxWidth - GAP_PX - zoomWidth, y: floor - zoomHeight, w: zoomWidth, h: zoomHeight }];
+		// The symbols and sound buttons are at the top right of the free part: under the question on a phone, left of the column
+		// otherwise. The + and − caps of the ring are at the bottom right (lens ring, 2026-11-30).
+		const buttons = [{ x: (stacked ? boxWidth : boxWidth - panelWidth - GAP_PX) - GAP_PX - zoomWidth, y: top, w: zoomWidth, h: zoomHeight }];
 		// On a phone the circle goes up from the middle, away from the controls at the bottom, when that makes it larger
 		// (owner, 2026-11-30: "I want the circle to be larger on a phone").
 		const { x, y, r } = stacked
-			? tallFit({ x: GAP_PX, y: top, w: boxWidth - 2 * GAP_PX, h: between }, round, buttons, GAP_PX)
+			? tallFit({ x: GAP_PX, y: top, w: boxWidth - 2 * GAP_PX, h: between }, round, buttons, GAP_PX, outside)
 			: middleFit(
 					[
 						{ x: GAP_PX, y: GAP_PX, w: boxWidth - panelWidth - 3 * GAP_PX, h: boxHeight - 2 * GAP_PX },
@@ -272,9 +273,11 @@
 					],
 					round,
 					buttons,
-					GAP_PX
+					GAP_PX,
+					outside
 				);
-		return { size: 2 * r, x, y };
+		// The size of the globe at the start zoom: the map circle inside the band of the ring.
+		return { size: 2 * lensRing(r).r0, x, y };
 	});
 	/** The map padding that puts the centre of the globe at the centre of the fit. */
 	const padding = $derived(
@@ -527,7 +530,6 @@
 	);
 	/** The art of the sea (sea.js) in the colours of the page. */
 	const SEA_DRAW = seaArt({ ink, vellum, sea, sepia, blue, wax, paper, gilt });
-	const DIAL_COLOURS = { ink, paper, sea, wax };
 
 	/** The colour of each country now. A country with no colour here is vellum. */
 	const colours = new Map<string, string>();
@@ -1925,12 +1927,11 @@
 		globe.getCanvas().style.filter = !prefersReducedMotion.current && k < 1 ? `blur(${[1.6, 1, 0.45][Math.min(2, Math.round(k * 2))]}px)` : '';
 	}
 
-	/** The ratchet clicks and the edge blur follow the zoom on each frame, for every kind of zoom (owner picks H, E, D and C, 2026-11-29). */
+	/** The edge blur follows the zoom on each frame, for every kind of zoom (owner picks E, D and C, 2026-11-29). The ring plays the clicks. */
 	const zoomFollower = follower();
-	const zoomTicker = ticker();
 	let fx = 0;
 	let fxAt = 0;
-	/** Until this time (performance.now), a zoom from the code runs (a turn of the reveal, a fold): it makes no clicks and no edge blur. */
+	/** Until this time (performance.now), a zoom from the code runs (a turn of the reveal, a fold): it makes no clicks (sync) and no edge blur. */
 	let quietUntil = 0;
 
 	/** After a move of the globe: the zoom ring shows the zoom, and the frames of the clicks and the edge blur start. */
@@ -1938,7 +1939,7 @@
 		// The move can come from an effect (jumpTo): the effect must not depend on the ring.
 		untrack(() => {
 			dialMax = (MAX_ZOOM - leastZoom(globe, globe.getCenter().lat)) / STEP_ZOOM;
-			dial?.sync(ringPos(globe));
+			dial?.sync(ringPos(globe), performance.now() < quietUntil);
 		});
 		fx ||= requestAnimationFrame(zoomFrame);
 	}
@@ -1948,23 +1949,10 @@
 		const globe = map;
 		if (!globe) return;
 		const z = ringPos(globe);
-		if (now < quietUntil) {
-			Object.assign(zoomFollower, { z, v: 0, s: 0, b: 0 });
-			zoomTicker.z = z;
-		}
+		if (now < quietUntil) Object.assign(zoomFollower, { z, v: 0, s: 0, b: 0 });
 		const changed = zoomFollower.z === null || Math.abs(z - zoomFollower.z) > 1e-6;
 		follow(zoomFollower, z, fxAt ? (now - fxAt) / 1000 : 1 / 60, ZOOM_SLOW);
 		fxAt = now;
-		if (changed) {
-			const c = audio();
-			// With no sound, the clicks start again from this zoom when the sound comes on. A held audio clock does not move, so
-			// clicks for it would all play at once later.
-			if (c?.state !== 'running') zoomTicker.z = z;
-			else {
-				if (clicks?.audio !== c) clicks = { audio: c, play: clickPlayer(c, c.destination) };
-				for (const click of dueClicks(zoomTicker, z, zoomFollower.dir, zoomFollower.s, c.currentTime)) clicks.play(click);
-			}
-		}
 		const look = edgeLook(prefersReducedMotion.current ? 0 : zoomFollower.b, zoomFollower.way);
 		if (edge) {
 			edge.hidden = look.opacity < 0.01;
@@ -1999,6 +1987,8 @@
 	style:--body="{bodyHeight}px"
 	style:--between="{Math.max(0, between)}px"
 	style:--lens={lens && `circle(${lens.r + 0.5}px at ${lens.x}px ${lens.y}px)`}
+	style:--panel="{panelWidth}px"
+	style:--zoom="{zoomWidth}px"
 >
 	{#if stacked}
 		<!-- A phone shows only the question in its header (QuestionHead), so the link to the home page is here (owner, 2026-11-30). -->
@@ -2014,7 +2004,7 @@
 		class:tight
 		bind:offsetWidth={panelWidth}
 		bind:offsetHeight={panelHeight}
-		style:max-height={tight ? `${boxHeight - zoomHeight - 3 * GAP_PX}px` : null}
+		style:max-height={tight ? `${boxHeight - FOLD_ROOM - 3 * GAP_PX}px` : null}
 		style:--below="{Math.max(0, below)}px"
 	>
 		<div class="cards" bind:offsetHeight={contentHeight}>
@@ -2091,13 +2081,15 @@
 		</svg>
 		<div class="edge" bind:this={edge} hidden></div>
 		<div class="vignette"></div>
-		<div class="zoom-ring">
-			<ZoomDial bind:this={dial} max={dialMax} colours={DIAL_COLOURS} onmove={dialMove} />
-		</div>
+		<!-- Before the ring, so the Tab order follows the screen: the buttons are at the top right. -->
 		<div class="zoom" bind:offsetWidth={zoomWidth} bind:offsetHeight={zoomHeight}>
 			<SymbolsToggle bind:on={symbols} />
 			<SoundToggle />
 		</div>
+		{#if lens}
+			<!-- The zoom ring round the lens (owner picks M and R1, 2026-11-30). It follows the lens when the free part changes. -->
+			<LensRing bind:this={dial} x={lens.x} y={lens.y} r={ringOf(lens.r)} max={dialMax} onmove={dialMove} />
+		{/if}
 	{:else}
 		<p class="muted status">Wait for the map.</p>
 	{/if}
@@ -2143,7 +2135,7 @@
 		pointer-events: none;
 	}
 
-	/* Under the map, so it never covers land. Top left (the zoom ring is at the bottom left). */
+	/* Under the map, so it never covers land. Top left. */
 	.rose {
 		position: absolute;
 		top: 24px;
@@ -2229,7 +2221,6 @@
 	/* Own layers: a new map frame does not paint the cards, the buttons and the name again. */
 	.card,
 	.zoom,
-	.zoom-ring,
 	.label {
 		will-change: transform;
 	}
@@ -2327,28 +2318,22 @@
 		stroke-width: 4.2;
 	}
 
-	/* The zoom ring, at the bottom left on every screen (owner request, 2026-11-29). Stacked, it is above the picks and moves with them. */
-	.zoom-ring {
-		position: absolute;
-		bottom: 8px;
-		left: 8px;
-	}
-
+	/* The symbols and sound buttons, at the top right of the free part: left of the column (--panel). The + and − caps of the
+	   zoom ring are at the bottom right of its circle (lens ring, 2026-11-30). */
 	.zoom {
 		position: absolute;
-		right: 8px;
-		bottom: 8px;
+		top: 8px;
+		right: calc(var(--panel) + 16px);
 		display: flex;
 		gap: 0.4rem;
 	}
 
-	/* The name of the last tapped country, at the bottom, right of the zoom ring and the tap areas of its caps (119 px),
-	   and left of the symbols and sound buttons. */
+	/* The name of the last tapped country, at the top, right of the rose (112 px) and left of the symbols and sound buttons. */
 	.label {
 		position: absolute;
-		bottom: 8px;
-		left: 135px;
-		max-width: calc(100% - 135px - 7.75rem);
+		top: 8px;
+		left: 120px;
+		max-width: calc(100% - 120px - var(--panel) - var(--zoom) - 32px);
 		margin: 0;
 		padding: 0.3rem 0.7rem;
 		overflow: hidden;
@@ -2384,25 +2369,27 @@
 			var(--rule),
 			0 -6px 22px -10px rgb(43 31 22 / 0.5);
 	}
-	.stacked .zoom,
-	.stacked .zoom-ring,
 	.stacked .status {
 		bottom: calc(var(--body) + 16px);
 	}
-	/* Stacked, the rose is at the top right, under the question. */
-	.stacked .rose {
+	/* Stacked, the symbols and sound buttons are at the top right, under the question. */
+	.stacked .zoom {
 		top: calc(var(--head) + 16px);
+		right: 8px;
+	}
+	/* Stacked, the rose is at the top right, under the symbols and sound buttons. */
+	.stacked .rose {
+		top: calc(var(--head) + 68px);
 		right: 16px;
 		left: auto;
 		width: 40px;
 		height: 45px;
 	}
-	/* Between the home control at the left and the rose at the right (40 px wide, 16 px from the right edge). */
+	/* Between the home control at the left and the symbols and sound buttons at the right. */
 	.stacked .label {
 		top: calc(var(--head) + 20px);
-		bottom: auto;
 		left: 56px;
-		max-width: calc(100% - 56px - 64px);
+		max-width: calc(100% - 56px - var(--zoom) - 16px);
 	}
 	/* The fold button of the picks box: a round tab on its edge toward the map, mostly outside the box. Its tap area is 44 × 44 px.
 	   In the column at the top right it is on the bottom edge; stacked, on the top edge. */

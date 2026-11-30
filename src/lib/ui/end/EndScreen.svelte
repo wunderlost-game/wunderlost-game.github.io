@@ -345,8 +345,8 @@
 
 	/* The globe is as large as the height of the panel lets it be: 11.8rem are its buttons, its key, its caption (a line with the
 	   question number and two lines for the question) and the padding (room for the focus outline and the stamp). Its column is
-	   never narrower than one line of its buttons (24.6rem and the padding). In a very low window, or with a question of three
-	   lines, the column scrolls. */
+	   never narrower than 25.2rem (the width of its buttons with the zoom buttons before the lens ring, 2026-11-30). In a very low
+	   window, or with a question of three lines, the column scrolls. */
 	.globe {
 		width: clamp(25.2rem, (100cqh - 11.8rem) / 0.86 + 0.6rem, 56cqw);
 		min-height: 0;
@@ -357,7 +357,8 @@
 		scrollbar-color: var(--sepia) transparent;
 	}
 
-	.globe :global(canvas) {
+	/* The box of the globe in VoyageGlobe: the canvas with its ring set. */
+	.globe :global(.globe-stage) {
 		width: min(100%, max(10rem, (100cqh - 11.8rem) / 0.86));
 		margin-inline: auto;
 	}
