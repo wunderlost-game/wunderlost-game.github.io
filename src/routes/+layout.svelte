@@ -6,6 +6,9 @@
 	import '@fontsource/alegreya/400-italic.css';
 	import '@fontsource/alegreya/700.css';
 	import '../app.css';
+	// Font fix 4: the first fonts of each page start to load at once. These are the same files as in the Fontsource CSS.
+	import fellScUrl from '@fontsource/im-fell-english-sc/files/im-fell-english-sc-latin-400-normal.woff2?url';
+	import alegreyaUrl from '@fontsource/alegreya/files/alegreya-latin-400-normal.woff2?url';
 	import favicon from '#lib/assets/favicon.svg';
 	import { asset, resolve } from '$app/paths';
 	import { goto } from '$app/navigation';
@@ -52,6 +55,8 @@
 
 <svelte:head>
 	<link rel="icon" href={favicon} />
+	<link rel="preload" as="font" type="font/woff2" href={fellScUrl} crossorigin="anonymous" />
+	<link rel="preload" as="font" type="font/woff2" href={alegreyaUrl} crossorigin="anonymous" />
 	<!-- The icon on the iPad and iPhone home screen. -->
 	<link rel="apple-touch-icon" href={asset('apple-touch-icon.png')} />
 </svelte:head>

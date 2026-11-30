@@ -29,11 +29,40 @@
 	/* The thin second rule inside a card. */
 	--rule: inset 0 0 0 4px var(--card), inset 0 0 0 5px rgb(106 76 51 / 0.6);
 	/* The Fell files have Latin-1 only. Alegreya gives the other letters ("Huế", "Pączek") and the minus sign. */
-	--font-display: 'IM Fell English SC', 'Alegreya', Georgia, serif;
-	--font-prompt: 'IM Fell English', 'Alegreya', Georgia, serif;
-	--font-body: 'Alegreya', Georgia, serif;
+	--font-display: 'IM Fell English SC', 'Alegreya', 'Fell SC fallback', Georgia, serif;
+	--font-prompt: 'IM Fell English', 'Alegreya', 'Fell fallback', Georgia, serif;
+	--font-body: 'Alegreya', 'Alegreya fallback', Georgia, serif;
 	color-scheme: light;
 	scrollbar-color: var(--sepia) transparent;
+}
+
+/* Font fix 4: until a web font loads, Georgia shows at the size and line metrics of that font, so the text moves less at the swap.
+   The values come from fontTools (the Fontsource files and Georgia.ttf). Android has no Georgia: there the stack goes on to serif. */
+@font-face {
+	font-family: 'Fell SC fallback';
+	src: local('Georgia');
+	size-adjust: 97.9%;
+	ascent-override: 92.5%;
+	descent-override: 37.1%;
+	line-gap-override: 0%;
+}
+
+@font-face {
+	font-family: 'Fell fallback';
+	src: local('Georgia');
+	size-adjust: 93.5%;
+	ascent-override: 96.8%;
+	descent-override: 38.8%;
+	line-gap-override: 0%;
+}
+
+@font-face {
+	font-family: 'Alegreya fallback';
+	src: local('Georgia');
+	size-adjust: 92%;
+	ascent-override: 110.5%;
+	descent-override: 37.5%;
+	line-gap-override: 0%;
 }
 
 * {
