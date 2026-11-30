@@ -21,7 +21,7 @@ values ((now() at time zone 'utc')::date, 5, array['q1', 'q2', 'q3']);
 insert into auth.users (id) values
 	('11111111-1111-1111-1111-111111111111'), ('22222222-2222-2222-2222-222222222222');
 
--- Puzzles for yesterday and tomorrow, so that only the date rule can close them.
+-- Puzzles for yesterday and tomorrow, so that only the date rule can refuse them.
 insert into private.puzzles (date, number, question_ids) values
 	((now() at time zone 'utc')::date - 1, 4, array['q1', 'q2', 'q3']),
 	((now() at time zone 'utc')::date + 1, 6, array['q1', 'q2', 'q3']);
@@ -41,13 +41,14 @@ select throws_ok(
 );
 
 set local request.jwt.claims to '{"sub": "11111111-1111-1111-1111-111111111111", "role": "authenticated"}';
+-- Past days (plan 2026-11-30-past-days): a past day with a puzzle takes answers (past_days_test.sql).
 select throws_ok(
-	$$select public.submit_picks((now() at time zone 'utc')::date - 1, 1::smallint, array['FRA'])$$,
-	'P0001', 'puzzle_closed', 'yesterday raises puzzle_closed'
+	$$select public.submit_picks((now() at time zone 'utc')::date - 2, 1::smallint, array['FRA'])$$,
+	'P0001', 'puzzle_closed', 'a day with no puzzle raises puzzle_closed'
 );
 select throws_ok(
 	$$select public.submit_picks((now() at time zone 'utc')::date + 1, 1::smallint, array['FRA'])$$,
-	'P0001', 'puzzle_closed', 'tomorrow raises puzzle_closed'
+	'P0001', 'future_puzzle', 'tomorrow raises future_puzzle'
 );
 select throws_ok(
 	$$select public.submit_picks((now() at time zone 'utc')::date, 0::smallint, array['FRA'])$$,

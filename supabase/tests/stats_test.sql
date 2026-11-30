@@ -25,16 +25,19 @@ select (now() at time zone 'utc')::date - d, 100 - d, array['q1', 'q2', 'q3'] fr
 
 -- Player 1 finishes days -7, -6 and -5 (best streak 3), skips -4 and -3, finishes -2 and -1
 -- (current streak 2), and plays only 2 questions today (not finished).
-insert into private.plays (user_id, date, question, picks, results, score)
-select '11111111-1111-1111-1111-111111111111', (now() at time zone 'utc')::date - d, q, array['FRA'], array[true], 100
+-- The answers of a past day have the time of that day: answers after the day are late and not in the streak.
+insert into private.plays (user_id, date, question, picks, results, score, created_at)
+select '11111111-1111-1111-1111-111111111111', (now() at time zone 'utc')::date - d, q, array['FRA'], array[true], 100,
+	((now() at time zone 'utc')::date - d)::timestamp at time zone 'utc'
 from unnest(array[7, 6, 5, 2, 1]) as d, generate_series(1, 3) as q;
 insert into private.plays (user_id, date, question, picks, results, score)
 select '11111111-1111-1111-1111-111111111111', (now() at time zone 'utc')::date, q, array['FRA'], array[true], 100
 from generate_series(1, 2) as q;
 
 -- Player 2 last finished a puzzle 2 days ago.
-insert into private.plays (user_id, date, question, picks, results, score)
-select '22222222-2222-2222-2222-222222222222', (now() at time zone 'utc')::date - 2, q, array['FRA'], array[true], 100
+insert into private.plays (user_id, date, question, picks, results, score, created_at)
+select '22222222-2222-2222-2222-222222222222', (now() at time zone 'utc')::date - 2, q, array['FRA'], array[true], 100,
+	((now() at time zone 'utc')::date - 2)::timestamp at time zone 'utc'
 from generate_series(1, 3) as q;
 
 set local role anon;
