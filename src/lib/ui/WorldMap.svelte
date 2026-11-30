@@ -65,7 +65,7 @@
 	import { prefersReducedMotion } from 'svelte/motion';
 	import { CAPS, RH, RING_R, RX, RY, ZOOM_SLOW, stopMotion } from '#lib/game/dial';
 	import { geoDistance } from 'd3-geo';
-	import { clipToCap, d3Winding, drawAmount, drawStep, fitFactor, globeEdge, globeZoom, horizonAngle, inkOf, isFacing, landFeatures, middle, middleFit, shapeLabel, washOf, type MapShape, type Wash } from '#lib/game/map';
+	import { clipToCap, d3Winding, drawAmount, drawStep, fitFactor, globeEdge, globeZoom, horizonAngle, inkOf, isFacing, landFeatures, middle, middleFit, shapeLabel, tallFit, washOf, type MapShape, type Wash } from '#lib/game/map';
 	import { MARK_GAP_PX, MARK_MIN, MARK_SIZES, MARK_SPACING, MARK_STEPS, RIPPLE_FACTORS } from '#lib/game/marks.js';
 	import { ART_BOX, SEA_ART, drawSvg, rhumbLines, seaArt } from '#lib/game/sea.js';
 	import { PASSES, SETTLED, cover, hatchLines, ochreWindow, shadeAt, strength, sweepBox, type Box, type Shade } from '#lib/game/charcoal';
@@ -248,17 +248,20 @@
 		const round = [{ x: dial.x + RX, y: dial.y + RY, r: RING_R }, ...CAPS.map((c) => ({ x: dial.x + c.x, y: dial.y + c.y, r: c.r }))];
 		// The fold button: a circle of 13.5 px in the middle of its 44 px tap area, 8 px past the edge of the picks box (.fold).
 		if (foldable) round.push({ x: stacked ? boxWidth / 2 : boxWidth - GAP_PX - panelWidth / 2, y: stacked ? floor : fitPanel + 2 * GAP_PX, r: 13.5 });
-		const { x, y, r } = middleFit(
-			stacked
-				? [{ x: GAP_PX, y: top, w: boxWidth - 2 * GAP_PX, h: between }]
-				: [
+		const buttons = [{ x: boxWidth - GAP_PX - zoomWidth, y: floor - zoomHeight, w: zoomWidth, h: zoomHeight }];
+		// On a phone the circle goes up from the middle, away from the controls at the bottom, when that makes it larger
+		// (owner, 2026-11-30: "I want the circle to be larger on a phone").
+		const { x, y, r } = stacked
+			? tallFit({ x: GAP_PX, y: top, w: boxWidth - 2 * GAP_PX, h: between }, round, buttons, GAP_PX)
+			: middleFit(
+					[
 						{ x: GAP_PX, y: GAP_PX, w: boxWidth - panelWidth - 3 * GAP_PX, h: boxHeight - 2 * GAP_PX },
 						{ x: GAP_PX, y: fitPanel + 2 * GAP_PX, w: boxWidth - 2 * GAP_PX, h: boxHeight - fitPanel - 3 * GAP_PX }
 					],
-			round,
-			[{ x: boxWidth - GAP_PX - zoomWidth, y: floor - zoomHeight, w: zoomWidth, h: zoomHeight }],
-			GAP_PX
-		);
+					round,
+					buttons,
+					GAP_PX
+				);
 		return { size: 2 * r, x, y };
 	});
 	/** The map padding that puts the centre of the globe at the centre of the fit. */

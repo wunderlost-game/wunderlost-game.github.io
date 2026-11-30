@@ -1,14 +1,12 @@
 <script lang="ts">
 	import { onMount, untrack } from 'svelte';
-	import { resolve } from '$app/paths';
 	import { Tween, prefersReducedMotion } from 'svelte/motion';
 	import type { PuzzleQuestion, Reveal } from '#lib/api/types';
-	import { category } from '#lib/game/categories';
 	import { countries } from '#lib/game/countries';
 	import { bonusLine, formatScore, pickPoints, signed } from '#lib/game/score';
 	import { SCORE_MS, play, revealAt, revealCues } from '#lib/game/sound';
 	import { formatDate } from '#lib/game/time';
-	import Prompt from './Prompt.svelte';
+	import QuestionHead from './QuestionHead.svelte';
 	import MapPanel from './MapPanel.svelte';
 	import Mark from './Mark.svelte';
 
@@ -60,13 +58,7 @@
 
 <MapPanel {picked} answers={reveal.answers}>
 	{#snippet head()}
-		{#if late}<p class="late">{late}</p>{/if}
-		<header>
-			<a class="home display" href={resolve('/')}>Wunderlost</a>
-			<span class="chip">{category(question.category).label}</span>
-			<span class="muted">Question {question.question} of {total}</span>
-		</header>
-		<Prompt text={question.prompt} terms={question.terms} bind:heading />
+		<QuestionHead {question} {total} {late} bind:heading />
 	{/snippet}
 	{#snippet body()}
 		<ul class="picks">
@@ -79,62 +71,40 @@
 				</li>
 			{/each}
 		</ul>
-		<p class="score display">
-			<span aria-hidden="true">{formatScore(Math.round(shown.current))}</span>
-			<span class="sr-only">{formatScore(reveal.score)}</span>
-			<span class="muted">points</span>
-		</p>
-		{#if bonus}<p class="bonus" style:--at="{after + SCORE_MS}ms">{bonus}</p>{/if}
-		<button class="button primary" onclick={onnext}>{nextLabel}</button>
-		<!-- The answers, the note and the source can be long. They open below the column, so the map does not move. -->
-		<details>
-			<summary>All {answers.length} answers</summary>
-			<div class="more plate">
-				<p>
-					{#each answers as code, i (code)}<span class:found={picked.includes(code)}
-							>{nameOf(code)}</span
-						>{i < answers.length - 1 ? ', ' : ''}{/each}
-				</p>
-				{#if reveal.note}<p>{reveal.note}</p>{/if}
-				<p class="muted">
-					{#if source}<a href={source.href} target="_blank" rel="noopener noreferrer"
-							>Source: {source.hostname}</a
-						>{/if}
-					{#if reveal.asOf}· Checked on {formatDate(reveal.asOf)}{/if}
-				</p>
-			</div>
-		</details>
+		<!-- Two groups, so a phone can put each on one row (the compact footer). -->
+		<div class="result">
+			<p class="score display">
+				<span aria-hidden="true">{formatScore(Math.round(shown.current))}</span>
+				<span class="sr-only">{formatScore(reveal.score)}</span>
+				<span class="muted">points</span>
+			</p>
+			{#if bonus}<p class="bonus" style:--at="{after + SCORE_MS}ms">{bonus}</p>{/if}
+		</div>
+		<div class="actions">
+			<button class="button primary" onclick={onnext}>{nextLabel}</button>
+			<!-- The answers, the note and the source can be long. They open below the column, so the map does not move. -->
+			<details>
+				<summary>All {answers.length} answers</summary>
+				<div class="more plate">
+					<p>
+						{#each answers as code, i (code)}<span class:found={picked.includes(code)}
+								>{nameOf(code)}</span
+							>{i < answers.length - 1 ? ', ' : ''}{/each}
+					</p>
+					{#if reveal.note}<p>{reveal.note}</p>{/if}
+					<p class="muted">
+						{#if source}<a href={source.href} target="_blank" rel="noopener noreferrer"
+								>Source: {source.hostname}</a
+							>{/if}
+						{#if reveal.asOf}· Checked on {formatDate(reveal.asOf)}{/if}
+					</p>
+				</div>
+			</details>
+		</div>
 	{/snippet}
 </MapPanel>
 
 <style>
-	header {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: 0 0.8rem;
-	}
-
-	.home {
-		display: inline-block;
-		padding: 0.6rem 0;
-		color: var(--ink);
-		font-size: 1.6rem;
-		letter-spacing: 0.03em;
-		text-decoration: none;
-	}
-
-	header .muted {
-		font-size: 0.9em;
-		font-style: italic;
-	}
-
-	/* Stacked on a narrow screen: a smaller title leaves more room for the map. */
-	:global(.stacked) .home {
-		padding: 0.2rem 0;
-		font-size: 1.1rem;
-	}
-
 	.picks {
 		display: grid;
 		gap: 0.1rem;
@@ -191,6 +161,13 @@
 		margin: 0;
 	}
 
+	/* The same space as between the parts of the card. */
+	.result,
+	.actions {
+		display: grid;
+		gap: 0.5rem;
+	}
+
 	.score {
 		font-size: 2.2rem;
 	}
@@ -235,6 +212,53 @@
 
 	.more p {
 		margin: 0 0 0.4rem;
+	}
+
+	/* On a phone (stacked), the footer after an answer is compact, so the globe stays large (owner, 2026-11-30: "Make the footer
+	   more compact after answering a question"): the picks in two columns with no dotted line, the points and the gamble line
+	   on one row, and the answers next to the button. */
+	:global(.stacked) .picks {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 0.1rem 1.2rem;
+		font-size: 1.15rem;
+	}
+
+	:global(.stacked) .points {
+		flex: none;
+		margin-left: auto;
+	}
+
+	:global(.stacked) .points::before {
+		display: none;
+	}
+
+	:global(.stacked) :is(.result, .actions) {
+		display: flex;
+		align-items: center;
+		gap: 0.8rem;
+	}
+
+	:global(.stacked) .score {
+		font-size: 1.7rem;
+		white-space: nowrap;
+	}
+
+	:global(.stacked) .score .muted {
+		font-size: 1.15rem;
+	}
+
+	:global(.stacked) .bonus {
+		font-size: 1rem;
+		line-height: 1.25;
+	}
+
+	:global(.stacked) .actions .button {
+		flex: 1;
+	}
+
+	:global(.stacked) summary {
+		padding: 0.6rem 0.2rem;
+		white-space: nowrap;
 	}
 
 	.found {

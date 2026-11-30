@@ -1,13 +1,11 @@
 <script lang="ts">
-	import { resolve } from '$app/paths';
 	import type { PuzzleQuestion } from '#lib/api/types';
-	import { category } from '#lib/game/categories';
 	import { addPick, canLockIn, removePick, slotCount, togglePick } from '#lib/game/picks';
 	import { scoreHint } from '#lib/game/score';
 	import { PIN_HIT, pickCue, play } from '#lib/game/sound';
 	import CountrySearch from './CountrySearch.svelte';
 	import PickSlots from './PickSlots.svelte';
-	import Prompt from './Prompt.svelte';
+	import QuestionHead from './QuestionHead.svelte';
 	import MapPanel from './MapPanel.svelte';
 
 	let {
@@ -54,13 +52,7 @@
 
 <MapPanel picked={picks} onpick={(code) => change(togglePick(picks, code))}>
 	{#snippet head()}
-		{#if late}<p class="late">{late}</p>{/if}
-		<header>
-			<a class="home display" href={resolve('/')}>Wunderlost</a>
-			<span class="chip">{category(question.category).label}</span>
-			<span class="muted">Question {question.question} of {total}</span>
-		</header>
-		<Prompt text={question.prompt} terms={question.terms} bind:heading />
+		<QuestionHead {question} {total} {late} bind:heading />
 	{/snippet}
 	{#snippet body()}
 		<CountrySearch {picks} onpick={(code) => change(addPick(picks, code))} />
@@ -99,33 +91,6 @@
 {/snippet}
 
 <style>
-	header {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: 0 0.8rem;
-	}
-
-	.home {
-		display: inline-block;
-		padding: 0.6rem 0;
-		color: var(--ink);
-		font-size: 1.6rem;
-		letter-spacing: 0.03em;
-		text-decoration: none;
-	}
-
-	header .muted {
-		font-size: 0.9em;
-		font-style: italic;
-	}
-
-	/* Stacked on a narrow screen: a smaller title leaves more room for the map. */
-	:global(.stacked) .home {
-		padding: 0.2rem 0;
-		font-size: 1.1rem;
-	}
-
 	/* A hint can take 2 lines. The space stays the same, so the map does not move. */
 	.hint {
 		min-height: 2lh;

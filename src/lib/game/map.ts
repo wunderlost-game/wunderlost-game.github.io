@@ -185,12 +185,34 @@ export type Circle = { x: number; y: number; r: number };
 export function middleFit(free: [Box, ...Box[]], round: Circle[] = [], boxes: Box[] = [], gap = 0): Circle {
 	const fits = free.map((f) => {
 		const [x, y] = [f.x + f.w / 2, f.y + f.h / 2];
-		let r = Math.min(f.w, f.h) / 2;
-		for (const c of round) r = Math.min(r, Math.hypot(c.x - x, c.y - y) - c.r - gap);
-		for (const b of boxes) r = Math.min(r, Math.hypot(Math.max(b.x - x, 0, x - b.x - b.w), Math.max(b.y - y, 0, y - b.y - b.h)) - gap);
-		return { x, y, r: Math.max(1, r) };
+		return { x, y, r: Math.max(1, clear(x, y, Math.min(f.w, f.h) / 2, round, boxes, gap)) };
 	});
 	return fits.reduce((best, fit) => (fit.r > best.r ? fit : best));
+}
+
+/** The radius `r` at (x, y), made smaller until the circle is `gap` pixels clear of each control. */
+function clear(x: number, y: number, r: number, round: Circle[], boxes: Box[], gap: number): number {
+	for (const c of round) r = Math.min(r, Math.hypot(c.x - x, c.y - y) - c.r - gap);
+	for (const b of boxes) r = Math.min(r, Math.hypot(Math.max(b.x - x, 0, x - b.x - b.w), Math.max(b.y - y, 0, y - b.y - b.h)) - gap);
+	return r;
+}
+
+/**
+ * As middleFit for one free part, but the centre can go up or down on the middle line of the part, to the place with the largest
+ * circle (owner, 2026-11-30: "I want the circle to be larger on a phone"). On a phone the controls are at the bottom corners
+ * of the free part, so the circle goes up, away from them. Of the places with the largest circle, the nearest to the middle.
+ */
+export function tallFit(free: Box, round: Circle[] = [], boxes: Box[] = [], gap = 0): Circle {
+	const x = free.x + free.w / 2;
+	const mid = free.y + free.h / 2;
+	let best = middleFit([free], round, boxes, gap);
+	// Steps of 1 pixel from the middle: so of two places with the same circle, the nearer comes first and stays.
+	for (let step = 1; step <= free.h / 2; step++)
+		for (const y of [mid - step, mid + step]) {
+			const r = clear(x, y, Math.min(free.w / 2, y - free.y, free.y + free.h - y), round, boxes, gap);
+			if (r > best.r + 1e-9) best = { x, y, r };
+		}
+	return best;
 }
 
 /** Marks draw in and out over this time, like a pen (owner request, 2026-11-29). */

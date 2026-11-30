@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import type { MultiLineString, MultiPolygon } from 'geojson';
 import { geoDistance } from 'd3-geo';
-import { DRAW_MS, clipToCap, d3Winding, drawAmount, drawStep, fitFactor, globeEdge, globeZoom, horizonAngle, inkOf, isFacing, landFeatures, middle, middleFit, shapeLabel, unwrap, washOf, type World } from './map';
+import { DRAW_MS, clipToCap, d3Winding, drawAmount, drawStep, fitFactor, globeEdge, globeZoom, horizonAngle, inkOf, isFacing, landFeatures, middle, middleFit, shapeLabel, tallFit, unwrap, washOf, type World } from './map';
 import world from '../../../static/map/world.json';
 import world10 from '../../../static/map/world-10m.json';
 
@@ -241,6 +241,51 @@ describe('washOf', () => {
 		expect(washOf('FRA', ['DEU', 'FRA'], answers)).toBe('wrong');
 		expect(washOf('AUT', ['DEU', 'FRA'], answers)).toBe('missed');
 		expect(washOf('ITA', ['DEU', 'FRA'], answers)).toBeNull();
+	});
+});
+
+describe('tallFit (owner, 2026-11-30: "I want the circle to be larger on a phone")', () => {
+	// A phone 393 px wide: the free part between the question and the picks bar, the zoom ring and its caps at the bottom
+	// left, the fold button at the bottom middle, and the two buttons at the bottom right.
+	const free = { x: 8, y: 82, w: 377, h: 420 };
+	const round = [{ x: 50, y: 460, r: 37.2 }, { x: 105, y: 440, r: 9 }, { x: 105, y: 480, r: 9 }, { x: 196.5, y: 502, r: 13.5 }];
+	const boxes = [{ x: 289, y: 458, w: 96, h: 44 }];
+
+	it('is the circle of middleFit when no control is in the way', () => {
+		expect(tallFit(free)).toEqual(middleFit([free]));
+	});
+
+	it('moves the circle up, away from the controls at the bottom, and makes it larger', () => {
+		const [mid, tall] = [middleFit([free], round, boxes, 8), tallFit(free, round, boxes, 8)];
+		expect(tall.x).toBe(mid.x);
+		expect(tall.y).toBeLessThan(mid.y);
+		// In the middle, the + cap of the zoom ring limits the circle to 157 px. At the top of the free part it is 181 px.
+		expect(mid.r).toBeCloseTo(157, 0);
+		expect(tall.r).toBeGreaterThan(180);
+		expect(tall.r).toBeLessThanOrEqual(free.w / 2);
+	});
+
+	it('keeps the gap to each control and stays in the free part', () => {
+		const { x, y, r } = tallFit(free, round, boxes, 8);
+		for (const c of round) expect(Math.hypot(c.x - x, c.y - y) - c.r - r).toBeGreaterThanOrEqual(8 - 1e-6);
+		for (const b of boxes) expect(Math.hypot(Math.max(b.x - x, 0, x - b.x - b.w), Math.max(b.y - y, 0, y - b.y - b.h)) - r).toBeGreaterThanOrEqual(8 - 1e-6);
+		expect(y - r).toBeGreaterThanOrEqual(free.y);
+		expect(y + r).toBeLessThanOrEqual(free.y + free.h);
+	});
+
+	it('of the places with the largest circle, takes the place nearest the middle', () => {
+		const part = { x: 0, y: 0, w: 200, h: 600 };
+		// No control is in the way: the circle stays in the middle.
+		expect(tallFit(part)).toEqual({ x: 100, y: 300, r: 100 });
+		// A control under the middle: the full width is possible from y = 282 up. The circle goes only as far up as necessary.
+		expect(tallFit(part, [{ x: 100, y: 430, r: 40 }], [], 8)).toEqual({ x: 100, y: 282, r: 100 });
+	});
+
+	it('in a low free part, takes all the height that the controls leave', () => {
+		const low = { x: 8, y: 82, w: 377, h: 300 };
+		const tall = tallFit(low, [{ x: 50, y: 340, r: 37.2 }, { x: 105, y: 320, r: 9 }, { x: 105, y: 360, r: 9 }], [{ x: 289, y: 338, w: 96, h: 44 }], 8);
+		expect(tall.r).toBeGreaterThan(middleFit([low], [{ x: 50, y: 340, r: 37.2 }, { x: 105, y: 320, r: 9 }, { x: 105, y: 360, r: 9 }], [{ x: 289, y: 338, w: 96, h: 44 }], 8).r + 10);
+		expect(tall.y - tall.r).toBeGreaterThanOrEqual(low.y);
 	});
 });
 
