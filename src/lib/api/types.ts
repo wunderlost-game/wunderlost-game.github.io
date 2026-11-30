@@ -62,6 +62,33 @@ export type Month = {
 	days: { date: string; number: number; score: number | null }[];
 };
 
+/** The player's board name and friend code (plan 2026-11-30-names-and-friends). */
+export type Profile = { name: string; onBoard: boolean; code: string };
+
+/** The player and the world board of today. When the status is not 'listed', rank is the rank that the player would have. */
+export type WorldMe = { rank: number; total: number; status: 'listed' | 'no_name' | 'off' | 'new' };
+
+/** The world board of today: at most the first 20 listed players. */
+export type WorldBoard = {
+	rows: { rank: number; name: string; total: number; me: boolean }[];
+	/** All the listed players of today. */
+	listed: number;
+	me: WorldMe;
+};
+
+/** The boards of the score screen (get_boards). */
+export type Boards = {
+	/** Null until the player saves a name. */
+	profile: Profile | null;
+	/** Null until the player finishes today. */
+	world: WorldBoard | null;
+	/** The player and their friends, best total first. Total null: not finished today. Empty with no profile. */
+	friends: { name: string; code: string; total: number | null; me: boolean }[];
+};
+
+/** The player behind a friend code (peek_code). */
+export type Peek = { name: string; me: boolean; friend: boolean };
+
 /** The error names of the game functions (Plan 2, decision 1), and "offline" for every other failure. */
 export const ERROR_KINDS = [
 	'not_signed_in',
@@ -71,6 +98,11 @@ export const ERROR_KINDS = [
 	'bad_picks',
 	'already_submitted',
 	'not_tester',
+	'bad_name',
+	'name_not_allowed',
+	'no_name',
+	'bad_code',
+	'too_many_friends',
 	'offline'
 ] as const;
 
@@ -95,4 +127,14 @@ export type GameApi = {
 	getEndScreen(): Promise<EndScreen | null>;
 	/** The days of the month of `month` (any date in it). */
 	getMyMonth(month: string): Promise<Month>;
+	/** The boards of today's score screen. */
+	getBoards(): Promise<Boards>;
+	suggestName(): Promise<string>;
+	setMyName(name: string, onBoard: boolean): Promise<Profile>;
+	/** A new friend code. The old code stops working. */
+	newFriendCode(): Promise<Profile>;
+	/** The player behind a friend code, or null. */
+	peekCode(code: string): Promise<Peek | null>;
+	addFriend(code: string): Promise<{ name: string }>;
+	removeFriend(code: string): Promise<void>;
 };

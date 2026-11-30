@@ -38,6 +38,13 @@ function fakeApi(api: Partial<GameApi>): GameApi {
 		getMyStats: () => Promise.reject(new Error('getMyStats is not part of this test')),
 		getEndScreen: () => Promise.reject(new Error('getEndScreen is not part of this test')),
 		getMyMonth: () => Promise.reject(new Error('getMyMonth is not part of this test')),
+		getBoards: () => Promise.reject(new Error('getBoards is not part of this test')),
+		suggestName: () => Promise.reject(new Error('suggestName is not part of this test')),
+		setMyName: () => Promise.reject(new Error('setMyName is not part of this test')),
+		newFriendCode: () => Promise.reject(new Error('newFriendCode is not part of this test')),
+		peekCode: () => Promise.reject(new Error('peekCode is not part of this test')),
+		addFriend: () => Promise.reject(new Error('addFriend is not part of this test')),
+		removeFriend: () => Promise.reject(new Error('removeFriend is not part of this test')),
 		...api
 	};
 }

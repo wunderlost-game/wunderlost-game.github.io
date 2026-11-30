@@ -70,6 +70,33 @@ describe('gameApi', () => {
 		const { client } = fakeClient(new Error('network down'));
 		await expect(gameApi(client).getPuzzle()).rejects.toMatchObject({ kind: 'offline' });
 	});
+
+	it('calls the board functions with their arguments', async () => {
+		const { client, calls } = fakeClient({ data: null, error: null });
+		const api = gameApi(client);
+		await api.getBoards();
+		await api.suggestName();
+		await api.setMyName('Bold Cartographer', true);
+		await api.newFriendCode();
+		await api.peekCode('K7QXM2PA');
+		await api.addFriend('K7QXM2PA');
+		await api.removeFriend('K7QXM2PA');
+		expect(calls).toEqual([
+			['get_boards', undefined],
+			['suggest_name', undefined],
+			['set_my_name', { p_name: 'Bold Cartographer', p_on_board: true }],
+			['new_friend_code', undefined],
+			['peek_code', { p_code: 'K7QXM2PA' }],
+			['add_friend', { p_code: 'K7QXM2PA' }],
+			['remove_friend', { p_code: 'K7QXM2PA' }]
+		]);
+	});
+
+	it('knows the errors of names and friends', () => {
+		for (const kind of ['bad_name', 'name_not_allowed', 'no_name', 'bad_code', 'too_many_friends']) {
+			expect(toGameError({ message: kind }).kind).toBe(kind);
+		}
+	});
 });
 
 /** A client that records each call and gives the result of that function name. */

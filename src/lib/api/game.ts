@@ -1,11 +1,14 @@
 import {
 	ERROR_KINDS,
 	GameError,
+	type Boards,
 	type EndScreen,
 	type GameApi,
 	type GameErrorKind,
 	type Month,
+	type Peek,
 	type PracticeStats,
+	type Profile,
 	type Puzzle,
 	type Reveal,
 	type Stats
@@ -49,12 +52,25 @@ export function gameApi(client: RpcClient): GameApi {
 			call<Reveal>('submit_picks', { p_date: date, p_question: question, p_picks: picks }),
 		getMyStats: () => call<Stats>('get_my_stats'),
 		getEndScreen: () => call<EndScreen | null>('get_end_screen'),
-		getMyMonth: (month) => call<Month>('get_my_month', { p_month: month })
+		getMyMonth: (month) => call<Month>('get_my_month', { p_month: month }),
+		getBoards: () => call<Boards>('get_boards'),
+		suggestName: () => call<string>('suggest_name'),
+		setMyName: (name, onBoard) => call<Profile>('set_my_name', { p_name: name, p_on_board: onBoard }),
+		newFriendCode: () => call<Profile>('new_friend_code'),
+		peekCode: (code) => call<Peek | null>('peek_code', { p_code: code }),
+		addFriend: (code) => call<{ name: string }>('add_friend', { p_code: code }),
+		removeFriend: (code) => call<void>('remove_friend', { p_code: code })
 	};
 }
 
 /** The game functions that a day of play needs. */
 export type DayApi = Pick<GameApi, 'getPuzzle' | 'submitPicks'>;
+
+/** The game functions of the boards on the score screen. */
+export type BoardsApi = Pick<
+	GameApi,
+	'getBoards' | 'suggestName' | 'setMyName' | 'newFriendCode' | 'peekCode' | 'addFriend' | 'removeFriend'
+>;
 
 export type PracticeApi = DayApi & { getMyPracticeStats(): Promise<PracticeStats> };
 

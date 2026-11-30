@@ -76,6 +76,34 @@ export const api: GameApi = {
 	async getMyMonth(month) {
 		await signedIn();
 		return calls().getMyMonth(month);
+	},
+	async getBoards() {
+		await signedIn();
+		return calls().getBoards();
+	},
+	async suggestName() {
+		await signedIn();
+		return calls().suggestName();
+	},
+	async setMyName(name, onBoard) {
+		await signedIn();
+		return calls().setMyName(name, onBoard);
+	},
+	async newFriendCode() {
+		await signedIn();
+		return calls().newFriendCode();
+	},
+	async peekCode(code) {
+		await signedIn();
+		return calls().peekCode(code);
+	},
+	async addFriend(code) {
+		await signedIn();
+		return calls().addFriend(code);
+	},
+	async removeFriend(code) {
+		await signedIn();
+		return calls().removeFriend(code);
 	}
 };
 
