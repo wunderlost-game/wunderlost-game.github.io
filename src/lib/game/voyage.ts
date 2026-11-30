@@ -1,0 +1,65 @@
+// A1 "Globe tour" (owner pick, 2026-11-30): the data of the small globe on the end screen.
+import { geoArea, geoDistance } from 'd3-geo';
+import type { Feature, MultiPolygon, Polygon } from 'geojson';
+import { feature } from 'topojson-client';
+import type { Puzzle } from '../api/types';
+import { middle, type MapShape, type World } from './map';
+
+type Point = [number, number];
+export type Land = Feature<MultiPolygon, MapShape>;
+export type Shade = 'ok' | 'bad' | 'miss';
+export type Stop = {
+	question: number;
+	category: string;
+	centre: Point;
+	zoom: number;
+	/** The colour of each country code in this question. */
+	states: Map<string, Shade>;
+	seals: { pin: Point; correct: boolean }[];
+};
+
+/**
+ * The land of world.json for d3-geo. d3-geo reads the rings the other way round from GeoJSON, so it sees a country as the
+ * whole world without it (more than half the sphere). Such a polygon is turned round.
+ */
+export function sphereLand(world: World): Land[] {
+	return feature(world, world.objects.land)
+		.features.filter((f) => f.geometry)
+		.map((f) => {
+			const g = f.geometry as Polygon | MultiPolygon;
+			const polygons = g.type === 'Polygon' ? [g.coordinates] : g.coordinates;
+			const coordinates = polygons.map((rings) =>
+				geoArea({ type: 'Polygon', coordinates: rings } as Polygon) > 2 * Math.PI ? rings.map((ring) => [...ring].reverse()) : rings
+			);
+			return { type: 'Feature' as const, properties: f.properties as MapShape, geometry: { type: 'MultiPolygon' as const, coordinates } };
+		});
+}
+
+/** The pin of each country. An overseas part has the code of its country but no pin, so it never replaces the country. */
+export function pinsOf(land: Land[]): Map<string, Point> {
+	const pins = new Map<string, Point>();
+	for (const f of land) if (f.properties.code && f.properties.pin) pins.set(f.properties.code, f.properties.pin);
+	return pins;
+}
+
+/** One stop of the tour for each answered question: where the globe looks, how near, the colours and the seals. */
+export function voyageStops(puzzle: Puzzle, pins: Map<string, Point>): Stop[] {
+	return puzzle.questions.flatMap((q) => {
+		if (!q.reveal) return [];
+		const picked = new Set(q.reveal.picks.map((p) => p.code));
+		const states = new Map<string, Shade>([
+			...q.reveal.picks.map((p): [string, Shade] => [p.code, p.correct ? 'ok' : 'bad']),
+			...q.reveal.answers.filter((code) => !picked.has(code)).map((code): [string, Shade] => [code, 'miss'])
+		]);
+		const points = [...states.keys()].map((code) => pins.get(code)).filter((p): p is Point => p !== undefined);
+		const centre = middle(points) ?? points[0] ?? [0, 20];
+		const far = Math.max(0, ...points.map((p) => geoDistance(centre, p)));
+		// Near points: zoom in so that the farthest point is near the edge (at most ×3.2). Far points: the whole globe.
+		const zoom = far < 1.4 ? Math.max(1, Math.min(3.2, 0.78 / Math.sin(Math.max(far, 0.05)))) : 1;
+		const seals = q.reveal.picks.flatMap((p) => {
+			const pin = pins.get(p.code);
+			return pin ? [{ pin, correct: p.correct }] : [];
+		});
+		return [{ question: q.question, category: q.category, centre, zoom, states, seals }];
+	});
+}
