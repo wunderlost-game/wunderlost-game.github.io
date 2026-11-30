@@ -232,3 +232,29 @@ h1:focus {
 		transition: none !important;
 	}
 }
+
+/* E1: the parts of the end screen stamp in (src/lib/ui/end/stamp.ts). The classes come from script, so they are global. */
+.stamp-wait {
+	visibility: hidden;
+}
+
+.stamp-in {
+	animation: stamp-in 260ms cubic-bezier(0.2, 0.8, 0.3, 1.2) both;
+}
+
+@keyframes stamp-in {
+	from {
+		opacity: 0;
+		transform: scale(1.12) rotate(-1deg);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.stamp-in {
+		animation: none;
+	}
+}
