@@ -3,7 +3,8 @@
 	import { bonusLine, formatScore } from '#lib/game/score';
 	import Mark from '../Mark.svelte';
 
-	let { entries }: { entries: LogEntry[] } = $props();
+	/** `prompts`: each line shows its question, also when it is closed (the wide score screen). */
+	let { entries, prompts = false }: { entries: LogEntry[]; prompts?: boolean } = $props();
 </script>
 
 <!-- C1 (owner pick, 2026-11-30): the score table as lines that open. The first line is open. -->
@@ -27,9 +28,10 @@
 					<span aria-hidden="true">{formatScore(e.score)}</span>
 				</span>
 				<span class="chev" aria-hidden="true"></span>
+				{#if prompts}<span class="prompt">{e.prompt}</span>{/if}
 			</summary>
 			<div class="body">
-				<p class="prompt">{e.prompt}</p>
+				{#if !prompts}<p class="prompt">{e.prompt}</p>{/if}
 				<ul class="picks" aria-label="Your picks">
 					{#each e.picks as p (p.code)}
 						<li class={p.correct ? 'ok' : 'bad'}><Mark ok={p.correct} /><span class="sr-only">{p.correct ? 'Correct:' : 'Wrong:'}</span> {p.name}</li>
@@ -130,6 +132,12 @@
 	.prompt {
 		font-family: var(--font-prompt);
 		font-style: italic;
+	}
+
+	/* The question in the line: under the category, in the size of the open part. */
+	summary .prompt {
+		grid-column: 2 / -1;
+		font-size: 1rem;
 	}
 
 	.picks {
