@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ERASE_MS, PASSES, SHADE_MS, cover, hatchLines, ochre, shadeAt, strength, sweepBox } from './charcoal';
+import { ERASE_MS, OCHRE_AT, PASSES, SHADE_MS, cover, hatchLines, ochre, ochreWindow, shadeAt, strength, sweepBox } from './charcoal';
 
 describe('shadeAt', () => {
 	it('shades from 0 to 1 in SHADE_MS on a pick', () => {
@@ -105,5 +105,26 @@ describe('sweepBox', () => {
 		expect(sweepBox([{ x0: 10, y0: 10, x1: 16, y1: 40 }], 100, 80)).toBeNull();
 		expect(sweepBox([{ x0: 120, y0: 10, x1: 160, y1: 40 }], 100, 80)).toBeNull();
 		expect(sweepBox([], 100, 80)).toBeNull();
+	});
+});
+
+describe('ochreWindow', () => {
+	it('fades the ochre in from the time the shade gets to OCHRE_AT to the end of a pick', () => {
+		expect(OCHRE_AT).toBe(0.45);
+		const w = ochreWindow(true, 0);
+		expect(w.start).toBeCloseTo(0.45 * SHADE_MS);
+		expect(w.start + w.duration).toBeCloseTo(SHADE_MS);
+	});
+
+	it('starts at once for a pick that interrupts an erase past OCHRE_AT, and has no NaN at a full shade', () => {
+		expect(ochreWindow(true, 0.6)).toEqual({ start: 0, duration: SHADE_MS });
+		expect(ochreWindow(true, 1)).toEqual({ start: 0, duration: 0 });
+	});
+
+	it('fades the ochre out at the start of an erase, until the shade gets to OCHRE_AT', () => {
+		const w = ochreWindow(false, 1);
+		expect(w.start).toBe(0);
+		expect(w.duration).toBeCloseTo(0.55 * ERASE_MS);
+		expect(ochreWindow(false, 0.3)).toEqual({ start: 0, duration: 0 });
 	});
 });

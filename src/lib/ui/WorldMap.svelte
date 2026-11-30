@@ -67,7 +67,7 @@
 	import { drawAmount, drawStep, fitFactor, globeEdge, globeZoom, inkOf, isFacing, landFeatures, middle, middleFit, shapeLabel, washOf, type MapShape, type Wash } from '#lib/game/map';
 	import { MARK_GAP_PX, MARK_MIN, MARK_SIZES, MARK_SPACING, MARK_STEPS, RIPPLE_FACTORS } from '#lib/game/marks.js';
 	import { ART_BOX, SEA_ART, drawSvg, rhumbLines, seaArt } from '#lib/game/sea.js';
-	import { ERASE_MS, PASSES, SETTLED, SHADE_MS, cover, hatchLines, shadeAt, strength, sweepBox, type Box, type Shade } from '#lib/game/charcoal';
+	import { PASSES, SETTLED, cover, hatchLines, ochreWindow, shadeAt, strength, sweepBox, type Box, type Shade } from '#lib/game/charcoal';
 	import { TURN_MS, audio, revealAt } from '#lib/game/sound';
 	import { clickPlayer, dueClicks, edgeLook, follow, follower, ticker } from '#lib/game/ticks';
 	import SoundToggle from './SoundToggle.svelte';
@@ -439,7 +439,8 @@
 	/** Gives the land and the dot of a country a colour. Its territories share its code, so they get the colour too. */
 	function paint(code: string, color: string) {
 		colours.set(code, color);
-		if (ready) for (const source of ['land', 'detail', 'dots', 'shown']) map?.setFeatureState({ source, id: code }, { color });
+		// While the WebGL context is lost, there is no style. The style.load event gives the colours again.
+		if (ready && map?.style) for (const source of ['land', 'detail', 'dots', 'shown']) map.setFeatureState({ source, id: code }, { color });
 	}
 
 	/** Changes the colour of a country to `to` in `duration` ms from `start` ms after mountedAt. */
@@ -478,8 +479,12 @@
 	 * a 2D canvas over the map, with the outline projected again in each frame. The ochre stays in MapLibre (wash), and so does the
 	 * faint hatch at the end: a fill-pattern layer with the feature state `char`.
 	 */
-	/** The sweeps that draw now, by country code. `done`: the last frame, which stays one frame while MapLibre takes over. */
-	const sweeps = new Map<string, Shade & { done?: boolean }>();
+	type Projected = { path: Path2D; box: Box };
+	/**
+	 * The sweeps that draw now, by country code. `done`: the last frame, which stays one frame while MapLibre takes over. `outline`:
+	 * the outline on the screen at the map move `seen` and the canvas size `size` (projected again only when one changes).
+	 */
+	const sweeps = new Map<string, Shade & { done?: boolean; outline: Projected | null; seen: number; size: string }>();
 	/** The faint hatch of each country (1: a pick), also before the map is ready. */
 	const chars = new Map<string, number>();
 	let charCanvas = $state<HTMLCanvasElement>();
@@ -489,16 +494,23 @@
 	let passPatterns: CanvasPattern[] = [];
 	/** The size of a hatch tile in screen pixels. */
 	const CHAR_TILE = 128;
-	type Outline = number[][][][];
+	type Outline = { polygons: [number, number][][][]; points: number };
 	/** The polygons of each country code, of the base shapes and of the detailed shapes. Its territories share the code. */
 	const outlines: { land: Map<string, Outline>; detail: Map<string, Outline> } = { land: new Map(), detail: new Map() };
+	/**
+	 * A country with more points gets the fade, not the sweep: each frame projects all its points. The base shapes have at most
+	 * approximately 4000 (Canada); 11 detailed shapes have more than 8000 (Canada 68 000).
+	 */
+	const SWEEP_POINTS = 8000;
 
 	function outlinesOf(features: ReturnType<typeof landFeatures>): Map<string, Outline> {
 		const found = new Map<string, Outline>();
 		for (const f of features) {
 			const code = f.properties.code;
 			if (!code || f.geometry.type !== 'MultiPolygon') continue;
-			found.set(code, [...(found.get(code) ?? []), ...f.geometry.coordinates]);
+			const polygons = f.geometry.coordinates as [number, number][][][];
+			const old = found.get(code) ?? { polygons: [], points: 0 };
+			found.set(code, { polygons: [...old.polygons, ...polygons], points: old.points + polygons.flat(2).length });
 		}
 		return found;
 	}
@@ -528,27 +540,36 @@
 	/** Shows or hides the faint hatch of a country. */
 	function setChar(code: string, on: number) {
 		chars.set(code, on);
-		if (ready) for (const source of ['land', 'detail']) map?.setFeatureState({ source, id: code }, { char: on });
+		if (ready && map?.style) for (const source of ['land', 'detail']) map.setFeatureState({ source, id: code }, { char: on });
 	}
 
 	/**
 	 * The outline of a country on the screen now, and its box: only its parts in the view. Null when no part is in the view, when a
 	 * part goes over the horizon, or when the box is too small (a dot country): then there is no sweep.
 	 */
-	function outlineOf(globe: GlobeMap, code: string, w: number, h: number): { path: Path2D; box: Box } | null {
+	function outlineOf(globe: GlobeMap, code: string, w: number, h: number): Projected | null {
 		const detailed = globe.getZoom() >= DETAIL_ZOOM && detailState === 'done';
+		const outline = (detailed ? outlines.detail : outlines.land).get(code);
+		if (!outline || outline.points > SWEEP_POINTS) return null;
 		const view = viewOf(globe);
 		const path = new Path2D();
 		const boxes: Box[] = [];
-		for (const polygon of (detailed ? outlines.detail : outlines.land).get(code) ?? []) {
-			const facing = polygon.flat().map((point) => isFacing(point as [number, number], view));
-			if (!facing.includes(true)) continue;
-			if (facing.includes(false)) return null;
-			const rings = polygon.map((ring) => ring.map((point) => globe.project(point as [number, number])));
-			const all = rings.flat();
-			const box = { x0: Math.min(...all.map((p) => p.x)), y0: Math.min(...all.map((p) => p.y)), x1: Math.max(...all.map((p) => p.x)), y1: Math.max(...all.map((p) => p.y)) };
+		for (const polygon of outline.polygons) {
+			let [front, back] = [false, false];
+			for (const ring of polygon) for (const point of ring) if (isFacing(point, view)) front = true; else back = true;
+			if (!front) continue;
+			if (back) return null;
+			const part = new Path2D();
+			const box = { x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity };
+			for (const ring of polygon)
+				ring.forEach((point, i) => {
+					const { x, y } = globe.project(point);
+					[box.x0, box.y0, box.x1, box.y1] = [Math.min(box.x0, x), Math.min(box.y0, y), Math.max(box.x1, x), Math.max(box.y1, y)];
+					if (i) part.lineTo(x, y);
+					else part.moveTo(x, y);
+				});
 			if (box.x1 < 0 || box.x0 > w || box.y1 < 0 || box.y0 > h) continue;
-			for (const ring of rings) ring.forEach((p, i) => (i ? path.lineTo(p.x, p.y) : path.moveTo(p.x, p.y)));
+			path.addPath(part);
 			boxes.push(box);
 		}
 		const box = sweepBox(boxes, w, h);
@@ -573,12 +594,10 @@
 			charFrame ||= requestAnimationFrame(drawCharcoal);
 			return;
 		}
-		sweeps.set(code, { on, from, at: now });
-		// The ochre (ochre in charcoal.ts): on a pick from the time the shade gets to 0.45 to the end; on an erase until it gets to 0.45.
-		if (on) {
-			const start = (Math.max(0, 0.45 - from) / (1 - from)) * SHADE_MS;
-			wash(code, elapsed() + start, SHADE_MS - start);
-		} else wash(code, elapsed(), from > 0.45 ? (1 - 0.45 / from) * ERASE_MS : 0);
+		sweeps.set(code, { on, from, at: now, outline, seen: moves, size: `${canvas!.clientWidth}x${canvas!.clientHeight}` });
+		// The ochre stays in MapLibre: it comes in under the last pass, and it goes first on an erase (ochreWindow).
+		const { start, duration } = ochreWindow(on, from);
+		wash(code, elapsed() + start, duration);
 		charFrame ||= requestAnimationFrame(drawCharcoal);
 	}
 
@@ -596,6 +615,11 @@
 		charFrame = 0;
 		const [globe, canvas] = [map, charCanvas];
 		if (!globe || !canvas) return;
+		if (!sweeps.size) {
+			// No sweep: the canvas gives back its memory (approximately 5 MB on a phone) and shows nothing.
+			[canvas.width, canvas.height] = [0, 0];
+			return;
+		}
 		const [w, h] = [canvas.clientWidth, canvas.clientHeight];
 		const dpr = Math.min(2, devicePixelRatio || 1);
 		if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) [canvas.width, canvas.height] = [Math.round(w * dpr), Math.round(h * dpr)];
@@ -611,7 +635,9 @@
 				continue;
 			}
 			const { p, moving } = shadeAt(s, now, false);
-			const outline = globe.style ? outlineOf(globe, code, w, h) : null;
+			// The outline is projected again only after a move of the map or a new size of the canvas.
+			if (s.seen !== moves || s.size !== `${w}x${h}`) [s.outline, s.seen, s.size] = [globe.style ? outlineOf(globe, code, w, h) : null, moves, `${w}x${h}`];
+			const outline = s.outline;
 			if (!moving || !outline) {
 				// The end: MapLibre shows the faint hatch from its next frame, so this frame stays once more.
 				if (s.on) setChar(code, 1);
@@ -640,7 +666,8 @@
 			});
 			g.restore();
 		}
-		if (sweeps.size) charFrame = requestAnimationFrame(drawCharcoal);
+		// One more frame after the last sweep: it gives back the memory of the canvas.
+		charFrame = requestAnimationFrame(drawCharcoal);
 	}
 
 	/** Question: a pick turns ochre. A removed pick turns back to vellum. */
@@ -938,9 +965,13 @@
 					showSymbols(globe);
 					showFeatures(globe);
 					drawMarks(globe);
-					// The new style has no feature states.
+					// The new style has no feature states: the colours and the faint hatch of the picks come again.
 					far = [];
 					hideFar(globe);
+					if (ready) {
+						for (const [code, color] of colours) paint(code, color);
+						for (const [code, on] of chars) setChar(code, on);
+					}
 				});
 				globe.on('load', () => {
 					ready = true;

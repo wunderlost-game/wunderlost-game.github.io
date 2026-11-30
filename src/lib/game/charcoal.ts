@@ -33,8 +33,22 @@ export function shadeAt(s: Shade, now: number, reduced: boolean): { p: number; m
 /** The part of the country box (from its west edge) that pass `i` covers at the shade p. */
 export const cover = (p: number, i: number) => clamp(3 * p - i);
 
+/** The ochre starts under the last pass, at this shade. */
+export const OCHRE_AT = 0.45;
+
 /** The strength of the ochre at the shade p: it comes in under the last pass. */
-export const ochre = (p: number) => cubicOut(clamp((p - 0.45) / 0.55));
+export const ochre = (p: number) => cubicOut(clamp((p - OCHRE_AT) / (1 - OCHRE_AT)));
+
+/**
+ * When MapLibre changes the ochre, in ms from the start of a change from the shade `from`: on a pick, from the time the shade gets
+ * to OCHRE_AT to the end; on an erase, from the start until the shade gets to OCHRE_AT.
+ */
+export function ochreWindow(on: boolean, from: number): { start: number; duration: number } {
+	if (!on) return { start: 0, duration: from > OCHRE_AT ? (1 - OCHRE_AT / from) * ERASE_MS : 0 };
+	if (from >= 1) return { start: 0, duration: 0 };
+	const start = (Math.max(0, OCHRE_AT - from) / (1 - from)) * SHADE_MS;
+	return { start, duration: SHADE_MS - start };
+}
 
 /** The strength of the lines: on a pick they settle to SETTLED under the ochre; on an erase they stay full. */
 export const strength = (on: boolean, p: number) => (on ? 1 - (1 - SETTLED) * ochre(p) : 1);

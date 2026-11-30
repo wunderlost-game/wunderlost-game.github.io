@@ -27,6 +27,10 @@
 
 	async function load() {
 		home = { kind: 'loading' };
+		// The stats load with the puzzle, so the start screen waits for one round trip only.
+		const stats = api.getMyStats();
+		// A failed puzzle call must not leave an unhandled error from the stats.
+		stats.catch(() => {});
 		try {
 			const puzzle = await api.getPuzzle();
 			if (!puzzle) {
@@ -35,20 +39,19 @@
 			}
 			if (!puzzle.questions.every((q) => q.reveal)) {
 				// A stats error only hides the streak line.
-				const stats = await api.getMyStats().catch(() => null);
-				home = { kind: 'ready', puzzle, stats, end: null };
+				home = { kind: 'ready', puzzle, stats: await stats.catch(() => null), end: null };
 				warmMap();
 				return;
 			}
 			// Without get_end_screen (an error, or a database without the migration), the end screen shows without F2, G1 and H1.
-			const [stats, end] = await Promise.all([
-				api.getMyStats(),
+			const [mine, end] = await Promise.all([
+				stats,
 				api.getEndScreen().catch((error: unknown) => {
 					console.error(error);
 					return null;
 				})
 			]);
-			home = { kind: 'ready', puzzle, stats, end };
+			home = { kind: 'ready', puzzle, stats: mine, end };
 		} catch (error) {
 			console.error(error);
 			home = { kind: 'failed' };

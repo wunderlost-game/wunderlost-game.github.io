@@ -21,6 +21,7 @@
 		const css = getComputedStyle(c);
 		const col = Object.fromEntries(['sea', 'sepia', 'vellum', 'ink'].map((n) => [n, css.getPropertyValue(`--${n}`).trim()]));
 		let land: Land[] = [];
+		const graticule = geoGraticule10();
 		let alive = true;
 		let visible = false;
 		let last = -Infinity;
@@ -46,7 +47,7 @@
 			g.fillStyle = col.sea;
 			g.fill();
 			g.beginPath();
-			path(geoGraticule10());
+			path(graticule);
 			g.strokeStyle = col.sepia;
 			g.globalAlpha = 0.2;
 			g.lineWidth = 0.5;
@@ -77,8 +78,8 @@
 		}
 
 		const redraw = () => visible && document.visibilityState === 'visible' && draw(performance.now());
-		const watch = new IntersectionObserver(([e]) => {
-			visible = e.isIntersecting;
+		const watch = new IntersectionObserver((entries) => {
+			visible = entries[entries.length - 1].isIntersecting;
 			if (reduced) redraw();
 		});
 		watch.observe(c);
@@ -87,7 +88,10 @@
 		if (!reduced) frame = requestAnimationFrame(loop);
 
 		fetch(asset('map/world.json'))
-			.then((r) => r.json())
+			.then((r) => {
+				if (!r.ok) throw new Error(`map/world.json: HTTP ${r.status}`);
+				return r.json();
+			})
 			.then((world: World) => {
 				if (!alive) return;
 				land = sphereLand(world);
