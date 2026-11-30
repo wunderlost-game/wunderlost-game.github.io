@@ -61,6 +61,7 @@
 	import { TURN_MS, audio, revealAt } from '#lib/game/sound';
 	import { clickPlayer, dueClicks, edgeLook, follow, follower, ticker } from '#lib/game/ticks';
 	import SoundToggle from './SoundToggle.svelte';
+	import SymbolsToggle, { symbolsShown } from './SymbolsToggle.svelte';
 	import ZoomDial, { type DialMove } from './ZoomDial.svelte';
 
 	/** The deepest zoom (MapLibre zoom, owner decision 2026-11-28). */
@@ -165,6 +166,8 @@
 	let foldButton = $state<HTMLButtonElement>();
 	/** The time (performance.now) of the last tap that opened or closed the picks box. */
 	let foldAt = -Infinity;
+	/** False when the player hides the map symbols (SymbolsToggle). */
+	let symbols = $state(symbolsShown());
 	let zoomWidth = $state(44);
 	let zoomHeight = $state(44);
 	let dial = $state<ReturnType<typeof ZoomDial>>();
@@ -684,6 +687,7 @@
 				// gates and the drawing of the marks start again.
 				globe.on('style.load', () => {
 					if (!globe.getLayer('edge')) globe.addLayer(edgeLayer(globe));
+					showSymbols(globe);
 					showFeatures(globe);
 					drawMarks(globe);
 					// The new style has no feature states.
@@ -853,6 +857,20 @@
 	const OPACITY = { fill: 'fill-opacity', line: 'line-opacity' } as const;
 	/** The tree kinds t of features.json: the arts of a layer of forest marks. */
 	const TREES = ['pine', 'broadleaf', 'jungle'];
+	/**
+	 * The map symbols that the player can hide (owner request, 2026-11-29): the marks of the ranges, forests, deserts and cities,
+	 * and the art of the sea. The land, the borders, the rivers, the lakes and the dots of the countries stay.
+	 */
+	const SYMBOLS = [...FEATURES.flatMap(({ layer }) => (layer.type === 'symbol' ? [layer.id] : [])), 'sea-crest', 'sea-rhumb', 'sea-art'];
+	/** Shows or hides the map symbols, as `symbols` says. A change loads the tiles of the layer again, so only a real change. */
+	function showSymbols(globe: GlobeMap) {
+		if (!globe.style) return;
+		const want = symbols ? 'visible' : 'none';
+		for (const id of SYMBOLS) if (globe.getLayer(id) && (globe.getLayoutProperty(id, 'visibility') ?? 'visible') !== want) globe.setLayoutProperty(id, 'visibility', want);
+	}
+	$effect(() => {
+		if (map && ready) showSymbols(map);
+	});
 	/** The features file loads 0.3 MapLibre zoom before the first features show, so it is ready when they show. */
 	const FEATURE_LOAD = Math.log2(Math.min(...FEATURES.filter((f) => f.layer.source === 'features').map((f) => f.z))) - 0.3;
 
@@ -1552,6 +1570,7 @@
 			<ZoomDial bind:this={dial} max={dialMax} colours={DIAL_COLOURS} onmove={dialMove} />
 		</div>
 		<div class="zoom" bind:offsetWidth={zoomWidth} bind:offsetHeight={zoomHeight}>
+			<SymbolsToggle bind:on={symbols} />
 			<SoundToggle />
 		</div>
 	{:else}
@@ -1777,12 +1796,13 @@
 		gap: 0.4rem;
 	}
 
-	/* The name of the last tapped country, at the bottom, right of the zoom ring and the tap areas of its caps (DIAL_BOX: 119 px). */
+	/* The name of the last tapped country, at the bottom, right of the zoom ring and the tap areas of its caps (DIAL_BOX: 119 px),
+	   and left of the symbols and sound buttons. */
 	.label {
 		position: absolute;
 		bottom: 8px;
 		left: 135px;
-		max-width: calc(100% - 135px - 4.5rem);
+		max-width: calc(100% - 135px - 7.75rem);
 		margin: 0;
 		padding: 0.3rem 0.7rem;
 		overflow: hidden;
