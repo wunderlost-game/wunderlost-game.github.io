@@ -588,7 +588,8 @@
 							...FEATURES.map((f) => f.layer),
 							...base.over,
 							...detail.over,
-							// A small country is a town mark: a ring with an ink dot. A group of small countries is three small rings.
+							// A small country is a town mark: a ring with an ink dot. A group of small countries is three small rings. The group
+							// mark lies flat on the globe, as the marks (markOf), so it does not float over the globe on a quick turn.
 							{ id: 'dot', type: 'circle', source: 'dots', filter: ['!', isGroup], paint: town },
 							{ id: 'dot-pip', type: 'circle', source: 'dots', filter: ['!', isGroup], paint: pip },
 							{
@@ -596,7 +597,7 @@
 								type: 'symbol',
 								source: 'dots',
 								filter: isGroup,
-								layout: { 'icon-image': 'dot-group', 'icon-allow-overlap': true, 'icon-ignore-placement': true }
+								layout: { 'icon-image': 'dot-group', 'icon-pitch-alignment': 'map', 'icon-allow-overlap': true, 'icon-ignore-placement': true }
 							},
 							{ id: 'shown', type: 'circle', source: 'shown', paint: town },
 							...(answers
@@ -827,6 +828,10 @@
 	/**
 	 * A layer of marks with the image of MARK_ART `art`. Each layer has its own images (`art:id`), because they show how much
 	 * of the layer is drawn (drawMarks). The marks show at `size` times the size of their image.
+	 * The marks lie flat on the globe, so the globe cuts them at its edge in each frame (owner bug, 2026-11-29: "floating
+	 * symbols when rotating the globe"). Upright marks went behind the globe only when MapLibre placed the marks again, up to
+	 * 300 ms later, and then faded out over 300 ms: on a quick turn they floated over the globe. They also stuck out past the
+	 * outline at the edge.
 	 */
 	function markOf(id: string, art: string | ExpressionSpecification, filter: ExpressionSpecification, size = 1, source = 'features'): SymbolLayerSpecification {
 		return {
@@ -834,7 +839,13 @@
 			type: 'symbol',
 			source,
 			filter,
-			layout: { 'icon-image': typeof art === 'string' ? `${art}:${id}` : ['concat', art, `:${id}`], 'icon-size': size, 'icon-allow-overlap': true, 'icon-ignore-placement': true },
+			layout: {
+				'icon-image': typeof art === 'string' ? `${art}:${id}` : ['concat', art, `:${id}`],
+				'icon-size': size,
+				'icon-pitch-alignment': 'map',
+				'icon-allow-overlap': true,
+				'icon-ignore-placement': true
+			},
 			paint: { 'icon-opacity': 0, 'icon-opacity-transition': { duration: 0 } }
 		};
 	}
