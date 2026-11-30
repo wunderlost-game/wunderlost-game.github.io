@@ -17,6 +17,14 @@ function fakeClient(result: Result | Error) {
 }
 
 describe('gameApi', () => {
+	it('calls get_end_screen with no arguments and gives its data, or null', async () => {
+		const end = { score: 100, players: 3, below: 1, average: 92, best: 200, bands: [], days: [], tomorrow: [] };
+		const { client, calls } = fakeClient({ data: end, error: null });
+		expect(await gameApi(client).getEndScreen()).toEqual(end);
+		expect(calls).toEqual([['get_end_screen', undefined]]);
+		expect(await gameApi(fakeClient({ data: null, error: null }).client).getEndScreen()).toBeNull();
+	});
+
 	it('calls get_puzzle with no arguments and gives its data', async () => {
 		const puzzle = { date: '2026-11-28', number: 1, questions: [] };
 		const { client, calls } = fakeClient({ data: puzzle, error: null });

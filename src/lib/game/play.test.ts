@@ -36,6 +36,7 @@ function fakeApi(api: Partial<GameApi>): GameApi {
 		getPuzzle: () => Promise.reject(new Error('getPuzzle is not part of this test')),
 		submitPicks: () => Promise.reject(new Error('submitPicks is not part of this test')),
 		getMyStats: () => Promise.reject(new Error('getMyStats is not part of this test')),
+		getEndScreen: () => Promise.reject(new Error('getEndScreen is not part of this test')),
 		...api
 	};
 }

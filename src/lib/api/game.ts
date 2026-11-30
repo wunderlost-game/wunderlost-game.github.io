@@ -6,7 +6,8 @@ import {
 	type PracticeStats,
 	type Puzzle,
 	type Reveal,
-	type Stats
+	type Stats,
+	type EndScreen
 } from './types';
 
 /** The part of the Supabase client that the game uses. */
@@ -45,7 +46,8 @@ export function gameApi(client: RpcClient): GameApi {
 		getPuzzle: () => call<Puzzle | null>('get_puzzle'),
 		submitPicks: (date, question, picks) =>
 			call<Reveal>('submit_picks', { p_date: date, p_question: question, p_picks: picks }),
-		getMyStats: () => call<Stats>('get_my_stats')
+		getMyStats: () => call<Stats>('get_my_stats'),
+		getEndScreen: () => call<EndScreen | null>('get_end_screen')
 	};
 }
 

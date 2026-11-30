@@ -68,6 +68,10 @@ export const api: GameApi = {
 	async getMyStats() {
 		await signedIn();
 		return calls().getMyStats();
+	},
+	async getEndScreen() {
+		await signedIn();
+		return calls().getEndScreen();
 	}
 };
 

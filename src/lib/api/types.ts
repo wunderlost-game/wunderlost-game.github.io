@@ -32,6 +32,27 @@ export type PracticeStats = { finished: number; average: number | null; best: nu
 
 export type Stats = { finished: number; currentStreak: number; bestStreak: number };
 
+/**
+ * The end screen data of get_end_screen (plan 2026-11-30-end-screen): today's players (F2), the last 14 days (G1) and
+ * tomorrow's categories (H1). Null until the player finishes today.
+ */
+export type EndScreen = {
+	/** The player's total today. */
+	score: number;
+	/** The players who finished today, the player included. */
+	players: number;
+	/** The players who finished today with a lower total. */
+	below: number;
+	average: number;
+	best: number;
+	/** 14 counts of totals, in bands of 50 points from −100 (bandOf in game/end.ts). */
+	bands: number[];
+	/** The last 14 days, oldest first. Today is last. Null: the player did not finish that day. */
+	days: { date: string; score: number | null }[];
+	/** The category ids of tomorrow's questions, in order. Empty when tomorrow has no puzzle yet. */
+	tomorrow: string[];
+};
+
 /** The error names of the game functions (Plan 2, decision 1), and "offline" for every other failure. */
 export const ERROR_KINDS = [
 	'not_signed_in',
@@ -61,4 +82,5 @@ export type GameApi = {
 	getPuzzle(): Promise<Puzzle | null>;
 	submitPicks(date: string, question: number, picks: string[]): Promise<Reveal>;
 	getMyStats(): Promise<Stats>;
+	getEndScreen(): Promise<EndScreen | null>;
 };
