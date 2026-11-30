@@ -76,7 +76,7 @@
 	{@const puzzle = home.puzzle}
 	{#if puzzle.questions.every((q) => q.reveal) && home.stats}
 		<!-- Each load replaces `home`, so the key mounts a new end screen (and countdown) after a reload. -->
-		{#key home}<EndScreenView {puzzle} stats={home.stats} end={home.end} onzero={load} getMonth={api.getMyMonth} />{/key}
+		{#key home}<EndScreenView {puzzle} stats={home.stats} end={home.end} onzero={load} getMonth={api.getMyMonth} boardsApi={api} />{/key}
 	{:else}
 		{@const answered = puzzle.questions.filter((q) => q.reveal).length}
 		{@const streak = streakLine(home.stats)}

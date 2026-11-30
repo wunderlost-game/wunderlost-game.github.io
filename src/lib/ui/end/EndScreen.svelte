@@ -1,13 +1,16 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { resolve } from '$app/paths';
+	import type { BoardsApi } from '#lib/api/game';
 	import type { EndScreen, Month, Puzzle, Stats } from '#lib/api/types';
+	import { FRIEND_KEY } from '#lib/game/boards';
 	import { category } from '#lib/game/categories';
 	import { RANKS, firstView, logEntries, rankOf } from '#lib/game/end';
 	import { formatScore } from '#lib/game/score';
 	import { resultLink, shareTitle, totalScore } from '#lib/game/share';
 	import { formatDate } from '#lib/game/time';
 	import Countdown from '#lib/ui/Countdown.svelte';
+	import Boards from './Boards.svelte';
 	import Calendar from './Calendar.svelte';
 	import DaysChart from './DaysChart.svelte';
 	import Logbook from './Logbook.svelte';
@@ -20,6 +23,7 @@
 	/**
 	 * Today's score screen gets stats, end, onzero and getMonth (the calendar). A past day (plan 2026-11-30-past-days) gets
 	 * `past`: then it shows the score, the rank, the globe and the logbook only.
+	 * Today's score screen also gets boardsApi (the boards).
 	 */
 	let {
 		puzzle,
@@ -27,6 +31,7 @@
 		end = null,
 		onzero = () => {},
 		getMonth = null,
+		boardsApi = null,
 		past = false
 	}: {
 		puzzle: Puzzle;
@@ -34,12 +39,37 @@
 		end?: EndScreen | null;
 		onzero?: () => void;
 		getMonth?: ((month: string) => Promise<Month>) | null;
+		boardsApi?: BoardsApi | null;
 		past?: boolean;
 	} = $props();
 
 	const total = $derived(totalScore(puzzle));
 	/** The streak, the last days and the calendar: not on the score screen of a past day. */
 	const record = $derived(!!stats || !!getMonth);
+	/**
+	 * The score band: the right panel shows the boards or the record, so the page does not scroll. The boards show first. The
+	 * game keeps the choice in this browser.
+	 */
+	const SIDE_KEY = 'wunderlost-side';
+	/** Read before the first render, so the panel does not change after it. A friend link shows the boards: they ask to add the friend. */
+	function storedSide(): 'boards' | 'record' {
+		try {
+			return localStorage.getItem(SIDE_KEY) === 'record' && !localStorage.getItem(FRIEND_KEY) ? 'record' : 'boards';
+		} catch {
+			// No storage: the boards show first.
+			return 'boards';
+		}
+	}
+	let side = $state(storedSide());
+
+	function pick(next: 'boards' | 'record') {
+		side = next;
+		try {
+			localStorage.setItem(SIDE_KEY, next);
+		} catch {
+			// No storage: the choice is for this visit only.
+		}
+	}
 	const rank = $derived(rankOf(total));
 	/** The points that show now. Null: the total. */
 	let shown = $state<number | null>(null);
@@ -110,6 +140,11 @@
 	{/if}
 {/snippet}
 
+<!-- `title`: false where the screen shows the name "Boards" itself. -->
+{#snippet social(title = true)}
+	{#if boardsApi && !past}<Boards api={boardsApi} {title} />{/if}
+{/snippet}
+
 {#snippet days()}
 	{#if end && stats}
 		<h2 class="sr-only">Your last {end.days.length} days</h2>
@@ -163,19 +198,29 @@
 			</section>
 			{#if record}
 				<section class="panel plate">
-					<h2 class="title">Your record</h2>
-					<div class="scroll">{@render days()}</div>
+					{#if boardsApi}
+						<!-- The boards and the record share this panel. The two names are buttons, as the question buttons of the globe. -->
+						<div class="sides" role="group" aria-label="Show the boards or your record">
+							<button type="button" class="title" aria-pressed={side === 'boards'} onclick={() => pick('boards')}>Boards</button>
+							<button type="button" class="title" aria-pressed={side === 'record'} onclick={() => pick('record')}>Your record</button>
+						</div>
+						<div class="scroll" hidden={side !== 'boards'}>{@render social(false)}</div>
+						<div class="scroll" hidden={side !== 'record'}>{@render days()}</div>
+					{:else}
+						<h2 class="title">Your record</h2>
+						<div class="scroll">{@render days()}</div>
+					{/if}
 				</section>
 			{/if}
 		</div>
 		<div class="next plate">{@render next()}</div>
 	{:else if cols === 2}
 		<div class="col">
-			{@render head()}{@render score()}{@render others()}{@render share()}{@render days()}{@render next()}
+			{@render head()}{@render score()}{@render others()}{@render share()}{@render social()}{@render days()}{@render next()}
 		</div>
 		<div class="col">{@render voyage()}{@render log()}</div>
 	{:else}
-		{@render head()}{@render score()}{@render others()}{@render voyage()}{@render log()}{@render share()}{@render days()}{@render next()}
+		{@render head()}{@render score()}{@render others()}{@render voyage()}{@render log()}{@render share()}{@render social()}{@render days()}{@render next()}
 	{/if}
 </div>
 
@@ -259,6 +304,27 @@
 		color: var(--sepia);
 		font: 1.05rem var(--font-display);
 		letter-spacing: 0.08em;
+	}
+
+	/* The two names of the right panel are buttons: the panel shows one part at a time. 44 px high for a finger. */
+	.sides {
+		display: flex;
+		gap: 1.4rem;
+		border-bottom: 1px solid rgb(106 76 51 / 0.35);
+	}
+
+	.sides .title {
+		min-height: 2.75rem;
+		padding: 0 0.1rem;
+		border: 0;
+		border-bottom: 2px solid transparent;
+		background: none;
+		cursor: pointer;
+	}
+
+	.sides .title[aria-pressed='true'] {
+		border-bottom-color: var(--ink);
+		color: var(--ink);
 	}
 
 	/* The globe and the logbook side by side. A size container, so the globe can follow the height of the panel. */
