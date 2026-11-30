@@ -21,22 +21,22 @@
 <!-- F2 (owner pick, 2026-11-30): the scores of all players today, with the player's bar marked. -->
 <div class="others" data-stamp>
 	{#if end.players >= CHART_FROM}
-		<svg viewBox="0 0 {W} 90" role="img" aria-label="The scores of all {end.players} players today. Your score is in the marked bar.">
+		<svg viewBox="0 -10 {W} 100" role="img" aria-label="The scores of all {end.players} players today. Your score is in the marked bar.">
 			{#each end.bands as n, i (i)}
-				<rect x={i * bw + 1} y={BASE - height(n)} width={bw - 2} height={height(n)} class:mine={i === mine} />
+				{#if n > 0}<rect x={i * bw + 1} y={BASE - height(n)} width={bw - 2} height={height(n)} class:mine={i === mine} />{/if}
 			{/each}
 			<line x1="0" x2={W} y1={BASE + 0.5} y2={BASE + 0.5} />
 			{#each [0, 100, 200, 300, 400, 500] as v (v)}
 				<text x={((v - BAND_FROM) / BAND_SIZE) * bw} y="84">{v}</text>
 			{/each}
-			<text class="you" x={mine * bw + bw / 2} y={BASE - height(end.bands[mine]) - 5}>You</text>
+			<text class="you" x={Math.min(W - 12, Math.max(12, mine * bw + bw / 2))} y={BASE - height(end.bands[mine]) - 5}>You</text>
 		</svg>
 	{/if}
 	<p>
 		{#if share === null}
 			You are the first explorer to finish today.
 		{:else}
-			Better than <b>{share}%</b> of the other {formatScore(end.players - 1)} explorers today. Average {formatScore(end.average)} ·
+			Better than <b>{share}%</b> of {end.players === 2 ? 'the other explorer' : `the other ${formatScore(end.players - 1)} explorers`} today. Average {formatScore(end.average)} ·
 			Best {formatScore(end.best)}.
 		{/if}
 	</p>
@@ -51,7 +51,7 @@
 	svg {
 		display: block;
 		width: 100%;
-		max-width: 26rem;
+		max-width: 24rem;
 	}
 
 	rect {
@@ -71,13 +71,14 @@
 
 	text {
 		fill: var(--sepia);
-		font: 8px var(--font-body);
+		/* The chart is 320 units wide and shows at 333 to 384 px, so 11 units are 11 to 14 px. */
+		font: 11px var(--font-body);
 		text-anchor: middle;
 	}
 
 	text.you {
 		fill: var(--ink);
-		font-size: 9px;
+		font-size: 11px;
 		font-weight: 700;
 	}
 

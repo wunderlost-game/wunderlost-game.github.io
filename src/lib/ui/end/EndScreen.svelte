@@ -50,6 +50,7 @@
 	<p class="total display">{formatScore(shown ?? total)} <span class="muted">points</span></p>
 	<!-- B1 (owner pick, 2026-11-30): the rank of the day. -->
 	<div class="rank" data-stamp>
+		<h2 class="sr-only">Your rank</h2>
 		<p class="rank-name">
 			<svg viewBox="0 0 26 26" width="26" height="26" aria-hidden="true">
 				<circle cx="13" cy="13" r="11" class="seal" />
@@ -66,7 +67,7 @@
 {/snippet}
 
 {#snippet others()}
-	{#if end}<OthersChart {end} />{/if}
+	{#if end}<h2 class="sr-only">All players today</h2><OthersChart {end} />{/if}
 {/snippet}
 
 {#snippet voyage()}
@@ -74,17 +75,21 @@
 {/snippet}
 
 {#snippet log()}
+	<h2 class="sr-only">Logbook</h2>
 	<Logbook entries={logEntries(puzzle)} />
 {/snippet}
 
 {#snippet share()}
+	<h2 class="sr-only">Share</h2>
 	<ShareMenu text={shareText(puzzle)} />
 {/snippet}
 
 {#snippet days()}
 	{#if end}
+		<h2 class="sr-only">Your last {end.days.length} days</h2>
 		<DaysChart days={end.days} streak={stats.currentStreak} best={stats.bestStreak} />
 	{:else}
+		<h2 class="sr-only">Your streak</h2>
 		<p>Streak: {stats.currentStreak} · Best streak: {stats.bestStreak}</p>
 	{/if}
 {/snippet}
@@ -93,7 +98,7 @@
 	<!-- H1 (owner pick, 2026-11-30): tomorrow's five categories above the countdown. -->
 	{#if end?.tomorrow.length}
 		<div class="tomorrow" data-stamp>
-			<p class="muted">Tomorrow</p>
+			<h2 class="muted">Tomorrow</h2>
 			<ul class="cats">
 				{#each end.tomorrow as id, i (i)}<li class="chip">{category(id).label}</li>{/each}
 			</ul>
@@ -177,6 +182,11 @@
 	.tomorrow {
 		display: grid;
 		gap: 0.2rem;
+	}
+
+	.tomorrow h2 {
+		font: inherit;
+		margin: 0;
 	}
 
 	.cats {

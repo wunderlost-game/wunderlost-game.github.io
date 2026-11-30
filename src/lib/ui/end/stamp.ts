@@ -30,15 +30,17 @@ export function playStamps(root: HTMLElement, total: number, show: (n: number) =
 	};
 	frame = requestAnimationFrame(count);
 
-	// No click when the sound is off or the audio is not open yet (sound.ts).
-	const ctx = audio();
-	const click = ctx ? clickPlayer(ctx, ctx.destination) : null;
+	// The click player is made at the first click. A click is skipped when the sound is off or the audio does not run (sound.ts).
+	let click: ReturnType<typeof clickPlayer> | null = null;
 	const timers = parts.map((p, i) =>
 		window.setTimeout(() => {
 			p.classList.replace('stamp-wait', 'stamp-in');
-			if (!ctx || !click) return;
+			const ctx = audio();
+			if (!ctx || ctx.state !== 'running') return;
+			click ??= clickPlayer(ctx, ctx.destination);
 			const gilt = p.hasAttribute('data-gilt');
-			click({ when: ctx.currentTime + 0.005, pitch: gilt ? 0.8 : 1, level: gilt ? 1 : 0.8, edge: 1, body: 1 });
+			// The level is the level of the zoom ring click (ticks.ts), a little higher for gilt.
+			click({ when: ctx.currentTime + 0.005, pitch: gilt ? 0.8 : 1, level: gilt ? 0.27 : 0.217, edge: 1, body: 1 });
 		}, stampAt(i))
 	);
 

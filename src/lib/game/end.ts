@@ -28,7 +28,7 @@ export function bandOf(total: number): number {
 
 /** The percentage of the other players today with a lower total. Null when nobody else finished today. */
 export function betterThan(end: Pick<EndScreen, 'players' | 'below'>): number | null {
-	return end.players < 2 ? null : Math.round((100 * end.below) / (end.players - 1));
+	return end.players < 2 ? null : Math.floor((100 * end.below) / (end.players - 1));
 }
 
 const STAMP_KEY = 'wunderlost-stamped';

@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { tick } from 'svelte';
+
 	let { text }: { text: string } = $props();
 
 	let details = $state<HTMLDetailsElement>();
@@ -10,10 +12,11 @@
 	 * If the browser blocks the copy, the text opens and is selected.
 	 */
 	async function share() {
+		// Clear the status first, so a second copy sets a new text and the screen reader reads it again.
+		status = '';
 		if (navigator.share && matchMedia('(pointer: coarse)').matches) {
 			try {
 				await navigator.share({ text });
-				status = '';
 				return;
 			} catch (error) {
 				// The player closed the menu.
@@ -22,10 +25,12 @@
 		}
 		try {
 			await navigator.clipboard.writeText(text);
+			await tick();
 			status = 'The game copied the text. Paste it anywhere.';
 		} catch {
 			if (details) details.open = true;
 			if (pre) getSelection()?.selectAllChildren(pre);
+			await tick();
 			status = 'Copy the selected text.';
 		}
 	}

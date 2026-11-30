@@ -32,6 +32,9 @@
 			<text x={W} y="80" class="end">Today</text>
 		{/if}
 	</svg>
+	<ul class="sr-only">
+		{#each days as d (d.date)}<li>{short(d.date)}: {d.score ?? 'not finished'}</li>{/each}
+	</ul>
 </div>
 
 <style>
@@ -47,7 +50,7 @@
 	svg {
 		display: block;
 		width: 100%;
-		max-width: 26rem;
+		max-width: 24rem;
 	}
 
 	rect {
@@ -72,7 +75,8 @@
 
 	text {
 		fill: var(--sepia);
-		font: 8px var(--font-body);
+		/* The chart is 320 units wide and shows at 333 to 384 px, so 11 units are 11 to 14 px. */
+		font: 11px var(--font-body);
 	}
 
 	text.end {

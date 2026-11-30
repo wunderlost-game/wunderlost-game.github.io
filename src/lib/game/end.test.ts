@@ -40,6 +40,10 @@ describe('betterThan', () => {
 		expect(betterThan({ players: 3, below: 1 })).toBe(50);
 		expect(betterThan({ players: 1285, below: 925 })).toBe(72);
 	});
+
+	it('never says 100 when another player has the same or a higher total', () => {
+		expect(betterThan({ players: 301, below: 299 })).toBe(99);
+	});
 });
 
 describe('firstView', () => {

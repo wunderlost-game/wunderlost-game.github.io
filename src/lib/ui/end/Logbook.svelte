@@ -17,8 +17,15 @@
 					<span class="sr-only">{right} right, {e.picks.length - right} wrong.</span>
 					<span aria-hidden="true">{#each e.picks as p (p.code)}<span class={p.correct ? 'ok' : 'bad'}>{p.correct ? '✓' : '✗'}</span>{/each}</span>
 				</span>
-				<span class="mult">{e.multiplier}</span>
-				<span class="num">{formatScore(e.score)}</span>
+				<span class="mult">
+					{#if e.multiplier}<span class="sr-only">{e.multiplier.replace('×', 'times ')}.</span>{/if}
+					<span aria-hidden="true">{e.multiplier}</span>
+				</span>
+				<span class="num">
+					<span class="sr-only">{formatScore(e.score)} points</span>
+					<span aria-hidden="true">{formatScore(e.score)}</span>
+				</span>
+				<span class="chev" aria-hidden="true"></span>
 			</summary>
 			<div class="body">
 				<p class="prompt">{e.prompt}</p>
@@ -54,7 +61,7 @@
 
 	summary {
 		display: grid;
-		grid-template-columns: 2.2rem minmax(0, 1fr) auto 2.2rem 3rem;
+		grid-template-columns: 2.2rem minmax(0, 1fr) auto 2.2rem 3rem 0.8rem;
 		align-items: baseline;
 		gap: 0.5rem;
 		cursor: pointer;
@@ -64,6 +71,27 @@
 
 	summary::-webkit-details-marker {
 		display: none;
+	}
+
+	/* A chevron shows that the line opens. It turns down when the line is open. */
+	.chev {
+		justify-self: center;
+		width: 0.45rem;
+		height: 0.45rem;
+		border: solid var(--sepia);
+		border-width: 0 2px 2px 0;
+		transform: translateY(-0.15rem) rotate(-45deg);
+		transition: transform 0.15s;
+	}
+
+	.entry[open] .chev {
+		transform: translateY(-0.25rem) rotate(45deg);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.chev {
+			transition: none;
+		}
 	}
 
 	.n {
@@ -112,8 +140,15 @@
 		list-style: none;
 	}
 
-	.miss {
-		padding: 0 0.3em;
-		background: repeating-linear-gradient(135deg, var(--right-seal) 0 1px, transparent 1px 5px);
+	/* The hatch of a missed answer sits in a small square before the name, as in the key of the globe. */
+	.miss::before {
+		content: '';
+		display: inline-block;
+		width: 0.9em;
+		height: 0.9em;
+		margin-right: 0.35em;
+		vertical-align: -0.1em;
+		box-shadow: inset 0 0 0 1px var(--ink);
+		background: repeating-linear-gradient(135deg, var(--right-seal) 0 1px, transparent 1px 4px);
 	}
 </style>
