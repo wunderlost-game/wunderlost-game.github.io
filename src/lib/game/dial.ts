@@ -26,6 +26,12 @@ export const RH = 84;
 export const DIAL_W = RW + 26;
 /** The dial with the tap areas of its caps (each 44 × 44, ZoomDial.svelte), from the top left of the dial. */
 export const DIAL_BOX = { x: 0, y: -2, w: 119, h: 88 };
+/** The outer radius of the ring, and the + and − caps (circles in the column at the right), from the top left of the dial. */
+export const RING_R = 37.2;
+export const CAPS = [
+	{ x: RW + 13, y: 22, r: 9 },
+	{ x: RW + 13, y: 62, r: 9 }
+] as const;
 /** The triangle is at this screen angle (degrees, clockwise from the top). One step is NOTCH degrees of ring. */
 export const INDEX = 225;
 export const NOTCH = 30;
@@ -114,20 +120,17 @@ export function ringSvg(id: number | string, rot: number, pressed: 'in' | 'out' 
 	const ringDefs = `<defs><radialGradient id="dish-${id}" cx="62%" cy="66%" r="70%"><stop offset="0" stop-color="${C.paper}"/><stop offset="1" stop-color="${mix(C.paper, C.sea, 0.5)}"/></radialGradient></defs>`;
 	const shadow = (r: number) => `<circle cx="${RX + 0.9}" cy="${RY + 1.3}" r="${r}" fill="${C.ink}" opacity=".16"/>`;
 	/** The + and − caps beside the ring. */
-	const pairCaps = [[22, '+', 'in'], [62, '−', 'out']]
-		.map(([y, sign, key]) => {
-			const dy = pressed === key ? 0.8 : 0;
-			const x = RW + 13;
-			const cy = +y;
-			return `<circle cx="${x + 0.7}" cy="${cy + 1.1}" r="9" fill="${C.ink}" opacity=".16"/><circle cx="${x}" cy="${cy + dy}" r="9" fill="${C.paper}" stroke="${C.ink}" stroke-width=".6"/><path d="M${x - 3},${cy + dy}H${x + 3}${sign === '+' ? `M${x},${cy + dy - 3}V${cy + dy + 3}` : ''}" stroke="${C.ink}" stroke-width="1.2" stroke-linecap="round"/>`;
-		})
-		.join('');
+	const pairCaps = CAPS.map(({ x, y: cy, r }, i) => {
+		const [sign, key] = i ? ['−', 'out'] : ['+', 'in'];
+		const dy = pressed === key ? 0.8 : 0;
+		return `<circle cx="${x + 0.7}" cy="${cy + 1.1}" r="${r}" fill="${C.ink}" opacity=".16"/><circle cx="${x}" cy="${cy + dy}" r="${r}" fill="${C.paper}" stroke="${C.ink}" stroke-width=".6"/><path d="M${x - 3},${cy + dy}H${x + 3}${sign === '+' ? `M${x},${cy + dy - 3}V${cy + dy + 3}` : ''}" stroke="${C.ink}" stroke-width="1.2" stroke-linecap="round"/>`;
+	}).join('');
 	const turn = (parts: string) => `<g class="turn" transform="rotate(${f(rot)} ${RX} ${RY})">${parts}</g>`;
 	// RINGS.M "Bauhaus": a white ring with fine grooves, a pale dish, a light grey fixed collar and one red triangle.
 	return (
 		ringDefs +
-		shadow(37.2) +
-		circle(37.2, `fill="${mix(C.paper, C.sea, 0.45)}" stroke="${mix(C.ink, C.paper, 0.5)}" stroke-width=".5"`) +
+		shadow(RING_R) +
+		circle(RING_R, `fill="${mix(C.paper, C.sea, 0.45)}" stroke="${mix(C.ink, C.paper, 0.5)}" stroke-width=".5"`) +
 		circle(34, `fill="${C.paper}" stroke="${mix(C.ink, C.paper, 0.55)}" stroke-width=".4"`) +
 		turn(
 			ringTicks(29, 30.1, mix(C.ink, C.paper, 0.3), 0.35) +

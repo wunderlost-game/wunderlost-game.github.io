@@ -54,8 +54,8 @@
 	} from 'maplibre-gl';
 	import { cubicOut } from 'svelte/easing';
 	import { prefersReducedMotion } from 'svelte/motion';
-	import { DIAL_BOX, RH, ZOOM_SLOW, stopMotion } from '#lib/game/dial';
-	import { circleFit, drawAmount, drawStep, fitFactor, globeEdge, globeZoom, inkOf, isFacing, landFeatures, middle, shapeLabel, type Box, type MapShape } from '#lib/game/map';
+	import { CAPS, RH, RING_R, RX, RY, ZOOM_SLOW, stopMotion } from '#lib/game/dial';
+	import { drawAmount, drawStep, fitFactor, globeEdge, globeZoom, inkOf, isFacing, landFeatures, middle, middleFit, shapeLabel, type MapShape } from '#lib/game/map';
 	import { MARK_GAP_PX, MARK_MIN, MARK_SIZES, MARK_SPACING, MARK_STEPS, RIPPLE_FACTORS } from '#lib/game/marks.js';
 	import { ART_BOX, SEA_ART, drawSvg, rhumbLines, seaArt } from '#lib/game/sea.js';
 	import { TURN_MS, audio, revealAt } from '#lib/game/sound';
@@ -200,26 +200,29 @@
 	/** The column is too high for the screen. It stops above the zoom buttons and scrolls. */
 	const tight = $derived(!stacked && boxHeight > 0 && contentHeight + zoomHeight + 3 * GAP_PX > boxHeight);
 	/** The globe at the start zoom: its diameter and its centre in screen pixels.
-	    It shows whole, left of the column or below it, and not under the zoom ring at the bottom left. Stacked, it shows between
-	    the question and the picks, and not under the zoom ring or the sound button above the picks. */
+	    It is in the exact middle of the free part of the screen (owner, 2026-11-30: "Globe/map is still not 100% centered"):
+	    stacked, between the question and the picks; otherwise left of the column, or below a short column when it is larger
+	    there. It is as large as it can be there with GAP_PX clear of the zoom ring, its caps, the fold button and the sound
+	    buttons. The round controls count as circles, so the globe gets only as small as necessary. */
 	const fit = $derived.by(() => {
 		if (!boxWidth || !boxHeight) return null;
-		const grow = ({ x, y, w, h }: Box) => ({ x: x - GAP_PX, y: y - GAP_PX, w: w + 2 * GAP_PX, h: h + 2 * GAP_PX });
 		const top = stacked ? headHeight + 2 * GAP_PX : GAP_PX;
 		/** The bottom of the free part at the left: above the picks (stacked) or the screen edge. The ring and the sound button sit on it. */
 		const floor = stacked ? boxHeight - bodyHeight - 2 * GAP_PX : boxHeight - GAP_PX;
-		const covers = [grow({ x: GAP_PX + DIAL_BOX.x, y: floor - RH + DIAL_BOX.y, w: DIAL_BOX.w, h: DIAL_BOX.h })];
-		if (stacked) covers.push(grow({ x: boxWidth - GAP_PX - zoomWidth, y: floor - zoomHeight, w: zoomWidth, h: zoomHeight }));
-		// The fold button under the column: 44 × 44 px, 14 px of it on the box (.fold).
-		else if (foldable) covers.push(grow({ x: boxWidth - GAP_PX - panelWidth / 2 - 22, y: GAP_PX + fitPanel - 14, w: 44, h: 44 }));
-		const { x, y, r } = circleFit(
+		const dial = { x: GAP_PX, y: floor - RH };
+		const round = [{ x: dial.x + RX, y: dial.y + RY, r: RING_R }, ...CAPS.map((c) => ({ x: dial.x + c.x, y: dial.y + c.y, r: c.r }))];
+		// The fold button: a circle of 13.5 px in the middle of its 44 px tap area, 8 px past the edge of the picks box (.fold).
+		if (foldable) round.push({ x: stacked ? boxWidth / 2 : boxWidth - GAP_PX - panelWidth / 2, y: stacked ? floor : fitPanel + 2 * GAP_PX, r: 13.5 });
+		const { x, y, r } = middleFit(
 			stacked
 				? [{ x: GAP_PX, y: top, w: boxWidth - 2 * GAP_PX, h: between }]
 				: [
 						{ x: GAP_PX, y: GAP_PX, w: boxWidth - panelWidth - 3 * GAP_PX, h: boxHeight - 2 * GAP_PX },
-						{ x: GAP_PX, y: fitPanel + 2 * GAP_PX, w: boxWidth - 2 * GAP_PX, h: below }
+						{ x: GAP_PX, y: fitPanel + 2 * GAP_PX, w: boxWidth - 2 * GAP_PX, h: boxHeight - fitPanel - 3 * GAP_PX }
 					],
-			covers
+			round,
+			[{ x: boxWidth - GAP_PX - zoomWidth, y: floor - zoomHeight, w: zoomWidth, h: zoomHeight }],
+			GAP_PX
 		);
 		return { size: 2 * r, x, y };
 	});

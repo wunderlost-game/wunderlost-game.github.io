@@ -162,26 +162,22 @@ export function fitFactor(points: readonly Point[], center: Point, most: number,
 
 export type Box = { x: number; y: number; w: number; h: number };
 
+export type Circle = { x: number; y: number; r: number };
+
 /**
- * The largest circle (the globe at the start zoom) in one of the `free` parts of the screen, with no `covers` box over it,
- * in screen pixels. A cover is a control on the map, such as the zoom ring. Of the largest circles, it takes the one nearest
- * the middle of its free part. The search goes over centres `step` pixels apart.
+ * The globe at the start zoom, in screen pixels: a circle in the exact middle of one of the `free` parts of the screen, as large
+ * as that part lets it be with `gap` pixels clear of each control on the map. A `round` control (the zoom ring, a cap, the fold
+ * button) counts as a circle, the others as boxes. Of the free parts, the one with the largest circle.
  */
-export function circleFit(free: [Box, ...Box[]], covers: Box[] = [], step = 2): { x: number; y: number; r: number } {
-	let best = { x: 0, y: 0, r: -Infinity, off: Infinity };
-	for (const f of free) {
-		const [mx, my] = [f.x + f.w / 2, f.y + f.h / 2];
-		const [nx, ny] = [Math.max(0, Math.floor(f.w / 2 / step)), Math.max(0, Math.floor(f.h / 2 / step))];
-		for (let i = -nx; i <= nx; i++)
-			for (let j = -ny; j <= ny; j++) {
-				const [x, y] = [mx + i * step, my + j * step];
-				let r = Math.min(x - f.x, f.x + f.w - x, y - f.y, f.y + f.h - y);
-				for (const c of covers) r = Math.min(r, Math.hypot(Math.max(c.x - x, 0, x - c.x - c.w), Math.max(c.y - y, 0, y - c.y - c.h)));
-				const off = Math.hypot(i, j);
-				if (r > best.r || (r === best.r && off < best.off)) best = { x, y, r, off };
-			}
-	}
-	return { x: best.x, y: best.y, r: Math.max(1, best.r) };
+export function middleFit(free: [Box, ...Box[]], round: Circle[] = [], boxes: Box[] = [], gap = 0): Circle {
+	const fits = free.map((f) => {
+		const [x, y] = [f.x + f.w / 2, f.y + f.h / 2];
+		let r = Math.min(f.w, f.h) / 2;
+		for (const c of round) r = Math.min(r, Math.hypot(c.x - x, c.y - y) - c.r - gap);
+		for (const b of boxes) r = Math.min(r, Math.hypot(Math.max(b.x - x, 0, x - b.x - b.w), Math.max(b.y - y, 0, y - b.y - b.h)) - gap);
+		return { x, y, r: Math.max(1, r) };
+	});
+	return fits.reduce((best, fit) => (fit.r > best.r ? fit : best));
 }
 
 /** Marks draw in and out over this time, like a pen (owner request, 2026-11-29). */

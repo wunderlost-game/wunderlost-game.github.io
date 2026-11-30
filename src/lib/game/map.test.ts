@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import type { MultiLineString, MultiPolygon } from 'geojson';
-import { DRAW_MS, circleFit, drawAmount, drawStep, fitFactor, globeEdge, globeZoom, inkOf, isFacing, landFeatures, middle, shapeLabel, unwrap, type Box, type World } from './map';
+import { DRAW_MS, drawAmount, drawStep, fitFactor, globeEdge, globeZoom, inkOf, isFacing, landFeatures, middle, middleFit, shapeLabel, unwrap, type World } from './map';
 import world from '../../../static/map/world.json';
 import world10 from '../../../static/map/world-10m.json';
 
@@ -228,41 +228,38 @@ describe('middle', () => {
 	});
 });
 
-describe('circleFit', () => {
-	/** The distance from the point to the box, 0 inside. */
-	const away = (x: number, y: number, c: Box) => Math.hypot(Math.max(c.x - x, 0, x - c.x - c.w), Math.max(c.y - y, 0, y - c.y - c.h));
-
-	it('puts the largest circle in the middle of the free part', () => {
-		expect(circleFit([{ x: 0, y: 100, w: 200, h: 300 }])).toEqual({ x: 100, y: 250, r: 100 });
+describe('middleFit', () => {
+	it('puts the circle in the middle of the free part, as large as the part lets it be', () => {
+		expect(middleFit([{ x: 0, y: 100, w: 200, h: 300 }])).toEqual({ x: 100, y: 250, r: 100 });
 	});
 
 	it('uses the free part that shows the circle largest', () => {
 		const left = { x: 0, y: 0, w: 200, h: 300 };
 		const below = { x: 0, y: 250, w: 400, h: 50 };
-		expect(circleFit([below, left])).toEqual({ x: 100, y: 150, r: 100 });
+		expect(middleFit([below, left])).toEqual({ x: 100, y: 150, r: 100 });
 	});
 
-	it('stays in the middle when a cover in a corner does not touch the circle', () => {
-		expect(circleFit([{ x: 0, y: 0, w: 400, h: 400 }], [{ x: 0, y: 0, w: 40, h: 40 }])).toEqual({ x: 200, y: 200, r: 200 });
+	it('stays as large when the controls are not near', () => {
+		expect(middleFit([{ x: 0, y: 0, w: 400, h: 400 }], [{ x: 10, y: 10, r: 10 }], [{ x: 380, y: 380, w: 20, h: 20 }], 8)).toEqual({ x: 200, y: 200, r: 200 });
 	});
 
-	it('keeps the circle off a cover, and uses the room beside it', () => {
-		// A phone: the free part between the question and the picks, the zoom ring at its top left, the sound button at its bottom right.
-		const free = { x: 8, y: 141, w: 374, h: 410 };
-		const covers = [
-			{ x: 0, y: 133, w: 134, h: 100 },
-			{ x: 330, y: 491, w: 60, h: 60 }
-		];
-		const { x, y, r } = circleFit([free], covers);
-		for (const c of covers) expect(away(x, y, c)).toBeGreaterThanOrEqual(r);
-		expect(x - r).toBeGreaterThanOrEqual(free.x);
-		expect(y + r).toBeLessThanOrEqual(free.y + free.h);
-		// Larger than a circle below the ring: (410 − 92) / 2.
-		expect(r).toBeGreaterThan(159);
+	it('stays in the middle and gets only as small as the nearest control makes it, with the gap', () => {
+		const free = { x: 0, y: 0, w: 400, h: 400 };
+		const ring = { x: 60, y: 340, r: 40 };
+		const buttons = { x: 330, y: 330, w: 60, h: 60 };
+		const { x, y, r } = middleFit([free], [ring], [buttons], 8);
+		expect([x, y]).toEqual([200, 200]);
+		expect(r).toBeCloseTo(Math.hypot(140, 140) - 40 - 8, 6);
+	});
+
+	it('takes a round control as a circle, not as its box', () => {
+		// The box round the ring would make the globe smaller: hypot(100, 100) − 8 = 133.4.
+		const { r } = middleFit([{ x: 0, y: 0, w: 400, h: 400 }], [{ x: 60, y: 340, r: 40 }], [], 8);
+		expect(r).toBeGreaterThan(149);
 	});
 
 	it('still gives a circle when the overlays fill the screen', () => {
-		const { r } = circleFit([{ x: 0, y: 0, w: -20, h: -60 }]);
+		const { r } = middleFit([{ x: 0, y: 0, w: -20, h: -60 }], [{ x: 0, y: 0, r: 50 }]);
 		expect(Number.isFinite(r) && r > 0).toBe(true);
 	});
 });
