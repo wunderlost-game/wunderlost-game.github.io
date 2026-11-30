@@ -1,13 +1,13 @@
 import {
 	ERROR_KINDS,
 	GameError,
+	type EndScreen,
 	type GameApi,
 	type GameErrorKind,
 	type PracticeStats,
 	type Puzzle,
 	type Reveal,
-	type Stats,
-	type EndScreen
+	type Stats
 } from './types';
 
 /** The part of the Supabase client that the game uses. */

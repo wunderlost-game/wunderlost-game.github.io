@@ -1,7 +1,7 @@
 -- get_end_screen: the scores of all players today (F2), the last 14 days (G1) and tomorrow's categories (H1).
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(11);
+select plan(15);
 
 -- Fixture: empty game tables, 5 questions, and a puzzle each day from 13 days ago to tomorrow.
 delete from private.plays;
@@ -81,6 +81,23 @@ select is(
 	'["music", "flags", "sports", "animals", "food"]'::jsonb,
 	'the categories of tomorrow, in question order'
 );
+
+-- Edge cases: player 5 finishes with 600, player 6 with 5 × −30 = −150, and player 7 with the same total as player 1 (100).
+reset role;
+insert into auth.users (id) values
+	('55555555-5555-5555-5555-555555555555'), ('66666666-6666-6666-6666-666666666666'), ('77777777-7777-7777-7777-777777777777');
+insert into private.plays (user_id, date, question, picks, results, score)
+select p.u::uuid, (now() at time zone 'utc')::date, q, array['FRA'], array[true], p.s
+from (values
+	('55555555-5555-5555-5555-555555555555', 120),
+	('66666666-6666-6666-6666-666666666666', -30),
+	('77777777-7777-7777-7777-777777777777', 20)
+) as p (u, s), generate_series(1, 5) as q;
+set local role authenticated;
+select is(public.get_end_screen() -> 'bands' -> 13, '1'::jsonb, 'a total of exactly 600 goes to band 13');
+select is(public.get_end_screen() -> 'bands' -> 0, '1'::jsonb, 'a total of −150 goes to band 0');
+select is((public.get_end_screen() ->> 'players')::int, 6, 'the new players count');
+select is((public.get_end_screen() ->> 'below')::int, 2, 'a player with the same total is not below (strict)');
 
 reset role;
 delete from private.puzzles where date = (now() at time zone 'utc')::date + 1;
