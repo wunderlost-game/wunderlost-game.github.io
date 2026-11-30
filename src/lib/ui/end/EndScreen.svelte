@@ -5,13 +5,14 @@
 	import { category } from '#lib/game/categories';
 	import { RANKS, firstView, logEntries, rankOf } from '#lib/game/end';
 	import { formatScore } from '#lib/game/score';
-	import { shareText, totalScore } from '#lib/game/share';
+	import { resultLink, shareTitle, totalScore } from '#lib/game/share';
 	import { formatDate } from '#lib/game/time';
 	import Countdown from '#lib/ui/Countdown.svelte';
 	import Calendar from './Calendar.svelte';
 	import DaysChart from './DaysChart.svelte';
 	import Logbook from './Logbook.svelte';
 	import OthersChart from './OthersChart.svelte';
+	import RankName from './RankName.svelte';
 	import ShareMenu from './ShareMenu.svelte';
 	import VoyageGlobe from './VoyageGlobe.svelte';
 	import { playStamps } from './stamp';
@@ -76,14 +77,7 @@
 	<!-- B1 (owner pick, 2026-11-30): the rank of the day. -->
 	<div class="rank" data-stamp>
 		<h2 class="sr-only">Your rank</h2>
-		<p class="rank-name">
-			<svg viewBox="0 0 26 26" width="26" height="26" aria-hidden="true">
-				<circle cx="13" cy="13" r="11" class="seal" />
-				<circle cx="13" cy="13" r="8" class="ring" />
-				<path d="M13 6l2 5h5l-4 3 1.6 5L13 16l-4.6 3L10 14 6 11h5z" class="star" />
-			</svg>
-			{rank.name}
-		</p>
+		<RankName name={rank.name} />
 		<p class="ladder muted">
 			{#each RANKS as name, i (name)}{#if i > 0}{'\u00a0· '}{/if}{#if i === rank.index}<b>{name}</b>{:else}{name}{/if}{/each}
 		</p>
@@ -107,7 +101,7 @@
 {#snippet share()}
 	{#if !past}
 		<h2 class="sr-only">Share</h2>
-		<ShareMenu text={shareText(puzzle)} />
+		<ShareMenu title={shareTitle(puzzle)} url={resultLink(puzzle)} />
 	{/if}
 {/snippet}
 
@@ -211,29 +205,6 @@
 	.rank {
 		display: grid;
 		gap: 0.2rem;
-	}
-
-	.rank-name {
-		display: flex;
-		align-items: center;
-		gap: 0.45rem;
-		font-family: var(--font-display);
-		font-size: 1.5rem;
-		color: var(--pick-text);
-	}
-
-	.seal {
-		fill: var(--pick-seal);
-	}
-
-	.ring {
-		fill: none;
-		stroke: var(--on-wax);
-		stroke-width: 1;
-	}
-
-	.star {
-		fill: var(--on-wax);
 	}
 
 	.ladder b {
