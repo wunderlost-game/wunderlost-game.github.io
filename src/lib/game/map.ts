@@ -162,6 +162,18 @@ export function fitFactor(points: readonly Point[], center: Point, most: number,
 
 export type Box = { x: number; y: number; w: number; h: number };
 
+export type Wash = 'pick' | 'right' | 'wrong' | 'missed';
+
+/**
+ * The wash of a country on the map (owner picks "Map Washes", 2026-11-30): while the player picks (`answers` null), a pick; on
+ * the reveal, a right or a wrong pick, or a missed answer. Null: the country has no wash.
+ */
+export function washOf(code: string, picked: readonly string[], answers: readonly string[] | null): Wash | null {
+	if (!answers) return picked.includes(code) ? 'pick' : null;
+	if (picked.includes(code)) return answers.includes(code) ? 'right' : 'wrong';
+	return answers.includes(code) ? 'missed' : null;
+}
+
 export type Circle = { x: number; y: number; r: number };
 
 /**

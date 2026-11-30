@@ -65,10 +65,11 @@
 		text-overflow: ellipsis;
 	}
 
-	/* A new pick is wet ink for a moment: the slot slides in red, then dries. */
+	/* A filled slot has the colours of a pick (owner pick "Map Washes" O, 2026-11-30): an ochre border and wash.
+	   A new pick is wet ink for a moment: the slot slides in a deeper wash, then dries. */
 	.filled {
-		border: 1.5px solid var(--ink);
-		background: var(--paper);
+		border: 1.5px solid var(--pick-seal);
+		background: color-mix(in srgb, var(--pick-seal) 12%, var(--paper));
 		color: var(--ink);
 		cursor: pointer;
 		animation: ink 0.5s ease-out;
@@ -84,9 +85,10 @@
 		font-style: italic;
 	}
 
+	/* The 4th slot (the risk) has a look of its own, in rose madder. */
 	.fourth {
-		border-color: var(--wax);
-		color: var(--wax);
+		border-color: var(--wrong-seal);
+		color: var(--wrong-text);
 	}
 
 	/* The 4th row comes when slots 1 to 3 are full. The row stays while its pick changes, so the fade plays only once. */
@@ -94,17 +96,15 @@
 		animation: show 0.3s ease-out;
 	}
 
-	/* The slide ends at 30%. The red stays a moment, then dries. */
+	/* The slide ends at 30%. The deeper wash stays a moment, then dries. */
 	@keyframes ink {
 		from {
-			border-color: var(--wax);
-			background: color-mix(in srgb, var(--wax) 14%, var(--paper));
+			background: color-mix(in srgb, var(--pick-seal) 24%, var(--paper));
 			transform: translateX(-6px);
 			animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
 		}
 		30% {
-			border-color: var(--wax);
-			background: color-mix(in srgb, var(--wax) 14%, var(--paper));
+			background: color-mix(in srgb, var(--pick-seal) 24%, var(--paper));
 			transform: none;
 		}
 	}
@@ -123,6 +123,10 @@
 	}
 
 	.filled .n {
-		color: var(--wax);
+		color: var(--pick-text);
+	}
+
+	.fourth .n {
+		color: var(--wrong-text);
 	}
 </style>

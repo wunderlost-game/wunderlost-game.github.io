@@ -55,7 +55,7 @@
 	import { cubicOut } from 'svelte/easing';
 	import { prefersReducedMotion } from 'svelte/motion';
 	import { CAPS, RH, RING_R, RX, RY, ZOOM_SLOW, stopMotion } from '#lib/game/dial';
-	import { drawAmount, drawStep, fitFactor, globeEdge, globeZoom, inkOf, isFacing, landFeatures, middle, middleFit, shapeLabel, type MapShape } from '#lib/game/map';
+	import { drawAmount, drawStep, fitFactor, globeEdge, globeZoom, inkOf, isFacing, landFeatures, middle, middleFit, shapeLabel, washOf, type MapShape } from '#lib/game/map';
 	import { MARK_GAP_PX, MARK_MIN, MARK_SIZES, MARK_SPACING, MARK_STEPS, RIPPLE_FACTORS } from '#lib/game/marks.js';
 	import { ART_BOX, SEA_ART, drawSvg, rhumbLines, seaArt } from '#lib/game/sea.js';
 	import { TURN_MS, audio, revealAt } from '#lib/game/sound';
@@ -99,7 +99,7 @@
 	/** The dashed sepia country borders. */
 	const BORDER_PX = 0.6;
 	const DASH_PX = [2.4, 1.8];
-	/** The space between the lines of the blue hatch on a missed answer: the image has 9 pixels at 2 pixels for each screen pixel. */
+	/** The space between the lines of the hatch on a missed answer: the image has 9 pixels at 2 pixels for each screen pixel. */
 	const HATCH_TILE = 9;
 	/** The ink dot in the middle of a town mark. */
 	const PIP_PX = 1.2;
@@ -379,11 +379,13 @@
 	const [vellum, sea, ink, sepia, blue, wax, paper, gilt] = ['--vellum', '--sea', '--ink', '--sepia', '--blue', '--wax', '--paper', '--gilt'].map(
 		(name) => css?.getPropertyValue(name).trim() || '#000000'
 	);
+	/** The washes of the answers (owner picks "Map Washes" O and G, 2026-11-30): the land of a pick, a right and a wrong pick, and the hatch. */
+	const [pickLand, rightLand, wrongLand, rightSeal] = ['--pick-land', '--right-land', '--wrong-land', '--right-seal'].map(
+		(name) => css?.getPropertyValue(name).trim() || '#000000'
+	);
 	/** The art of the sea (sea.js) in the colours of the page. */
 	const SEA_DRAW = seaArt({ ink, vellum, sea, sepia, blue, wax, paper, gilt });
 	const DIAL_COLOURS = { ink, paper, sea, wax };
-	/** Picked land is a little lighter than its wax seal, so the seal shows. */
-	const pickColour = mix(wax, vellum, 0.1);
 
 	/** The colour of each country now. A country with no colour here is vellum. */
 	const colours = new Map<string, string>();
@@ -417,12 +419,12 @@
 		if (fades.length) frame = requestAnimationFrame(tick);
 	}
 
-	/** Question: a pick turns wax red. A removed pick turns back to vellum. */
+	/** Question: a pick turns ochre. A removed pick turns back to vellum. */
 	let waxed = new Set<string>();
 	$effect(() => {
 		if (answers) return;
 		const now = untrack(elapsed);
-		for (const code of picked) if (!waxed.has(code)) fade(code, pickColour, now, PICK_MS);
+		for (const code of picked) if (!waxed.has(code)) fade(code, pickLand, now, PICK_MS);
 		for (const code of waxed) if (!pickedSet.has(code)) fade(code, vellum, now, PICK_MS);
 		waxed = new Set(picked);
 	});
@@ -512,11 +514,11 @@
 							filter: notPoleFill,
 							paint: { 'line-color': sepia, 'line-width': BORDER_PX, 'line-dasharray': DASH_PX.map((n) => n / BORDER_PX) }
 						},
-						// On the reveal, each missed answer gets a blue hatch and a blue edge.
+						// On the reveal, each missed answer gets a hatch and an edge in the colour of a right seal.
 						...(answers
 							? ([
 									{ id: `${source}-hatch`, type: 'fill', source, filter: isMissed, paint: { 'fill-pattern': 'hatch', 'fill-opacity': 0, 'fill-opacity-transition': hatchFade } },
-									{ id: `${source}-hatch-edge`, type: 'line', source, filter: isMissed, paint: { 'line-color': blue, 'line-width': 1, 'line-opacity': 0, 'line-opacity-transition': hatchFade } }
+									{ id: `${source}-hatch-edge`, type: 'line', source, filter: isMissed, paint: { 'line-color': rightSeal, 'line-width': 1, 'line-opacity': 0, 'line-opacity-transition': hatchFade } }
 								] satisfies LayerSpecification[])
 							: [])
 					]
@@ -731,12 +733,12 @@
 		const still = prefersReducedMotion.current;
 		picked.forEach((code, step) => {
 			at(revealAt(step) - TURN_MS, () => turnTo(pinPlaces.get(code) ?? null, REVEAL_ZOOM));
-			// A right pick turns from wax red to blue-black. A wrong pick stays red.
-			if (!answerSet.has(code)) paint(code, pickColour);
-			else if (still) paint(code, blue);
+			// When its seal stamps, a right pick turns from ochre to sap green, a wrong pick to rose madder.
+			const to = washOf(code, picked, answers) === 'right' ? rightLand : wrongLand;
+			if (still) paint(code, to);
 			else {
-				paint(code, pickColour);
-				fade(code, blue, revealAt(step), VERIFY_MS);
+				paint(code, pickLand);
+				fade(code, to, revealAt(step), VERIFY_MS);
 			}
 		});
 		const n = picked.length;
@@ -1246,9 +1248,9 @@
 		const canvas = document.createElement('canvas');
 		[canvas.width, canvas.height] = size;
 		const g = canvas.getContext('2d')!;
-		/** Blue lines from the bottom left to the top right, as the old map. They join the lines of the next tile. */
+		/** Lines from the bottom left to the top right in the colour of a right seal. They join the lines of the next tile. */
 		const hatch = (w: number, h: number) => {
-			g.strokeStyle = blue;
+			g.strokeStyle = rightSeal;
 			g.lineWidth = 2.2;
 			g.beginPath();
 			for (let k = 0; k <= w + h; k += HATCH_TILE) {
@@ -1265,7 +1267,7 @@
 			g.clip();
 			hatch(24, 24);
 			g.restore();
-			g.strokeStyle = blue;
+			g.strokeStyle = rightSeal;
 			g.lineWidth = 2;
 			g.stroke();
 		} else if (id === 'dot-group') {
@@ -1754,8 +1756,19 @@
 		fill-opacity: 0.35;
 	}
 
+	/* The seal of a pick is ochre. On the reveal, it turns sap green (right) or rose madder (wrong) when it stamps. */
 	.pin .wax {
-		fill: var(--wax);
+		fill: var(--pick-seal);
+	}
+
+	.pin.ok .wax {
+		fill: var(--right-seal);
+		animation: seal 0.25s ease-out var(--at) both;
+	}
+
+	.pin.bad .wax {
+		fill: var(--wrong-seal);
+		animation: seal 0.25s ease-out var(--at) both;
 	}
 
 	.pin .ring {
@@ -1917,6 +1930,12 @@
 	@keyframes stamp {
 		25% {
 			transform: scale(1.3);
+		}
+	}
+
+	@keyframes seal {
+		from {
+			fill: var(--pick-seal);
 		}
 	}
 

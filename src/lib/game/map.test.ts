@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import type { MultiLineString, MultiPolygon } from 'geojson';
-import { DRAW_MS, drawAmount, drawStep, fitFactor, globeEdge, globeZoom, inkOf, isFacing, landFeatures, middle, middleFit, shapeLabel, unwrap, type World } from './map';
+import { DRAW_MS, drawAmount, drawStep, fitFactor, globeEdge, globeZoom, inkOf, isFacing, landFeatures, middle, middleFit, shapeLabel, unwrap, washOf, type World } from './map';
 import world from '../../../static/map/world.json';
 import world10 from '../../../static/map/world-10m.json';
 
@@ -225,6 +225,21 @@ describe('middle', () => {
 				[-90, 0]
 			])
 		).toBeNull();
+	});
+});
+
+describe('washOf', () => {
+	it('gives a pick the pick wash while the player picks, and no wash to the other countries', () => {
+		expect(washOf('FRA', ['FRA', 'DEU'], null)).toBe('pick');
+		expect(washOf('ITA', ['FRA', 'DEU'], null)).toBeNull();
+	});
+
+	it('on the reveal: a right pick, a wrong pick, a missed answer, and no wash to the other countries', () => {
+		const answers = ['DEU', 'CZE', 'AUT'];
+		expect(washOf('DEU', ['DEU', 'FRA'], answers)).toBe('right');
+		expect(washOf('FRA', ['DEU', 'FRA'], answers)).toBe('wrong');
+		expect(washOf('AUT', ['DEU', 'FRA'], answers)).toBe('missed');
+		expect(washOf('ITA', ['DEU', 'FRA'], answers)).toBeNull();
 	});
 });
 

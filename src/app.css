@@ -8,10 +8,22 @@
 	--ink: #2b1f16; /* lines and text */
 	--sepia: #6a4c33; /* quiet text, borders. Only 4.2:1 on --sea: no text on the sea. */
 	--faded: #9c8466; /* dashed empty slots only. Never text. */
-	--wax: #8c1d18; /* picks, seals, the main button, links */
+	--wax: #8c1d18; /* the main button, links, the dashed message box */
 	--wax-deep: #5e110e;
-	--on-wax: #f7ecd5;
-	--blue: #24476b; /* correct answers, the focus ring */
+	--on-wax: #f7ecd5; /* also the star and the ring on a seal */
+	--blue: #24476b; /* rivers, the focus ring */
+	/* The washes of the answers (owner picks "Map Washes" O and G, 2026-11-30): a pick in ochre, a right pick in sap green, a
+	   wrong pick in rose madder. Each has a land, a seal (also a slot border and the hatch of a missed answer) and a text colour.
+	   The text colours meet 5.3:1 on --vellum, --card and --paper; the seals meet 3:1 on --vellum. */
+	--pick-land: #dcc283;
+	--pick-seal: #9c7832;
+	--pick-text: #77591d;
+	--right-land: #a7b98c;
+	--right-seal: #5d7a4c;
+	--right-text: #4a6340;
+	--wrong-land: #d3a091;
+	--wrong-seal: #9b4e3f;
+	--wrong-text: #8a3c2f;
 	--gilt: #a57c2c; /* small ornaments only. Never text. */
 	/* The thin second rule inside a card. */
 	--rule: inset 0 0 0 4px var(--card), inset 0 0 0 5px rgb(106 76 51 / 0.6);
@@ -195,11 +207,11 @@ h1:focus {
 }
 
 .ok {
-	color: var(--blue);
+	color: var(--right-text);
 }
 
 .bad {
-	color: var(--wax);
+	color: var(--wrong-text);
 }
 
 .sr-only {

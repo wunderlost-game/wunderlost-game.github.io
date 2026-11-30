@@ -142,11 +142,11 @@
 	}
 
 	.picks .ok > :is(:first-child, .points) {
-		color: var(--blue);
+		color: var(--right-text);
 	}
 
 	.picks .bad > :is(:first-child, .points) {
-		color: var(--wax);
+		color: var(--wrong-text);
 	}
 
 	.bonus {
@@ -227,7 +227,7 @@
 	}
 
 	.found {
-		color: var(--blue);
+		color: var(--right-text);
 		font-weight: bold;
 	}
 </style>
