@@ -3,7 +3,7 @@ import { geoArea } from 'd3-geo';
 import type { Puzzle, Reveal } from '../api/types';
 import type { World } from './map';
 import world from '../../../static/map/world.json';
-import { pinsOf, sphereLand, voyageStops } from './voyage';
+import { clampZoom, pinsOf, sphereLand, turnBy, voyageStops } from './voyage';
 
 const land = sphereLand(world as unknown as World);
 const pins = pinsOf(land);
@@ -82,5 +82,24 @@ describe('voyageStops', () => {
 
 	it('has no stop for a question with no answer yet', () => {
 		expect(voyageStops(day([null, reveal([['FRA', true]], ['FRA'])]), pins)).toHaveLength(1);
+	});
+});
+
+describe('turnBy and clampZoom', () => {
+	it('turns the globe with the finger: a drag of one radius is one radian', () => {
+		const [lon, lat] = turnBy([0, 0], 100, 0, 100);
+		expect(lon).toBeCloseTo(-57.2958, 3);
+		expect(lat).toBe(0);
+		expect(turnBy([0, 0], 0, 100, 100)[1]).toBeCloseTo(57.2958, 3);
+		expect(turnBy([0, 0], 0, 200, 100)[1]).toBe(85);
+	});
+
+	it('keeps the longitude between −180 and 180 and the latitude between −85 and 85', () => {
+		expect(turnBy([170, 0], -100, 0, 100)[0]).toBeCloseTo(-132.7042, 3);
+		expect(turnBy([0, -80], 0, -50, 100)[1]).toBe(-85);
+	});
+
+	it('zooms from the whole globe (1) to 8 times', () => {
+		expect([clampZoom(0.5), clampZoom(2.5), clampZoom(20)]).toEqual([1, 2.5, 8]);
 	});
 });

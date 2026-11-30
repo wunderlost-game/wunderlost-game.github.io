@@ -4,8 +4,9 @@
 	import { geoDistance, geoGraticule10, geoInterpolate, geoOrthographic, geoPath } from 'd3-geo';
 	import type { Puzzle } from '#lib/api/types';
 	import { category } from '#lib/game/categories';
+	import { NUMERALS } from '#lib/game/end';
 	import type { World } from '#lib/game/map';
-	import { pinsOf, sphereLand, voyageStops, type Land, type Stop } from '#lib/game/voyage';
+	import { clampZoom, pinsOf, sphereLand, turnBy, voyageStops, type Land, type Stop } from '#lib/game/voyage';
 	import { CHECK, CROSS } from '../Mark.svelte';
 
 	let { puzzle }: { puzzle: Puzzle } = $props();
@@ -18,17 +19,23 @@
 	let canvas = $state<HTMLCanvasElement>();
 	let stops = $state<Stop[]>([]);
 	let index = $state(0);
-	/** After the first tap the tour stops for good and the caption is read aloud. */
+	/** After the first touch the tour stops for good and the caption is read aloud. */
 	let tapped = $state(false);
 	let land: Land[] = [];
 	/** The colours and the hatch of a missed answer, read once when the map data loads. */
 	let ink: Record<string, string> = {};
 	let missed: CanvasPattern | string = '';
-	/** The last centre and zoom that the game drew, so a turn that a tap interrupts starts from there. */
-	let shown: { centre: [number, number]; zoom: number } | null = null;
-	let from: { centre: [number, number]; zoom: number } | null = null;
+	type View = { centre: [number, number]; zoom: number };
+	/** What the globe shows now. A drag or a zoom changes it (owner, 2026-11-30: "rotate/zoom in the globe freely"). */
+	let view: View | null = null;
+	/** The turn to a question. A drag stops it where it is. */
+	let turn: { from: View; to: View; at: number } | null = null;
+	/** The radius of the globe in CSS pixels at the last draw, for the drag. */
+	let radius = 1;
+	/** The pointers on the globe, and the spread and zoom at the start of a pinch. */
+	const pointers = new Map<number, { x: number; y: number }>();
+	let pinch: { spread: number; zoom: number } | null = null;
 	let timer = 0;
-	let at = 0;
 	let frame = 0;
 
 	const ease = (k: number) => (k < 0.5 ? 4 * k ** 3 : 1 - (-2 * k + 2) ** 3 / 2);
@@ -38,12 +45,68 @@
 		frame = requestAnimationFrame(draw);
 	}
 
+	/** Turns the globe to question `i`. With reduced motion, the globe jumps. */
+	function goTo(i: number) {
+		index = i;
+		const to = { centre: stops[i].centre, zoom: stops[i].zoom };
+		turn = reduced || !view ? null : { from: view, to, at: performance.now() };
+		if (!turn) view = to;
+		redraw();
+	}
+
 	function next() {
-		if (stops.length < 2) return;
-		from = shown ?? stops[index];
-		index = (index + 1) % stops.length;
-		// With reduced motion, the globe jumps to the next question.
-		at = reduced ? -Infinity : performance.now();
+		if (stops.length > 1) goTo((index + 1) % stops.length);
+	}
+
+	/** The first touch of the globe or of a button stops the tour for good. */
+	function stopTour() {
+		tapped = true;
+		clearInterval(timer);
+	}
+
+	function choose(i: number) {
+		stopTour();
+		goTo(i);
+	}
+
+	const spread = () => {
+		const [a, b] = [...pointers.values()];
+		return Math.hypot(a.x - b.x, a.y - b.y) || 1;
+	};
+
+	function down(e: PointerEvent) {
+		if (!view) return;
+		stopTour();
+		turn = null;
+		canvas?.setPointerCapture(e.pointerId);
+		pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+		pinch = pointers.size === 2 ? { spread: spread(), zoom: view.zoom } : null;
+	}
+
+	function move(e: PointerEvent) {
+		const last = pointers.get(e.pointerId);
+		if (!last || !view) return;
+		pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+		// One pointer turns the globe. Two pointers zoom it.
+		if (pinch && pointers.size === 2) view = { ...view, zoom: clampZoom((pinch.zoom * spread()) / pinch.spread) };
+		else if (pointers.size === 1) view = { ...view, centre: turnBy(view.centre, e.clientX - last.x, e.clientY - last.y, radius) };
+		redraw();
+	}
+
+	function up(e: PointerEvent) {
+		pointers.delete(e.pointerId);
+		pinch = null;
+	}
+
+	/** The wheel zooms. At the end of the zoom range, the wheel scrolls the page again. */
+	function wheel(e: WheelEvent) {
+		if (!view) return;
+		const zoom = clampZoom(view.zoom * Math.exp(-e.deltaY * 0.002));
+		if (zoom === view.zoom) return;
+		e.preventDefault();
+		stopTour();
+		turn = null;
+		view = { ...view, zoom };
 		redraw();
 	}
 
@@ -92,11 +155,16 @@
 		g.clearRect(0, 0, w, h);
 
 		const to = stops[index];
-		const k = from ? ease(Math.max(0, Math.min(1, (now - at) / TURN_MS))) : 1;
-		const centre = from && k < 1 ? geoInterpolate(from.centre, to.centre)(k) : to.centre;
-		const zoom = from && k < 1 ? from.zoom + (to.zoom - from.zoom) * k : to.zoom;
-		shown = { centre, zoom };
+		if (turn) {
+			const k = ease(Math.max(0, Math.min(1, (now - turn.at) / TURN_MS)));
+			const { from, to: end } = turn;
+			view = k < 1 ? { centre: geoInterpolate(from.centre, end.centre)(k), zoom: from.zoom + (end.zoom - from.zoom) * k } : end;
+			if (k === 1) turn = null;
+		}
+		view ??= { centre: to.centre, zoom: to.zoom };
+		const { centre, zoom } = view;
 		const base = Math.min(w, h) / 2 - 6;
+		radius = base * zoom;
 		const proj = geoOrthographic().rotate([-centre[0], -centre[1]]).scale(base * zoom).translate([w / 2, h / 2]).clipAngle(90);
 		const path = geoPath(proj, g);
 
@@ -145,7 +213,7 @@
 			g.stroke();
 			g.setLineDash([]);
 		}
-		if (k === 1)
+		if (!turn)
 			for (const s of to.seals) {
 				if (geoDistance(s.pin, centre) > Math.PI / 2) continue;
 				const p = proj(s.pin);
@@ -175,13 +243,7 @@
 		g.strokeStyle = col('--ink');
 		g.lineWidth = 1.4;
 		g.stroke();
-		if (k < 1) frame = requestAnimationFrame(draw);
-	}
-
-	function tap() {
-		tapped = true;
-		clearInterval(timer);
-		next();
+		if (turn) frame = requestAnimationFrame(draw);
 	}
 
 	onMount(() => {
@@ -202,6 +264,8 @@
 		if (canvas) {
 			watch.observe(canvas);
 			size.observe(canvas);
+			// Not passive: the wheel zooms the globe and does not scroll the page.
+			canvas.addEventListener('wheel', wheel, { passive: false });
 		}
 		// The tour runs one round and stops when it is back at the first question.
 		if (!reduced)
@@ -212,6 +276,7 @@
 			}, STAY_MS);
 		return () => {
 			alive = false;
+			canvas?.removeEventListener('wheel', wheel);
 			watch.disconnect();
 			size.disconnect();
 			clearInterval(timer);
@@ -223,9 +288,24 @@
 <!-- A1 (owner pick, 2026-11-30). The figure stays hidden when the map data does not load. -->
 <figure class="voyage" data-stamp hidden={!stops.length}>
 	<h2 class="sr-only">The voyage on the globe</h2>
-	<button type="button" class="globe" onclick={tap} disabled={stops.length < 2} aria-label="Show the next question on the globe">
-		<canvas bind:this={canvas} aria-hidden="true"></canvas>
-	</button>
+	<canvas
+		bind:this={canvas}
+		aria-hidden="true"
+		onpointerdown={down}
+		onpointermove={move}
+		onpointerup={up}
+		onpointercancel={up}
+	></canvas>
+	{#if stops.length > 1}
+		<!-- Owner, 2026-11-30: "a button to select a specific question to view the answers. don't change questions on click." -->
+		<div class="questions" role="group" aria-label="Show a question on the globe">
+			{#each stops as s, i (s.question)}
+				<button type="button" class="button" aria-pressed={i === index} aria-label="Question {s.question}: {category(s.category).short}" onclick={() => choose(i)}>
+					{NUMERALS[s.question - 1] ?? s.question}
+				</button>
+			{/each}
+		</div>
+	{/if}
 	<ul class="key">
 		<li><i class="right"></i>Correct</li>
 		<li><i class="wrong"></i>Wrong</li>
@@ -235,7 +315,7 @@
 		<span aria-live={tapped ? 'polite' : 'off'}>
 			{#if stops[index]}Question {stops[index].question} of {puzzle.questions.length} · {category(stops[index].category).short}{/if}
 		</span>
-		{#if stops.length > 1}<span class="muted">Tap the globe for the next question.</span>{/if}
+		<span class="muted">Drag to turn the globe. Pinch or scroll to zoom.</span>
 	</figcaption>
 </figure>
 
@@ -251,23 +331,35 @@
 		display: none;
 	}
 
-	.globe {
-		display: block;
-		width: 100%;
-		padding: 0;
-		border: 0;
-		background: none;
-		cursor: pointer;
-	}
-
-	.globe:disabled {
-		cursor: default;
-	}
-
 	canvas {
 		display: block;
 		width: 100%;
 		aspect-ratio: 1 / 0.86;
+		/* The globe takes the drag and the pinch. Outside the globe, a finger scrolls the page. */
+		touch-action: none;
+		cursor: grab;
+	}
+
+	canvas:active {
+		cursor: grabbing;
+	}
+
+	.questions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem;
+	}
+
+	.questions .button {
+		min-width: 3rem;
+		padding: 0 0.6rem;
+		font-variant-numeric: lining-nums;
+	}
+
+	.questions .button[aria-pressed='true'],
+	.questions .button[aria-pressed='true']:hover {
+		background: var(--ink);
+		color: var(--card);
 	}
 
 	figcaption {

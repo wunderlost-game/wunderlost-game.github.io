@@ -26,7 +26,8 @@
 		// When the call fails, the calendar keeps its month, or does not show at all.
 		getMonth(wanted).then(
 			(data) => {
-				if (!live) return;
+				// get_my_month always gives an object. A null (an old fake server) counts as no data.
+				if (!live || !data) return;
 				shown = { month: wanted, data };
 				failed = false;
 			},

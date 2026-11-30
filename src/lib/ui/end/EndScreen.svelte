@@ -146,8 +146,9 @@
 
 <div class="end voyage-end" class:two={cols === 2} class:three={cols === 3} bind:this={root}>
 	{#if cols === 3}
-		<div class="col">{@render head()}{@render score()}{@render others()}{@render share()}</div>
-		<div class="col">{@render voyage()}{@render days()}{@render next()}</div>
+		<!-- Owner, 2026-11-30: the streak, the calendar and tomorrow on the left, the globe alone in the middle. -->
+		<div class="col">{@render head()}{@render score()}{@render others()}{@render share()}{@render days()}{@render next()}</div>
+		<div class="col">{@render voyage()}</div>
 		<div class="col">{@render log()}</div>
 	{:else if cols === 2}
 		<div class="col">

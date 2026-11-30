@@ -50,7 +50,8 @@ export function firstView(date: string, storage: () => Pick<Storage, 'getItem' |
 
 const names = new Map(countries.map((c) => [c.code, c.name]));
 const nameOf = (code: string) => names.get(code) ?? code;
-const NUMERALS = ['I', 'II', 'III', 'IV', 'V'];
+/** The numeral of each question, as in the logbook and on the buttons of the globe. */
+export const NUMERALS = ['I', 'II', 'III', 'IV', 'V'];
 
 export type LogEntry = {
 	numeral: string;
