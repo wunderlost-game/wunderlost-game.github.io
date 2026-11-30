@@ -1,0 +1,190 @@
+<script lang="ts">
+	import { onMount } from 'svelte';
+	import type { EndScreen, Puzzle, Stats } from '#lib/api/types';
+	import { category } from '#lib/game/categories';
+	import { RANKS, firstView, logEntries, rankOf } from '#lib/game/end';
+	import { formatScore } from '#lib/game/score';
+	import { shareText, totalScore } from '#lib/game/share';
+	import { formatDate } from '#lib/game/time';
+	import Countdown from '#lib/ui/Countdown.svelte';
+	import DaysChart from './DaysChart.svelte';
+	import Logbook from './Logbook.svelte';
+	import OthersChart from './OthersChart.svelte';
+	import ShareMenu from './ShareMenu.svelte';
+	import VoyageGlobe from './VoyageGlobe.svelte';
+	import { playStamps } from './stamp';
+
+	let { puzzle, stats, end, onzero }: { puzzle: Puzzle; stats: Stats; end: EndScreen | null; onzero: () => void } = $props();
+
+	const total = $derived(totalScore(puzzle));
+	const rank = $derived(rankOf(total));
+	/** The points that show now. Null: the total. */
+	let shown = $state<number | null>(null);
+	let root = $state<HTMLElement>();
+	/** Two columns from the width of the page. Read before the first render, so the stamps see the final layout. */
+	const query = typeof matchMedia === 'undefined' ? null : matchMedia('(min-width: 46rem)');
+	let wide = $state(query?.matches ?? false);
+
+	onMount(() => {
+		const update = () => (wide = query?.matches ?? false);
+		query?.addEventListener('change', update);
+		return () => query?.removeEventListener('change', update);
+	});
+
+	// E1: the end screen stamps in once a day, and not with reduced motion.
+	onMount(() => {
+		if (!root || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+		if (!firstView(puzzle.date, () => localStorage)) return;
+		return playStamps(root, total, (n) => (shown = n));
+	});
+</script>
+
+{#snippet head()}
+	<header class="head">
+		<h1>Puzzle #{puzzle.number}</h1>
+		<p class="muted">{formatDate(puzzle.date)}</p>
+	</header>
+{/snippet}
+
+{#snippet score()}
+	<p class="total display">{formatScore(shown ?? total)} <span class="muted">points</span></p>
+	<!-- B1 (owner pick, 2026-11-30): the rank of the day. -->
+	<div class="rank" data-stamp>
+		<p class="rank-name">
+			<svg viewBox="0 0 26 26" width="26" height="26" aria-hidden="true">
+				<circle cx="13" cy="13" r="11" class="seal" />
+				<circle cx="13" cy="13" r="8" class="ring" />
+				<path d="M13 6l2 5h5l-4 3 1.6 5L13 16l-4.6 3L10 14 6 11h5z" class="star" />
+			</svg>
+			{rank.name}
+		</p>
+		<p class="ladder muted">
+			{#each RANKS as name, i (name)}{#if i > 0}{' · '}{/if}{#if i === rank.index}<b>{name}</b>{:else}{name}{/if}{/each}
+		</p>
+		{#if rank.next}<p class="muted">{rank.next.need} more points to {rank.next.name}.</p>{/if}
+	</div>
+{/snippet}
+
+{#snippet others()}
+	{#if end}<OthersChart {end} />{/if}
+{/snippet}
+
+{#snippet voyage()}
+	<VoyageGlobe {puzzle} />
+{/snippet}
+
+{#snippet log()}
+	<Logbook entries={logEntries(puzzle)} />
+{/snippet}
+
+{#snippet share()}
+	<ShareMenu text={shareText(puzzle)} />
+{/snippet}
+
+{#snippet days()}
+	{#if end}
+		<DaysChart days={end.days} streak={stats.currentStreak} best={stats.bestStreak} />
+	{:else}
+		<p>Streak: {stats.currentStreak} · Best streak: {stats.bestStreak}</p>
+	{/if}
+{/snippet}
+
+{#snippet next()}
+	<!-- H1 (owner pick, 2026-11-30): tomorrow's five categories above the countdown. -->
+	{#if end?.tomorrow.length}
+		<div class="tomorrow" data-stamp>
+			<p class="muted">Tomorrow</p>
+			<ul class="cats">
+				{#each end.tomorrow as id, i (i)}<li class="chip">{category(id).label}</li>{/each}
+			</ul>
+		</div>
+	{/if}
+	<p>The next puzzle starts in <Countdown {onzero} /></p>
+{/snippet}
+
+<div class="end" class:wide bind:this={root}>
+	{#if wide}
+		<div class="col">
+			{@render head()}{@render score()}{@render others()}{@render share()}{@render days()}{@render next()}
+		</div>
+		<div class="col">{@render voyage()}{@render log()}</div>
+	{:else}
+		{@render head()}{@render score()}{@render others()}{@render voyage()}{@render log()}{@render share()}{@render days()}{@render next()}
+	{/if}
+</div>
+
+<style>
+	.end,
+	.col {
+		display: grid;
+		gap: 1.1rem;
+		align-content: start;
+		min-width: 0;
+	}
+
+	.end.wide {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		gap: 1.5rem;
+	}
+
+	.end p,
+	h1 {
+		margin: 0;
+	}
+
+	.head p {
+		margin-top: 0.2rem;
+	}
+
+	.total {
+		font-size: 3rem;
+		line-height: 1;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.rank {
+		display: grid;
+		gap: 0.2rem;
+	}
+
+	.rank-name {
+		display: flex;
+		align-items: center;
+		gap: 0.45rem;
+		font-family: var(--font-display);
+		font-size: 1.5rem;
+		color: var(--pick-text);
+	}
+
+	.seal {
+		fill: var(--pick-seal);
+	}
+
+	.ring {
+		fill: none;
+		stroke: var(--on-wax);
+		stroke-width: 1;
+	}
+
+	.star {
+		fill: var(--on-wax);
+	}
+
+	.ladder b {
+		color: var(--ink);
+	}
+
+	.tomorrow {
+		display: grid;
+		gap: 0.2rem;
+	}
+
+	.cats {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.2rem 0.9rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+</style>

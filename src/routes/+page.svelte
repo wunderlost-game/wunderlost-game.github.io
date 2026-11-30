@@ -2,20 +2,18 @@
 	import { onMount } from 'svelte';
 	import { resolve } from '$app/paths';
 	import { api } from '#lib/api/client';
-	import type { Puzzle, Stats } from '#lib/api/types';
+	import type { EndScreen, Puzzle, Stats } from '#lib/api/types';
 	import { category } from '#lib/game/categories';
 	import { MESSAGES } from '#lib/game/play';
-	import { formatScore } from '#lib/game/score';
-	import { resultLines, shareText, totalScore } from '#lib/game/share';
 	import { formatDate } from '#lib/game/time';
 	import Countdown from '#lib/ui/Countdown.svelte';
-	import ShareBox from '#lib/ui/ShareBox.svelte';
+	import EndScreenView from '#lib/ui/end/EndScreen.svelte';
 
 	type Home =
 		| { kind: 'loading' }
 		| { kind: 'failed' }
 		| { kind: 'empty' }
-		| { kind: 'ready'; puzzle: Puzzle; stats: Stats | null };
+		| { kind: 'ready'; puzzle: Puzzle; stats: Stats | null; end: EndScreen | null };
 
 	let home = $state<Home>({ kind: 'loading' });
 
@@ -27,8 +25,19 @@
 				home = { kind: 'empty' };
 				return;
 			}
-			const finished = puzzle.questions.every((q) => q.reveal);
-			home = { kind: 'ready', puzzle, stats: finished ? await api.getMyStats() : null };
+			if (!puzzle.questions.every((q) => q.reveal)) {
+				home = { kind: 'ready', puzzle, stats: null, end: null };
+				return;
+			}
+			// Without get_end_screen (an error, or a database without the migration), the end screen shows without F2, G1 and H1.
+			const [stats, end] = await Promise.all([
+				api.getMyStats(),
+				api.getEndScreen().catch((error: unknown) => {
+					console.error(error);
+					return null;
+				})
+			]);
+			home = { kind: 'ready', puzzle, stats, end };
 		} catch (error) {
 			console.error(error);
 			home = { kind: 'failed' };
@@ -51,36 +60,15 @@
 	<p>The next puzzle starts in {#key home}<Countdown onzero={load} />{/key}</p>
 {:else}
 	{@const puzzle = home.puzzle}
-	<section class="intro">
-		<h1>Wunderlost #{puzzle.number}</h1>
-		<p class="muted">{formatDate(puzzle.date)}</p>
-	</section>
-
 	{#if home.stats}
-		<section class="results">
-			<p class="total display">{formatScore(totalScore(puzzle))} <span class="muted">points</span></p>
-			<table>
-				<tbody>
-					{#each resultLines(puzzle) as line, i (i)}
-						<tr>
-							<th scope="row">{line.label}</th>
-							<td>
-								{#each [...line.marks] as mark, j (j)}<span class={mark === '✓' ? 'ok' : 'bad'}
-										>{mark}</span
-									>{/each}
-							</td>
-							<td>{line.multiplier}</td>
-							<td class="num">{formatScore(line.score)}</td>
-						</tr>
-					{/each}
-				</tbody>
-			</table>
-			<ShareBox text={shareText(puzzle)} />
-			<p>Streak: {home.stats.currentStreak} · Best streak: {home.stats.bestStreak}</p>
-			<p>The next puzzle starts in {#key home}<Countdown onzero={load} />{/key}</p>
-		</section>
+		<!-- Each load replaces `home`, so the key mounts a new end screen (and countdown) after a reload. -->
+		{#key home}<EndScreenView {puzzle} stats={home.stats} end={home.end} onzero={load} />{/key}
 	{:else}
 		{@const answered = puzzle.questions.filter((q) => q.reveal).length}
+		<section class="intro">
+			<h1>Wunderlost #{puzzle.number}</h1>
+			<p class="muted">{formatDate(puzzle.date)}</p>
+		</section>
 		<ol class="today">
 			{#each puzzle.questions as q (q.question)}
 				<li>
@@ -95,29 +83,8 @@
 {/if}
 
 <style>
-	.intro p,
-	.results p {
+	.intro p {
 		margin: 0.3rem 0;
-	}
-
-	.total {
-		font-size: 3rem;
-	}
-
-	table {
-		border-collapse: collapse;
-		font-size: 1.2rem;
-	}
-
-	th,
-	td {
-		padding: 0.2rem 0.8rem 0.2rem 0;
-		text-align: left;
-	}
-
-	.num {
-		text-align: right;
-		font-variant-numeric: tabular-nums;
 	}
 
 	.today {
