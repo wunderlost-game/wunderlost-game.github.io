@@ -81,12 +81,21 @@
 	 * Two columns from 46rem and three from 75rem: the end screen uses the full width (owner, 2026-11-30). Read before the
 	 * first render, so the stamps see the final layout.
 	 */
-	const queries = typeof matchMedia === 'undefined' ? [] : [matchMedia('(min-width: 46rem)'), matchMedia('(min-width: 75rem)')];
-	const count = () => 1 + queries.filter((q) => q.matches).length;
+	const queries = typeof matchMedia === 'undefined' ? [] : ['(min-width: 46rem)', '(min-width: 75rem)', '(max-height: 56rem)'].map((q) => matchMedia(q));
+	const count = () => 1 + queries.slice(0, 2).filter((q) => q.matches).length;
+	/**
+	 * A low window (item L, 2026-12-01): the chart of all players in the right panel is shorter, so the tabs get more room. The
+	 * CSS uses the same 56rem for the smaller gaps.
+	 */
+	const isLow = () => !!queries[2]?.matches;
 	let cols = $state(count());
+	let low = $state(isLow());
 
 	onMount(() => {
-		const update = () => (cols = count());
+		const update = () => {
+			cols = count();
+			low = isLow();
+		};
 		for (const q of queries) q.addEventListener('change', update);
 		return () => queries.forEach((q) => q.removeEventListener('change', update));
 	});
@@ -121,8 +130,9 @@
 	{/if}
 {/snippet}
 
-{#snippet others()}
-	{#if end}<h2 class="sr-only">All players today</h2><OthersChart {end} />{/if}
+<!-- `tall`: the height of the bars, in the right panel of the wide screen only. -->
+{#snippet others(tall: number | null = null)}
+	{#if end}<h2 class="sr-only">All players today</h2><OthersChart {end} {tall} />{/if}
 {/snippet}
 
 <!-- Owner, 2026-11-30: a tap on an answer in the logbook shows its question on the globe, and a question button of the globe
@@ -188,20 +198,24 @@
 		     calendar key with the ranks, so its panel keeps the list of all ranks. The right panel is first in the page, so the h1
 		     of the card is the first heading and the result is first in the Tab order. The grid puts it on the right. -->
 		<div class="side plate scroll">
-			{@render card()}{@render ranks(record)}{@render share()}{@render others()}
+			{@render card()}{@render ranks(record)}{@render share()}{@render others(low ? 28 : 60)}
 			{#if record}
-				{#if boardsApi}
-					<!-- The boards and the record share this panel. The two names are buttons, as the question buttons of the globe. -->
-					<div class="sides" role="group" aria-label="Show the boards or your record">
-						<button type="button" class="title" aria-pressed={side === 'boards'} onclick={() => pick('boards')}>Boards</button>
-						<button type="button" class="title" aria-pressed={side === 'record'} onclick={() => pick('record')}>Your record</button>
-					</div>
-					<div hidden={side !== 'boards'}>{@render social(false)}</div>
-					<div hidden={side !== 'record'}>{@render days()}</div>
-				{:else}
-					<h2 class="title">Your record</h2>
-					{@render days()}
-				{/if}
+				<!-- Item L (owner, 2026-12-01): the tabs fill the rest of the panel. Their names always show, and only the part under
+				     them scrolls. In a very low window the tabs keep a minimum height, and the panel scrolls. -->
+				<div class="tabs">
+					{#if boardsApi}
+						<!-- The boards and the record share this panel. The two names are buttons, as the question buttons of the globe. -->
+						<div class="sides" role="group" aria-label="Show the boards or your record">
+							<button type="button" class="title" aria-pressed={side === 'boards'} onclick={() => pick('boards')}>Boards</button>
+							<button type="button" class="title" aria-pressed={side === 'record'} onclick={() => pick('record')}>Your record</button>
+						</div>
+						<div class="scroll" hidden={side !== 'boards'}>{@render social(false)}</div>
+						<div class="scroll" hidden={side !== 'record'}>{@render days()}</div>
+					{:else}
+						<h2 class="title">Your record</h2>
+						<div class="scroll">{@render days()}</div>
+					{/if}
+				</div>
 			{/if}
 		</div>
 		<section class="panel plate">
@@ -251,15 +265,50 @@
 		grid-column: 1 / -1;
 	}
 
-	/* The right panel scrolls by itself (.scroll). The notches of the score card show the panel. */
+	/* The right panel is a column, and the tabs at its bottom take the height that is left (item L). The panel scrolls (.scroll)
+	   only in a very low window. The notches of the score card show the panel. */
 	.three .side {
 		grid-area: 1 / 2;
-		display: grid;
-		align-content: start;
+		display: flex;
+		flex-direction: column;
 		gap: 1rem;
 		min-height: 0;
 		padding: 0.8rem 1.1rem 1rem;
 		--notch: var(--card);
+	}
+
+	.tabs {
+		display: flex;
+		flex: 1 1 0;
+		flex-direction: column;
+		gap: 0.6rem;
+		/* Room for the status line of the share after a copy, also at 1366 × 768. */
+		min-height: 6rem;
+	}
+
+	/* The content of a tab scrolls. The negative margin keeps its text in line with the parts above it. */
+	.tabs > .scroll {
+		flex: 1 1 0;
+		min-height: 0;
+		margin-inline: -0.3rem;
+	}
+
+	/* The status line of the share takes no room (no grid row, no gap) when it is empty. It stays in the page, so a screen reader
+	   reads its text. */
+	.three .side :global(.share [role='status']:empty) {
+		position: absolute;
+	}
+
+	/* The same height as `low` in the script. */
+	@media (max-height: 56rem) {
+		.three .side {
+			gap: 0.5rem;
+			padding-bottom: 0.7rem;
+		}
+
+		.tabs {
+			gap: 0.4rem;
+		}
 	}
 
 	.panel {

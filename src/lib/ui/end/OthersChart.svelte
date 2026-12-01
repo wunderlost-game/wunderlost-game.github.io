@@ -3,25 +3,32 @@
 	import { BAND_COUNT, BAND_FROM, BAND_SIZE, bandOf, betterThan } from '#lib/game/end';
 	import { formatScore } from '#lib/game/score';
 
-	let { end }: { end: EndScreen } = $props();
+	/**
+	 * `tall`: the height of the bars, in the right panel of the wide screen (item L, 2026-12-01). The chart then has no empty
+	 * space above the highest bar or "You". Null: the chart as before.
+	 */
+	let { end, tall = null }: { end: EndScreen; tall?: number | null } = $props();
 
 	/** The bars show only from this number of players. With fewer, the line alone says enough. */
 	const CHART_FROM = 5;
 	const W = 320;
 	const BASE = 70;
-	const TALL = 60;
 	const bw = W / BAND_COUNT;
 
 	const top = $derived(Math.max(1, ...(end.bands ?? [])));
 	const mine = $derived(bandOf(end.score));
 	const share = $derived(betterThan(end));
-	const height = (n: number) => (n / top) * TALL;
+	const height = (n: number) => (n / top) * (tall ?? 60);
+	/** The baseline of "You", above the player's bar. */
+	const you = $derived(BASE - height(end.bands?.[mine] ?? 0) - 5);
+	/** The top of the drawing: "You" is approximately 9 units high. */
+	const from = $derived(tall === null ? -10 : Math.min(BASE - tall, you - 9) - 1);
 </script>
 
 <!-- F2 (owner pick, 2026-11-30): the scores of all players today, with the player's bar marked. -->
 <div class="others" data-stamp>
 	{#if end.bands && end.players >= CHART_FROM}
-		<svg viewBox="0 -10 {W} 100" role="img" aria-label="The scores of all {end.players} players today. Your score is in the marked bar.">
+		<svg viewBox="0 {from} {W} {90 - from}" role="img" aria-label="The scores of all {end.players} players today. Your score is in the marked bar.">
 			{#each end.bands as n, i (i)}
 				{#if n > 0}<rect x={i * bw + 1} y={BASE - height(n)} width={bw - 2} height={height(n)} class:mine={i === mine} />{/if}
 			{/each}
@@ -29,7 +36,7 @@
 			{#each [0, 100, 200, 300, 400, 500] as v (v)}
 				<text x={((v - BAND_FROM) / BAND_SIZE) * bw} y="84">{v}</text>
 			{/each}
-			<text class="you" x={Math.min(W - 12, Math.max(12, mine * bw + bw / 2))} y={BASE - height(end.bands[mine]) - 5}>You</text>
+			<text class="you" x={Math.min(W - 12, Math.max(12, mine * bw + bw / 2))} y={you}>You</text>
 		</svg>
 	{/if}
 	<p>

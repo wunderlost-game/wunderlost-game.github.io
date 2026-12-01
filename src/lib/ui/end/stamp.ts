@@ -9,15 +9,28 @@ export const STAMP_STEP_MS = 260;
 /** The time of each stamp after the start: the count-up runs first, then the parts one by one. */
 export const stampAt = (i: number) => COUNT_MS * 0.6 + i * STAMP_STEP_MS;
 
+type Part = { box: Pick<DOMRect, 'top' | 'left'>; hidden: boolean };
+
+/**
+ * The order of the stamps: the indices of the parts from the top of the screen down, then from the left. A part in a hidden
+ * tab (`hidden`) gets no slot: it shows at once when its tab opens.
+ */
+export function stampOrder(parts: Part[]): number[] {
+	return parts
+		.map((part, i) => ({ ...part, i }))
+		.filter(({ hidden }) => !hidden)
+		.sort((a, b) => a.box.top - b.box.top || a.box.left - b.box.left)
+		.map((p) => p.i);
+}
+
 /**
  * Plays the stamps in `root`: the count-up of `total` through `show`, and each [data-stamp] part from the top of the screen
  * down. Returns a function that stops the animation and shows everything.
  */
 export function playStamps(root: HTMLElement, total: number, show: (n: number) => void): () => void {
-	const parts = [...root.querySelectorAll<HTMLElement>('[data-stamp]')]
-		.map((el) => ({ el, box: el.getBoundingClientRect() }))
-		.sort((a, b) => a.box.top - b.box.top || a.box.left - b.box.left)
-		.map((p) => p.el);
+	const all = [...root.querySelectorAll<HTMLElement>('[data-stamp]')];
+	// A hidden ancestor is a closed tab. The globe hides itself until the map file loads: it keeps its slot (item L, option B).
+	const parts = stampOrder(all.map((el) => ({ box: el.getBoundingClientRect(), hidden: !!el.parentElement?.closest('[hidden]') }))).map((i) => all[i]);
 	for (const p of parts) p.classList.add('stamp-wait');
 	show(0); // Before the first frame, so the full total never flashes.
 

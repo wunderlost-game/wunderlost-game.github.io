@@ -2,6 +2,12 @@
 
 The newest version is at the top. The rules for the version numbers are in `CLAUDE.md` (Versions).
 
+## 0.8.1 (2026-12-01)
+
+- On a wide screen, the right panel of the score screen does not scroll. The Boards and Your record tabs fill the rest of the panel, and only the content of a tab scrolls.
+- In that panel, the chart of all players has no empty space above its bars, and it is shorter in a low window.
+- The rank stamps in at its own time: a part in the hidden tab no longer takes a stamp slot.
+
 ## 0.8 (2026-12-01)
 
 - When you zoom in, the map shows more mountains, forests and deserts: the smaller groups show from 4× and 16×, and two finer levels of marks show from approximately 8× and 16×. The finer marks load only when you zoom in.
