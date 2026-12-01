@@ -4,14 +4,23 @@
 	import { geoGraticule10, geoInterpolate, geoOrthographic, geoPath } from 'd3-geo';
 	import { STEP, lensRing, outside } from '#lib/game/dial';
 	import { middleFit, type Circle, type World } from '#lib/game/map';
+	import { audio } from '#lib/game/sound';
+	import { spinSpeed } from '#lib/game/start';
+	import { clickPlayer } from '#lib/game/ticks';
 	import { LIGHT_ZOOM, MAX_ZOOM, clampZoom, onShow, shapesOf, sphereLand, turnBy } from '#lib/game/voyage';
 	import LensRing, { type DialMove } from './LensRing.svelte';
 	import SoundToggle from './SoundToggle.svelte';
 
-	/** The turn in degrees a second, the view in degrees north, and the longest time between two frames. */
-	const TURN = 6;
+	/**
+	 * M4 (item J): the longitude at the start, from the puzzle number. Null while the puzzle loads: the globe waits, and it does
+	 * not turn. Without the prop, the globe starts at 10°.
+	 */
+	let { startLon = 10 }: { startLon?: number | null } = $props();
+
+	/** The view in degrees north, the shortest time between two turning frames, and the turn between two ratchet clicks (M2). */
 	const TILT = 20;
 	const FRAME_MS = 50;
+	const CLICK_DEG = 15;
 	const reduced = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 	let canvas = $state<HTMLCanvasElement>();
@@ -24,7 +33,16 @@
 	 * controls of the other globes). With reduced motion, it does not turn.
 	 */
 	let turning = !reduced;
+	/** A touch stopped the turn: the start longitude does not move the globe after that. */
+	let touched = false;
+	// The turn (turn) or the effect below sets the start longitude.
 	let view: { centre: [number, number]; zoom: number } = { centre: [10, TILT], zoom: 1 };
+	/**
+	 * M2 (item J): the spin-down. It starts at the first frame with a start longitude, turns fast and slows to the turn of 6° a
+	 * second (spinSpeed). `turned` counts the degrees for the ratchet clicks.
+	 */
+	let spin: { start: number; last: number; lon: number; turned: number; next: number } | null = null;
+	let click: ReturnType<typeof clickPlayer> | null = null;
 	/** The radius of the globe in CSS pixels at the last draw, for the drag. */
 	let radius = 1;
 	/** The pointers on the globe, and the spread and zoom at the start of a pinch. */
@@ -46,9 +64,41 @@
 
 	/** The first touch stops the turn for good. */
 	function stopTurn() {
+		touched = true;
 		if (!turning) return;
 		turning = false;
 		redraw();
+	}
+
+	// A new load (Retry) starts a new spin-down. With no turn (reduced motion), the globe goes to the start longitude when the
+	// puzzle comes, if no touch moved it before.
+	$effect(() => {
+		const lon = startLon;
+		if (lon === null) spin = null;
+		if (lon === null || turning || touched) return;
+		view = { ...view, centre: [lon, TILT] };
+		redraw();
+	});
+
+	/** M2: one ratchet click of the ring, softer as the globe slows. Only with the sound on and the audio running (sound.ts). */
+	function tick(v: number) {
+		const ctx = audio();
+		if (!ctx || ctx.state !== 'running') return;
+		click ??= clickPlayer(ctx, ctx.destination);
+		click({ when: ctx.currentTime + 0.005, pitch: 1, level: 0.217 * Math.min(1, Math.sqrt(v / 120) + 0.25), edge: 1, body: 1 });
+	}
+
+	/** One turning frame: the spin-down from the start longitude, then the turn. A long gap (a hidden tab) counts as 2 frames. */
+	function turn(now: number) {
+		if (startLon === null) return;
+		spin ??= { start: now, last: now, lon: startLon, turned: 0, next: CLICK_DEG };
+		const v = spinSpeed((now - spin.start) / 1000);
+		const step = (v * Math.min(now - spin.last, 2 * FRAME_MS)) / 1000;
+		spin.last = now;
+		spin.lon += step;
+		spin.turned += step;
+		if (v > 12) for (; spin.turned >= spin.next; spin.next += CLICK_DEG) tick(v);
+		view = { ...view, centre: [spin.lon, TILT] };
 	}
 
 	const spread = () => {
@@ -127,7 +177,7 @@
 			if (!fit || fit.s !== w || fit.sound !== soundSize)
 				fit = { ...middleFit([{ x: 0, y: 0, w, h: w }], [], [{ x: w - soundSize, y: 0, w: soundSize, h: soundSize }], 6, outside), s: w, sound: soundSize };
 			const r = lensRing(fit.r).r0;
-			if (turning) view = { ...view, centre: [(now * TURN) / 1000, TILT] };
+			if (turning) turn(now);
 			const { centre, zoom } = view;
 			radius = r * zoom;
 			const proj = geoOrthographic().rotate([-centre[0], -centre[1]]).scale(r * zoom).translate([fit.x, fit.y]).clipAngle(90).precision(0);
@@ -219,9 +269,10 @@
 </div>
 
 <style>
+	/* The page can set the size of the globe (item J). */
 	.globe-stage {
 		position: relative;
-		width: min(100%, 26rem, 40dvh);
+		width: var(--globe-size, min(100%, 26rem, 40dvh));
 		margin: 0 auto;
 	}
 

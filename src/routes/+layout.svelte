@@ -149,6 +149,17 @@
 		grid-template-rows: minmax(0, 1fr);
 	}
 
+	/* The start screen (item J) fills main, so its two groups spread over the height. From 60rem it uses the full width. */
+	.page:has(:global(.start-b)) main {
+		grid-template-rows: minmax(0, 1fr);
+	}
+
+	@media (min-width: 60rem) {
+		.page:has(:global(.start-b)) {
+			max-width: none;
+		}
+	}
+
 	/* A map screen fills the window, so the frame around it hides. */
 	.page:has(:global(.stage)) > :not(main) {
 		display: none;

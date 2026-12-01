@@ -37,11 +37,11 @@ const STAMP_KEY = 'wunderlost-stamped';
  * E1: true on the first call for `date` in this browser, so the screen stamps in once a day.
  * False when the storage fails: then the screen shows at once.
  */
-export function firstView(date: string, storage: () => Pick<Storage, 'getItem' | 'setItem'>): boolean {
+export function firstView(date: string, storage: () => Pick<Storage, 'getItem' | 'setItem'>, key = STAMP_KEY): boolean {
 	try {
 		const store = storage();
-		if (store.getItem(STAMP_KEY) === date) return false;
-		store.setItem(STAMP_KEY, date);
+		if (store.getItem(key) === date) return false;
+		store.setItem(key, date);
 		return true;
 	} catch {
 		return false;
@@ -54,8 +54,13 @@ const nameOf = (code: string) => names.get(code) ?? code;
 export const NUMERALS = ['I', 'II', 'III', 'IV', 'V'];
 
 const WORDS = ['no', 'one', 'two', 'three', 'four', 'five'];
+/** The number word of `n`: "five", or "Five" with `capital`. */
+export const numberWord = (n: number, capital = false) => {
+	const word = WORDS[n] ?? String(n);
+	return capital ? word[0].toUpperCase() + word.slice(1) : word;
+};
 /** "a voyage of five legs": the answered questions are the legs of the voyage, on the score card (item I). */
-export const voyageLegs = (n: number) => `a voyage of ${WORDS[n] ?? n} leg${n === 1 ? '' : 's'}`;
+export const voyageLegs = (n: number) => `a voyage of ${numberWord(n)} leg${n === 1 ? '' : 's'}`;
 
 export type LogEntry = {
 	numeral: string;

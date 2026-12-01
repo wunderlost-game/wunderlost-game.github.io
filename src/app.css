@@ -285,8 +285,9 @@ h1:focus {
 	visibility: hidden;
 }
 
+/* No fill after the end: the part goes back to its own styles, so a hover or press transform works after the stamp (item J). */
 .stamp-in {
-	animation: stamp-in 260ms cubic-bezier(0.2, 0.8, 0.3, 1.2) both;
+	animation: stamp-in 260ms cubic-bezier(0.2, 0.8, 0.3, 1.2) backwards;
 }
 
 @keyframes stamp-in {

@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import type { Puzzle, Reveal } from '../api/types';
-import { bandOf, betterThan, firstView, logEntries, rankOf, voyageLegs } from './end';
+import { bandOf, betterThan, firstView, logEntries, numberWord, rankOf, voyageLegs } from './end';
 
 describe('rankOf', () => {
 	it.each([
@@ -110,5 +110,26 @@ describe('logEntries', () => {
 			lost: false, note: 'Brie is from France.'
 		});
 		expect(second).toMatchObject({ numeral: 'III', label: 'Flags', multiplier: '×0', lost: true, missed: [{ code: 'JPN', name: 'Japan' }] });
+	});
+});
+
+describe('numberWord (item J: the premise line)', () => {
+	it('gives the number word, with a capital on request', () => {
+		expect(numberWord(5)).toBe('five');
+		expect(numberWord(5, true)).toBe('Five');
+		expect(numberWord(3, true)).toBe('Three');
+		expect(numberWord(12)).toBe('12');
+	});
+});
+
+describe('firstView with two keys (item J: the start screen has its own key)', () => {
+	it('keeps the key of the end screen when the start screen uses its key', () => {
+		const data = new Map<string, string>();
+		const store = { getItem: (k: string) => data.get(k) ?? null, setItem: (k: string, v: string) => void data.set(k, v) };
+		expect(firstView('2026-12-01', () => store, 'wunderlost-start-stamped')).toBe(true);
+		expect(data.get('wunderlost-stamped')).toBeUndefined();
+		expect(firstView('2026-12-01', () => store)).toBe(true);
+		expect(firstView('2026-12-01', () => store, 'wunderlost-start-stamped')).toBe(false);
+		expect(firstView('2026-12-01', () => store)).toBe(false);
 	});
 });
