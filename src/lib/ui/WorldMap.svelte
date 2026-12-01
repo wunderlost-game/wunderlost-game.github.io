@@ -68,6 +68,8 @@
 	import { clipToCap, d3Winding, drawAmount, drawStep, fitFactor, globeEdge, globeZoom, horizonAngle, inkOf, isFacing, landFeatures, middle, middleFit, shapeLabel, tallFit, washOf, type Circle, type MapShape, type Wash } from '#lib/game/map';
 	import { MARK_FILE_FROM, MARK_GAP_PX, MARK_MIN, MARK_SIZES, MARK_SPACING, MARK_STEPS, RIPPLE_FACTORS } from '#lib/game/marks.js';
 	import { ART_BOX, SEA_ART, drawSvg, rhumbLines, seaArt } from '#lib/game/sea.js';
+	import { RIVER_TILES, readRivers, tilesAround } from '#lib/game/rivers.js';
+	import RIVER_TILE_KEYS from '#lib/game/river-tiles.json';
 	import { PASSES, SETTLED, cover, hatchLines, ochreWindow, shadeAt, strength, sweepBox, type Box, type Shade } from '#lib/game/charcoal';
 	import { TURN_MS, revealAt } from '#lib/game/sound';
 	import LensRing, { type DialMove } from './LensRing.svelte';
@@ -959,6 +961,10 @@
 							features10: { type: 'geojson', data: empty },
 							// The two finest levels of marks (item K, D2): they load only near the zoom where they show (showFeatures).
 							featuresFine: { type: 'geojson', data: empty },
+							// The rivers (item K, R1): packed files that the game unpacks (loadRivers), so they start with no data.
+							rivers4: { type: 'geojson', data: empty },
+							rivers16: { type: 'geojson', data: empty },
+							rivers64: { type: 'geojson', data: empty },
 							// The faint mountain marks of the start zoom: a small file, so it loads with the globe.
 							start: { type: 'geojson', data: asset('map/start.json') },
 							// The sea art shows at the start zoom, so it loads with the globe too.
@@ -1047,7 +1053,13 @@
 						// When the 10m rivers and lakes are ready, they replace the others from DETAIL_ZOOM.
 						loadOnce(globe, 'features10', () => handOver(globe, WATER.map(({ layer }) => layer), 'features'));
 					}
-					if (globe.getZoom() >= featureBase + FEATURE_LOAD) loadOnce(globe, 'features');
+					if (globe.getZoom() >= featureBase + FEATURE_LOAD) {
+						loadOnce(globe, 'features');
+						// The 4× level of the rivers loads with the features, as the Natural Earth rivers did (item K, R1).
+						loadRivers(globe, 4, ['']);
+					}
+					// The river tiles load at the end of a move, as the late files do, so a failed tile tries again only once a move.
+					loadRiverTiles(globe);
 				});
 
 				const hitAt = (event: MapMouseEvent) => {
@@ -1282,7 +1294,7 @@
 	};
 
 	/**
-	 * The lakes and rivers of one source. A lake has the sea colour, a ripple line inside its edge and an ink edge (owner pick,
+	 * The lakes of one source. A lake has the sea colour, a ripple line inside its edge and an ink edge (owner pick,
 	 * 2026-11-29). MapLibre turns each outer ring the same way, so a positive offset puts the ripple line inside the lake.
 	 * The ripple line of a lake waits until the lake is wide enough on the screen (r, features.js): before that, it crosses the edge.
 	 * Each value of r has its own layer, because a change of a paint value that uses the data makes MapLibre load the source again.
@@ -1295,14 +1307,26 @@
 			layer: { id: id(`lake-ripple-${r}`), type: 'line', source, minzoom, filter: ['all', ['==', ['get', 'k'], 'lake'], ['==', ['get', 'r'], r]], layout: { 'line-join': 'round' }, paint: { 'line-color': mix(sea, ink, 0.45), 'line-width': 0.6, 'line-offset': 2.8, 'line-opacity': 0 } }
 		}));
 		const edges = [2, 3].map((z): Feature => ({ z, layer: { id: id(`lake-edge-${z}`), type: 'line', source, minzoom, filter: kindOf('lake', z), paint: { 'line-color': ink, 'line-width': 0.8, 'line-opacity': 0 } } }));
-		const rivers = [2, 3].map((z): Feature => ({
-			z,
-			layer: { id: id(`river-${z}`), type: 'line', source, minzoom, filter: kindOf('river', z), layout: { 'line-cap': 'round' }, paint: { 'line-color': blue, 'line-width': z === 2 ? 0.9 : 0.6, 'line-opacity': 0 } }
-		}));
-		return [...lakes, ...ripples, ...edges, ...rivers];
+		return [...lakes, ...ripples, ...edges];
 	}
-	/** The rivers and lakes of map/features.json. The 10m rivers and lakes replace them from DETAIL_ZOOM, when they are loaded. */
+	/** The lakes of map/features.json. The 10m lakes replace them from DETAIL_ZOOM, when they are loaded. */
 	const WATER = waterOf('features');
+	/**
+	 * The rivers (item K, owner pick R1): HydroRIVERS in three levels, from 4×, 16× and 64× of the start zoom. A level holds the
+	 * rivers of the coarser levels too, with finer lines, so it replaces them (until). The width of a line comes from the file (w),
+	 * and a wide river goes over a small one (line-sort-key).
+	 */
+	const RIVERS = ([4, 16, 64] as const).map((z, i, all): Feature => ({
+		z,
+		until: all[i + 1],
+		layer: {
+			id: `river-${z}`,
+			type: 'line',
+			source: `rivers${z}`,
+			layout: { 'line-cap': 'round', 'line-join': 'round', 'line-sort-key': ['get', 'w'] },
+			paint: { 'line-color': blue, 'line-width': ['get', 'w'], 'line-opacity': 0 }
+		}
+	}));
 
 	/**
 	 * The minzoom of the layers of a fine level of marks (features-fine.json): the floor of its screen gate (showFeatures) at 60°
@@ -1341,7 +1365,8 @@
 		),
 		// The rivers and lakes come after the marks, so no mark covers a lake (owner, 2026-11-30: "the lakes appear and
 		// dissapear at different zoom levels"; under the marks of the forests, the lakes of Finland went at ×3.6 and came back at ×9).
-		// The city marks stay above them.
+		// The city marks stay above them. The rivers go under the lakes: HydroRIVERS has lines through the lakes (item K, R1).
+		...RIVERS,
 		...WATER,
 		...waterOf('features10', DETAIL_ZOOM - 1),
 		{ z: 4, layer: markOf('city', 'city', ['==', ['get', 'k'], 'city']) }
@@ -1413,10 +1438,14 @@
 		// On the globe, 1° is 512 · 2^zoom / (360 · cos(latitude of the centre)) pixels.
 		const apart = (spacing: number, gap: number) => Math.log2((gap * 360 * Math.cos((latitude * Math.PI) / 180)) / (512 * MARK_MIN * spacing));
 		for (const { z, until = Infinity, spacing, gap, delay = 0, opacity = 1, layer } of FEATURES) {
-			const from = Math.max(featureBase + Math.log2(z), spacing && gap ? apart(spacing, gap) : -Infinity) + delay;
+			const river = layer.type === 'line' && layer.source.startsWith('rivers');
+			const from = river ? riverGate(z) : Math.max(featureBase + Math.log2(z), spacing && gap ? apart(spacing, gap) : -Infinity) + delay;
 			// The fine marks load 0.3 MapLibre zoom before their first layer shows, as the features file does (FEATURE_LOAD).
 			if (layer.source === 'featuresFine' && zoom >= from - 0.3) loadOnce(globe, 'featuresFine');
-			const on = zoom >= from && zoom < featureBase + Math.log2(until);
+			// A level of rivers stays until the finer level has the files of its tiles of the view, so the rivers do not go while
+			// tiles load. MapLibre draws the new files a few frames later, while the coarse level fades out.
+			const end = river && until < Infinity ? riverGate(until) : featureBase + Math.log2(until);
+			const on = zoom >= from && (zoom < end || (river && !riversReady(globe, until)));
 			if (on === shown.has(layer.id)) continue;
 			if (on) shown.add(layer.id);
 			else shown.delete(layer.id);
@@ -1426,6 +1455,74 @@
 				if (on) globe.setPaintProperty(layer.id, 'icon-opacity', opacity);
 				drawMarks(globe);
 			}
+		}
+	}
+
+	/** The size of the view in degrees of latitude: half its diagonal, at the scale of the centre (viewOf), `margin` times. */
+	function viewDegrees(globe: GlobeMap, margin: number) {
+		const canvas = globe.getCanvas();
+		return (margin * Math.hypot(canvas.width, canvas.height) * 90) / globe.getPixelRatio() / Math.PI / viewOf(globe).radius;
+	}
+	/** The tiles of each tiled level of the rivers that have rivers (river-tiles.json). */
+	const RIVER_TILE_SETS = { 16: new Set(RIVER_TILE_KEYS[16]), 64: new Set(RIVER_TILE_KEYS[64]) };
+	/** The river tiles of level z that have rivers near the view. */
+	function riverTiles(globe: GlobeMap, z: keyof typeof RIVER_TILES, margin: number) {
+		const { lng, lat } = globe.getCenter();
+		return tilesAround([lng, lat], viewDegrees(globe, margin), RIVER_TILES[z]).filter((key) => RIVER_TILE_SETS[z].has(key));
+	}
+	/** True when level z of the rivers has all its tiles of the view, or has no tiles. */
+	function riversReady(globe: GlobeMap, z: number) {
+		if (!(z in RIVER_TILES)) return true;
+		const files = riverFiles.get(z);
+		return riverTiles(globe, z as keyof typeof RIVER_TILES, 1).every((key) => files?.has(key));
+	}
+	/**
+	 * The MapLibre zoom from which the river level z shows: z times the start zoom, but at the latest half a zoom level before
+	 * MAX_ZOOM. A large screen starts at a larger zoom, so on a desktop the deepest zoom is only approximately 40× to 56× of the
+	 * start zoom, and the 64× level showed nowhere.
+	 */
+	function riverGate(z: number) {
+		return Math.min(featureBase + Math.log2(z), MAX_ZOOM - 0.5);
+	}
+	/** Loads the river tiles near the view (half a view more on each side) from 0.3 MapLibre zoom before their level shows. */
+	function loadRiverTiles(globe: GlobeMap) {
+		for (const z of [16, 64] as const) if (globe.getZoom() >= riverGate(z) - 0.3) loadRivers(globe, z, riverTiles(globe, z, 2));
+	}
+
+	/** The river files of each level that loaded, by tile key ('' for the one file of the 4× level), and the files that load now. */
+	const riverFiles = new Map<number, Map<string, FeatureCollection['features']>>([4, 16, 64].map((z) => [z, new Map()]));
+	const riverWanted = new Map<number, Set<string>>();
+	const riverLoading = new Set<string>();
+	/**
+	 * Loads the river files `keys` of level z, unpacks them (readRivers) and gives the source of the level the files near the view.
+	 * The files of the tiles that are not near the view go, so the memory does not grow while the player looks round the world.
+	 * HydroRIVERS licence, clause 2.1.3: the files are packed, not GeoJSON, and no page links to them.
+	 */
+	function loadRivers(globe: GlobeMap, z: number, keys: string[]) {
+		const files = riverFiles.get(z);
+		if (!files) return;
+		riverWanted.set(z, new Set(keys));
+		for (const key of keys) {
+			const path = key ? `map/rivers-${z}/${key}.bin` : `map/rivers-${z}.bin`;
+			if (files.has(key) || riverLoading.has(path)) continue;
+			riverLoading.add(path);
+			fetch(asset(path as Parameters<typeof asset>[0]))
+				.then((response) => {
+					if (!response.ok) throw new Error(`${path}: HTTP ${response.status}`);
+					return response.arrayBuffer();
+				})
+				.then(readRivers)
+				.then(({ features }) => {
+					const wanted = riverWanted.get(z);
+					if (!globe.style || !wanted?.has(key)) return;
+					files.set(key, features);
+					for (const old of files.keys()) if (!wanted.has(old)) files.delete(old);
+					void globe.getSource<GeoJSONSource>(`rivers${z}`)?.setData({ type: 'FeatureCollection', features: [...files.values()].flat() });
+					showFeatures(globe);
+				})
+				// The next move tries again.
+				.catch((error: unknown) => console.error(error))
+				.finally(() => riverLoading.delete(path));
 		}
 	}
 
@@ -1527,7 +1624,7 @@
 	 * globe, a plain drag north or south changes the zoom, so a drag near DETAIL_ZOOM crosses it again and again.
 	 */
 	function levelOpacity(source: string, on: number): number | ExpressionSpecification {
-		if (!on) return 0;
+		if (!on || source.startsWith('rivers')) return on;
 		if (source === 'detail' || source === 'features10') return ['step', ['zoom'], 0, DETAIL_ZOOM, on];
 		const ready = source === 'land' ? detailState === 'done' : lateState.features10 === 'done';
 		return ready ? ['step', ['zoom'], on, DETAIL_ZOOM, 0] : on;

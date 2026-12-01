@@ -36,5 +36,40 @@
 		<li>The site has no analytics. It loads no fonts, scripts or trackers from other companies.</li>
 	</ul>
 
-	<p class="muted">Map data: Natural Earth (public domain).</p>
+	<h2 id="map-data">Map data</h2>
+	<p class="muted">
+		Map data: Natural Earth (public domain). Rivers: HydroRIVERS (Lehner and Grill, 2013), from the HydroSHEDS version 1 database,
+		<a href="https://www.hydrosheds.org">www.hydrosheds.org</a>.
+	</p>
+	<!-- The credit that the HydroSHEDS v1 License Agreement asks for (Exhibit B), word for word (item K, R1). -->
+	<p class="muted">
+		This product Wunderlost incorporates data from the HydroSHEDS version 1 database which is © World Wildlife Fund, Inc.
+		(2006-2022) and has been used herein under license. WWF has not evaluated the data as altered and incorporated within
+		Wunderlost, and therefore gives no warranty regarding its accuracy, completeness, currency or suitability for any particular
+		purpose. Portions of the HydroSHEDS v1 database incorporate data which are the intellectual property rights of © USGS
+		(2006-2008), NASA (2000-2005), ESRI (1992-1998), CIAT (2004-2006), UNEP-WCMC (1993), WWF (2004), Commonwealth of
+		Australia (2007), and Her Royal Majesty and the British Crown and are used under license. The HydroSHEDS v1 database and
+		more information are available at https://www.hydrosheds.org.
+	</p>
+	<ul class="muted">
+		<li>
+			Lehner, B., Grill, G. (2013): Global river hydrography and network routing: baseline data and new approaches to study the
+			world's large river systems. Hydrological Processes, 27(15): 2171–2186.
+		</li>
+		<li>
+			Lehner, B., Verdin, K., Jarvis, A. (2008): New global hydrography derived from spaceborne elevation data. Eos,
+			Transactions, AGU, 89(10): 93-94.
+		</li>
+	</ul>
+
+	<!-- HydroSHEDS v1 License Agreement, clauses 2.1.2 and 2.1.3: the terms for the players. Draft: the owner reviews it. -->
+	<h2 id="map-data-terms">Map data terms</h2>
+	<p>These terms are for the river data of the map. The river data comes from HydroRIVERS.</p>
+	<ul>
+		<li>You can use the river data only in Wunderlost, when you play the game.</li>
+		<li>Do not copy, extract or download the river data or a part of it.</li>
+		<li>Do not give, sell or share the river data with other persons, alone or as a part of a different product.</li>
+		<li>Do not decompile, reverse engineer or disassemble the river data or the files that hold it.</li>
+		<li>WWF gives no warranty for the river data. See the credit in "Map data".</li>
+	</ul>
 </article>

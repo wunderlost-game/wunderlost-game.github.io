@@ -16,8 +16,11 @@ const data = JSON.parse(text);
 const fine = JSON.parse(readFileSync(FINE, 'utf8'));
 const isOnLand = landTester(JSON.parse(readFileSync('static/map/world.json', 'utf8')));
 
-/** The zoom (a factor of the start zoom) from which each kind shows (owner rules). A smaller group of marks shows from 4× or 16× (D2). */
-const ZOOMS = { river: [2, 3], lake: [2, 3], peak: [2, 4, 16], forest: [3, 4, 16], dune: [3, 4, 16], city: [4] };
+/**
+ * The zoom (a factor of the start zoom) from which each kind shows (owner rules). A smaller group of marks shows from 4× or 16× (D2).
+ * The files have no rivers: HydroRIVERS draws them (scripts/map/rivers.js, item K, R1).
+ */
+const ZOOMS = { lake: [2, 3], peak: [2, 4, 16], forest: [3, 4, 16], dune: [3, 4, 16], city: [4] };
 const POINTS = ['city', 'peak', 'forest', 'dune'];
 const GROUPS = /** @type {const} */ (['peak', 'forest', 'dune']);
 const degrees = (/** @type {number[]} */ a, /** @type {number[]} */ b) => (geoDistance(/** @type {[number, number]} */ (a), /** @type {[number, number]} */ (b)) * 180) / Math.PI;
@@ -66,61 +69,6 @@ function inRing(/** @type {number[]} */ [x, y], /** @type {number[][]} */ ring) 
 	return yes;
 }
 
-/** The distance in degrees from a point to a line (flat, on longitude and latitude: good enough for short distances). */
-function toLine(/** @type {number[]} */ [x, y], /** @type {number[][]} */ line) {
-	let best = Infinity;
-	for (let i = 0; i < line.length; i++) {
-		const [ax, ay] = line[i];
-		const [bx, by] = line[Math.min(i + 1, line.length - 1)];
-		const length = (bx - ax) ** 2 + (by - ay) ** 2;
-		const t = length ? Math.max(0, Math.min(1, ((x - ax) * (bx - ax) + (y - ay) * (by - ay)) / length)) : 0;
-		best = Math.min(best, Math.hypot(x - ax - t * (bx - ax), y - ay - t * (by - ay)));
-	}
-	return best;
-}
-
-/** The river lines of a file, each with its zoom. */
-const riversOf = (/** @type {{ features: any[] }} */ file) =>
-	file.features.filter((f) => f.properties.k === 'river').flatMap((f) => f.geometry.coordinates.map((/** @type {number[][]} */ line) => ({ line, z: f.properties.z })));
-/** The outer rings of the lakes of a file, each with its zoom. */
-const lakesOf = (/** @type {{ features: any[] }} */ file) =>
-	file.features.filter((f) => f.properties.k === 'lake').flatMap((f) => f.geometry.coordinates.map((/** @type {number[][][]} */ [ring]) => ({ ring, z: f.properties.z })));
-const lengthOf = (/** @type {number[][]} */ line) => line.slice(1).reduce((n, p, i) => n + Math.hypot(p[0] - line[i][0], p[1] - line[i][1]), 0);
-
-/**
- * The short river lines that join nothing at either end: no other river, no lake and no coast that shows with them.
- * @param {{ features: any[] }} file
- * @param {number} short a line at least this long, in degrees, can stand alone
- */
-function floatingRivers(file, short) {
-	const [rivers, lakes] = [riversOf(file), lakesOf(file)];
-	const near = 0.05;
-	const atCoast = (/** @type {number[]} */ [x, y]) =>
-		[[0, 0], ...Array.from({ length: 8 }, (_, i) => [0.1 * Math.cos((i * Math.PI) / 4), 0.1 * Math.sin((i * Math.PI) / 4)])].some(
-			([dx, dy]) => !isOnLand(/** @type {[number, number]} */ ([x + dx, y + dy]))
-		);
-	const joins = (/** @type {number[]} */ end, /** @type {{ line: number[][], z: number }} */ self) =>
-		rivers.some((r) => r !== self && r.z <= self.z && toLine(end, r.line) < near) ||
-		lakes.some((l) => l.z <= self.z && (inRing(end, l.ring) || toLine(end, l.ring) < near)) ||
-		atCoast(end);
-	return rivers.filter((r) => lengthOf(r.line) < short && !joins(r.line[0], r) && !joins(r.line[r.line.length - 1], r)).map((r) => [r.z, r.line[0], Math.round(lengthOf(r.line) * 100) / 100]);
-}
-
-/** The river points (not the ends) inside a lake of the map, at any zoom: a river line must not cross a lake when the lake shows. */
-const riversInLakes = (/** @type {{ features: any[] }} */ file) => {
-	const lakes = lakesOf(file);
-	return riversOf(file).flatMap((r) => r.line.slice(1, -1).filter((p) => lakes.some((l) => inRing(p, l.ring) && toLine(p, l.ring) > 0.05)).map((p) => [r.z, p]));
-};
-
-/** The short river pieces that leave a lake and go back into it: hairs on the lake edge (review, 2026-11-29). */
-const lakeHairs = (/** @type {{ features: any[] }} */ file, /** @type {number} */ short) => {
-	const lakes = lakesOf(file);
-	const edgeOf = (/** @type {number[]} */ p) => lakes.findIndex((l) => toLine(p, l.ring) < 0.01);
-	return riversOf(file)
-		.filter((r) => lengthOf(r.line) < short && edgeOf(r.line[0]) >= 0 && edgeOf(r.line[0]) === edgeOf(r.line[r.line.length - 1]))
-		.map((r) => [r.z, r.line[0], Math.round(lengthOf(r.line) * 100) / 100]);
-};
-
 /**
  * The least distance between two marks of one level: the grid minimum, less the random offset of two marks and the rounding.
  * The levels before MARK_FILE_FROM move as in 0.7 (MARK_JITTER of their finest spacing), the others by MARK_JITTER of the finest
@@ -132,7 +80,7 @@ const levelGap = (/** @type {number[]} */ spacing, /** @type {number} */ level) 
 const leastGap = (/** @type {number[]} */ spacing, /** @type {number} */ level) => Math.min(...spacing.slice(0, level + 1).map((_, l) => levelGap(spacing, l)));
 
 describe(FILE, () => {
-	it('is a GeoJSON collection with the six kinds', () => {
+	it('is a GeoJSON collection with the five kinds, and no rivers (item K, R1)', () => {
 		expect(data.type).toBe('FeatureCollection');
 		expect(new Set(data.features.map((f) => f.properties.k))).toEqual(new Set(Object.keys(ZOOMS)));
 	});
@@ -277,22 +225,6 @@ describe(FILE, () => {
 				expect(gap, `${k} level ${level}`).toBeGreaterThanOrEqual(leastGap(spacing, level));
 			});
 		}
-	});
-
-	it('draws the big rivers through the reservoirs that the map does not draw, so they do not break (owner review, 2026-11-29)', () => {
-		const shows = (/** @type {number[]} */ point, /** @type {number} */ z) => riversOf(data).some((r) => r.z <= z && toLine(point, r.line) < 0.05);
-		expect(shows([32.42, 22.67], 2), 'Nile in Lake Nasser').toBe(true);
-		expect(shows([-99.31, 43.51], 2), 'Missouri in Lake Francis Case').toBe(true);
-		expect(shows([-118.2, 48.4], 3), 'Columbia in Lake Roosevelt').toBe(true);
-	});
-
-	it('draws no river across a lake of the map, and no short hair out of a lake and back', () => {
-		expect(riversInLakes(data)).toEqual([]);
-		expect(lakeHairs(data, 3)).toEqual([]);
-	});
-
-	it('keeps no short piece of river that joins nothing: each piece meets a river, a lake or the coast (owner review, 2026-11-29)', () => {
-		expect(floatingRivers(data, 3)).toEqual([]);
 	});
 
 	it('shows the ripple line of a lake only when the lake is wide enough, so the line stays inside the lake', () => {
@@ -597,24 +529,16 @@ describe(DETAIL, () => {
 	const vertices = (/** @type {{ features: any[] }} */ file, /** @type {string} */ k, /** @type {number} */ z) =>
 		file.features.filter((f) => f.properties.k === k && f.properties.z === z).reduce((n, f) => n + f.geometry.coordinates.flat(f.geometry.type === 'MultiPolygon' ? 2 : 1).length, 0);
 
-	it('has only rivers and lakes, with no names, from the same zooms', () => {
-		expect(new Set(detail.features.map((f) => f.properties.k))).toEqual(new Set(['river', 'lake']));
+	it('has only lakes, with no names, from the same zooms: HydroRIVERS draws the rivers (item K, R1)', () => {
+		expect(new Set(detail.features.map((f) => f.properties.k))).toEqual(new Set(['lake']));
 		for (const { properties: p } of detail.features) {
-			expect(Object.keys(p).sort()).toEqual(p.k === 'lake' ? ['k', 'r', 'z'] : ['k', 'z']);
+			expect(Object.keys(p).sort()).toEqual(['k', 'r', 'z']);
 			expect(ZOOMS[/** @type {keyof ZOOMS} */ (p.k)]).toContain(p.z);
 		}
 	});
 
-	it('keeps the rivers in one piece too: through the reservoirs, not across the lakes, with no short piece that joins nothing (owner review, 2026-11-29)', () => {
-		const shows = (/** @type {number[]} */ point) => riversOf(detail).some((r) => toLine(point, r.line) < 0.05);
-		expect(shows([32.42, 22.67]), 'Nile in Lake Nasser').toBe(true);
-		expect(riversInLakes(detail)).toEqual([]);
-		expect(lakeHairs(detail, 1)).toEqual([]);
-		expect(floatingRivers(detail, 1)).toEqual([]);
-	});
-
-	it('has more detailed lines than the base file (owner request: more accurate rivers)', () => {
-		for (const [k, z] of /** @type {const} */ ([['river', 2], ['river', 3], ['lake', 2], ['lake', 3]]))
+	it('has more detailed lakes than the base file', () => {
+		for (const [k, z] of /** @type {const} */ ([['lake', 2], ['lake', 3]]))
 			expect(vertices(detail, k, z), `${k} ${z}`).toBeGreaterThan(2 * vertices(data, k, z));
 	});
 
