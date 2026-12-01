@@ -12,11 +12,13 @@
 	// The lens ring (owner picks M, R1 and H1, 2026-11-30): the zoom ring around the circle of each globe, with the zoom number on a
 	// plate beside the red mark, and the + and − caps at the bottom right. The same part is on every globe, so the globes cannot
 	// drift apart. The control code is the code of the corner dial before (ZoomDial), from makeRing of the page zoom-dial.html.
-	// The ring drag is from the page lens-ring.html. Each whole step of the zoom plays the ratchet click of ticks.ts.
+	// The ring drag is from the page lens-ring.html. Item H (owner picks S1, P1 and A0, 2026-12-01): the ring has marks at round
+	// numbers (marksOf). The caps, the keys and a drag go to the marks. Each mark that the zoom passes plays the ratchet click of
+	// ticks.ts, and the plate shows its number in the same frame.
 	import '@fontsource/alegreya-sans/500.css';
 	import { onMount } from 'svelte';
 	import { prefersReducedMotion } from 'svelte/motion';
-	import { NOTCH, ZOOM_SLOW, angleAt, clampStep, dragTo, factorText, lensRing, nextNotch, notchAt, ringSvg, stopMotion, turnOf } from '#lib/game/dial';
+	import { NOTCH, ZOOM_SLOW, angleAt, dragTo, lensRing, markAt, markBelow, marksOf, nextMark, passedMarks, ringSvg, stopMotion, turnOf } from '#lib/game/dial';
 	import { audio } from '#lib/game/sound';
 	import { clickPlayer, dueClicks, follow, follower, ticker } from '#lib/game/ticks';
 
@@ -24,7 +26,7 @@
 	const FRAME_MS = 1000 / 12;
 	/** A turn starts after this many degrees, so a tap does not turn the ring. */
 	const DEAD = 4;
-	/** The detent: the ring goes this many degrees past the notch and springs back after SPRING_MS. */
+	/** The detent: the ring goes this many degrees past the mark and springs back after SPRING_MS. */
 	const OVER = 1.8;
 	const SPRING_MS = 70;
 
@@ -49,11 +51,13 @@
 	const pad = $derived(Math.max(16, 12 * g.u + 2));
 	let box = $state<HTMLDivElement>();
 	let svg = $state<SVGSVGElement>();
-	/** The step of the ring now, for the screen reader and the number on the plate. */
+	/** The step of the ring now, for the screen reader. */
 	let now = $state(0);
 	/** The cap that is down while its move runs. */
 	let pressed = $state<'in' | 'out' | null>(null);
-	const factor = $derived(factorText(now));
+	const marks = $derived(marksOf(max));
+	/** The number on the plate: the last mark that the zoom passed (P1). */
+	let label = $state('1');
 	let timer: ReturnType<typeof setTimeout> | undefined;
 	let lift: ReturnType<typeof setTimeout> | undefined;
 	const d = {
@@ -83,11 +87,14 @@
 		hearFrame ||= requestAnimationFrame(hear);
 	};
 
-	/** The clicks follow the zoom on each frame: one for each whole step, harder for a faster zoom. */
+	/** The plate and the clicks follow the zoom on each frame: one click for each mark, harder for a faster zoom. */
 	const heard = follower();
 	const ticks = ticker();
 	let hearFrame = 0;
 	let heardAt = 0;
+	/** The zoom where the plate last looked for marks, and the end of the ring then. */
+	let seen = 0;
+	let seenEnd = NaN;
 	function hear(time: number) {
 		hearFrame = 0;
 		const z = d.pos;
@@ -95,13 +102,20 @@
 		follow(heard, z, heardAt ? (time - heardAt) / 1000 : 1 / 60, ZOOM_SLOW);
 		heardAt = time;
 		if (changed) {
+			// The end of the play map moves with the latitude: while the player pans at the end, the zoom stays at the end, and
+			// that is no new mark.
+			const riding = Math.abs(seen - seenEnd) < 1e-6 && Math.abs(z - max) < 1e-6;
+			const list = riding ? marks.filter((m) => !m.end) : marks;
+			const passed = passedMarks(list, seen, z);
+			if (passed.length) label = passed[passed.length - 1].label;
+			[seen, seenEnd] = [z, max];
 			const c = audio();
 			// With no sound, the clicks start again from this zoom when the sound comes on. A held audio clock does not move, so
 			// clicks for it would all play at once later.
 			if (c?.state !== 'running') ticks.z = z;
 			else {
 				if (clicks?.audio !== c) clicks = { audio: c, play: clickPlayer(c, c.destination) };
-				for (const click of dueClicks(ticks, z, heard.dir, heard.s, c.currentTime)) clicks.play(click);
+				for (const click of dueClicks(ticks, z, heard.dir, heard.s, c.currentTime, list)) clicks.play(click);
 			}
 		}
 		if (changed || heard.s > 0.002) hearFrame = requestAnimationFrame(hear);
@@ -144,9 +158,9 @@
 	/** The step where the ring goes now: the end of the last move in the queue. */
 	const last = () => (d.queue.length ? d.queue[d.queue.length - 1].to : d.step);
 
-	/** Turns the ring to the notch nearest `to`. `home`: back to the start view, also when the zoom is there. False when nothing moves. */
+	/** Turns the ring to the step `to` (a mark). `home`: back to the start view, also when the zoom is there. False when nothing moves. */
 	function go(to: number, home = false): boolean {
-		to = clampStep(to, max);
+		to = Math.max(0, Math.min(max, to));
 		if (to === last() && !home) return false;
 		d.step = to;
 		if (home) d.queue = [];
@@ -155,19 +169,19 @@
 		return true;
 	}
 
-	/** A cap goes one step: to the next notch, also when a wheel or a pinch left the zoom between two notches. */
+	/** A cap goes to the next mark, also when a wheel or a pinch left the zoom between two marks. */
 	function press(cap: 'in' | 'out') {
 		clearTimeout(lift);
 		pressed = cap;
 		// At an end, the cap still goes down and comes up.
-		if (!go(nextNotch(last(), cap === 'in' ? 1 : -1))) lift = setTimeout(() => (pressed = null), FRAME_MS);
+		if (!go(nextMark(last(), cap === 'in' ? 1 : -1, max))) lift = setTimeout(() => (pressed = null), FRAME_MS);
 	}
 
 	function key(e: KeyboardEvent) {
 		const k = ({ ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1 } as Record<string, number>)[e.key];
 		if (k) {
 			e.preventDefault();
-			go(nextNotch(last(), k));
+			go(nextMark(last(), k, max));
 		}
 		if (e.key === 'Home') {
 			e.preventDefault();
@@ -195,10 +209,10 @@
 		d.drag.last = to;
 		d.drag.moved += Math.abs(turnOf(from, to));
 		if (d.drag.moved < DEAD) return;
-		// The ring follows the finger round the circle (R1). The map steps when the nearest notch changes.
+		// The ring follows the finger round the circle (R1). The map steps when the nearest mark changes.
 		d.rot = dragTo(d.rot, from, to, max);
-		const notch = notchAt(d.rot, max);
-		if (notch !== d.step) go(notch);
+		const mark = markAt(d.rot, max);
+		if (mark !== d.step) go(mark);
 		if (!d.busy) draw();
 	}
 
@@ -213,14 +227,17 @@
 
 	/**
 	 * Shows the zoom `pos` (steps) of the globe, when the player zooms it another way. `quiet`: a move of the code (a turn of the
-	 * reveal, a fold, the tour) makes no clicks.
+	 * reveal, a fold, the tour) makes no clicks, and the plate shows the mark at or below the zoom.
 	 */
 	export function sync(pos: number, quiet = false) {
 		if (quiet) {
 			Object.assign(heard, { z: pos, v: 0, s: 0 });
 			ticks.z = pos;
+			[seen, seenEnd] = [pos, max];
+			label = markBelow(marks, pos).label;
 		}
-		if (d.busy || d.drag || Math.abs(pos - d.pos) < 0.002) return;
+		// A small move that passes a mark still counts: a wheel zoom out stopped a hair above ×1, and the plate stayed at 1.5.
+		if (d.busy || d.drag || (Math.abs(pos - d.pos) < 0.002 && !passedMarks(marks, d.pos, pos).length)) return;
 		d.pos = pos;
 		d.step = Math.min(max, pos);
 		d.rot = NOTCH * pos;
@@ -260,7 +277,7 @@
 		aria-valuemin={0}
 		aria-valuemax={Math.round(max * 100) / 100}
 		aria-valuenow={Math.round(now * 100) / 100}
-		aria-valuetext="×{factor}"
+		aria-valuetext="×{label}"
 		onkeydown={key}
 	></div>
 	{#snippet cap(i: number)}
@@ -273,8 +290,8 @@
 	<!-- The Tab order follows the screen from the top: the + cap, the plate, the − cap. -->
 	{@render cap(0)}
 	<!-- The zoom now, beside the red mark. A tap goes back to the start view. Its name has the visible number (WCAG 2.5.3). -->
-	<button type="button" class="zoom-plate" aria-label="×{factor}: back to the start view" style:left="{r + g.plate.x}px" style:top="{r + g.plate.y}px" style:font-size="{g.font}px" onclick={() => go(0, true)}
-		><small>×</small>{factor}</button
+	<button type="button" class="zoom-plate" aria-label="×{label}: back to the start view" style:left="{r + g.plate.x}px" style:top="{r + g.plate.y}px" style:font-size="{g.font}px" onclick={() => go(0, true)}
+		><small>×</small>{label}</button
 	>
 	{@render cap(1)}
 </div>

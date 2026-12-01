@@ -4,6 +4,9 @@
 // red triangle at the bottom left points at the zoom. The drawing is copied from the page: geometryOf, STYLES.M and the red mark
 // of drawStage. The ring has no values on it: one number on a plate beside the red mark shows the zoom (owner, 2026-11-30:
 // "the different numbers are to dmall for an iphone"). LensRing.svelte shows it on each globe.
+// Item H (owner, 2026-12-01: "Right now the sound and zoom feel disconnected"; owner picks S1, P1 and A0 on the page
+// zoom-sound.html): the ring has marks at round numbers (1, 1.5, 2, 3, 5, 7, 10 …). The caps, the keys and a drag go to the marks,
+// the ring clicks at each mark (ticks.ts), and the plate shows the number of the last mark.
 import type { Box, Circle } from './map';
 
 /**
@@ -13,12 +16,6 @@ import type { Box, Circle } from './map';
  * where it is used.
  */
 export const ZOOM_SLOW = 1.5;
-/**
- * The next notch from the step `from` in the way `dir` (1 = in): never more than one step, also from between two notches.
- * A step up to 0.01 off a notch counts as that notch: the ring follows the map only to 0.002 (LensRing sync), so after a fold
- * it could stay a hair below the notch, and + went to that notch with no zoom (bug 2026-11-30).
- */
-export const nextNotch = (from: number, dir: number) => (dir > 0 ? Math.floor(from + 0.01) + 1 : Math.ceil(from - 0.01) - 1);
 /** The held frames of one move of the zoom, 12 each second, smaller at the end (quadOut): 4 at the old speed, more when slower. */
 export const stopMotion = (slow = ZOOM_SLOW) => {
 	const n = Math.round(4 * slow);
@@ -38,9 +35,51 @@ export const factorText = (s: number) => {
 	const v = STEP ** s;
 	return v < 10 ? (Math.round(v * 10) / 10).toString() : Math.round(v).toString();
 };
+/** The step of the zoom factor `f`. */
+export const stepOf = (f: number) => Math.log(f) / Math.log(STEP);
 
-/** The whole step nearest `s`, from 0 to `max` (a cap, an arrow key, Home). `max` need not be a whole step. */
-export const clampStep = (s: number, max: number) => Math.max(0, Math.min(max, Math.round(s)));
+/** A mark of the ring: its step, its number on the plate, a wider mark on the ring (×10, ×100 …), and the end of the ring. */
+export type Mark = { at: number; label: string; wide: boolean; end: boolean };
+/** The round numbers of the marks (S1), times 1, 10, 100 … */
+const ROUND = [1, 1.5, 2, 3, 5, 7];
+/** The marks at the round numbers from ×1 up to the step `top`. */
+function series(top: number): Mark[] {
+	const out: Mark[] = [];
+	// Up to ×7 000 000: a ring end that is NaN or Infinity must not stop the page.
+	for (let p = 1; p <= 1e6; p *= 10)
+		for (const n of ROUND) {
+			const at = stepOf(n * p);
+			if (!(at <= Math.max(0, top) + 1e-9) && out.length) return out;
+			out.push({ at, label: String(n * p), wide: n === 1 && p > 1, end: false });
+		}
+	return out;
+}
+/**
+ * The marks of a ring that ends at the step `max`, in order: the round numbers up to `max`, and the end of the ring, except when
+ * a round number is less than 0.1 step below it. The play map ends at a step that changes with the latitude.
+ */
+export function marksOf(max: number): Mark[] {
+	const marks = series(max);
+	if (max - marks[marks.length - 1].at >= 0.1) marks.push({ at: max, label: factorText(max), wide: false, end: true });
+	return marks;
+}
+/**
+ * The next mark from the step `from` in the way `dir` (1 = in), also from between two marks. From the last mark, + goes to `max`.
+ * A step up to 0.01 off a mark counts as that mark: the ring follows the map only to 0.002 (LensRing sync), so after a fold it
+ * could stay a hair below the mark, and + went to that mark with no zoom (bug 2026-11-30).
+ */
+export function nextMark(from: number, dir: number, max: number) {
+	const marks = marksOf(max);
+	if (dir > 0) return marks.find((m) => m.at > from + 0.01)?.at ?? max;
+	return marks.filter((m) => m.at < from - 0.01).at(-1)?.at ?? 0;
+}
+/** The marks that a move of the zoom from `from` to `to` passes, in the order of the move. A mark counts when the zoom reaches it. */
+export function passedMarks(marks: Mark[], from: number, to: number): Mark[] {
+	if (to > from) return marks.filter((m) => m.at > from + 1e-9 && m.at <= to + 1e-9);
+	return marks.filter((m) => m.at < from - 1e-9 && m.at >= to - 1e-9).reverse();
+}
+/** The mark at or below the step `pos`: the number of the plate after a move with no clicks. */
+export const markBelow = (marks: Mark[], pos: number) => marks.filter((m) => m.at <= pos + 1e-9).at(-1) ?? marks[0];
 /** The angle (degrees, clockwise from the top) of the point (x, y) from the middle of the ring, in screen pixels (y down). */
 export const angleAt = (x: number, y: number) => (Math.atan2(x, -y) * 180) / Math.PI;
 /** The turn (degrees) from the angle `from` to the angle `to`, from −180 to 180: a drag over the top is a small turn. */
@@ -50,8 +89,9 @@ export const turnOf = (from: number, to: number) => ((((to - from) % 360) + 540)
  * STOP degrees past each end of the steps 0 to `max`. A turn of NOTCH degrees is one step.
  */
 export const dragTo = (rot: number, from: number, to: number, max: number) => Math.max(-STOP, Math.min(NOTCH * max + STOP, rot + turnOf(from, to)));
-/** The notch (step) of the ring turned `rot` degrees: the nearest one, from 0 to `max`. */
-export const notchAt = (rot: number, max: number) => clampStep(rot / NOTCH, max);
+/** The mark (its step) nearest the ring turned `rot` degrees, on a ring that ends at `max`: a drag snaps to it. */
+export const markAt = (rot: number, max: number) =>
+	marksOf(max).reduce((a, m) => (Math.abs(m.at - rot / NOTCH) < Math.abs(a.at - rot / NOTCH) ? m : a)).at;
 
 /** A point at the screen angle `deg` and the distance `r` from the middle of the ring. */
 const rp = (deg: number, r: number) => [r * Math.sin((deg * Math.PI) / 180), -r * Math.cos((deg * Math.PI) / 180)];
@@ -111,7 +151,7 @@ const spokes = (degs: number[], a: number, b: (i: number) => number) =>
 		.join('');
 
 /**
- * The SVG of the ring of a circle of radius r1, turned `rot` degrees, round (0, 0). The grooves and the step marks are drawn at
+ * The SVG of the ring of a circle of radius r1, turned `rot` degrees, round (0, 0). The grooves and the marks are drawn at
  * 0° in a group of class "turn" with a rotate transform. To turn the ring, change only this transform (LensRing): a new drawing
  * on each frame of a zoom cost 3 to 4 ms on a slow phone.
  */
@@ -122,13 +162,17 @@ export function ringSvg(r1: number, rot: number, C: DialColours): string {
 		r0 + 0.5,
 		() => r0 + 0.42 * B
 	);
-	// A long mark at each step and a short mark at each half step, all round the ring. Step 0 is at the red mark at 0°. The page
-	// drew the short marks 0.75u longer than the long marks. Here the long marks are longer, as on the dial before.
-	const marks = spokes(
-		Array.from({ length: 24 }, (_, k) => INDEX - 15 * k),
-		r0 + 0.55 * B,
-		(k) => r0 + (k % 2 ? 0.65 : 0.75) * B
-	);
+	// A long mark at each round number up to ×200 (338°) and a short mark half way between, in steps. ×1 is at the red mark at
+	// 0° of turn. The marks go past the end of the ring: the end of the play map changes while the player pans, and a new
+	// drawing costs 3 to 4 ms on a slow phone. The widths are of the page (seriesMarks). The page drew the short marks longer than
+	// the long marks; here the long marks are longer, as on the dial before.
+	const round = series(stepOf(200));
+	const deg = (at: number) => INDEX - NOTCH * at;
+	const long = (wide: boolean) => spokes(round.filter((m) => m.wide === wide).map((m) => deg(m.at)), r0 + 0.55 * B, () => r0 + 0.75 * B);
+	const short = spokes(round.slice(1).map((m, i) => deg((round[i].at + m.at) / 2)), r0 + 0.55 * B, () => r0 + 0.65 * B);
+	const w = Math.max(0.7, u);
+	const ink = mix(C.ink, C.paper, 0.3);
+	const marks = [[long(false), w], [long(true), 1.8 * w], [short, 0.7 * w]] as const;
 	const da = ((5.5 * u) / (r1 + 10 * u)) * (180 / Math.PI);
 	const [t, a, b] = [rp(INDEX, r1 + u), rp(INDEX - da, r1 + 10 * u), rp(INDEX + da, r1 + 10 * u)];
 	return (
@@ -139,7 +183,7 @@ export function ringSvg(r1: number, rot: number, C: DialColours): string {
 		`<path d="${loop(r1)}${loop(r1 - 3 * u)}" fill="${mix(C.paper, C.sea, 0.45)}" fill-rule="evenodd"/>` +
 		`<g class="turn" transform="rotate(${f(rot)})">` +
 		`<path d="${grooves}" stroke="${mix(C.paper, C.ink, 0.2)}" stroke-width="${f(Math.max(0.4, 0.55 * u))}"/>` +
-		`<path d="${marks}" stroke="${mix(C.ink, C.paper, 0.3)}" stroke-width="${f(Math.max(0.7, u))}" stroke-linecap="round"/>` +
+		marks.map(([d, width]) => `<path d="${d}" stroke="${ink}" stroke-width="${f(width)}" stroke-linecap="round"/>`).join('') +
 		`</g>` +
 		circle(r0 + 0.47 * B, mix(C.ink, C.paper, 0.6), 0.5) +
 		circle(r1, mix(C.ink, C.paper, 0.45), 0.8 * u + 0.2) +

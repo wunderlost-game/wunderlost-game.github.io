@@ -3,6 +3,9 @@
 // harder click that is a little higher. The code is copied from the page: the movement follower of frame(), ENGINES.H,
 // clickKit and CLICK_KINDS.E. The edge blur that the follower also drove is gone (owner, 2026-11-30: "For the blur, i only
 // want the focus blur"). All zoom values here are in steps.
+// Item H (owner picks S1, P1 and A0, 2026-12-01, on the page zoom-sound.html): the clicks are at the marks of the ring, the
+// round numbers 1, 1.5, 2, 3, 5, 7, 10 … (marksOf), in place of each whole step. Every mark has the same click (A0).
+import { passedMarks, type Mark } from './dial';
 
 /** The movement of the zoom: the speed v in steps each second (smoothed), the strength s of the clicks (0 to 1) and the direction (1 = in). */
 export type Follower = { z: number | null; v: number; s: number; dir: number };
@@ -39,17 +42,15 @@ export function follow(f: Follower, z: number, dt: number, slow = 1) {
 }
 
 /**
- * The clicks for a move of the zoom to `z` at the audio time `t`: one for each whole step that the zoom passed since the last
+ * The clicks for a move of the zoom to `z` at the audio time `t`: one for each of the `marks` that the zoom passed since the last
  * call. `s` and `dir` come from the follower.
  */
-export function dueClicks(k: Ticker, z: number, dir: number, s: number, t: number, random = Math.random): Click[] {
+export function dueClicks(k: Ticker, z: number, dir: number, s: number, t: number, marks: Mark[], random = Math.random): Click[] {
 	if (k.z === null) {
 		[k.z, k.t] = [z, t];
 		return [];
 	}
-	const steps: number[] = [];
-	if (z > k.z) for (let n = Math.floor(k.z + 1e-9) + 1; n <= Math.floor(z + 1e-9); n++) steps.push(n);
-	else if (z < k.z) for (let n = Math.ceil(k.z - 1e-9) - 1; n >= Math.ceil(z - 1e-9); n--) steps.push(n);
+	const steps = passedMarks(marks, k.z, z);
 	const dt = clamp(t - k.t, 0.001, 0.1);
 	[k.z, k.t] = [z, t];
 	const base = 2 ** (0.35 * s) * (dir > 0 ? 1.03 : 0.97);
@@ -127,7 +128,7 @@ const ratchet = (c: ReturnType<typeof clickKit>, t: number, P: number, acc: bool
 	c.mode(t, (acc ? 3500 : 4200) * P, 0.012, 0.18 * a);
 };
 
-/** Returns a function that plays clicks (dueClicks) on `out`. Each click is on a whole step, so each is a strong click. */
+/** Returns a function that plays clicks (dueClicks) on `out`. Each click is on a mark, so each is a strong click. */
 export function clickPlayer(ctx: BaseAudioContext, out: AudioNode) {
 	// The output of the page: a gain of 0.9 into a limiter, so many fast clicks do not clip.
 	const limiter = ctx.createDynamicsCompressor();

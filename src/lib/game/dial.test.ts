@@ -1,46 +1,104 @@
 import { describe, it, expect } from 'vitest';
-import { INDEX, NOTCH, STOP, ZOOM_SLOW, angleAt, clampStep, dragTo, factorText, lensRing, nextNotch, notchAt, outside, ringOf, ringSvg, stopMotion, turnOf } from './dial';
+import { INDEX, NOTCH, STOP, ZOOM_SLOW, angleAt, dragTo, factorText, lensRing, markAt, markBelow, marksOf, nextMark, outside, passedMarks, ringOf, ringSvg, stepOf, stopMotion, turnOf } from './dial';
 
 const C = { ink: '#2b1f16', paper: '#fbf6ea', sea: '#cbbe9a', wax: '#8c1d18' };
+/** The ring of the score globe and the home globe ends at ×8. The play map here ends at ×110 (10 steps). */
+const X8 = stepOf(8);
+const labels = (marks: { label: string }[]) => marks.map((m) => m.label);
 
-describe('nextNotch', () => {
-	it('gives the next whole step in the way of the cap or the arrow key', () => {
-		expect(nextNotch(3, 1)).toBe(4);
-		expect(nextNotch(3, -1)).toBe(2);
+describe('marksOf (owner item H, owner picks S1, P1 and A0, 2026-12-01: the ring clicks at round numbers)', () => {
+	it('puts a mark at 1, 1.5, 2, 3, 5 and 7 times 1, 10, 100 … up to the end of the ring, and one at the end', () => {
+		expect(labels(marksOf(X8))).toEqual(['1', '1.5', '2', '3', '5', '7', '8']);
+		expect(marksOf(X8).map((m) => m.end)).toEqual([false, false, false, false, false, false, true]);
+		expect(labels(marksOf(10))).toEqual(['1', '1.5', '2', '3', '5', '7', '10', '15', '20', '30', '50', '70', '100', '110']);
+		expect(labels(marksOf(stepOf(2000)))).toEqual(expect.arrayContaining(['150', '200', '300', '500', '700', '1000', '1500', '2000']));
 	});
 
-	it('between two notches (after a wheel or a pinch), goes to the next notch: never more than one step', () => {
-		expect([nextNotch(3.4, 1), nextNotch(3.4, -1), nextNotch(3.6, 1), nextNotch(3.6, -1)]).toEqual([4, 3, 4, 3]);
-		// A step that is a little off by rounding counts as that step.
-		expect(nextNotch(3 - 1e-9, 1)).toBe(4);
-		expect(nextNotch(3 + 1e-9, -1)).toBe(2);
+	it('puts each mark at its step: ×1.5 at 25.9° of ring, ×10 at 147° and ×100 at 294°', () => {
+		const at = (label: string) => marksOf(10).find((m) => m.label === label)!.at;
+		expect(at('1')).toBe(0);
+		expect(NOTCH * at('1.5')).toBeCloseTo(25.9, 1);
+		expect(NOTCH * at('10')).toBeCloseTo(147, 0);
+		expect(NOTCH * at('100')).toBeCloseTo(294, 0);
+		expect(at('110')).toBe(10);
 	});
 
-	it('counts a step up to 0.01 off a notch as that notch: the ring follows the map only to 0.002 (bug 2026-11-30: after a fold, the first + did nothing)', () => {
-		expect(nextNotch(-0.001, 1)).toBe(1);
-		expect(nextNotch(2.995, 1)).toBe(4);
-		expect(nextNotch(3.005, -1)).toBe(2);
-		expect(nextNotch(2.98, 1)).toBe(3);
+	it('has no end mark when a round number is less than 0.1 step below the end', () => {
+		expect(labels(marksOf(stepOf(100.05))).at(-1)).toBe('100');
+		expect(marksOf(stepOf(100.05)).some((m) => m.end)).toBe(false);
+		expect(marksOf(stepOf(100)).some((m) => m.end)).toBe(false);
+		// A round number past the end cannot be reached, so the end keeps its mark.
+		expect(marksOf(stepOf(99.9)).at(-1)).toMatchObject({ label: '100', end: true, wide: false });
+	});
+
+	it('stops for a ring end that is NaN, Infinity or below ×1 (the first layout: a NaN zoom broke the map before)', () => {
+		expect(labels(marksOf(NaN))).toEqual(['1']);
+		expect(labels(marksOf(-1))).toEqual(['1']);
+		expect(marksOf(Infinity).length).toBeLessThan(100);
+	});
+
+	it('makes the marks of ×10, ×100 and ×1000 wide on the ring, and no other mark, also not the end', () => {
+		expect(marksOf(stepOf(2000)).filter((m) => m.wide).map((m) => m.label)).toEqual(['10', '100', '1000']);
+		expect(marksOf(X8).some((m) => m.wide)).toBe(false);
+		expect(marksOf(stepOf(10.5)).at(-1)).toMatchObject({ end: true, wide: false });
 	});
 });
 
-describe('the cap and key steps (clampStep of nextNotch)', () => {
-	it('goes one step for each press of a cap or an arrow key', () => {
-		expect(clampStep(nextNotch(3, 1), 10)).toBe(4);
-		expect(clampStep(nextNotch(3, -1), 10)).toBe(3 - 1);
-		expect(clampStep(nextNotch(3.4, 1), 10)).toBe(4);
+describe('nextMark (the + and − caps and the arrow keys)', () => {
+	it('goes to the next mark in the way of the cap or the arrow key', () => {
+		expect(nextMark(0, 1, 10)).toBe(stepOf(1.5));
+		expect(nextMark(stepOf(1.5), 1, 10)).toBe(stepOf(2));
+		expect(nextMark(stepOf(1.5), -1, 10)).toBe(0);
 	});
 
-	it('stops at each end: at the start view and at the deepest zoom, a press does not move', () => {
-		expect(clampStep(nextNotch(0, -1), 10)).toBe(0);
-		expect(clampStep(nextNotch(10, 1), 10)).toBe(10);
-		// The deepest zoom changes with the latitude, so it need not be a whole step.
-		expect(clampStep(nextNotch(7, 1), 7.4)).toBe(7.4);
-		expect(clampStep(nextNotch(7.4, 1), 7.4)).toBe(7.4);
+	it('between two marks (after a wheel or a pinch), goes to the next mark in that way', () => {
+		expect(nextMark(stepOf(12), 1, 10)).toBe(stepOf(15));
+		expect(nextMark(stepOf(12), -1, 10)).toBe(stepOf(10));
 	});
 
-	it('Home goes back to the start view', () => {
-		expect(clampStep(0, 10)).toBe(0);
+	it('goes to the end of the ring from the last mark: from ×7 on a ×8 globe, + goes to ×8', () => {
+		expect(nextMark(stepOf(7), 1, X8)).toBe(X8);
+		expect(nextMark(stepOf(100), 1, stepOf(100.05))).toBe(stepOf(100.05));
+	});
+
+	it('stops at each end: at ×1 and at the end of the ring, a press does not move', () => {
+		expect(nextMark(0, -1, 10)).toBe(0);
+		expect(nextMark(X8, 1, X8)).toBe(X8);
+		expect(nextMark(10, 1, 10)).toBe(10);
+	});
+
+	it('counts a zoom up to 0.01 step off a mark as that mark: the ring follows the map only to 0.002 (bug 2026-11-30: after a fold, the first + did nothing)', () => {
+		expect(nextMark(-0.001, 1, 10)).toBe(stepOf(1.5));
+		expect(nextMark(stepOf(1.5) - 0.005, 1, 10)).toBe(stepOf(2));
+		expect(nextMark(stepOf(1.5) + 0.005, -1, 10)).toBe(0);
+		expect(nextMark(stepOf(1.5) - 0.02, 1, 10)).toBe(stepOf(1.5));
+	});
+});
+
+describe('passedMarks and markBelow (P1: the plate shows the number of the last mark, with its click)', () => {
+	it('gives the marks that a zoom in passes, in order: a mark counts when the zoom reaches it', () => {
+		expect(labels(passedMarks(marksOf(10), 0, stepOf(12)))).toEqual(['1.5', '2', '3', '5', '7', '10']);
+		expect(labels(passedMarks(marksOf(10), stepOf(4), stepOf(6)))).toEqual(['5']);
+		expect(labels(passedMarks(marksOf(10), 0, stepOf(1.5)))).toEqual(['1.5']);
+		expect(passedMarks(marksOf(10), stepOf(1.5), stepOf(1.9))).toEqual([]);
+	});
+
+	it('gives the marks that a zoom out passes, in the order of the move: ×1 is the last', () => {
+		expect(labels(passedMarks(marksOf(10), stepOf(12), 0))).toEqual(['10', '7', '5', '3', '2', '1.5', '1']);
+		expect(labels(passedMarks(marksOf(10), stepOf(12), stepOf(8)))).toEqual(['10']);
+	});
+
+	it('gives the mark at or below the zoom, for the plate after a quiet move: ×8 on the play map is "7", on a ×8 globe "8"', () => {
+		expect(markBelow(marksOf(10), stepOf(8)).label).toBe('7');
+		expect(markBelow(marksOf(X8), X8).label).toBe('8');
+		expect(markBelow(marksOf(10), stepOf(12)).label).toBe('10');
+		expect(markBelow(marksOf(10), -0.001).label).toBe('1');
+	});
+
+	it('uses the tolerance of passedMarks: a zoom a hair below a mark shows the mark before, so a move up counts that mark once (review 2026-12-01)', () => {
+		const pos = stepOf(1.5) - 1e-7;
+		expect(markBelow(marksOf(10), pos).label).toBe('1');
+		expect(labels(passedMarks(marksOf(10), pos, stepOf(2)))).toEqual(['1.5', '2']);
 	});
 });
 
@@ -64,32 +122,33 @@ describe('the ring drag (owner pick R1)', () => {
 	/** The ring after a drag through the angles `path` (degrees, as angleAt gives them), from `rot`. */
 	const drag = (path: number[], max = 10, rot = 0) => path.slice(1).reduce((r, a, i) => dragTo(r, path[i], a, max), rot);
 
-	it('a clockwise drag of 90° is 3 steps, also across the top of the ring', () => {
+	it('a clockwise drag of 90° is 3 steps (×4.1), also across the top of the ring: the nearest mark is ×5', () => {
 		const across = [-60, -50, -40, -30, -20, -10, 0, 10, 20, 30];
 		expect(drag(across)).toBeCloseTo(90, 9);
-		expect(notchAt(drag(across), 10)).toBe(3);
+		expect(markAt(drag(across), 10)).toBe(stepOf(5));
 		// The same drag as angleAt gives it in screen points: from 300° (−60°) to 30°.
-		expect(notchAt(drag(across.map((a) => angleAt(Math.sin((a * Math.PI) / 180), -Math.cos((a * Math.PI) / 180)))), 10)).toBe(3);
+		expect(markAt(drag(across.map((a) => angleAt(Math.sin((a * Math.PI) / 180), -Math.cos((a * Math.PI) / 180)))), 10)).toBe(stepOf(5));
 	});
 
-	it('an anticlockwise drag zooms out: 60° back is 2 steps', () => {
-		expect(notchAt(drag([100, 80, 60, 40], 10, 5 * NOTCH), 10)).toBe(3);
+	it('an anticlockwise drag zooms out: 60° back from ×10.5 (150°) is ×4.1, and the nearest mark is ×5', () => {
+		expect(markAt(drag([100, 80, 60, 40], 10, 5 * NOTCH), 10)).toBe(stepOf(5));
 	});
 
-	it('one step is NOTCH (30°) of ring: the notch nearest the ring', () => {
+	it('one step is NOTCH (30°) of ring: the drag snaps to the mark nearest the ring', () => {
 		expect(NOTCH).toBe(30);
 		expect(INDEX).toBe(225);
-		expect([notchAt(14, 10), notchAt(16, 10), notchAt(44, 10), notchAt(46, 10)]).toEqual([0, 1, 1, 2]);
+		// ×1.5 is at 25.9° and ×2 at 44.2°: the half ways are at 12.9° and 35.1°.
+		expect([markAt(12, 10), markAt(14, 10), markAt(35, 10), markAt(36, 10)]).toEqual([0, stepOf(1.5), stepOf(1.5), stepOf(2)]);
 	});
 
 	it('a full turn works: the ring follows the finger round and round, to a hard stop STOP° past each end', () => {
 		const round = Array.from({ length: 37 }, (_, i) => -180 + 10 * i);
 		expect(drag(round, 20)).toBeCloseTo(360, 9);
-		expect(notchAt(drag(round, 20), 20)).toBe(12);
+		expect(markAt(drag(round, 20), 20)).toBe(stepOf(300));
 		expect(drag(round, 10)).toBe(10 * NOTCH + STOP);
-		expect(notchAt(drag(round, 10), 10)).toBe(10);
+		expect(markAt(drag(round, 10), 10)).toBe(10);
 		expect(drag([0, -40, -80])).toBe(-STOP);
-		expect(notchAt(drag([0, -40, -80]), 10)).toBe(0);
+		expect(markAt(drag([0, -40, -80]), 10)).toBe(0);
 	});
 });
 
@@ -188,19 +247,30 @@ describe('ringSvg (style M)', () => {
 		expect(svg).not.toContain('<text');
 	});
 
-	it('has 160 grooves, a mark at each step and a shorter mark at each half step, all round the ring', () => {
+	it('has 160 grooves, a long mark at each round number up to ×200 and a short mark half way between, and no even marks (item H)', () => {
 		expect(paths.some((d) => lines(d) === 160)).toBe(true);
-		const marks = paths.find((d) => lines(d) === 24);
-		expect(marks).toBeDefined();
+		const turn = svg.match(/<g class="turn"[^>]*>(.*?)<\/g>/)![1];
+		const sets = [...turn.matchAll(/<path d="([^"]*)"[^>]*stroke-width="([\d.]+)"/g)].map((m) => ({ segs: m[1].split('M').slice(1), w: +m[2] })).filter((s) => s.segs.length !== 160);
+		const angle = (seg: string) => {
+			const [x, y] = seg.split('L')[0].split(',').map(Number);
+			return ((angleAt(x, y) + 360) % 360);
+		};
 		const length = (seg: string) => {
 			const [a, b] = seg.split('L').map((p) => p.split(',').map(Number));
 			return Math.hypot(b[0] - a[0], b[1] - a[1]);
 		};
-		const segs = marks!.split('M').slice(1);
-		// The first mark is at the red mark (INDEX), from r0 + 0.55 B.
-		expect(segs[0].startsWith(`${(-174.15 * Math.SQRT1_2).toFixed(2)},${(174.15 * Math.SQRT1_2).toFixed(2)}`)).toBe(true);
-		expect(length(segs[0])).toBeGreaterThan(length(segs[1]) + 1);
-		expect(length(segs[2])).toBeCloseTo(length(segs[0]), 1);
+		const ring = (f: number) => (((INDEX - NOTCH * stepOf(f)) % 360) + 360) % 360;
+		const [long, wide, short] = [sets.find((s) => s.segs.length === 13), sets.find((s) => s.segs.length === 2), sets.find((s) => s.segs.length === 14)];
+		expect(long!.segs.map(angle)).toEqual([1, 1.5, 2, 3, 5, 7, 15, 20, 30, 50, 70, 150, 200].map((f) => expect.closeTo(ring(f), 1)));
+		expect(wide!.segs.map(angle)).toEqual([10, 100].map((f) => expect.closeTo(ring(f), 1)));
+		// The short marks are half way between two round numbers, in steps: the first between ×1 and ×1.5.
+		expect(angle(short!.segs[0])).toBeCloseTo(INDEX - (NOTCH * stepOf(1.5)) / 2, 1);
+		// The widths of the page: ×10 and ×100 1.8 times as wide, the short marks 0.7 times.
+		expect([long!.w, wide!.w, short!.w]).toEqual([1, 1.8, 0.7]);
+		// The first mark is at the red mark (INDEX), from r0 + 0.55 B. The long marks are longer than the short marks.
+		expect(long!.segs[0].startsWith(`${(-174.15 * Math.SQRT1_2).toFixed(2)},${(174.15 * Math.SQRT1_2).toFixed(2)}`)).toBe(true);
+		expect(length(long!.segs[0])).toBeGreaterThan(length(short!.segs[0]) + 1);
+		expect(length(wide!.segs[0])).toBeCloseTo(length(long!.segs[0]), 1);
 	});
 
 	it('has the fixed red mark outside the ring at 225°: its tip at r1 + 1u, its base at r1 + 10u', () => {
