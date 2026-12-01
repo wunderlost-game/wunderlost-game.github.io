@@ -3,8 +3,7 @@
 	import { BAND_COUNT, BAND_FROM, BAND_SIZE, bandOf, betterThan } from '#lib/game/end';
 	import { formatScore } from '#lib/game/score';
 
-	/** `row`: the bars and the text side by side (the score band of the wide screen). */
-	let { end, row = false }: { end: EndScreen; row?: boolean } = $props();
+	let { end }: { end: EndScreen } = $props();
 
 	/** The bars show only from this number of players. With fewer, the line alone says enough. */
 	const CHART_FROM = 5;
@@ -20,7 +19,7 @@
 </script>
 
 <!-- F2 (owner pick, 2026-11-30): the scores of all players today, with the player's bar marked. -->
-<div class="others" class:row data-stamp>
+<div class="others" data-stamp>
 	{#if end.bands && end.players >= CHART_FROM}
 		<svg viewBox="0 -10 {W} 100" role="img" aria-label="The scores of all {end.players} players today. Your score is in the marked bar.">
 			{#each end.bands as n, i (i)}
@@ -46,22 +45,6 @@
 	.others {
 		display: grid;
 		gap: 0.3rem;
-	}
-
-	.others.row {
-		grid-template-columns: 14rem minmax(11rem, 1fr);
-		align-items: center;
-		gap: 1rem;
-	}
-
-	/* The bars are 224 px wide in the band (0.7 px for a unit), so 16 units are 11 px. */
-	.others.row text {
-		font-size: 16px;
-	}
-
-	/* With no bars (fewer than 5 players), the text takes the full width. */
-	.others.row > p:only-child {
-		grid-column: 1 / -1;
 	}
 
 	svg {

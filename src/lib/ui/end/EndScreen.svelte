@@ -50,7 +50,7 @@
 	/** The streak, the last days and the calendar: not on the score screen of a past day. */
 	const record = $derived(!!stats || !!getMonth);
 	/**
-	 * The score band: the right panel shows the boards or the record, so the page does not scroll. The boards show first. The
+	 * The wide screen: the right panel shows the boards or the record, so the page does not scroll. The boards show first. The
 	 * game keeps the choice in this browser.
 	 */
 	const SIDE_KEY = 'wunderlost-side';
@@ -106,12 +106,12 @@
 	<ScoreCard {puzzle} total={shown ?? total} />
 {/snippet}
 
-<!-- Not on the card: the list of all ranks and the points to the next rank. Under the card, or beside it in the band.
-     `band`: in the score band of the wide screen, with no list of all ranks (the key of the calendar has them). -->
-{#snippet ranks(band = false)}
-	{#if !band || rank.next}
+<!-- Under the card, not on it: the list of all ranks and the points to the next rank. `short`: with no list of all ranks, on the
+     wide screen with a record (the key of the calendar has the ranks). -->
+{#snippet ranks(short = false)}
+	{#if !short || rank.next}
 		<div class="rank" data-stamp>
-			{#if !band}
+			{#if !short}
 				<p class="ladder muted">
 					{#each RANKS as name, i (name)}{#if i > 0}{'\u00a0· '}{/if}{#if i === rank.index}<b>{name}</b>{:else}{name}{/if}{/each}
 				</p>
@@ -121,8 +121,8 @@
 	{/if}
 {/snippet}
 
-{#snippet others(band = false)}
-	{#if end}<h2 class="sr-only">All players today</h2><OthersChart {end} row={band} />{/if}
+{#snippet others()}
+	{#if end}<h2 class="sr-only">All players today</h2><OthersChart {end} />{/if}
 {/snippet}
 
 <!-- Owner, 2026-11-30: a tap on an answer in the logbook shows its question on the globe, and a question button of the globe
@@ -183,39 +183,34 @@
 
 <div class="end voyage-end" class:two={cols === 2} class:three={cols === 3} bind:this={root}>
 	{#if cols === 3}
-		<!-- Owner pick 2 "Score band" (2026-11-30): the result of the day in a band, then the voyage and the record, then tomorrow. -->
-		<div class="band plate">
-			<!-- The rank lines go beside the card, so the band gets only as tall as the card (the chooser mock of W1). A past day has
-			     no calendar key with the ranks, so its band keeps the list of all ranks. -->
-			<div class="card">{@render card()}</div>
-			{#if end}<div class="wide">{@render others(true)}{@render ranks(record)}</div>{:else if !record || rank.next}<div>{@render ranks(record)}</div>{/if}
-			{#if !past}<div class="sharing">{@render share()}</div>{/if}
-		</div>
-		<div class="mid" class:alone={!record}>
-			<section class="panel plate">
-				<h2 class="title">The voyage</h2>
-				<div class="pair">
-					<div class="globe">{@render voyage()}</div>
-					<div class="scroll">{@render log(true)}</div>
-				</div>
-			</section>
+		<!-- Owner, 2026-12-01 (item I): the voyage has the full height on the left. The right panel has the score card, the rank
+		     lines, the share, all players, and the boards or the record. Tomorrow is one line at the bottom. A past day has no
+		     calendar key with the ranks, so its panel keeps the list of all ranks. The right panel is first in the page, so the h1
+		     of the card is the first heading and the result is first in the Tab order. The grid puts it on the right. -->
+		<div class="side plate scroll">
+			{@render card()}{@render ranks(record)}{@render share()}{@render others()}
 			{#if record}
-				<section class="panel plate">
-					{#if boardsApi}
-						<!-- The boards and the record share this panel. The two names are buttons, as the question buttons of the globe. -->
-						<div class="sides" role="group" aria-label="Show the boards or your record">
-							<button type="button" class="title" aria-pressed={side === 'boards'} onclick={() => pick('boards')}>Boards</button>
-							<button type="button" class="title" aria-pressed={side === 'record'} onclick={() => pick('record')}>Your record</button>
-						</div>
-						<div class="scroll" hidden={side !== 'boards'}>{@render social(false)}</div>
-						<div class="scroll" hidden={side !== 'record'}>{@render days()}</div>
-					{:else}
-						<h2 class="title">Your record</h2>
-						<div class="scroll">{@render days()}</div>
-					{/if}
-				</section>
+				{#if boardsApi}
+					<!-- The boards and the record share this panel. The two names are buttons, as the question buttons of the globe. -->
+					<div class="sides" role="group" aria-label="Show the boards or your record">
+						<button type="button" class="title" aria-pressed={side === 'boards'} onclick={() => pick('boards')}>Boards</button>
+						<button type="button" class="title" aria-pressed={side === 'record'} onclick={() => pick('record')}>Your record</button>
+					</div>
+					<div hidden={side !== 'boards'}>{@render social(false)}</div>
+					<div hidden={side !== 'record'}>{@render days()}</div>
+				{:else}
+					<h2 class="title">Your record</h2>
+					{@render days()}
+				{/if}
 			{/if}
 		</div>
+		<section class="panel plate">
+			<h2 class="title">The voyage</h2>
+			<div class="pair">
+				<div class="globe">{@render voyage()}</div>
+				<div class="scroll">{@render log(true)}</div>
+			</div>
+		</section>
 		<div class="next plate">{@render next()}</div>
 	{:else if cols === 2}
 		<div class="col">
@@ -241,60 +236,30 @@
 		gap: 1.5rem;
 	}
 
-	/* Owner pick 2 "Score band" (2026-11-30), from 75rem: the result of the day in a band, the voyage and the record in the
-	   free height, and tomorrow in a line. */
+	/* From 75rem (owner, 2026-12-01, item I): the voyage on the left with the full height, the score card and the rest in a panel
+	   on the right, and tomorrow in a line at the bottom. */
 	.end.three {
-		grid-template-rows: auto minmax(0, 1fr) auto;
+		grid-template: minmax(0, 1fr) auto / minmax(0, 1fr) 23rem;
 		gap: 0.9rem;
 	}
 
-	/* The parts keep their width. If a part does not fit (a long text at 75rem), it goes to a second line: no part covers another. */
-	.band {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: 1rem 2rem;
-		padding: 0.8rem 1.3rem;
+	.three > .panel {
+		grid-area: 1 / 1;
 	}
 
-	.band > div {
+	.three .next {
+		grid-column: 1 / -1;
+	}
+
+	/* The right panel scrolls by itself (.scroll). The notches of the score card show the panel. */
+	.three .side {
+		grid-area: 1 / 2;
 		display: grid;
-		flex: none;
-		gap: 0.3rem;
-		min-width: 0;
-	}
-
-	/* The score card scales with its width (container units), so its cell has a set width. In a low window the card is narrower,
-	   and so lower: the voyage below keeps its height. The notches of the stub show the band. */
-	.band {
-		--notch: var(--card);
-	}
-
-	.band .card {
-		width: clamp(21rem, 42vh, 24rem);
-	}
-
-	/* The least width is that of the bars and the text of OthersChart in a row. */
-	.band .wide {
-		flex: 1;
-		min-width: 26rem;
-	}
-
-	/* The line breaks of a flex box use the basis, so the basis is the least width. */
-	.band .sharing {
-		flex: 1 1 13rem;
-		max-width: 17rem;
-	}
-
-	.mid {
-		display: grid;
-		grid-template: minmax(0, 1fr) / minmax(0, 1fr) 23rem;
-		gap: 0.9rem;
+		align-content: start;
+		gap: 1rem;
 		min-height: 0;
-	}
-
-	.mid.alone {
-		grid-template-columns: minmax(0, 1fr);
+		padding: 0.8rem 1.1rem 1rem;
+		--notch: var(--card);
 	}
 
 	.panel {

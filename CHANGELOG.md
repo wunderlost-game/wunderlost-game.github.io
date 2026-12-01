@@ -6,7 +6,7 @@ The newest version is at the top. The rules for the version numbers are in `CLAU
 
 - The score screen has a score card: a passage ticket with the puzzle number, the date, a line for each question, the points and your rank. It is easy to screenshot and share.
 - Each line of the card shows the category, a seal for each pick, the multiplier and the points. The card has no country names, so a screenshot does not give the answers away.
-- The card is at the top of the score screen. On a wide screen it is the left part of the top band. The band is a little taller, so the globe under it is a little smaller.
+- The card is at the top of the score screen. On a wide screen it is at the top of the right panel, with the share, all players, the boards and your record. The voyage on the left has the full height, so the globe is larger.
 - On a small globe, the zoom number stays clear of the ring. Before, it went over the ring.
 
 ## 0.5.2 (2026-12-01)

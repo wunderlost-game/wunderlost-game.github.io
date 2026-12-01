@@ -9,7 +9,7 @@
 
 	/**
 	 * Names, the world board and friends (plan 2026-11-30-names-and-friends). Only on today's score screen.
-	 * `title`: false where the screen shows the name "Boards" itself (the right panel of the score band).
+	 * `title`: false where the screen shows the name "Boards" itself (the right panel of the wide score screen).
 	 */
 	let { api, title = true }: { api: BoardsApi; title?: boolean } = $props();
 
