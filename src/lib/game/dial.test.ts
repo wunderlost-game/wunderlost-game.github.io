@@ -250,6 +250,19 @@ describe('lensRing (the sizes of style M for a circle of 360 px, scaled with the
 		}
 	});
 
+	it('gives each cap a touch area of 44 px or more that does not cover the other cap or the plate (item J)', () => {
+		for (const r1 of [40, 60, 80, 100, 109, 120, 153, 180, 264, 360]) {
+			const { caps, plate: p } = lensRing(r1);
+			const hit = caps.map((c) => ({ ...c, r: Math.max(c.r, 22) }));
+			const [a, b] = hit;
+			expect(Math.hypot(a.x - b.x, a.y - b.y) - a.r - b.r, `caps ${r1}`).toBeGreaterThanOrEqual(0);
+			for (const c of hit) {
+				const gap = Math.hypot(Math.max(0, Math.abs(c.x - p.x) - p.w / 2), Math.max(0, Math.abs(c.y - p.y) - p.h / 2)) - c.r;
+				expect(gap, `plate ${r1}`).toBeGreaterThanOrEqual(0);
+			}
+		}
+	});
+
 	it('keeps the + and − caps apart on a small globe, and at 126° and 144° when there is room (review of 2026-11-30)', () => {
 		for (const r1 of [50, 70, 90, 101, 120, 180, 360]) {
 			const [a, b] = lensRing(r1).caps;

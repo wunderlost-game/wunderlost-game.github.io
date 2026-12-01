@@ -122,10 +122,10 @@ export function lensRing(r1: number) {
 	const clear = k + Math.sqrt(k * k - (w * w + h * h) / 4 + (r1 + 2 * u) ** 2);
 	const [px, py] = rp(INDEX, Math.max(r1 + 31 * u, clear));
 	const capR = Math.max(19, 15 * u);
-	// On a small globe the caps are larger than 30u (38 px for a finger): they move out to stay 2u clear of the ring, and apart
-	// round 135° to stay 2u clear of each other.
+	// On a small globe the caps are larger than 30u (38 px for a finger): they move out to stay 2u clear of the ring. Each cap
+	// has a touch area of 44 px or more (item J), so the caps move apart round 135° until these areas are 2u clear of each other.
 	const at = r1 + Math.max(21 * u, capR + 2 * u);
-	const apart = Math.max(9, (Math.asin(Math.min(1, (capR + u) / at)) * 180) / Math.PI);
+	const apart = Math.max(9, (Math.asin(Math.min(1, (Math.max(capR, 22) + u) / at)) * 180) / Math.PI);
 	const caps = [135 - apart, 135 + apart].map((deg) => {
 		const [x, y] = rp(deg, at);
 		return { x, y, r: capR };

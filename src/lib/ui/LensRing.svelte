@@ -382,6 +382,18 @@
 		border-radius: 50%;
 	}
 
+	/* A touch area of 44 px or more round each cap (item J). The drawing does not change. lensRing keeps the two areas apart. */
+	.cap::before {
+		content: '';
+		position: absolute;
+		left: 50%;
+		top: 50%;
+		width: max(100%, 44px);
+		height: max(100%, 44px);
+		border-radius: 50%;
+		transform: translate(-50%, -50%);
+	}
+
 	.cap.down,
 	.cap:active {
 		transform: translate(-50%, calc(-50% + 1px));
