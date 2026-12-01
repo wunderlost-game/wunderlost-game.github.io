@@ -2,7 +2,7 @@
 	import type { PuzzleQuestion } from '#lib/api/types';
 	import { addPick, canLockIn, removePick, slotCount, togglePick } from '#lib/game/picks';
 	import { scoreHint } from '#lib/game/score';
-	import { PIN_HIT, pickCue, play } from '#lib/game/sound';
+	import { pickCue, play } from '#lib/game/sound';
 	import CountrySearch from './CountrySearch.svelte';
 	import PickSlots from './PickSlots.svelte';
 	import QuestionHead from './QuestionHead.svelte';
@@ -39,8 +39,8 @@
 
 	function change(next: string[]) {
 		const cue = pickCue(picks, next);
-		// A new pin knocks when it hits the map. A removed pin sounds at once.
-		if (cue) play(cue, 0, cue === 'place' ? PIN_HIT : 0);
+		// A new pick sounds like a pencil while its hatch draws, and a removed pick like an eraser: both start at the tap (item N).
+		if (cue) play(cue);
 		onchange(next);
 	}
 

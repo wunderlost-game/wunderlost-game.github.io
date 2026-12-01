@@ -2432,7 +2432,7 @@
 		clip-path: var(--lens, none);
 	}
 
-	/* A seal presses into the map when the player adds a pick. The sound plays at 140 ms (PIN_HIT in sound.ts) (spec section 9.4, item 1). */
+	/* A seal presses into the map when the player adds a pick (spec section 9.4, item 1). The pencil sound starts at the tap (item N). */
 	.pin {
 		transform-box: fill-box;
 		transform-origin: 50% 50%;

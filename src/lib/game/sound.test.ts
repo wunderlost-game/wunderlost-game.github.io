@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { REVEAL_LEAD, REVEAL_STEP, SCORE_MS, TURN_MS, pickCue, revealAt, revealCues } from './sound';
+import { ERASE_MS, SHADE_MS } from './charcoal';
+import { REVEAL_LEAD, REVEAL_STEP, SCORE_MS, TURN_MS, eraseStrokes, hatchStrokes, pickCue, revealAt, revealCues } from './sound';
 
 const picks = (...results: boolean[]) => results.map((correct, i) => ({ code: `C${i}`, correct }));
 
@@ -9,6 +10,49 @@ describe('pickCue', () => {
 		expect(pickCue(['FRA', 'DEU'], ['DEU'])).toBe('remove');
 		// A 5th tap when the 4 slots are full changes nothing.
 		expect(pickCue(['FRA', 'DEU', 'ITA', 'ESP'], ['FRA', 'DEU', 'ITA', 'ESP'])).toBeNull();
+	});
+});
+
+describe('the pick and remove sounds (item N, owner 2026-12-01: "sound like someone\'s sketching on a piece of paper")', () => {
+	// Random sources: the low end, the middle and the high end of each jitter.
+	const sources = [() => 0, () => 0.5, () => 0.999];
+	const end = (strokes: { at: number; length: number }[]) => Math.max(...strokes.map((s) => s.at + s.length));
+
+	it('P1 hatch: 6 strokes in 3 passes 0.14 s apart, from the tap, all over before the hatch is drawn (SHADE_MS)', () => {
+		for (const random of sources) {
+			const strokes = hatchStrokes(random);
+			expect(strokes).toHaveLength(6);
+			strokes.forEach((s, n) => {
+				const [pass, k] = [Math.floor(n / 2), n % 2];
+				expect(s.at - pass * 0.14 - k * 0.066).toBeGreaterThanOrEqual(0);
+				expect(s.at - pass * 0.14 - k * 0.066).toBeLessThanOrEqual(0.006);
+				// Each pass is a stroke up and a stroke down, and the first pass is the strongest.
+				expect(s.up).toBe(k === 0);
+				expect(s.level).toBeCloseTo(0.3 * [1, 0.74, 0.74][pass], 6);
+				expect(s.f).toBeGreaterThanOrEqual(4300 * 0.92);
+				expect(s.f).toBeLessThanOrEqual(4300 * 1.08);
+				// The pencil of the chooser page (sketch-sound.html), as the owner heard it.
+				expect(s).toMatchObject({ q: 1.1, slide: 0.28, hp: 1500, grain: 0.55, tooth: 4 });
+				expect(Math.abs(s.length / 0.052 - 1)).toBeLessThanOrEqual(0.12 + 1e-9);
+			});
+			expect(end(strokes)).toBeLessThan(SHADE_MS / 1000);
+		}
+		expect(hatchStrokes(() => 0)[0].at).toBe(0);
+	});
+
+	it('E1 eraser: 4 low strokes from the tap, all over before the lines are erased (ERASE_MS)', () => {
+		for (const random of sources) {
+			const strokes = eraseStrokes(random);
+			expect(strokes.map((s) => s.at)).toEqual([0, 0.062, 0.124, 0.186].map((at) => expect.closeTo(at, 9)));
+			expect(strokes.map((s) => s.up)).toEqual([true, false, true, false]);
+			expect(strokes.map((s) => s.level)).toEqual([0.34, 0.34, 0.34, 0.34 * 0.7].map((l) => expect.closeTo(l, 9)));
+			for (const s of strokes) {
+				expect(Math.abs(s.f / 850 - 1)).toBeLessThanOrEqual(0.1);
+				expect(s).toMatchObject({ q: 0.8, slide: 0.15, hp: 180, grain: 0.3, tooth: 11 });
+				expect(Math.abs(s.length / 0.05 - 1)).toBeLessThanOrEqual(0.1 + 1e-9);
+			}
+			expect(end(strokes)).toBeLessThan(ERASE_MS / 1000);
+		}
 	});
 });
 
@@ -48,7 +92,7 @@ describe('revealCues', () => {
 	});
 });
 
-/** A stand-in for the browser audio: it counts the audio it makes and each resume. */
+/** A stand-in for the browser audio: it counts the audio it makes and each resume, and keeps the start time of each sample. */
 class FakeAudio {
 	static made = 0;
 	state = 'suspended';
@@ -56,6 +100,7 @@ class FakeAudio {
 	sampleRate = 44100;
 	currentTime = 0;
 	destination = {};
+	starts: number[] = [];
 	constructor() {
 		FakeAudio.made++;
 	}
@@ -64,13 +109,20 @@ class FakeAudio {
 		this.state = 'running';
 		return Promise.resolve();
 	}
-	createBuffer() {
-		return {};
+	createBuffer(_channels: number, length: number) {
+		return { getChannelData: () => new Float32Array(length) };
 	}
 	createBufferSource() {
-		return { buffer: null, connect: () => undefined, start: () => undefined };
+		return { buffer: null, connect: (to: unknown) => to, start: (at: number) => this.starts.push(at), stop: () => undefined };
+	}
+	createBiquadFilter() {
+		return { type: '', Q: param(), frequency: param(), connect: (to: unknown) => to };
+	}
+	createGain() {
+		return { gain: param(), connect: (to: unknown) => to };
 	}
 }
+const param = () => ({ value: 0, setValueAtTime: () => undefined, linearRampToValueAtTime: () => undefined, exponentialRampToValueAtTime: () => undefined });
 
 describe('audio (iOS: Safari, and Chrome on an iPhone, which is WebKit in a WKWebView)', () => {
 	let page: EventTarget;
@@ -124,5 +176,22 @@ describe('audio (iOS: Safari, and Chrome on an iPhone, which is WebKit in a WKWe
 		setSoundOn(true);
 		expect(FakeAudio.made).toBe(1);
 		expect(audio()).not.toBeNull();
+	});
+
+	it('plays the pick and remove sounds at the tap, with no delay (item N)', async () => {
+		const { audio, play } = await load();
+		page.dispatchEvent(new Event('pointerup'));
+		const c = audio() as unknown as FakeAudio;
+		c.currentTime = 5;
+		c.starts = [];
+		play('place');
+		expect(c.starts).toHaveLength(6);
+		// The 10 ms lead of each cue, and the 6 ms jitter of the first stroke.
+		expect(Math.min(...c.starts)).toBeGreaterThanOrEqual(5.01);
+		expect(Math.min(...c.starts)).toBeLessThanOrEqual(5.016);
+		c.starts = [];
+		play('remove');
+		expect(c.starts).toHaveLength(4);
+		expect(Math.min(...c.starts)).toBeCloseTo(5.01, 9);
 	});
 });

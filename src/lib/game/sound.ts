@@ -3,9 +3,6 @@ import type { Reveal } from '../api/types';
 /** The sound effects. The browser makes each one, so the game has no sound files. */
 export type Cue = 'place' | 'remove' | 'lock' | 'right' | 'wrong' | 'bonus';
 
-/** Seconds from a new pick to the moment its seal is down on the map (the press animation in WorldMap). */
-export const PIN_HIT = 0.14;
-
 /** The globe turns to each pick for this time (ms) before its seal stamps (owner decision, 2026-11-28). */
 export const TURN_MS = 500;
 
@@ -29,6 +26,40 @@ export function revealCues(reveal: Pick<Reveal, 'picks' | 'multiplier'>): { cue:
 	const n = reveal.picks.length;
 	if (reveal.multiplier > 1) cues.push({ cue: 'bonus', at: revealAt(n) + SCORE_MS, step: n });
 	return cues;
+}
+
+/**
+ * One stroke of a pencil or an eraser on paper (item N): noise in a band round `f` Hz that slides up or down by `slide` of it
+ * in `length` seconds, from `at` seconds after the tap. `tooth` (ms) and `grain` are the paper under it.
+ */
+export type Stroke = { at: number; length: number; f: number; q: number; slide: number; hp: number; grain: number; tooth: number; up: boolean; level: number };
+
+// The values of the chooser page that the owner heard (sketch-sound.html, owner picks P1 and E1, 2026-12-01).
+// The three passes of the hatch: 0.14 s each, the first one the strongest (charcoal.ts PASSES: 0.95, 0.7, 0.7).
+const PASS_S = 0.14;
+const PASS_LEVEL = [1, 0.74, 0.74];
+const PENCIL = { f: 4300, q: 1.1, slide: 0.28, hp: 1500, grain: 0.55, tooth: 4 };
+const ERASER = { q: 0.8, slide: 0.15, hp: 180, grain: 0.3, tooth: 11 };
+/** `value` made larger or smaller by at most `part` of it, at random. */
+const jit = (value: number, part: number, random: () => number) => value * (1 - part + random() * 2 * part);
+
+/** The pick sound (P1, pencil hatch): three quick passes of a pencil, two strokes each, in time with the three passes of lines. */
+export function hatchStrokes(random: () => number = Math.random): Stroke[] {
+	return PASS_LEVEL.flatMap((level, pass) =>
+		[0, 1].map((k) => {
+			const at = pass * PASS_S + k * 0.066 + random() * 0.006;
+			const length = jit(0.052, 0.12, random);
+			return { ...PENCIL, at, length, f: jit(PENCIL.f, 0.08, random), up: k === 0, level: 0.3 * level };
+		})
+	);
+}
+
+/** The remove sound (E1, eraser): four short rubs of an eraser while the lines erase. */
+export function eraseStrokes(random: () => number = Math.random): Stroke[] {
+	return [0, 1, 2, 3].map((k) => {
+		const length = jit(0.05, 0.1, random);
+		return { ...ERASER, at: k * 0.062, length, f: jit(850, 0.1, random), up: k % 2 === 0, level: 0.34 * (k === 3 ? 0.7 : 1) };
+	});
 }
 
 /** The localStorage key that keeps the sound on or off in this browser. */
@@ -93,11 +124,10 @@ export function audio(): AudioContext | null {
 	return context;
 }
 
-/** Plays a cue after `delay` seconds. `step` makes each right pick of a reveal a little higher. */
-export function play(cue: Cue, step = 0, delay = 0) {
+/** Plays a cue now. `step` makes each right pick of a reveal a little higher. */
+export function play(cue: Cue, step = 0) {
 	const c = audio();
-	// The audio clock plays a delayed cue, so the tap still starts the audio.
-	if (c) VOICES[cue](c, c.currentTime + 0.01 + delay, step);
+	if (c) VOICES[cue](c, c.currentTime + 0.01, step);
 }
 
 /** One note that slides from `from` Hz to `to` Hz and fades out in `length` seconds. */
@@ -136,17 +166,57 @@ function hit(c: AudioContext, at: number, length: number, volume: number, lowpas
 	source.start(at);
 }
 
+/** Two seconds of white noise for each audio, made once: each stroke reads it from a point at random. */
+const noises = new WeakMap<BaseAudioContext, AudioBuffer>();
+function noise(c: BaseAudioContext) {
+	let buffer = noises.get(c);
+	if (!buffer) {
+		buffer = c.createBuffer(1, c.sampleRate * 2, c.sampleRate);
+		const data = buffer.getChannelData(0);
+		for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+		noises.set(c, buffer);
+	}
+	return buffer;
+}
+
+/** One stroke (sketch-sound.html): band-passed noise that slides with the speed of the hand, with the tooth of the paper in it. */
+function stroke(c: BaseAudioContext, at: number, s: Stroke) {
+	const source = c.createBufferSource();
+	source.buffer = noise(c);
+	const band = c.createBiquadFilter();
+	band.type = 'bandpass';
+	band.Q.value = s.q;
+	const [low, high] = [s.f * (1 - s.slide / 2), s.f * (1 + s.slide / 2)];
+	band.frequency.setValueAtTime(s.up ? low : high, at);
+	band.frequency.linearRampToValueAtTime(s.up ? high : low, at + s.length);
+	const highpass = c.createBiquadFilter();
+	highpass.type = 'highpass';
+	highpass.frequency.value = s.hp;
+	const tooth = c.createGain();
+	const step = s.tooth / 1000;
+	for (let t = 0; t < s.length; t += step * (0.6 + Math.random() * 0.8)) tooth.gain.setValueAtTime(1 - s.grain * Math.random(), at + t);
+	const envelope = c.createGain();
+	envelope.gain.setValueAtTime(0.0001, at);
+	envelope.gain.exponentialRampToValueAtTime(s.level, at + Math.min(0.012, s.length * 0.3));
+	envelope.gain.setValueAtTime(s.level, at + s.length * 0.6);
+	envelope.gain.exponentialRampToValueAtTime(0.0001, at + s.length);
+	source.connect(band).connect(highpass).connect(tooth).connect(envelope).connect(c.destination);
+	source.start(at, Math.random() * 1.6);
+	source.stop(at + s.length + 0.03);
+}
+
 /** Semitones of a pentatonic scale: the right picks of a reveal go up it. */
 const SCALE = [0, 2, 4, 7, 9];
 
 const VOICES: Record<Cue, (c: AudioContext, at: number, step: number) => void> = {
-	// A pin goes into the map: a short wooden knock.
+	// A pick: a pencil hatches the country, in time with the three passes of lines (item N, P1).
 	place: (c, at) => {
-		note(c, at, 'sine', 320, 140, 0.09, 0.45);
-		hit(c, at, 0.03, 0.2, 2500);
+		for (const s of hatchStrokes()) stroke(c, at + s.at, s);
 	},
-	// A pin comes out: the knock goes up, and it is softer.
-	remove: (c, at) => note(c, at, 'sine', 170, 340, 0.08, 0.25),
+	// A pick comes out: an eraser rubs while the lines erase (item N, E1).
+	remove: (c, at) => {
+		for (const s of eraseStrokes()) stroke(c, at + s.at, s);
+	},
 	// Lock in: a heavy stamp.
 	lock: (c, at) => {
 		note(c, at, 'sine', 120, 45, 0.35, 0.6);

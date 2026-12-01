@@ -2,6 +2,11 @@
 
 The newest version is at the top. The rules for the version numbers are in `CLAUDE.md` (Versions).
 
+## 0.8.3 (2026-12-01)
+
+- When you add a pick, you hear a pencil that hatches. When you remove a pick, you hear an eraser. Both sounds start when you tap.
+- When you turn on the sound, you hear the pencil.
+
 ## 0.8.2 (2026-12-01)
 
 - The rivers draw like the marks: a river draws from its source to its end when it shows, and it erases from its source when it goes. A finer level of rivers draws over the coarser level, so no river goes before the new rivers have drawn.
