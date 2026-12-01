@@ -2,6 +2,7 @@
 	import type { LogEntry } from '#lib/game/end';
 	import { bonusLine, formatScore } from '#lib/game/score';
 	import Mark from '../Mark.svelte';
+	import NoteList from '../NoteList.svelte';
 
 	/** `prompts`: each line shows its question, also when it is closed (the wide score screen). */
 	/** `open`: the index of the open line, or null. `onopen`: the player opened a line. */
@@ -58,13 +59,13 @@
 					{/each}
 				</ul>
 				{#if e.missed.length}
-					<p class="muted">You missed:</p>
-					<ul class="picks" aria-label="Answers you missed">
+					<p class="muted">Also correct:</p>
+					<ul class="picks" aria-label="Other correct answers">
 						{#each e.missed as m (m.code)}<li class="miss">{m.name}</li>{/each}
 					</ul>
 				{/if}
 				{#if e.lost}<p class="muted">{bonusLine(0)}</p>{/if}
-				{#if e.note}<p class="note"><b>Did you know?</b> {e.note}</p>{/if}
+				{#if e.note}<NoteList note={e.note} />{/if}
 			</div>
 		</details>
 	{/each}

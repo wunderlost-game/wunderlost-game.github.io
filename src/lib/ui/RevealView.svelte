@@ -9,6 +9,7 @@
 	import QuestionHead from './QuestionHead.svelte';
 	import MapPanel from './MapPanel.svelte';
 	import Mark from './Mark.svelte';
+	import NoteList from './NoteList.svelte';
 
 	let {
 		question,
@@ -91,7 +92,7 @@
 								>{nameOf(code)}</span
 							>{i < answers.length - 1 ? ', ' : ''}{/each}
 					</p>
-					{#if reveal.note}<p>{reveal.note}</p>{/if}
+					{#if reveal.note}<NoteList note={reveal.note} />{/if}
 					<p class="muted">
 						{#if source}<a href={source.href} target="_blank" rel="noopener noreferrer"
 								>Source: {source.hostname}</a
@@ -210,7 +211,9 @@
 		margin: 0 0 0.5rem;
 	}
 
-	.more p {
+	/* The note (NoteList) keeps the space of a paragraph above the source line. */
+	.more p,
+	.more :global(.note) {
 		margin: 0 0 0.4rem;
 	}
 

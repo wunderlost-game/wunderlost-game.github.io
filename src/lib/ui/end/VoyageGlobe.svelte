@@ -394,7 +394,7 @@
 	<ul class="key">
 		<li><i class="right"></i>Correct</li>
 		<li><i class="wrong"></i>Wrong</li>
-		<li><i class="miss"></i>Missed</li>
+		<li><i class="miss"></i>Also correct</li>
 	</ul>
 	<!-- Owner, 2026-11-30: the question shows here, in place of the hint for the drag. A screen reader reads the caption after the
 	     first touch, not in the tour. -->
