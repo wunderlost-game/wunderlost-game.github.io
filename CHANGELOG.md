@@ -2,6 +2,14 @@
 
 The newest version is at the top. The rules for the version numbers are in `CLAUDE.md` (Versions).
 
+## 0.8 (2026-12-01)
+
+- When you zoom in, the map shows more mountains, forests and deserts: the smaller groups show from 4× and 16×, and two finer levels of marks show from approximately 8× and 16×. The finer marks load only when you zoom in.
+- The rivers come from HydroRIVERS now, and many more rivers show: the large rivers from 4×, more rivers from 16× and the small rivers from 64×. A river with more water has a wider line. No river shows on top of a lake.
+- The rivers of 16× and 64× load only near their zoom, and only for the part of the world that you look at.
+- On a large screen, the small rivers show at the deepest zoom.
+- The privacy page has the credit for HydroRIVERS and the map data terms.
+
 ## 0.7.1 (2026-12-01)
 
 - On the start globe and the score globe, the lines of longitude are curves again. Before, they were straight lines with a bend, and they met in a sharp V at the North Pole.
