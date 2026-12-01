@@ -1308,8 +1308,6 @@
 
 	/** The map features, as symbols with no names. */
 	const FEATURES: Feature[] = [
-		...WATER,
-		...waterOf('features10', DETAIL_ZOOM - 1),
 		// The highest and biggest ranges have faint, small mountain marks at the start zoom (owner request, 2026-11-29: the start
 		// view had no marks). They go when the mountain marks of features.json start to show.
 		{ z: 0.5, until: 2, opacity: 0.55, layer: markOf('peak-start', 'peak', ['==', ['get', 'k'], 'peak'], 0.75, 'start') },
@@ -1332,6 +1330,11 @@
 				}))
 			)
 		),
+		// The rivers and lakes come after the marks, so no mark covers a lake (owner, 2026-11-30: "the lakes appear and
+		// dissapear at different zoom levels"; under the marks of the forests, the lakes of Finland went at ×3.6 and came back at ×9).
+		// The city marks stay above them.
+		...WATER,
+		...waterOf('features10', DETAIL_ZOOM - 1),
 		{ z: 4, layer: markOf('city', 'city', ['==', ['get', 'k'], 'city']) }
 	];
 	function kindOf(kind: string, z: number): ExpressionSpecification {
