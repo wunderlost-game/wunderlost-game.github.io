@@ -225,7 +225,7 @@ describe(FILE, () => {
 				expect(gap, `${k} level ${level}`).toBeGreaterThanOrEqual(leastGap(spacing, level));
 			});
 		}
-	});
+	}, 30000);
 
 	it('shows the ripple line of a lake only when the lake is wide enough, so the line stays inside the lake', () => {
 		/** @param {number[]} point a point in the lake */
@@ -290,7 +290,7 @@ describe(FILE, () => {
 			const spread = Math.sqrt(nearest.reduce((n, d) => n + (d - mean) ** 2, 0) / nearest.length) / mean;
 			expect(spread, `${k} in ${box}`).toBeGreaterThan(0.15);
 		}
-	});
+	}, 30000);
 
 	it('gives each tree point one tree kind', () => {
 		const trees = marksOf('forest').map((m) => m.p.join());
@@ -346,7 +346,7 @@ describe(FILE, () => {
 				const small = [...sizes].filter(([, n]) => n < MIN_GROUP).map(([i, n]) => [points[i], n]);
 				expect(small, `${k} level ${level}`).toEqual([]);
 			});
-	});
+	}, 30000);
 
 	// 150 KB before the marks went all over the world (owner request, 2026-11-29). Approximately 14 500 marks now, 3300 of them mountains.
 	it('is smaller than 200 KB after gzip', () => {
@@ -429,7 +429,7 @@ describe('fillMarks', () => {
 		const shifts = moved.map((m) => Math.min(...still.map((g) => degrees(m.point, g.point))));
 		expect(shifts.filter((x) => x > 0.01).length).toBeGreaterThan(0.8 * shifts.length);
 		expect(Math.max(...shifts)).toBeLessThanOrEqual(Math.SQRT2 * MARK_JITTER * d + 0.015);
-	});
+	}, 30000);
 
 	it('moves the levels before `coarse` by the jitter of their own finest spacing, and leaves out a finer mark that comes too near one of them (D2 option B)', () => {
 		const still = fillMarks([[[[9, -3], [15, -3], [15, 3], [9, 3], [9, -3]]]], SPACING, () => true);

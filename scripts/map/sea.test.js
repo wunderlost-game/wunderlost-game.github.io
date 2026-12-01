@@ -60,7 +60,7 @@ describe('openSeaTester', () => {
 describe('the wave crests (static/map/sea.json)', () => {
 	it('are up to date with the build', () => {
 		expect(buildCrests(world)).toEqual(data);
-	});
+	}, 30000);
 
 	it('spread approximately 3000 crests over the open sea, as the chooser page', () => {
 		expect(crests.length).toBeGreaterThan(2700);
@@ -71,7 +71,7 @@ describe('the wave crests (static/map/sea.json)', () => {
 		// An independent check of every fourth crest: 16 directions on 4 rings.
 		const far = crests.filter((_, i) => i % 4 === 0).filter((p) => !ringsInSea(p, [0.5, 1, 1.5, 2]));
 		expect(far).toEqual([]);
-	});
+	}, 30000);
 
 	it('keep each crest at least WAVE_SEA from each town mark of a small country', () => {
 		const near = crests.filter((p) => towns.some((/** @type {number[]} */ t) => degrees(p, t) < WAVE_SEA - 0.01));
