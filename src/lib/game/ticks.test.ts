@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { dueClicks, edgeLook, follow, follower, ticker } from './ticks';
+import { dueClicks, follow, follower, ticker } from './ticks';
 
 /** Runs the follower over a zoom path (in steps) at 60 frames each second. `slow`: ZOOM_SLOW (1 = the speeds of the page). */
 function run(path: (t: number) => number, seconds: number, slow = 1) {
@@ -29,38 +29,12 @@ describe('follow', () => {
 		expect(run((t) => 4 * Math.min(t, 0.5), 2).s).toBeLessThan(0.02);
 	});
 
-	it('has a strength of its own for the edge blur, full at 5 steps each second (owner pick C, calibrated on the game wheel)', () => {
-		const f = run((t) => 2.5 * t, 1);
-		expect(f.b).toBeCloseTo(2.5 / 5, 2);
-		expect(f.s).toBeCloseTo(2.5 / 3.2, 2);
-	});
-
-	it('smooths the way of the zoom for the edge blur (150 ms)', () => {
-		// In for 1 s, then out: the way turns from 1 toward −1, not at once.
-		const path = (t: number) => (t < 1 ? 3 * t : 3 - 3 * (t - 1));
-		expect(run(path, 0.9).way).toBeCloseTo(1, 6);
-		const soon = run(path, 1.1).way;
-		expect(soon).toBeGreaterThan(-0.5);
-		expect(soon).toBeLessThan(0.9);
-		expect(run(path, 2).way).toBeLessThan(-0.95);
+	it('gives the strength of the clicks as the speed over 3.2 steps each second', () => {
+		expect(run((t) => 2.5 * t, 1).s).toBeCloseTo(2.5 / 3.2, 2);
 	});
 
 	it('with a zoom ZOOM_SLOW times as slow, gives the same strengths for the same hand movement', () => {
 		expect(run((t) => t, 1, 2).s).toBeCloseTo(run((t) => 2 * t, 1).s, 9);
-		expect(run((t) => 2 * t, 1, 2).b).toBeCloseTo(run((t) => 4 * t, 1).b, 9);
-	});
-});
-
-describe('edgeLook', () => {
-	it('is the look C "Tunnel in, open out" of the page: stronger when faster, a smaller sharp middle on the way in', () => {
-		expect(edgeLook(0, 1)).toEqual({ opacity: 0, blur: 1, sharp: 44, full: 84 });
-		expect(edgeLook(1, 1)).toEqual({ opacity: 1, blur: 8, sharp: 18, full: 62 });
-		expect(edgeLook(1, -1)).toEqual({ opacity: 1, blur: 4, sharp: 52, full: 94 });
-		expect(edgeLook(0.06, 1).opacity).toBe(0.5);
-	});
-
-	it('rounds the blur to 0.25 px and the % to whole numbers, so a small change does not restyle the layer', () => {
-		expect(edgeLook(0.5, 0)).toEqual({ opacity: 1, blur: 3.5, sharp: 43, full: 85 });
 	});
 });
 

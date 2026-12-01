@@ -1,30 +1,21 @@
 // The zoom sound "Ticks by speed" (owner picks, 2026-11-29, on the page zoom-fx.html: sound H, click E "Ratchet wrench", 1 click
 // for each step, pitch R, variation on). Each time the zoom passes a whole step (×1.6), the ring clicks. A faster zoom gives a
 // harder click that is a little higher. The code is copied from the page: the movement follower of frame(), ENGINES.H,
-// clickKit and CLICK_KINDS.E. The follower also gives the edge blur its strength and way (BLURS.C of the page, owner pick
-// "Tunnel in, open out", 2026-11-29). All zoom values here are in steps.
+// clickKit and CLICK_KINDS.E. The edge blur that the follower also drove is gone (owner, 2026-11-30: "For the blur, i only
+// want the focus blur"). All zoom values here are in steps.
 
-/**
- * The movement of the zoom: the speed v in steps each second (smoothed), the strength s of the clicks (0 to 1), the direction
- * (1 = in), the strength b of the edge blur (0 to 1) and the way of the edge blur (the direction, smoothed: 1 in, −1 out).
- */
-export type Follower = { z: number | null; v: number; s: number; dir: number; b: number; way: number };
+/** The movement of the zoom: the speed v in steps each second (smoothed), the strength s of the clicks (0 to 1) and the direction (1 = in). */
+export type Follower = { z: number | null; v: number; s: number; dir: number };
 /** The clicks so far: the last zoom and audio time, and the first time that the next click can start. */
 export type Ticker = { z: number | null; t: number; free: number };
 /** One click: its audio time, its pitch factor, its loudness and the strength of its strike (edge) and of its ring (body). */
 export type Click = { when: number; pitch: number; level: number; edge: number; body: number };
 
-export const follower = (): Follower => ({ z: null, v: 0, s: 0, dir: 1, b: 0, way: 1 });
+export const follower = (): Follower => ({ z: null, v: 0, s: 0, dir: 1 });
 export const ticker = (): Ticker => ({ z: null, t: 0, free: 0 });
 
 /** The strength of the clicks is 1 at this speed, in steps each second. */
 const FULL_SPEED = 3.2;
-/**
- * The strength of the edge blur is 1 at this speed: a fast spin of the wheel, not one notch. The page used 8, but its wheel
- * zoomed 1.2 steps a notch; the MapLibre wheel zooms 0.26 (×1.13). With 5, one notch and a fast spin of the wheel give
- * approximately the blur of the page (blurcal.mjs).
- */
-const BLUR_FULL = 5;
 /** The gain of the ratchet click (equal loudness with the other kinds of the page). */
 const GAIN = 0.217;
 /** Clicks are at least this far apart, in seconds. A click that would start more than LATE seconds late is dropped. */
@@ -43,27 +34,8 @@ export function follow(f: Follower, z: number, dt: number, slow = 1) {
 	f.v += (v - f.v) * (1 - Math.exp(-dt / 0.06));
 	const rise = (now: number, target: number) => now + (target - now) * (1 - Math.exp(-dt / (target > now ? 0.05 : 0.35)));
 	f.s = rise(f.s, clamp((Math.abs(f.v) * slow) / FULL_SPEED, 0, 1));
-	f.b = rise(f.b, clamp((Math.abs(f.v) * slow) / BLUR_FULL, 0, 1));
 	if (Math.abs(f.v) > 0.05) f.dir = Math.sign(f.v);
-	f.way += (f.dir - f.way) * (1 - Math.exp(-dt / 0.15));
 	f.z = z;
-}
-
-/**
- * The look of the edge blur for the strength `b` and the way `way` of the follower (BLURS.C of the page): the opacity, the blur
- * in px, and the mask: sharp to `sharp` % and full blur from `full` % of the distance from the middle to a corner. Zoom in
- * fast: a small sharp middle and a strong blur (up to 8 px). Zoom out fast: a light blur (up to 4 px) at the corners only.
- * Rounded, so a small change does not restyle the layer.
- */
-export function edgeLook(b: number, way: number) {
-	const t = (way + 1) / 2;
-	const lerp = (out: number, into: number) => out + (into - out) * t;
-	return {
-		opacity: Math.round(Math.min(1, b / 0.12) * 100) / 100,
-		blur: Math.round(lerp(0.8 + 3.2 * b, 1 + 7 * b) * 4) / 4,
-		sharp: Math.round(lerp(56 - 4 * b, 44 - 26 * b)),
-		full: Math.round(lerp(98 - 4 * b, 84 - 22 * b))
-	};
 }
 
 /**

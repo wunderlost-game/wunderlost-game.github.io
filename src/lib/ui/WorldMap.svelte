@@ -70,7 +70,6 @@
 	import { ART_BOX, SEA_ART, drawSvg, rhumbLines, seaArt } from '#lib/game/sea.js';
 	import { PASSES, SETTLED, cover, hatchLines, ochreWindow, shadeAt, strength, sweepBox, type Box, type Shade } from '#lib/game/charcoal';
 	import { TURN_MS, revealAt } from '#lib/game/sound';
-	import { edgeLook, follow, follower } from '#lib/game/ticks';
 	import LensRing, { type DialMove } from './LensRing.svelte';
 	import SoundToggle from './SoundToggle.svelte';
 	import SymbolsToggle, { symbolsShown } from './SymbolsToggle.svelte';
@@ -200,7 +199,6 @@
 	let dial = $state<ReturnType<typeof LensRing>>();
 	/** The deepest zoom in steps of the ring. It changes with the latitude of the centre. */
 	let dialMax = $state(10);
-	let edge = $state<HTMLDivElement>();
 	let label = $state('');
 	let container = $state<HTMLDivElement>();
 	let map = $state.raw<GlobeMap>();
@@ -820,7 +818,7 @@
 		if (!globe || !center) return;
 		stopSteps();
 		const size = () => (factor ? { zoom: leastZoom(globe, center[1], factor) } : {});
-		// The clicks and the edge blur are for the zoom of the player: none while the reveal turns (zoomFrame).
+		// The clicks are for the zoom of the player: none while the reveal turns (quietUntil).
 		if (factor) quietUntil = performance.now() + TURN_MS + 100;
 		if (!prefersReducedMotion.current) {
 			steerTo(() => ({ center, ...size() }), TURN_MS);
@@ -1128,8 +1126,6 @@
 			cancelAnimationFrame(charFrame);
 			stopSteps();
 			map?.remove();
-			// After the removal: a last move of the map must not start the frames of the clicks and the edge blur again.
-			cancelAnimationFrame(fx);
 		};
 	});
 
@@ -1865,7 +1861,7 @@
 		} else if (fitted && performance.now() - foldAt < FOLD_WAIT_MS && !prefersReducedMotion.current && !globe.isMoving()) {
 			// After the picks box opens or closes, the globe moves smoothly into the new free part (owner bug, 2026-11-29: with the
 			// box closed, the globe stayed in the small space above the open box, high and to the right).
-			// The zoom factor of the player stays the same: no clicks and no edge blur (zoomFrame).
+			// The zoom factor of the player stays the same: no clicks (quietUntil).
 			quietUntil = performance.now() + FOLD_MS + 100;
 			leastSize = Math.min(size, fitted.size);
 			lensMove = lensChange;
@@ -1930,44 +1926,18 @@
 		globe.getCanvas().style.filter = !prefersReducedMotion.current && k < 1 ? `blur(${[1.6, 1, 0.45][Math.min(2, Math.round(k * 2))]}px)` : '';
 	}
 
-	/** The edge blur follows the zoom on each frame, for every kind of zoom (owner picks E, D and C, 2026-11-29). The ring plays the clicks. */
-	const zoomFollower = follower();
-	let fx = 0;
-	let fxAt = 0;
-	/** Until this time (performance.now), a zoom from the code runs (a turn of the reveal, a fold): it makes no clicks (sync) and no edge blur. */
+	// The edge blur over the paper while the player zoomed (owner picks E, D and C, 2026-11-29) is gone (owner, 2026-11-30:
+	// "Remove the blur from the background when zooming"). Only the map goes soft during a step of the ring (dialMove).
+	/** Until this time (performance.now), a zoom from the code runs (a turn of the reveal, a fold): it makes no clicks (sync). */
 	let quietUntil = 0;
 
-	/** After a move of the globe: the zoom ring shows the zoom, and the frames of the clicks and the edge blur start. */
+	/** After a move of the globe: the zoom ring shows the zoom, and plays the clicks. */
 	function zoomMoved(globe: GlobeMap) {
 		// The move can come from an effect (jumpTo): the effect must not depend on the ring.
 		untrack(() => {
 			dialMax = (MAX_ZOOM - leastZoom(globe, globe.getCenter().lat)) / STEP_ZOOM;
 			dial?.sync(ringPos(globe), performance.now() < quietUntil);
 		});
-		fx ||= requestAnimationFrame(zoomFrame);
-	}
-
-	function zoomFrame(now: number) {
-		fx = 0;
-		const globe = map;
-		if (!globe) return;
-		const z = ringPos(globe);
-		if (now < quietUntil) Object.assign(zoomFollower, { z, v: 0, s: 0, b: 0 });
-		const changed = zoomFollower.z === null || Math.abs(z - zoomFollower.z) > 1e-6;
-		follow(zoomFollower, z, fxAt ? (now - fxAt) / 1000 : 1 / 60, ZOOM_SLOW);
-		fxAt = now;
-		const look = edgeLook(prefersReducedMotion.current ? 0 : zoomFollower.b, zoomFollower.way);
-		if (edge) {
-			edge.hidden = look.opacity < 0.01;
-			if (!edge.hidden) {
-				edge.style.opacity = String(look.opacity);
-				edge.style.setProperty('--b', `${look.blur}px`);
-				edge.style.setProperty('--c0', `${look.sharp}%`);
-				edge.style.setProperty('--c1', `${look.full}%`);
-			}
-		}
-		if (changed || zoomFollower.s > 0.002 || !edge?.hidden) fx = requestAnimationFrame(zoomFrame);
-		else fxAt = 0;
 	}
 
 	/**
@@ -2082,7 +2052,6 @@
 				</g>
 			{/each}
 		</svg>
-		<div class="edge" bind:this={edge} hidden></div>
 		<div class="vignette"></div>
 		<!-- Before the ring, so the Tab order follows the screen: the buttons are at the top right. -->
 		<div class="zoom" bind:offsetWidth={zoomWidth} bind:offsetHeight={zoomHeight}>
@@ -2113,21 +2082,6 @@
 	.globe {
 		position: absolute;
 		inset: 0;
-	}
-
-	/* The edges of the map go soft while the zoom moves (owner picks D and C): the faster, the stronger. The middle of the screen
-	   stays sharp to --c0 and the blur is full from --c1 (% of the distance to a corner). edgeLook in ticks.ts sets them. */
-	.edge {
-		--b: 4px;
-		--c0: 34%;
-		--c1: 78%;
-		position: absolute;
-		inset: 0;
-		pointer-events: none;
-		-webkit-backdrop-filter: blur(var(--b));
-		backdrop-filter: blur(var(--b));
-		-webkit-mask-image: radial-gradient(circle at 50% 50%, transparent var(--c0), #000 var(--c1));
-		mask-image: radial-gradient(circle at 50% 50%, transparent var(--c0), #000 var(--c1));
 	}
 
 	/* The screen edges get darker, as on old paper. */
