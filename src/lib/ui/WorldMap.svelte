@@ -65,10 +65,10 @@
 	import { prefersReducedMotion } from 'svelte/motion';
 	import { ZOOM_SLOW, lensRing, outside, ringOf, stopMotion } from '#lib/game/dial';
 	import { geoDistance } from 'd3-geo';
-	import { clipToCap, d3Winding, drawAmount, drawStep, fitFactor, globeEdge, globeZoom, horizonAngle, inkOf, isFacing, landFeatures, middle, middleFit, shapeLabel, tallFit, washOf, type Circle, type MapShape, type Wash } from '#lib/game/map';
+	import { RIVER_BANDS, clipToCap, d3Winding, drawAmount, drawMode, drawStep, fitFactor, globeEdge, globeZoom, horizonAngle, inkOf, isFacing, landFeatures, middle, middleFit, riverOpacity, riverSteps, shapeLabel, tallFit, washOf, WATER_FRAME_MS, type Circle, type DrawMode, type MapShape, type Wash } from '#lib/game/map';
 	import { MARK_FILE_FROM, MARK_GAP_PX, MARK_MIN, MARK_SIZES, MARK_SPACING, MARK_STEPS, RIPPLE_FACTORS } from '#lib/game/marks.js';
 	import { ART_BOX, SEA_ART, drawSvg, rhumbLines, seaArt } from '#lib/game/sea.js';
-	import { RIVER_TILES, readRivers, tilesAround } from '#lib/game/rivers.js';
+	import { RIVER_TILES, bandsOf, readRivers, tilesAround } from '#lib/game/rivers.js';
 	import RIVER_TILE_KEYS from '#lib/game/river-tiles.json';
 	import { PASSES, SETTLED, cover, hatchLines, ochreWindow, shadeAt, strength, sweepBox, type Box, type Shade } from '#lib/game/charcoal';
 	import { TURN_MS, revealAt } from '#lib/game/sound';
@@ -528,6 +528,8 @@
 	const [pickLand, rightLand, wrongLand, rightSeal, charcoalInk] = ['--pick-land', '--right-land', '--wrong-land', '--right-seal', '--charcoal'].map(
 		(name) => css?.getPropertyValue(name).trim() || '#000000'
 	);
+	/** The light blue of the rivers and of the lakes (item M, owner 2026-12-01: "Make their color light blue"). */
+	const [riverBlue, lakeBlue] = ['--river', '--lake'].map((name) => css?.getPropertyValue(name).trim() || '#000000');
 	/** The art of the sea (sea.js) in the colours of the page. */
 	const SEA_DRAW = seaArt({ ink, vellum, sea, sepia, blue, wax, paper, gilt });
 
@@ -1041,6 +1043,10 @@
 					hideFar(globe);
 					zoomMoved(globe);
 				});
+				// A river level starts to draw when MapLibre has made the tiles of its new files (showRivers).
+				globe.on('sourcedata', (event: { sourceId?: string; isSourceLoaded?: boolean }) => {
+					if (event.sourceId?.startsWith('rivers') && event.isSourceLoaded) showFeatures(globe);
+				});
 				globe.on('movestart', (event: { originalEvent?: Event }) => {
 					// A finger, the mouse or the wheel stops a button zoom and a move of the code.
 					if (event.originalEvent) takeOver();
@@ -1050,8 +1056,10 @@
 					if (!globe.style) return;
 					if (globe.getZoom() >= DETAIL_ZOOM - 1) {
 						loadDetail(globe, base.under.concat(base.over));
-						// When the 10m rivers and lakes are ready, they replace the others from DETAIL_ZOOM.
-						loadOnce(globe, 'features10', () => handOver(globe, WATER.map(({ layer }) => layer), 'features'));
+						// When the 10m lakes are ready, they fade in over the others from DETAIL_ZOOM (lakeLevel). The 50m lakes have no
+						// zoom limit: each stays until its 10m lake has drawn over it, so no lake goes while the 10m tiles load or fade
+						// in, also on a fast zoom in (owner bugs, 2026-11-29 and 2026-11-30).
+						loadOnce(globe, 'features10', () => showFeatures(globe));
 					}
 					if (globe.getZoom() >= featureBase + FEATURE_LOAD) {
 						loadOnce(globe, 'features');
@@ -1294,39 +1302,48 @@
 	};
 
 	/**
-	 * The lakes of one source. A lake has the sea colour, a ripple line inside its edge and an ink edge (owner pick,
+	 * The lakes of one source. A lake has a light blue wash (item M), a ripple line inside its edge and an ink edge (owner pick,
 	 * 2026-11-29). MapLibre turns each outer ring the same way, so a positive offset puts the ripple line inside the lake.
+	 * The opacities change in each frame of a fade (drawMarks), so they have no transition of their own.
 	 * The ripple line of a lake waits until the lake is wide enough on the screen (r, features.js): before that, it crosses the edge.
 	 * Each value of r has its own layer, because a change of a paint value that uses the data makes MapLibre load the source again.
 	 */
 	function waterOf(source: 'features' | 'features10', minzoom = 0): Feature[] {
 		const id = (name: string) => (source === 'features' ? name : `${name}-10m`);
-		const lakes = [2, 3].map((z): Feature => ({ z, layer: { id: id(`lake-${z}`), type: 'fill', source, minzoom, filter: kindOf('lake', z), paint: { 'fill-color': sea, 'fill-opacity': 0 } } }));
+		const lakes = [2, 3].map((z): Feature => ({ z, layer: { id: id(`lake-${z}`), type: 'fill', source, minzoom, filter: kindOf('lake', z), paint: { 'fill-color': lakeBlue, 'fill-opacity': 0, 'fill-opacity-transition': { duration: 0 } } } }));
 		const ripples = RIPPLE_FACTORS.map((r): Feature => ({
 			z: r,
-			layer: { id: id(`lake-ripple-${r}`), type: 'line', source, minzoom, filter: ['all', ['==', ['get', 'k'], 'lake'], ['==', ['get', 'r'], r]], layout: { 'line-join': 'round' }, paint: { 'line-color': mix(sea, ink, 0.45), 'line-width': 0.6, 'line-offset': 2.8, 'line-opacity': 0 } }
+			layer: { id: id(`lake-ripple-${r}`), type: 'line', source, minzoom, filter: ['all', ['==', ['get', 'k'], 'lake'], ['==', ['get', 'r'], r]], layout: { 'line-join': 'round' }, paint: { 'line-color': mix(lakeBlue, ink, 0.35), 'line-width': 0.6, 'line-offset': 2.8, 'line-opacity': 0, 'line-opacity-transition': { duration: 0 } } }
 		}));
-		const edges = [2, 3].map((z): Feature => ({ z, layer: { id: id(`lake-edge-${z}`), type: 'line', source, minzoom, filter: kindOf('lake', z), paint: { 'line-color': ink, 'line-width': 0.8, 'line-opacity': 0 } } }));
+		const edges = [2, 3].map((z): Feature => ({ z, layer: { id: id(`lake-edge-${z}`), type: 'line', source, minzoom, filter: kindOf('lake', z), paint: { 'line-color': ink, 'line-width': 0.8, 'line-opacity': 0, 'line-opacity-transition': { duration: 0 } } } }));
 		return [...lakes, ...ripples, ...edges];
 	}
 	/** The lakes of map/features.json. The 10m lakes replace them from DETAIL_ZOOM, when they are loaded. */
 	const WATER = waterOf('features');
 	/**
 	 * The rivers (item K, owner pick R1): HydroRIVERS in three levels, from 4×, 16× and 64× of the start zoom. A level holds the
-	 * rivers of the coarser levels too, with finer lines, so it replaces them (until). The width of a line comes from the file (w),
-	 * and a wide river goes over a small one (line-sort-key).
+	 * rivers of the coarser levels too, with finer lines, so it replaces them (showRivers).
 	 */
-	const RIVERS = ([4, 16, 64] as const).map((z, i, all): Feature => ({
-		z,
-		until: all[i + 1],
-		layer: {
-			id: `river-${z}`,
-			type: 'line',
-			source: `rivers${z}`,
-			layout: { 'line-cap': 'round', 'line-join': 'round', 'line-sort-key': ['get', 'w'] },
-			paint: { 'line-color': blue, 'line-width': ['get', 'w'], 'line-opacity': 0 }
-		}
-	}));
+	const RIVER_LEVELS = [4, 16, 64] as const;
+	/**
+	 * The layers of the rivers: for each level, one layer of all its lines (river-z, at rest) and RIVER_BANDS layers, one for each
+	 * band of the lines (bandsOf), so a level draws from the sources of its rivers to their ends (item M, riverOpacity). The width
+	 * of a line comes from the file (w), and a wide river goes over a small one (line-sort-key). showFeatures does not gate
+	 * them: showRivers does.
+	 */
+	const RIVERS = RIVER_LEVELS.flatMap((z): Feature[] =>
+		[undefined, ...Array.from({ length: RIVER_BANDS }, (_, b) => b)].map((b) => ({
+			z,
+			layer: {
+				id: b === undefined ? `river-${z}` : `river-${z}-${b}`,
+				type: 'line',
+				source: `rivers${z}`,
+				...(b === undefined ? {} : { filter: ['==', ['get', 'b'], b] }),
+				layout: { 'line-cap': 'round', 'line-join': 'round', 'line-sort-key': ['get', 'w'] },
+				paint: { 'line-color': riverBlue, 'line-width': ['get', 'w'], 'line-opacity': 0, 'line-opacity-transition': { duration: 0 } }
+			}
+		}))
+	);
 
 	/**
 	 * The minzoom of the layers of a fine level of marks (features-fine.json): the floor of its screen gate (showFeatures) at 60°
@@ -1438,24 +1455,90 @@
 		// On the globe, 1° is 512 · 2^zoom / (360 · cos(latitude of the centre)) pixels.
 		const apart = (spacing: number, gap: number) => Math.log2((gap * 360 * Math.cos((latitude * Math.PI) / 180)) / (512 * MARK_MIN * spacing));
 		for (const { z, until = Infinity, spacing, gap, delay = 0, opacity = 1, layer } of FEATURES) {
-			const river = layer.type === 'line' && layer.source.startsWith('rivers');
-			const from = river ? riverGate(z) : Math.max(featureBase + Math.log2(z), spacing && gap ? apart(spacing, gap) : -Infinity) + delay;
+			if (layer.source.startsWith('rivers')) continue;
+			const from = Math.max(featureBase + Math.log2(z), spacing && gap ? apart(spacing, gap) : -Infinity) + delay;
 			// The fine marks load 0.3 MapLibre zoom before their first layer shows, as the features file does (FEATURE_LOAD).
 			if (layer.source === 'featuresFine' && zoom >= from - 0.3) loadOnce(globe, 'featuresFine');
-			// A level of rivers stays until the finer level has the files of its tiles of the view, so the rivers do not go while
-			// tiles load. MapLibre draws the new files a few frames later, while the coarse level fades out.
-			const end = river && until < Infinity ? riverGate(until) : featureBase + Math.log2(until);
-			const on = zoom >= from && (zoom < end || (river && !riversReady(globe, until)));
+			// The only areas and lines are the lakes: each shows on its level (lakeLevel).
+			const on = zoom >= from && zoom < featureBase + Math.log2(until) && (layer.type === 'symbol' || lakeLevel(layer.id, zoom));
 			if (on === shown.has(layer.id)) continue;
+			if (layer.type !== 'symbol') {
+				// A 50m lake wash comes back at once under its 10m lake, and goes at once when the 10m lake has drawn over it. The
+				// edge and the ripple of the two lakes are different lines, so they fade.
+				const ten = drawn.get(`${layer.id}-10m`) ?? 0;
+				setWater(globe, layer.id, on, layer.type === 'fill' && layer.source === 'features' && (on ? ten > 0 : ten === 1));
+				continue;
+			}
 			if (on) shown.add(layer.id);
 			else shown.delete(layer.id);
-			// The only areas and lines are the rivers and lakes: each shows on its level (levelOpacity).
-			if (layer.type !== 'symbol') globe.setPaintProperty(layer.id, OPACITY[layer.type], levelOpacity(layer.source, on ? 1 : 0));
-			else {
-				if (on) globe.setPaintProperty(layer.id, 'icon-opacity', opacity);
-				drawMarks(globe);
-			}
+			if (on) globe.setPaintProperty(layer.id, 'icon-opacity', opacity);
+			drawMarks(globe);
 		}
+		showRivers(globe);
+	}
+
+	/**
+	 * The 10m lakes show from DETAIL_ZOOM, when they are loaded. A 50m lake shows until its 10m lake (the layer with the same id
+	 * and "-10m") has drawn over it, so no lake goes while the 10m lakes fade in (owner bugs, 2026-11-29 and 2026-11-30).
+	 */
+	function lakeLevel(id: string, zoom: number) {
+		const ten = lateState.features10 === 'done' && zoom >= DETAIL_ZOOM;
+		return id.endsWith('-10m') ? ten : !(ten && shown.has(`${id}-10m`) && drawn.get(`${id}-10m`) === 1);
+	}
+
+	/**
+	 * Shows each level of the rivers from its gate (riverGate), when MapLibre has made the tiles of its files of the view, so it
+	 * draws from the sources of its rivers (item M). A coarser level stays under the finer levels until they have drawn
+	 * (riverSteps).
+	 *
+	 * shortcut: the tiles that load while a level shows (on a pan) show at once, and a line across a tile edge is two lines,
+	 * each drawn from its own upstream end; draw each new tile alone if the owner sees a pop.
+	 */
+	function showRivers(globe: GlobeMap) {
+		const zoom = globe.getZoom();
+		const steps = riverSteps(
+			RIVER_LEVELS.map((z) => {
+				const [key, ready] = [`river-${z}`, riversReady(globe, z)];
+				const loaded = (z in RIVER_TILES ? ready : !!riverFiles.get(z)?.size) && globe.isSourceLoaded(`rivers${z}`);
+				return { open: zoom >= riverGate(z), shown: shown.has(key), drawn: drawn.get(key) ?? 0, ready, loaded };
+			})
+		);
+		steps.forEach(({ on, instant }, i) => {
+			const key = `river-${RIVER_LEVELS[i]}`;
+			if (on !== shown.has(key)) setWater(globe, key, on, instant);
+		});
+	}
+
+	/** The river levels (river-z) and the lake layers: each draws in and out in DRAW_MS (drawMarks). */
+	const WATER_KEYS = [...RIVER_LEVELS.map((z) => `river-${z}`), ...FEATURES.flatMap(({ layer }) => (layer.type === 'symbol' || layer.source.startsWith('rivers') ? [] : [layer.id]))];
+	/** The mode of each river level that draws or erases now (drawMode). */
+	const modes = new Map<string, DrawMode>();
+
+	/** Turns a river level or a lake layer on or off: at once (`instant`, or with reduced motion), or else in DRAW_MS (drawMarks). */
+	function setWater(globe: GlobeMap, key: string, on: boolean, instant: boolean) {
+		if (on) shown.add(key);
+		else shown.delete(key);
+		if (instant || prefersReducedMotion.current) {
+			drawn.set(key, on ? 1 : 0);
+			paintWater(globe, key, on ? 1 : 0);
+		}
+		drawMarks(globe);
+	}
+
+	/**
+	 * Shows `progress` of a river level (one layer at rest, or its bands from the sources: riverOpacity) or of a lake layer: the
+	 * edge and the ripple first, then the wash (inkOf), as the pen draws the marks.
+	 */
+	function paintWater(globe: GlobeMap, key: string, progress: number) {
+		if (key.startsWith('river-')) {
+			const { level, bands } = riverOpacity(progress, modes.get(key) ?? 'draw');
+			globe.setPaintProperty(key, 'line-opacity', level);
+			bands.forEach((opacity, b) => globe.setPaintProperty(`${key}-${b}`, 'line-opacity', opacity));
+			return;
+		}
+		const { line, fill } = inkOf(progress);
+		if (globe.getLayer(key)?.type === 'fill') globe.setPaintProperty(key, 'fill-opacity', fill);
+		else globe.setPaintProperty(key, 'line-opacity', line);
 	}
 
 	/** The size of the view in degrees of latitude: half its diagonal, at the scale of the centre (viewOf), `margin` times. */
@@ -1515,7 +1598,9 @@
 				.then(({ features }) => {
 					const wanted = riverWanted.get(z);
 					if (!globe.style || !wanted?.has(key)) return;
-					files.set(key, features);
+					// shortcut: the band cut runs on the main thread (in node approximately 20 to 50 ms for the 4× file, 4 to 9 ms for a
+					// 16× tile); move it into the river packer (scripts/map) if a phone shows a hitch when a river file loads.
+					files.set(key, bandsOf(features, RIVER_BANDS));
 					for (const old of files.keys()) if (!wanted.has(old)) files.delete(old);
 					void globe.getSource<GeoJSONSource>(`rivers${z}`)?.setData({ type: 'FeatureCollection', features: [...files.values()].flat() });
 					showFeatures(globe);
@@ -1531,7 +1616,10 @@
 	/** How much of each layer of marks is drawn, from 0 to 1. */
 	const drawn = new Map<string, number>();
 	let drawFrame = 0;
-	/** Draws each layer of marks in or out, until it is as shown says. A frame gives the map the images of the next step (markImage). */
+	/**
+	 * Draws each layer of marks, each river level and each lake layer in or out, until it is as shown says. A frame gives the map
+	 * the images of the next step of the marks (markImage) and the opacities of the water (paintWater).
+	 */
 	function drawMarks(globe: GlobeMap) {
 		let last = performance.now();
 		let lastZoom = globe.getZoom();
@@ -1560,8 +1648,24 @@
 				// MapLibre does not draw a layer with no opacity.
 				if (!progress) globe.setPaintProperty(layer.id, 'icon-opacity', 0);
 			}
+			let rested = false;
+			for (const key of WATER_KEYS) {
+				const before = drawn.get(key) ?? 0;
+				const target = shown.has(key) ? 1 : 0;
+				if (before === target) continue;
+				modes.set(key, drawMode(before, target, modes.get(key) ?? 'draw'));
+				// The rivers erase faster on a zoom out, as the marks do. The lakes fade by time only, so they never pop (item M).
+				const amount = drawAmount(target, Math.min(ms, WATER_FRAME_MS), key.startsWith('river-') ? zoomOut : 0);
+				const progress = drawStep(before, target, prefersReducedMotion.current ? 1 : amount);
+				drawn.set(key, progress);
+				paintWater(globe, key, progress);
+				if (progress === target) rested = true;
+				else moving = true;
+			}
 			globe.triggerRepaint();
 			drawFrame = moving ? requestAnimationFrame(step) : 0;
+			// A level that has drawn lets the coarser level under it go (showRivers, lakeLevel).
+			if (rested) showFeatures(globe);
 		};
 		drawFrame ||= requestAnimationFrame(step);
 	}
@@ -1617,17 +1721,17 @@
 	let detailState: 'none' | 'loading' | 'done' = 'none';
 
 	/**
-	 * The opacity of a layer of land or water on one source: `on` where its level shows. The detailed sources (detail, features10)
-	 * show from DETAIL_ZOOM; the base sources (land, features) show below it, or everywhere until their detailed source is ready.
-	 * Each level keeps its layers one zoom level past the switch, at opacity 0 (MapLibre does not draw them there). So both sources
-	 * keep their tiles near the switch, and the land and the rivers do not vanish while tiles load (owner bug, 2026-11-29). On the
-	 * globe, a plain drag north or south changes the zoom, so a drag near DETAIL_ZOOM crosses it again and again.
+	 * The opacity of a layer of land on one source: `on` where its level shows. The detailed source (detail) shows from
+	 * DETAIL_ZOOM; the base source (land) shows below it, or everywhere until the detailed source is ready. Each level keeps its
+	 * layers one zoom level past the switch, at opacity 0 (MapLibre does not draw them there). So both sources keep their tiles
+	 * near the switch, and the land does not vanish while tiles load (owner bug, 2026-11-29). On the globe, a plain drag north or
+	 * south changes the zoom, so a drag near DETAIL_ZOOM crosses it again and again. The lakes do not use this: they fade by
+	 * time (lakeLevel).
 	 */
 	function levelOpacity(source: string, on: number): number | ExpressionSpecification {
-		if (!on || source.startsWith('rivers')) return on;
-		if (source === 'detail' || source === 'features10') return ['step', ['zoom'], 0, DETAIL_ZOOM, on];
-		const ready = source === 'land' ? detailState === 'done' : lateState.features10 === 'done';
-		return ready ? ['step', ['zoom'], on, DETAIL_ZOOM, 0] : on;
+		if (!on) return on;
+		if (source === 'detail') return ['step', ['zoom'], 0, DETAIL_ZOOM, on];
+		return detailState === 'done' ? ['step', ['zoom'], on, DETAIL_ZOOM, 0] : on;
 	}
 
 	/** When the detailed source is ready, the base `layers` of `source` show only below DETAIL_ZOOM (levelOpacity). */

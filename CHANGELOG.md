@@ -2,6 +2,12 @@
 
 The newest version is at the top. The rules for the version numbers are in `CLAUDE.md` (Versions).
 
+## 0.8.2 (2026-12-01)
+
+- The rivers draw like the marks: a river draws from its source to its end when it shows, and it erases from its source when it goes. A finer level of rivers draws over the coarser level, so no river goes before the new rivers have drawn.
+- The lakes fade in and out, also where the detailed lakes replace the others. No lake shows or goes at once.
+- The rivers and the lakes are light blue.
+
 ## 0.8.1 (2026-12-01)
 
 - On a wide screen, the right panel of the score screen does not scroll. The Boards and Your record tabs fill the rest of the panel, and only the content of a tab scrolls.

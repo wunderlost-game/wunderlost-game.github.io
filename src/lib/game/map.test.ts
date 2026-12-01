@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import type { MultiLineString, MultiPolygon } from 'geojson';
 import { geoDistance, geoGraticule10 } from 'd3-geo';
 import { outside } from './dial';
-import { DRAW_MS, GRATICULE, clipToCap, d3Winding, drawAmount, drawStep, fitFactor, globeEdge, globeZoom, horizonAngle, inkOf, isFacing, landFeatures, middle, middleFit, shapeLabel, tallFit, unwrap, washOf, type World } from './map';
+import { DRAW_MS, GRATICULE, RIVER_BANDS, bandOpacity, riverOpacity, riverSteps, clipToCap, d3Winding, drawAmount, drawMode, drawStep, fitFactor, globeEdge, globeZoom, horizonAngle, inkOf, isFacing, landFeatures, middle, middleFit, shapeLabel, tallFit, unwrap, washOf, type World } from './map';
 import world from '../../../static/map/world.json';
 import world10 from '../../../static/map/world-10m.json';
 
@@ -413,6 +413,100 @@ describe('drawStep', () => {
 		expect(drawStep(1, 0, 0.25)).toBe(0.75);
 		expect(drawStep(0.1, 0, 0.25)).toBe(0);
 		expect(drawStep(1, 1, 0.25)).toBe(1);
+	});
+});
+
+describe('bandOpacity (item M, owner 2026-12-01: "drawn from one end to another (from the source to their end)")', () => {
+	const bands = (progress: number, mode: 'draw' | 'erase') => Array.from({ length: RIVER_BANDS }, (_, b) => bandOpacity(progress, b, mode));
+	const all = (n: number) => Array<number>(RIVER_BANDS).fill(n);
+
+	it('draws the bands of a river line from its source: band b shows while the draw goes from b to b + 1 of the bands', () => {
+		expect(bands(0, 'draw')).toEqual(all(0));
+		expect(bands(1, 'draw')).toEqual(all(1));
+		const half = bands(5.5 / RIVER_BANDS, 'draw');
+		expect(half.slice(0, 5)).toEqual([1, 1, 1, 1, 1]);
+		expect(half[5]).toBeCloseTo(0.5);
+		expect(half.slice(6)).toEqual(all(0).slice(6));
+	});
+
+	it('erases from the source too: the bands near the source go first', () => {
+		expect(bands(1, 'erase')).toEqual(all(1));
+		expect(bands(0, 'erase')).toEqual(all(0));
+		// 2.5 bands of the line are gone.
+		const part = bands(1 - 2.5 / RIVER_BANDS, 'erase');
+		expect(part.slice(0, 2)).toEqual([0, 0]);
+		expect(part[2]).toBeCloseTo(0.5);
+		expect(part.slice(3)).toEqual(all(1).slice(3));
+	});
+
+	it('changes a little with each small step of the progress, so a draw never jumps', () => {
+		for (const mode of ['draw', 'erase'] as const)
+			for (let i = 0; i < 100; i++) {
+				const [a, b] = [bands(i / 100, mode), bands((i + 1) / 100, mode)];
+				expect(Math.max(...a.map((x, k) => Math.abs(x - b[k])))).toBeLessThanOrEqual(RIVER_BANDS / 100 + 1e-9);
+			}
+	});
+});
+
+describe('riverOpacity', () => {
+	it('draws a river level at rest as one layer, with its bands off: ten band layers cost ten draws of each tile', () => {
+		for (const mode of ['draw', 'erase'] as const) {
+			expect(riverOpacity(1, mode)).toEqual({ level: 1, bands: Array<number>(RIVER_BANDS).fill(0) });
+			expect(riverOpacity(0, mode)).toEqual({ level: 0, bands: Array<number>(RIVER_BANDS).fill(0) });
+		}
+	});
+
+	it('shows only the bands during a draw or an erase', () => {
+		for (const [progress, mode] of [[0.55, 'draw'], [0.01, 'draw'], [0.75, 'erase'], [0.99, 'erase']] as const)
+			expect(riverOpacity(progress, mode)).toEqual({ level: 0, bands: Array.from({ length: RIVER_BANDS }, (_, b) => bandOpacity(progress, b, mode)) });
+	});
+});
+
+describe('riverSteps (item M: a finer level of rivers draws over the coarser level)', () => {
+	// The levels 4×, 16× and 64×: a level at rest that shows, one that does not show, and one that is not loaded.
+	const level = (over: Partial<Parameters<typeof riverSteps>[0][number]> = {}) => ({ open: true, shown: false, drawn: 0, ready: true, loaded: true, ...over });
+	const drawnLevel = (over = {}) => level({ shown: true, drawn: 1, ...over });
+	const on = (levels: Parameters<typeof riverSteps>[0]) => riverSteps(levels).map((s) => s.on);
+
+	it('starts a level at its gate when its tiles are loaded, and draws it, while the coarser level stays under it', () => {
+		expect(riverSteps([drawnLevel(), level(), level({ open: false })])).toEqual([
+			{ on: true, instant: false },
+			{ on: true, instant: false },
+			{ on: false, instant: false }
+		]);
+		expect(on([drawnLevel(), level({ loaded: false }), level({ open: false })])).toEqual([true, false, false]);
+	});
+
+	it('takes the coarser level away at once when the finer level has its files of the view and has drawn', () => {
+		expect(riverSteps([drawnLevel(), drawnLevel(), level({ open: false })])[0]).toEqual({ on: false, instant: true });
+		expect(on([drawnLevel(), drawnLevel({ drawn: 0.6 }), level({ open: false })])).toEqual([true, true, false]);
+		expect(on([drawnLevel(), drawnLevel({ ready: false }), level({ open: false })])).toEqual([true, true, false]);
+	});
+
+	it('keeps the 4× level away when the 64× level takes the place of the 16× level', () => {
+		expect(on([level(), drawnLevel(), drawnLevel()])).toEqual([false, false, true]);
+		expect(riverSteps([level(), drawnLevel(), drawnLevel()])[1]).toEqual({ on: false, instant: true });
+	});
+
+	it('on a zoom out, brings the coarser level back at once, and the finer level erases', () => {
+		expect(riverSteps([level(), drawnLevel({ open: false }), level({ open: false })])).toEqual([
+			{ on: true, instant: true },
+			{ on: false, instant: false },
+			{ on: false, instant: false }
+		]);
+		// From 64× to 16×: the 16× level comes back at once under the 64× level, so the 4× level stays away.
+		const steps = riverSteps([level(), level(), drawnLevel({ open: false })]);
+		expect(steps.map((s) => s.on)).toEqual([false, true, false]);
+		expect(steps[1].instant).toBe(true);
+	});
+});
+
+describe('drawMode', () => {
+	it('starts a draw or an erase from rest, and keeps it when the target changes on the way, so the pen goes back from where it is', () => {
+		expect(drawMode(0, 1, 'erase')).toBe('draw');
+		expect(drawMode(1, 0, 'draw')).toBe('erase');
+		expect(drawMode(0.4, 0, 'draw')).toBe('draw');
+		expect(drawMode(0.4, 1, 'erase')).toBe('erase');
 	});
 });
 

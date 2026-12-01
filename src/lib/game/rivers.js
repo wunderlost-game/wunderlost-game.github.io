@@ -128,6 +128,90 @@ export function unpackRivers(data) {
 }
 
 /**
+ * Cuts the river lines of a file into `bands` bands, so the map can draw the rivers from their sources to their ends (item M).
+ * The lines go with the flow. The file cuts a river into pieces at each width step, and a piece starts where the pieces above
+ * it end. So all sources start in band 0, and a piece starts after its longest branch above it, as water that flows down at
+ * one speed. Each river network (the pieces that join end to start) fills all the bands, so a short river takes as long to
+ * draw as a long one. The cut is only at the points of a line: each segment goes whole into the band of its middle, so a
+ * piece adds one point and the files of the map stay small. A degree of longitude counts cos(latitude) of a degree of
+ * latitude, as on the globe. A network with no length goes in band 0.
+ * @template {Record<string, unknown>} P
+ * @param {import('geojson').Feature<import('geojson').MultiLineString, P>[]} features
+ * @param {number} bands
+ * @returns {import('geojson').Feature<import('geojson').MultiLineString, P & { b: number }>[]}
+ */
+export function bandsOf(features, bands) {
+	const key = (/** @type {number[]} */ p) => `${p[0]},${p[1]}`;
+	/** @type {{ group: number; line: number[][]; sums: number[]; from: number }[]} */
+	const lines = [];
+	features.forEach(({ geometry }, group) => {
+		for (const line of geometry.coordinates) {
+			const sums = [0];
+			for (let i = 1; i < line.length; i++) {
+				const [p, q] = [line[i - 1], line[i]];
+				const [dx, dy] = [(q[0] - p[0]) * Math.cos(((p[1] + q[1]) * Math.PI) / 360), q[1] - p[1]];
+				sums.push(sums[i - 1] + Math.sqrt(dx * dx + dy * dy));
+			}
+			lines.push({ group, line, sums, from: -1 });
+		}
+	});
+	const length = (/** @type {number} */ i) => lines[i].sums[lines[i].sums.length - 1];
+	/** The lines that end at each point. */
+	/** @type {Map<string, number[]>} */
+	const into = new Map();
+	lines.forEach(({ line }, i) => {
+		const end = key(line[line.length - 1]);
+		if (into.has(end)) into.get(end)?.push(i);
+		else into.set(end, [i]);
+	});
+	/** The network of each line (union-find). */
+	const parent = lines.map((_, i) => i);
+	const find = (/** @type {number} */ i) => {
+		while (parent[i] !== i) i = parent[i] = parent[parent[i]];
+		return i;
+	};
+	/** The length of the longest branch above the first point of line i. A ring in bad data counts 0 on its way back. */
+	const from = (/** @type {number} */ i) => {
+		if (lines[i].from < 0) {
+			lines[i].from = 0;
+			let longest = 0;
+			for (const j of into.get(key(lines[i].line[0])) ?? []) {
+				if (j === i) continue;
+				longest = Math.max(longest, from(j) + length(j));
+				parent[find(j)] = find(i);
+			}
+			lines[i].from = longest;
+		}
+		return lines[i].from;
+	};
+	lines.forEach((_, i) => from(i));
+	/** The length of each network: its longest way from a source to an end. */
+	/** @type {Map<number, number>} */
+	const longest = new Map();
+	lines.forEach(({ from }, i) => longest.set(find(i), Math.max(longest.get(find(i)) ?? 0, from + length(i))));
+
+	/** @type {number[][][][][]} */
+	const parts = features.map(() => Array.from({ length: bands }, () => []));
+	lines.forEach(({ group, line, sums, from }, i) => {
+		const total = longest.get(find(i)) ?? 0;
+		let [piece, band] = [[line[0]], 0];
+		for (let k = 1; k < line.length; k++) {
+			const b = total ? Math.min(bands - 1, Math.floor(((from + (sums[k - 1] + sums[k]) / 2) / total) * bands)) : 0;
+			if (k > 1 && b !== band) {
+				parts[group][band].push(piece);
+				piece = [line[k - 1]];
+			}
+			band = b;
+			piece.push(line[k]);
+		}
+		parts[group][band].push(piece);
+	});
+	return features.flatMap(({ properties }, group) =>
+		parts[group].map((coordinates, b) => ({ type: /** @type {const} */ ('Feature'), properties: { ...properties, b }, geometry: { type: /** @type {const} */ ('MultiLineString'), coordinates } }))
+	);
+}
+
+/**
  * Unpacks a river file as the server gives it. The build stores the files with gzip, because GitHub Pages does not compress a
  * .bin file, so this opens the gzip first. A server that already opened it gives the packed file.
  * @param {ArrayBuffer | Uint8Array} data

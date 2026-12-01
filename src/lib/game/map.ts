@@ -276,6 +276,12 @@ export const DRAW_MS = 450;
 export const DRAW_OUT_ZOOM = 0.2;
 
 /**
+ * The longest frame that one step of the water counts (item M). After a slow frame (a tile load) a lake or a river goes on from
+ * where it was: a frame of 112 ms moved the edge of a lake by 0.62 of its opacity at once.
+ */
+export const WATER_FRAME_MS = 50;
+
+/**
  * How much of a layer of marks (from 0 to 1) draws in (`target` 1) or out (0) in `ms` milliseconds while the zoom goes out by
  * `zoomOut` levels. On a quick zoom out the globe gets small fast, so the marks go with the zoom and do not crowd (owner,
  * 2026-11-29: "If I zoom out quickly they don't disappear quickly enough"). A slow zoom or a pan keeps the pen look.
@@ -296,6 +302,72 @@ export function drawStep(progress: number, target: 0 | 1, amount: number): numbe
 export function inkOf(progress: number): { line: number; fill: number } {
 	const p = Math.min(1, Math.max(0, progress));
 	return { line: 1 - (1 - Math.min(1, p / 0.7)) ** 2, fill: Math.max(0, (p - 0.5) / 0.5) };
+}
+
+/**
+ * The rivers draw in this many bands along each line (item M, owner 2026-12-01: "drawn from one end to another (from the source
+ * to their end)"). Each band is a layer of its own, and only its opacity changes: a line-gradient on line-progress makes MapLibre
+ * paint 256 pixels for each line of each tile again, and a draw then took 83 to 333 ms a frame on a slow phone.
+ */
+export const RIVER_BANDS = 10;
+
+/**
+ * A river level as showRivers sees it: its gate is open (the zoom is past it), it shows now, the drawn part, the files of its
+ * tiles of the view are loaded (`ready`), and MapLibre has made its tiles (`loaded`).
+ */
+export type RiverLevel = { open: boolean; shown: boolean; drawn: number; ready: boolean; loaded: boolean };
+
+/**
+ * Whether each river level (from the coarsest) shows, and whether it changes at once (`instant`) or draws (item M). A level
+ * shows from its gate when MapLibre has made its tiles. It stays under the finer levels until one of them shows, has the files
+ * of its tiles of the view and has drawn: then it goes at once, and only the new rivers seem to draw. A level that comes back
+ * under a level that has drawn comes back at once. The finest level goes first, so a coarser level sees the finer ones as
+ * they are after this step.
+ */
+export function riverSteps(levels: RiverLevel[]): { on: boolean; instant: boolean }[] {
+	const out = levels.map(() => ({ on: false, instant: false }));
+	let [covered, under] = [false, false];
+	for (let i = levels.length - 1; i >= 0; i--) {
+		const { open, shown, drawn, ready, loaded } = levels[i];
+		const on = open && (shown || loaded) && !covered;
+		const instant = on ? under : covered;
+		out[i] = { on, instant };
+		// The drawn part after this step: a change at once sets it.
+		const after = on !== shown && instant ? +on : drawn;
+		covered ||= on && after === 1 && ready;
+		under ||= after > 0;
+	}
+	return out;
+}
+
+/** A draw shows a river line from its source; an erase takes it away from its source. */
+export type DrawMode = 'draw' | 'erase';
+
+/**
+ * The mode of the next step of a river level that moves toward `target`. A draw or an erase starts from rest. When the target
+ * changes on the way, the mode stays, so the pen goes back from where it is, with no jump.
+ */
+export function drawMode(progress: number, target: 0 | 1, mode: DrawMode): DrawMode {
+	return progress === 0 || progress === 1 ? (target ? 'draw' : 'erase') : mode;
+}
+
+/**
+ * The opacity of band `band` (0 at the source) of a river line when `progress` (from 0 to 1) of the line shows. Each band fades
+ * in its own part of the draw, so the line grows from the source to its end.
+ */
+export function bandOpacity(progress: number, band: number, mode: DrawMode): number {
+	const shown = mode === 'draw' ? progress * RIVER_BANDS - band : band + 1 - (1 - progress) * RIVER_BANDS;
+	return Math.min(1, Math.max(0, shown));
+}
+
+/**
+ * The line opacity of the one layer of a river level (`level`) and of each of its band layers at `progress`. At rest a level
+ * draws as its one layer, because ten band layers cost ten draws of each tile in each frame. Only a draw or an erase uses
+ * the bands.
+ */
+export function riverOpacity(progress: number, mode: DrawMode): { level: number; bands: number[] } {
+	const rest = progress === 0 || progress === 1;
+	return { level: rest ? progress : 0, bands: Array.from({ length: RIVER_BANDS }, (_, b) => (rest ? 0 : bandOpacity(progress, b, mode))) };
 }
 
 /** The angle (degrees) from the centre of the view to the horizon that the camera sees. The same edge as in isFacing. */

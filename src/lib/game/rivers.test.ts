@@ -1,5 +1,86 @@
 import { describe, it, expect } from 'vitest';
-import { packRivers, readRivers, tileKey, tilesAround, unpackRivers } from './rivers.js';
+import { bandsOf, packRivers, readRivers, tileKey, tilesAround, unpackRivers } from './rivers.js';
+
+const river = (coordinates: number[][][], w = 1) => ({ type: 'Feature' as const, properties: { w }, geometry: { type: 'MultiLineString' as const, coordinates } });
+
+describe('bandsOf (item M: the rivers draw from the source to the end)', () => {
+	it('cuts each line into pieces of the same length from its first point (the source), with the band in b', () => {
+		const out = bandsOf([river([[[0, 0], [1, 0], [2, 0], [3, 0], [4, 0]]])], 4);
+		expect(out.map((f) => f.properties)).toEqual([0, 1, 2, 3].map((b) => ({ w: 1, b })));
+		expect(out.map((f) => f.geometry.coordinates)).toEqual([[[[0, 0], [1, 0]]], [[[1, 0], [2, 0]]], [[[2, 0], [3, 0]]], [[[3, 0], [4, 0]]]]);
+	});
+
+	it('cuts only at the points of the line: a segment goes whole into the band of its middle', () => {
+		expect(bandsOf([river([[[0, 0], [3, 0]]])], 3).map((f) => f.geometry.coordinates)).toEqual([[], [[[0, 0], [3, 0]]], []]);
+		// The middles are at 0.25, 0.75 and 2.5 of 4: the first two segments join in band 0.
+		const out = bandsOf([river([[[0, 0], [0.5, 0], [1, 0], [4, 0]]])], 4);
+		expect(out.map((f) => f.geometry.coordinates)).toEqual([[[[0, 0], [0.5, 0], [1, 0]]], [], [[[1, 0], [4, 0]]], []]);
+	});
+
+	it('adds at most one point for each band edge, so the files stay small', () => {
+		const line = Array.from({ length: 101 }, (_, i) => [i * 0.01, 45]);
+		const points = (n: number) => bandsOf([river([line.slice(0, n)])], 10).flatMap((f) => f.geometry.coordinates).flat().length;
+		expect(points(101)).toBe(101 + 9);
+		expect(points(2)).toBe(2);
+	});
+
+	it('keeps each line of a width group, and the pieces of a line join end to end', () => {
+		const out = bandsOf([river([[[0, 0], [1, 0], [2, 0]], [[10, 10], [10, 12], [10, 14]]], 0.45)], 2);
+		expect(out).toEqual([
+			river([[[0, 0], [1, 0]], [[10, 10], [10, 12]]], 0.45),
+			river([[[1, 0], [2, 0]], [[10, 12], [10, 14]]], 0.45)
+		].map((f, b) => ({ ...f, properties: { ...f.properties, b } })));
+	});
+
+	it('measures a degree of longitude shorter far from the equator, as on the globe', () => {
+		// At 60° N a degree of longitude is half a degree of latitude: the first 3° east are as long as 1.5° north. So the
+		// middle of the second segment is at 2 of 4.5, in the first half.
+		const [first] = bandsOf([river([[[0, 60], [3, 60], [3, 61], [3, 62], [3, 63]]])], 2)[0].geometry.coordinates;
+		expect(first).toEqual([[0, 60], [3, 60], [3, 61]]);
+	});
+
+	it('draws a river that the file cuts at a width step as one river: the next piece takes the later bands', () => {
+		const out = bandsOf([river([[[0, 0], [1, 0]]], 1), river([[[1, 0], [2, 0], [3, 0]]], 2)], 3);
+		expect(out.map((f) => [f.properties.w, f.properties.b, f.geometry.coordinates])).toEqual([
+			[1, 0, [[[0, 0], [1, 0]]]],
+			[1, 1, []],
+			[1, 2, []],
+			[2, 0, []],
+			[2, 1, [[[1, 0], [2, 0]]]],
+			[2, 2, [[[2, 0], [3, 0]]]]
+		]);
+	});
+
+	it('starts all sources at once, and a river goes on from the end of its longest branch', () => {
+		// The main river is 2 long to the confluence at [2, 0], the side river 1. After the confluence the river goes on at 2 of 4.
+		const main = [[0, 0], [1, 0], [2, 0]];
+		const side = [[2, 1], [2, 0]];
+		const on = [[2, 0], [3, 0], [4, 0]];
+		const out = bandsOf([river([main, side, on])], 4);
+		expect(out.map((f) => f.geometry.coordinates)).toEqual([[[[0, 0], [1, 0]], side], [[[1, 0], [2, 0]]], [[[2, 0], [3, 0]]], [[[3, 0], [4, 0]]]]);
+	});
+
+	it('draws each river network in all the bands, so a short river takes as long as a long one', () => {
+		const out = bandsOf([river([[[10, 10], [10.5, 10], [11, 10]], [[0, 0], [5, 0], [10, 0]]])], 2);
+		expect(out.map((f) => f.geometry.coordinates)).toEqual([[[[10, 10], [10.5, 10]], [[0, 0], [5, 0]]], [[[10.5, 10], [11, 10]], [[5, 0], [10, 0]]]]);
+	});
+
+	it('keeps each segment of a network once, in its order along the line', () => {
+		const lines = [[[0, 0], [1, 0], [2, 0]], [[2, 1], [2, 0]], [[2, 0], [3, 0], [3.5, 0], [4, 0]]];
+		const segments = (ls: number[][][]) => ls.flatMap((l) => l.slice(1).map((p, i) => `${l[i]}>${p}`)).sort();
+		for (const bands of [1, 3, 10]) expect(segments(bandsOf([river(lines)], bands).flatMap((f) => f.geometry.coordinates))).toEqual(segments(lines));
+	});
+
+	it('does not loop on a ring of lines (bad data), and keeps each line', () => {
+		const out = bandsOf([river([[[0, 0], [1, 0]], [[1, 0], [0, 0]]])], 2);
+		expect(out.flatMap((f) => f.geometry.coordinates)).toHaveLength(2);
+	});
+
+	it('puts a line with no length in the first band', () => {
+		const out = bandsOf([river([[[5, 5], [5, 5]]])], 3);
+		expect(out.map((f) => f.geometry.coordinates)).toEqual([[[[5, 5], [5, 5]]], [], []]);
+	});
+});
 
 describe('packRivers and unpackRivers', () => {
 	const lines = [

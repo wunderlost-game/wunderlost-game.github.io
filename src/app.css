@@ -11,7 +11,11 @@
 	--wax: #8c1d18; /* the main button, links, the dashed message box */
 	--wax-deep: #5e110e;
 	--on-wax: #f7ecd5; /* also the star and the ring on a seal */
-	--blue: #24476b; /* rivers, the focus ring */
+	--blue: #24476b; /* the focus ring, the sea art */
+	/* The water of the map (item M, owner 2026-12-01: "Make their color light blue"). A river is a little darker than a lake, so a
+	   thin river stays visible on the land. */
+	--river: #7fa7bb;
+	--lake: #b7cdd3;
 	/* The washes of the answers (owner picks "Map Washes" O and G, 2026-11-30): a pick in ochre, a right pick in sap green, a
 	   wrong pick in rose madder. Each has a land, a seal (also a slot border and the hatch of a missed answer) and a text colour.
 	   The text colours meet 5.3:1 on --vellum, --card and --paper; the seals meet 3:1 on --vellum. */
