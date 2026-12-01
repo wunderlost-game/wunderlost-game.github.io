@@ -53,6 +53,10 @@ const nameOf = (code: string) => names.get(code) ?? code;
 /** The numeral of each question, as in the logbook and on the buttons of the globe. */
 export const NUMERALS = ['I', 'II', 'III', 'IV', 'V'];
 
+const WORDS = ['no', 'one', 'two', 'three', 'four', 'five'];
+/** "a voyage of five legs": the answered questions are the legs of the voyage, on the score card (item I). */
+export const voyageLegs = (n: number) => `a voyage of ${WORDS[n] ?? n} leg${n === 1 ? '' : 's'}`;
+
 export type LogEntry = {
 	numeral: string;
 	label: string;

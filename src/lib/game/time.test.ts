@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { dayParam, formatCountdown, formatDate, msToNextPuzzle } from './time';
+import { dayParam, formatCountdown, formatDate, msToNextPuzzle, shortDate } from './time';
 
 const HOUR = 3_600_000;
 
@@ -33,6 +33,13 @@ describe('dayParam', () => {
 		expect(dayParam('2026-11-30')).toBe('2026-11-30');
 		expect(dayParam('2028-02-29')).toBe('2028-02-29');
 		for (const text of ['2026-13-45', '2026-02-30', '2026-1-5', 'yesterday', '', null]) expect(dayParam(text)).toBeNull();
+	});
+});
+
+describe('shortDate (the stub of the score card, item I)', () => {
+	it('gives the day and the short month on one line and the year on the next, in UTC', () => {
+		expect(shortDate('2026-12-01')).toEqual({ day: '1 Dec', year: '2026' });
+		expect(shortDate('2027-01-31')).toEqual({ day: '31 Jan', year: '2027' });
 	});
 });
 

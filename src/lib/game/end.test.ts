@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import type { Puzzle, Reveal } from '../api/types';
-import { bandOf, betterThan, firstView, logEntries, rankOf } from './end';
+import { bandOf, betterThan, firstView, logEntries, rankOf, voyageLegs } from './end';
 
 describe('rankOf', () => {
 	it.each([
@@ -63,6 +63,14 @@ describe('firstView', () => {
 		expect(firstView('2026-11-30', () => { throw new Error('blocked'); })).toBe(false);
 		const full = { getItem: () => null, setItem: () => { throw new Error('full'); } };
 		expect(firstView('2026-11-30', () => full)).toBe(false);
+	});
+});
+
+describe('voyageLegs (the score card, item I)', () => {
+	it('names the answered questions as the legs of a voyage, in words', () => {
+		expect(voyageLegs(5)).toBe('a voyage of five legs');
+		expect(voyageLegs(3)).toBe('a voyage of three legs');
+		expect(voyageLegs(1)).toBe('a voyage of one leg');
 	});
 });
 

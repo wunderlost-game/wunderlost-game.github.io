@@ -6,16 +6,14 @@
 	import { FRIEND_KEY } from '#lib/game/boards';
 	import { category } from '#lib/game/categories';
 	import { RANKS, firstView, logEntries, rankOf } from '#lib/game/end';
-	import { formatScore } from '#lib/game/score';
 	import { resultLink, shareTitle, totalScore } from '#lib/game/share';
-	import { formatDate } from '#lib/game/time';
 	import Countdown from '#lib/ui/Countdown.svelte';
 	import Boards from './Boards.svelte';
 	import Calendar from './Calendar.svelte';
 	import DaysChart from './DaysChart.svelte';
 	import Logbook from './Logbook.svelte';
 	import OthersChart from './OthersChart.svelte';
-	import RankName from './RankName.svelte';
+	import ScoreCard from './ScoreCard.svelte';
 	import ShareMenu from './ShareMenu.svelte';
 	import VoyageGlobe from './VoyageGlobe.svelte';
 	import { playStamps } from './stamp';
@@ -102,27 +100,25 @@
 	});
 </script>
 
-{#snippet head()}
-	<header class="head">
-		<h1>Puzzle #{puzzle.number}</h1>
-		<p class="muted">{formatDate(puzzle.date)}</p>
-	</header>
+<!-- Item I (owner picks T "Passage ticket" and W1 "In place of the score", 2026-12-01): the score card is the score block. It
+     has the puzzle number, the date, the points and the rank (B1). -->
+{#snippet card()}
+	<ScoreCard {puzzle} total={shown ?? total} />
 {/snippet}
 
-<!-- `band`: in the score band of the wide screen, with no list of all ranks (the key of the calendar has them). -->
-{#snippet score(band = false)}
-	<p class="total display">{formatScore(shown ?? total)} <span class="muted">points</span></p>
-	<!-- B1 (owner pick, 2026-11-30): the rank of the day. -->
-	<div class="rank" data-stamp>
-		<h2 class="sr-only">Your rank</h2>
-		<RankName name={rank.name} />
-		{#if !band}
-			<p class="ladder muted">
-				{#each RANKS as name, i (name)}{#if i > 0}{'\u00a0· '}{/if}{#if i === rank.index}<b>{name}</b>{:else}{name}{/if}{/each}
-			</p>
-		{/if}
-		{#if rank.next}<p class="muted">{rank.next.need} more points to {rank.next.name}.</p>{/if}
-	</div>
+<!-- Not on the card: the list of all ranks and the points to the next rank. Under the card, or beside it in the band.
+     `band`: in the score band of the wide screen, with no list of all ranks (the key of the calendar has them). -->
+{#snippet ranks(band = false)}
+	{#if !band || rank.next}
+		<div class="rank" data-stamp>
+			{#if !band}
+				<p class="ladder muted">
+					{#each RANKS as name, i (name)}{#if i > 0}{'\u00a0· '}{/if}{#if i === rank.index}<b>{name}</b>{:else}{name}{/if}{/each}
+				</p>
+			{/if}
+			{#if rank.next}<p class="muted">{rank.next.need} more points to {rank.next.name}.</p>{/if}
+		</div>
+	{/if}
 {/snippet}
 
 {#snippet others(band = false)}
@@ -189,10 +185,10 @@
 	{#if cols === 3}
 		<!-- Owner pick 2 "Score band" (2026-11-30): the result of the day in a band, then the voyage and the record, then tomorrow. -->
 		<div class="band plate">
-			<div>{@render head()}</div>
-			<!-- A past day has no calendar key with the ranks, so its band keeps the list of all ranks. -->
-			<div>{@render score(record)}</div>
-			{#if end}<div class="wide">{@render others(true)}</div>{/if}
+			<!-- The rank lines go beside the card, so the band gets only as tall as the card (the chooser mock of W1). A past day has
+			     no calendar key with the ranks, so its band keeps the list of all ranks. -->
+			<div class="card">{@render card()}</div>
+			{#if end}<div class="wide">{@render others(true)}{@render ranks(record)}</div>{:else if !record || rank.next}<div>{@render ranks(record)}</div>{/if}
 			{#if !past}<div class="sharing">{@render share()}</div>{/if}
 		</div>
 		<div class="mid" class:alone={!record}>
@@ -223,11 +219,11 @@
 		<div class="next plate">{@render next()}</div>
 	{:else if cols === 2}
 		<div class="col">
-			{@render head()}{@render score()}{@render others()}{@render share()}{@render social()}{@render days()}{@render next()}
+			{@render card()}{@render ranks()}{@render others()}{@render share()}{@render social()}{@render days()}{@render next()}
 		</div>
 		<div class="col">{@render voyage()}{@render log()}</div>
 	{:else}
-		{@render head()}{@render score()}{@render others()}{@render voyage()}{@render log()}{@render share()}{@render social()}{@render days()}{@render next()}
+		{@render card()}{@render ranks()}{@render others()}{@render voyage()}{@render log()}{@render share()}{@render social()}{@render days()}{@render next()}
 	{/if}
 </div>
 
@@ -268,8 +264,14 @@
 		min-width: 0;
 	}
 
-	.band .total {
-		font-size: 2.6rem;
+	/* The score card scales with its width (container units), so its cell has a set width. In a low window the card is narrower,
+	   and so lower: the voyage below keeps its height. The notches of the stub show the band. */
+	.band {
+		--notch: var(--card);
+	}
+
+	.band .card {
+		width: clamp(21rem, 42vh, 24rem);
 	}
 
 	/* The least width is that of the bars and the text of OthersChart in a row. */
@@ -393,19 +395,8 @@
 		scrollbar-color: var(--sepia) transparent;
 	}
 
-	.end p,
-	h1 {
+	.end p {
 		margin: 0;
-	}
-
-	.head p {
-		margin-top: 0.2rem;
-	}
-
-	.total {
-		font-size: 3rem;
-		line-height: 1;
-		font-variant-numeric: lining-nums tabular-nums;
 	}
 
 	.rank {

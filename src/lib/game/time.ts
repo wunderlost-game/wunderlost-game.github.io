@@ -23,6 +23,12 @@ export function formatDate(iso: string): string {
 	});
 }
 
+/** "1 Dec" and "2026" for "2026-12-01": the stub of the score card (item I) shows them on two lines. */
+export function shortDate(iso: string): { day: string; year: string } {
+	const date = new Date(`${iso}T00:00:00Z`);
+	return { day: date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' }), year: String(date.getUTCFullYear()) };
+}
+
 /** The date of a past day in the address (plan 2026-11-30-past-days): a real YYYY-MM-DD date, or null. */
 export function dayParam(text: string | null): string | null {
 	if (!text || !/^\d{4}-\d{2}-\d{2}$/.test(text)) return null;
