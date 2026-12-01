@@ -2,6 +2,13 @@
 
 The newest version is at the top. The rules for the version numbers are in `CLAUDE.md` (Versions).
 
+## 0.5.1 (2026-12-01)
+
+- The logbook says "Also correct" in place of "You missed". The key of the score globe says "Also correct" too.
+- The "Did you know?" note shows as a list: the first sentence, then one fact on each line. This is in the logbook and in the answers of the reveal.
+- The lakes stay above the marks of the forests. Before, the lakes of Finland went away and came back while you zoomed in.
+- No blur outside the globe while you zoom. Only the map goes a little soft during a step of the ring.
+
 ## 0.5 (2026-11-30)
 
 - The zoom dial in the corner goes. Each globe has a zoom ring round its edge. The ring turns when you zoom, as the zoom ring of a camera lens.
