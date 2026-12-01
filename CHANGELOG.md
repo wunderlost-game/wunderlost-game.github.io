@@ -2,6 +2,16 @@
 
 The newest version is at the top. The rules for the version numbers are in `CLAUDE.md` (Versions).
 
+## 0.7 (2026-12-01)
+
+- The start screen is new. On a phone, the globe and the title are at the top, and the question seals and Play are at the bottom, near your thumb. On a wide screen, a large globe on faint chart lines is at the left, and a cartouche with the puzzle and Play is at the right.
+- Each day the globe starts at a different longitude. It turns fast and slows down, with the clicks of the zoom ring.
+- On the first visit of the day, the title, the seals and Play stamp in.
+- A seal for each question shows the questions that you answered. The seals replace the line "You answered 2 of 5 questions."
+- A new player sees one line that tells what the game is, with "How to play". The other players see "How to play" only in the footer.
+- While the puzzle loads, the globe shows at once with "Charting today's puzzle…". A connection error and a day with no puzzle show in the same frame.
+- The + and − buttons of the zoom ring have a touch area of 44 px.
+
 ## 0.6 (2026-12-01)
 
 - The score screen has a score card: a passage ticket with the puzzle number, the date, a line for each question, the points and your rank. It is easy to screenshot and share.
