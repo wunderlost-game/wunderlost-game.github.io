@@ -116,7 +116,11 @@ export function lensRing(r1: number) {
 	const u = r1 / 180;
 	const band = Math.max(12, 13 * u);
 	const font = Math.max(14, 16 * u);
-	const [px, py] = rp(INDEX, r1 + 31 * u);
+	const [w, h] = [3.25 * font, 1.625 * font];
+	// On a small globe the number is larger than 16u: the plate moves out, so its nearest corner stays 2u clear of the ring.
+	const k = (Math.abs(Math.sin((INDEX * Math.PI) / 180)) * w + Math.abs(Math.cos((INDEX * Math.PI) / 180)) * h) / 2;
+	const clear = k + Math.sqrt(k * k - (w * w + h * h) / 4 + (r1 + 2 * u) ** 2);
+	const [px, py] = rp(INDEX, Math.max(r1 + 31 * u, clear));
 	const capR = Math.max(19, 15 * u);
 	// On a small globe the caps are larger than 30u (38 px for a finger): they move out to stay 2u clear of the ring, and apart
 	// round 135° to stay 2u clear of each other.
@@ -127,7 +131,7 @@ export function lensRing(r1: number) {
 		return { x, y, r: capR };
 	});
 	// The map circle is 1 px or more, also in the first layout, before the sizes come (a tiny circle gave a NaN zoom).
-	return { u, band, r0: Math.max(1, r1 - band), font, plate: { x: px, y: py, w: 3.25 * font, h: 1.625 * font }, caps, hit: [r1 - band - 6, r1 + 14] };
+	return { u, band, r0: Math.max(1, r1 - band), font, plate: { x: px, y: py, w, h }, caps, hit: [r1 - band - 6, r1 + 14] };
 }
 
 /** The radius r1 of the ring around a map circle of radius r0: the inverse of r0 of lensRing. */

@@ -242,6 +242,14 @@ describe('lensRing (the sizes of style M for a circle of 360 px, scaled with the
 		}
 	});
 
+	it('keeps the plate outside the ring, also when a small globe makes the number larger than 16u (probe of 2026-12-01: a 5 px overlap)', () => {
+		for (const r1 of [40, 60, 80, 100, 109, 120, 153, 180, 360]) {
+			const { plate: p, u } = lensRing(r1);
+			const gap = Math.hypot(Math.max(0, Math.abs(p.x) - p.w / 2), Math.max(0, Math.abs(p.y) - p.h / 2));
+			expect(gap, String(r1)).toBeGreaterThanOrEqual(r1 + 2 * u - 1e-9);
+		}
+	});
+
 	it('keeps the + and − caps apart on a small globe, and at 126° and 144° when there is room (review of 2026-11-30)', () => {
 		for (const r1 of [50, 70, 90, 101, 120, 180, 360]) {
 			const [a, b] = lensRing(r1).caps;
