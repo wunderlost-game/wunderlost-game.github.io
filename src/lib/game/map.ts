@@ -1,5 +1,5 @@
 import type { MultiLineString, MultiPolygon, Polygon } from 'geojson';
-import { geoArea, geoClipCircle, geoRotation } from 'd3-geo';
+import { geoArea, geoClipCircle, geoGraticule10, geoRotation } from 'd3-geo';
 import { feature } from 'topojson-client';
 import { countries } from './countries';
 
@@ -251,6 +251,23 @@ export function tallFit(free: Box, round: Circle[] = [], boxes: Box[] = [], gap 
 		}
 	return best;
 }
+
+/**
+ * A line of the graticule with a point at least every 2.5° of latitude, as d3 gives the parallels along the longitude. A
+ * parallel has one latitude, so it does not change.
+ */
+const fillMeridian = (line: number[][]) =>
+	line.flatMap((b, i) => {
+		const a = line[i - 1];
+		const n = a ? Math.ceil(Math.abs(b[1] - a[1]) / 2.5) : 0;
+		return [...Array.from({ length: Math.max(0, n - 1) }, (_, k) => [b[0], a[1] + ((b[1] - a[1]) * (k + 1)) / n]), b];
+	});
+
+/**
+ * The graticule of the d3 globes (StartGlobe.svelte, VoyageGlobe.svelte), made once. The globes project with precision(0) (no
+ * resampling, for speed), so d3 draws a straight line between two points. geoGraticule10 gives a meridian only 3 points.
+ */
+export const GRATICULE: MultiLineString = { type: 'MultiLineString', coordinates: geoGraticule10().coordinates.map(fillMeridian) };
 
 /** Marks draw in and out over this time, like a pen (owner request, 2026-11-29). */
 export const DRAW_MS = 450;

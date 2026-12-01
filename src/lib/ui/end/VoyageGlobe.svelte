@@ -1,12 +1,12 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { asset } from '$app/paths';
-	import { geoDistance, geoGraticule10, geoInterpolate, geoOrthographic, geoPath } from 'd3-geo';
+	import { geoDistance, geoInterpolate, geoOrthographic, geoPath } from 'd3-geo';
 	import type { Puzzle } from '#lib/api/types';
 	import { category } from '#lib/game/categories';
 	import { STEP, lensRing, outside } from '#lib/game/dial';
 	import { NUMERALS } from '#lib/game/end';
-	import { middleFit, type Circle, type World } from '#lib/game/map';
+	import { GRATICULE, middleFit, type Circle, type World } from '#lib/game/map';
 	import { clampZoom, LIGHT_ZOOM, MAX_ZOOM, onShow, pinsOf, shapesOf, sphereLand, turnBy, voyageStops, type Land, type Stop } from '#lib/game/voyage';
 	import LensRing, { type DialMove } from '../LensRing.svelte';
 	import { CHECK, CROSS } from '../Mark.svelte';
@@ -30,8 +30,6 @@
 	let tapped = $state(false);
 	let land: Land[] = [];
 	let shapes: ReturnType<typeof shapesOf> | null = null;
-	/** The graticule does not change, so it is made once. */
-	const graticule = geoGraticule10();
 	/** The colours and the hatch of a missed answer, read once when the map data loads. */
 	let ink: Record<string, string> = {};
 	let missed: CanvasPattern | string = '';
@@ -238,7 +236,7 @@
 		g.fillStyle = col('--sea');
 		g.fillRect(0, 0, w, h);
 		g.beginPath();
-		path(graticule);
+		path(GRATICULE);
 		g.strokeStyle = col('--sepia');
 		g.globalAlpha = 0.2;
 		g.lineWidth = 0.5;

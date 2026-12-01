@@ -2,6 +2,10 @@
 
 The newest version is at the top. The rules for the version numbers are in `CLAUDE.md` (Versions).
 
+## 0.7.1 (2026-12-01)
+
+- On the start globe and the score globe, the lines of longitude are curves again. Before, they were straight lines with a bend, and they met in a sharp V at the North Pole.
+
 ## 0.7 (2026-12-01)
 
 - The start screen is new. On a phone, the globe and the title are at the top, and the question seals and Play are at the bottom, near your thumb. On a wide screen, a large globe on faint chart lines is at the left, and a cartouche with the puzzle and Play is at the right.

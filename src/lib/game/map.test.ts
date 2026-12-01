@@ -1,8 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import type { MultiLineString, MultiPolygon } from 'geojson';
-import { geoDistance } from 'd3-geo';
+import { geoDistance, geoGraticule10 } from 'd3-geo';
 import { outside } from './dial';
-import { DRAW_MS, clipToCap, d3Winding, drawAmount, drawStep, fitFactor, globeEdge, globeZoom, horizonAngle, inkOf, isFacing, landFeatures, middle, middleFit, shapeLabel, tallFit, unwrap, washOf, type World } from './map';
+import { DRAW_MS, GRATICULE, clipToCap, d3Winding, drawAmount, drawStep, fitFactor, globeEdge, globeZoom, horizonAngle, inkOf, isFacing, landFeatures, middle, middleFit, shapeLabel, tallFit, unwrap, washOf, type World } from './map';
 import world from '../../../static/map/world.json';
 import world10 from '../../../static/map/world-10m.json';
 
@@ -500,5 +500,24 @@ describe('horizonAngle', () => {
 		const view = { center: [0, 0] as [number, number], radius: 1000, distance: 1000 };
 		expect(isFacing([59.9, 0], view)).toBe(true);
 		expect(isFacing([60.1, 0], view)).toBe(false);
+	});
+});
+
+describe('GRATICULE', () => {
+	const meridians = GRATICULE.coordinates.filter((line) => line.every((p) => p[0] === line[0][0]));
+
+	// The globes project with precision(0), so d3 draws a straight line between two points. geoGraticule10 gives a meridian only
+	// 2 points (3 on the 4 main meridians): each was 1 or 2 straight chords on the globe (owner, 2026-12-01).
+	it('has a point at least every 2.5° of latitude on each of the 36 meridians', () => {
+		const steps = meridians.flatMap((line) => line.slice(1).map((p, i) => Math.abs(p[1] - line[i][1])));
+		expect(meridians).toHaveLength(36);
+		expect(Math.max(...steps)).toBeLessThanOrEqual(2.5 + 1e-9);
+		// The added points are in order from south to north.
+		expect(meridians.every((line) => line.every((p, i) => i === 0 || p[1] > line[i - 1][1]))).toBe(true);
+	});
+
+	it('has the lines of geoGraticule10, with the same end points', () => {
+		const ends = (lines: number[][][]) => lines.map((line) => [line[0], line.at(-1)]);
+		expect(ends(GRATICULE.coordinates)).toEqual(ends(geoGraticule10().coordinates));
 	});
 });

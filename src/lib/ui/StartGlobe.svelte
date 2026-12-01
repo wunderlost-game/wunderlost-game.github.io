@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { asset } from '$app/paths';
-	import { geoGraticule10, geoInterpolate, geoOrthographic, geoPath } from 'd3-geo';
+	import { geoInterpolate, geoOrthographic, geoPath } from 'd3-geo';
 	import { STEP, lensRing, outside } from '#lib/game/dial';
-	import { middleFit, type Circle, type World } from '#lib/game/map';
+	import { GRATICULE, middleFit, type Circle, type World } from '#lib/game/map';
 	import { audio } from '#lib/game/sound';
 	import { spinSpeed } from '#lib/game/start';
 	import { clickPlayer } from '#lib/game/ticks';
@@ -161,7 +161,6 @@
 		const css = getComputedStyle(c);
 		const col = Object.fromEntries(['sea', 'sepia', 'vellum', 'ink'].map((n) => [n, css.getPropertyValue(`--${n}`).trim()]));
 		let shapes: ReturnType<typeof shapesOf> | null = null;
-		const graticule = geoGraticule10();
 		let alive = true;
 		let visible = false;
 		let last = -Infinity;
@@ -190,7 +189,7 @@
 			g.fillStyle = col.sea;
 			g.fillRect(0, 0, w, w);
 			g.beginPath();
-			path(graticule);
+			path(GRATICULE);
 			g.strokeStyle = col.sepia;
 			g.globalAlpha = 0.2;
 			g.lineWidth = 0.5;
