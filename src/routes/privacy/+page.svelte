@@ -62,12 +62,12 @@
 		</li>
 	</ul>
 
-	<!-- HydroSHEDS v1 License Agreement, clauses 2.1.2 and 2.1.3: the terms for the players. Draft: the owner reviews it. -->
+	<!-- HydroSHEDS v1 License Agreement, clauses 2.1.2 and 2.1.3: the terms for the players. The owner approved them on 2026-12-01. -->
 	<h2 id="map-data-terms">Map data terms</h2>
 	<p>These terms are for the river data of the map. The river data comes from HydroRIVERS.</p>
 	<ul>
 		<li>You can use the river data only in Wunderlost, when you play the game.</li>
-		<li>Do not copy, extract or download the river data or a part of it.</li>
+		<li>Do not copy, extract or save the river data or a part of it.</li>
 		<li>Do not give, sell or share the river data with other persons, alone or as a part of a different product.</li>
 		<li>Do not decompile, reverse engineer or disassemble the river data or the files that hold it.</li>
 		<li>WWF gives no warranty for the river data. See the credit in "Map data".</li>
