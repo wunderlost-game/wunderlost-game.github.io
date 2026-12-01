@@ -325,6 +325,8 @@
 
 		.cart {
 			grid-area: cart;
+			/* The full 24rem column in every state, not the width of the text (main session, item J). */
+			justify-self: stretch;
 			display: grid;
 			justify-items: center;
 			gap: 0.9rem;
