@@ -6,7 +6,7 @@
 // "the different numbers are to dmall for an iphone"). LensRing.svelte shows it on each globe.
 // Item H (owner, 2026-12-01: "Right now the sound and zoom feel disconnected"; owner picks S1, P1 and A0 on the page
 // zoom-sound.html): the ring has marks at round numbers (1, 1.5, 2, 3, 5, 7, 10 …). The caps, the keys and a drag go to the marks,
-// the ring clicks at each mark (ticks.ts), and the plate shows the number of the last mark.
+// the ring clicks at each mark (ticks.ts). The plate counts the zoom with one decimal (owner pick A = P2 of the page, 2026-12-01).
 import type { Box, Circle } from './map';
 
 /**
@@ -21,6 +21,20 @@ export const stopMotion = (slow = ZOOM_SLOW) => {
 	const n = Math.round(4 * slow);
 	return Array.from({ length: n }, (_, i) => 1 - (1 - (i + 1) / n) ** 2);
 };
+/** The time of one held frame (stopMotion), in ms. */
+export const FRAME_MS = 1000 / 12;
+/**
+ * The zoom (steps) that the plate shows `ms` after the start of a move of `n` held frames from `from` to `to`. The plate counts on
+ * each screen frame, not in the held frames of the map (owner, 2026-12-01: "I want the numbers to change very smoothly, not in
+ * large chunks"). The curve (cubicOut) stays near the held frames. It stops one tenth of the factor short of `to`: the held frames
+ * run late on their timers, so LensRing shows `to` in the frame where the map gets there, with its click.
+ */
+export function plateAt(from: number, to: number, ms: number, n: number) {
+	const k = n > 1 ? Math.min(1, Math.max(0, ms) / ((n - 1) * FRAME_MS)) : 1;
+	const v = from + (to - from) * (1 - (1 - k) ** 3);
+	const short = stepOf(STEP ** to - 0.1 * Math.sign(to - from));
+	return to > from ? Math.min(v, Math.max(from, short)) : Math.max(v, Math.min(from, short));
+}
 
 /** The triangle is at this screen angle (degrees, clockwise from the top). One step is NOTCH degrees of ring. */
 export const INDEX = 225;
@@ -30,15 +44,12 @@ export const STEP = 1.6;
 /** A drag turns the ring this many degrees past each end, and then the ring stops hard. */
 export const STOP = 8;
 
-/** The text of the zoom factor of a step: one decimal below 10. */
-export const factorText = (s: number) => {
-	const v = STEP ** s;
-	return v < 10 ? (Math.round(v * 10) / 10).toString() : Math.round(v).toString();
-};
+/** The text of the zoom factor of a step, with one decimal (owner, 2026-12-01: "I also want decimals above 10"). */
+export const factorText = (s: number) => (STEP ** s).toFixed(1);
 /** The step of the zoom factor `f`. */
 export const stepOf = (f: number) => Math.log(f) / Math.log(STEP);
 
-/** A mark of the ring: its step, its number on the plate, a wider mark on the ring (×10, ×100 …), and the end of the ring. */
+/** A mark of the ring: its step, its number, a wider mark on the ring (×10, ×100 …), and the end of the ring. */
 export type Mark = { at: number; label: string; wide: boolean; end: boolean };
 /** The round numbers of the marks (S1), times 1, 10, 100 … */
 const ROUND = [1, 1.5, 2, 3, 5, 7];
@@ -78,8 +89,6 @@ export function passedMarks(marks: Mark[], from: number, to: number): Mark[] {
 	if (to > from) return marks.filter((m) => m.at > from + 1e-9 && m.at <= to + 1e-9);
 	return marks.filter((m) => m.at < from - 1e-9 && m.at >= to - 1e-9).reverse();
 }
-/** The mark at or below the step `pos`: the number of the plate after a move with no clicks. */
-export const markBelow = (marks: Mark[], pos: number) => marks.filter((m) => m.at <= pos + 1e-9).at(-1) ?? marks[0];
 /** The angle (degrees, clockwise from the top) of the point (x, y) from the middle of the ring, in screen pixels (y down). */
 export const angleAt = (x: number, y: number) => (Math.atan2(x, -y) * 180) / Math.PI;
 /** The turn (degrees) from the angle `from` to the angle `to`, from −180 to 180: a drag over the top is a small turn. */

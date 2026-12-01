@@ -5,7 +5,8 @@ The newest version is at the top. The rules for the version numbers are in `CLAU
 ## 0.5.2 (2026-12-01)
 
 - The zoom ring has marks at round numbers: 1, 1.5, 2, 3, 5, 7, 10, 15, 20 and so on. The marks at ×10 and ×100 are wider.
-- The ring clicks each time the zoom passes a mark. The number on the plate changes with the click and shows only the numbers of the marks.
+- The ring clicks each time the zoom passes a mark.
+- The number on the plate has one decimal, also from ×10 up (×1.0, ×12.4). It counts smoothly while you zoom, and it gets to the round number with the click.
 - The + and − buttons, the arrow keys and a drag of the ring go to the next mark.
 
 ## 0.5.1 (2026-12-01)

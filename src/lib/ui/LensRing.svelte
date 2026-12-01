@@ -12,18 +12,16 @@
 	// The lens ring (owner picks M, R1 and H1, 2026-11-30): the zoom ring around the circle of each globe, with the zoom number on a
 	// plate beside the red mark, and the + and − caps at the bottom right. The same part is on every globe, so the globes cannot
 	// drift apart. The control code is the code of the corner dial before (ZoomDial), from makeRing of the page zoom-dial.html.
-	// The ring drag is from the page lens-ring.html. Item H (owner picks S1, P1 and A0, 2026-12-01): the ring has marks at round
+	// The ring drag is from the page lens-ring.html. Item H (owner picks S1 and A0, 2026-12-01): the ring has marks at round
 	// numbers (marksOf). The caps, the keys and a drag go to the marks. Each mark that the zoom passes plays the ratchet click of
-	// ticks.ts, and the plate shows its number in the same frame.
+	// ticks.ts. The plate counts the zoom with one decimal on each screen frame (owner pick A, 2026-12-01, in place of P1).
 	import '@fontsource/alegreya-sans/500.css';
 	import { onMount } from 'svelte';
 	import { prefersReducedMotion } from 'svelte/motion';
-	import { NOTCH, ZOOM_SLOW, angleAt, dragTo, lensRing, markAt, markBelow, marksOf, nextMark, passedMarks, ringSvg, stopMotion, turnOf } from '#lib/game/dial';
+	import { FRAME_MS, NOTCH, ZOOM_SLOW, angleAt, dragTo, factorText, lensRing, markAt, marksOf, nextMark, passedMarks, plateAt, ringSvg, stopMotion, turnOf } from '#lib/game/dial';
 	import { audio } from '#lib/game/sound';
 	import { clickPlayer, dueClicks, follow, follower, ticker } from '#lib/game/ticks';
 
-	/** A move of the ring is in held frames (stopMotion), 12 each second, smaller at the end, as the zoom buttons before. */
-	const FRAME_MS = 1000 / 12;
 	/** A turn starts after this many degrees, so a tap does not turn the ring. */
 	const DEAD = 4;
 	/** The detent: the ring goes this many degrees past the mark and springs back after SPRING_MS. */
@@ -51,13 +49,14 @@
 	const pad = $derived(Math.max(16, 12 * g.u + 2));
 	let box = $state<HTMLDivElement>();
 	let svg = $state<SVGSVGElement>();
-	/** The step of the ring now, for the screen reader. */
+	/** The step of the ring now, for the screen reader and the name of the plate. */
 	let now = $state(0);
 	/** The cap that is down while its move runs. */
 	let pressed = $state<'in' | 'out' | null>(null);
 	const marks = $derived(marksOf(max));
-	/** The number on the plate: the last mark that the zoom passed (P1). */
-	let label = $state('1');
+	/** The zoom (steps) that the plate shows: it counts on each screen frame, also while the map holds a frame (plateAt). */
+	let shown = $state(0);
+	let plateFrame = 0;
 	let timer: ReturnType<typeof setTimeout> | undefined;
 	let lift: ReturnType<typeof setTimeout> | undefined;
 	const d = {
@@ -87,17 +86,19 @@
 		hearFrame ||= requestAnimationFrame(hear);
 	};
 
-	/** The plate and the clicks follow the zoom on each frame: one click for each mark, harder for a faster zoom. */
+	/** The clicks follow the zoom on each frame: one for each mark, harder for a faster zoom. */
 	const heard = follower();
 	const ticks = ticker();
 	let hearFrame = 0;
 	let heardAt = 0;
-	/** The zoom where the plate last looked for marks, and the end of the ring then. */
+	/** The zoom of the last frame, and the end of the ring then. */
 	let seen = 0;
 	let seenEnd = NaN;
 	function hear(time: number) {
 		hearFrame = 0;
 		const z = d.pos;
+		// The plate follows the map in the frame of its clicks. During a move of the ring, it counts by itself (run).
+		if (!d.busy) shown = z;
 		const changed = heard.z === null || Math.abs(z - heard.z) > 1e-6;
 		follow(heard, z, heardAt ? (time - heardAt) / 1000 : 1 / 60, ZOOM_SLOW);
 		heardAt = time;
@@ -106,8 +107,6 @@
 			// that is no new mark.
 			const riding = Math.abs(seen - seenEnd) < 1e-6 && Math.abs(z - max) < 1e-6;
 			const list = riding ? marks.filter((m) => !m.end) : marks;
-			const passed = passedMarks(list, seen, z);
-			if (passed.length) label = passed[passed.length - 1].label;
 			[seen, seenEnd] = [z, max];
 			const c = audio();
 			// With no sound, the clicks start again from this zoom when the sound comes on. A held audio clock does not move, so
@@ -129,6 +128,16 @@
 		const [from, r0, r1] = [d.pos, d.rot, NOTCH * to];
 		const reduced = prefersReducedMotion.current;
 		const frames = reduced ? [1] : stopMotion();
+		// The plate counts on each screen frame. It shows `to` in the frame where the map gets there, with its click (hear).
+		const start = performance.now();
+		const count = (time: number) => {
+			const there = Math.abs(d.pos - to) < 1e-9;
+			shown = there ? to : plateAt(from, to, time - start, frames.length);
+			plateFrame = there ? 0 : requestAnimationFrame(count);
+		};
+		// From the next screen frame: with one held frame (reduced motion), the map is there by then, so the plate goes straight to `to`.
+		cancelAnimationFrame(plateFrame);
+		plateFrame = requestAnimationFrame(count);
 		let i = 0;
 		const next = () => {
 			const t = frames[i];
@@ -227,17 +236,17 @@
 
 	/**
 	 * Shows the zoom `pos` (steps) of the globe, when the player zooms it another way. `quiet`: a move of the code (a turn of the
-	 * reveal, a fold, the tour) makes no clicks, and the plate shows the mark at or below the zoom.
+	 * reveal, a fold, the tour) makes no clicks.
 	 */
 	export function sync(pos: number, quiet = false) {
 		if (quiet) {
 			Object.assign(heard, { z: pos, v: 0, s: 0 });
 			ticks.z = pos;
 			[seen, seenEnd] = [pos, max];
-			label = markBelow(marks, pos).label;
 		}
-		// A small move that passes a mark still counts: a wheel zoom out stopped a hair above ×1, and the plate stayed at 1.5.
-		if (d.busy || d.drag || (Math.abs(pos - d.pos) < 0.002 && !passedMarks(marks, d.pos, pos).length)) return;
+		// A small move still counts when it passes a mark (a wheel zoom out stopped a hair above ×1, with no click at ×1) or changes
+		// the number on the plate (at ×100, 0.002 step is a tenth).
+		if (d.busy || d.drag || (Math.abs(pos - d.pos) < 0.002 && factorText(pos) === factorText(d.pos) && !passedMarks(marks, d.pos, pos).length)) return;
 		d.pos = pos;
 		d.step = Math.min(max, pos);
 		d.rot = NOTCH * pos;
@@ -249,6 +258,7 @@
 		return () => {
 			[timer, lift].forEach(clearTimeout);
 			cancelAnimationFrame(hearFrame);
+			cancelAnimationFrame(plateFrame);
 		};
 	});
 </script>
@@ -277,7 +287,7 @@
 		aria-valuemin={0}
 		aria-valuemax={Math.round(max * 100) / 100}
 		aria-valuenow={Math.round(now * 100) / 100}
-		aria-valuetext="×{label}"
+		aria-valuetext="×{factorText(now)}"
 		onkeydown={key}
 	></div>
 	{#snippet cap(i: number)}
@@ -290,8 +300,8 @@
 	<!-- The Tab order follows the screen from the top: the + cap, the plate, the − cap. -->
 	{@render cap(0)}
 	<!-- The zoom now, beside the red mark. A tap goes back to the start view. Its name has the visible number (WCAG 2.5.3). -->
-	<button type="button" class="zoom-plate" aria-label="×{label}: back to the start view" style:left="{r + g.plate.x}px" style:top="{r + g.plate.y}px" style:font-size="{g.font}px" onclick={() => go(0, true)}
-		><small>×</small>{label}</button
+	<button type="button" class="zoom-plate" aria-label="×{factorText(now)}: back to the start view" style:left="{r + g.plate.x}px" style:top="{r + g.plate.y}px" style:font-size="{g.font}px" onclick={() => go(0, true)}
+		><small>×</small>{factorText(shown)}</button
 	>
 	{@render cap(1)}
 </div>

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { INDEX, NOTCH, STOP, ZOOM_SLOW, angleAt, dragTo, factorText, lensRing, markAt, markBelow, marksOf, nextMark, outside, passedMarks, ringOf, ringSvg, stepOf, stopMotion, turnOf } from './dial';
+import { FRAME_MS, INDEX, NOTCH, STOP, ZOOM_SLOW, angleAt, dragTo, factorText, lensRing, markAt, marksOf, nextMark, outside, passedMarks, plateAt, ringOf, ringSvg, stepOf, stopMotion, turnOf } from './dial';
 
 const C = { ink: '#2b1f16', paper: '#fbf6ea', sea: '#cbbe9a', wax: '#8c1d18' };
 /** The ring of the score globe and the home globe ends at ×8. The play map here ends at ×110 (10 steps). */
@@ -8,9 +8,9 @@ const labels = (marks: { label: string }[]) => marks.map((m) => m.label);
 
 describe('marksOf (owner item H, owner picks S1, P1 and A0, 2026-12-01: the ring clicks at round numbers)', () => {
 	it('puts a mark at 1, 1.5, 2, 3, 5 and 7 times 1, 10, 100 … up to the end of the ring, and one at the end', () => {
-		expect(labels(marksOf(X8))).toEqual(['1', '1.5', '2', '3', '5', '7', '8']);
+		expect(labels(marksOf(X8))).toEqual(['1', '1.5', '2', '3', '5', '7', '8.0']);
 		expect(marksOf(X8).map((m) => m.end)).toEqual([false, false, false, false, false, false, true]);
-		expect(labels(marksOf(10))).toEqual(['1', '1.5', '2', '3', '5', '7', '10', '15', '20', '30', '50', '70', '100', '110']);
+		expect(labels(marksOf(10))).toEqual(['1', '1.5', '2', '3', '5', '7', '10', '15', '20', '30', '50', '70', '100', '110.0']);
 		expect(labels(marksOf(stepOf(2000)))).toEqual(expect.arrayContaining(['150', '200', '300', '500', '700', '1000', '1500', '2000']));
 	});
 
@@ -20,7 +20,7 @@ describe('marksOf (owner item H, owner picks S1, P1 and A0, 2026-12-01: the ring
 		expect(NOTCH * at('1.5')).toBeCloseTo(25.9, 1);
 		expect(NOTCH * at('10')).toBeCloseTo(147, 0);
 		expect(NOTCH * at('100')).toBeCloseTo(294, 0);
-		expect(at('110')).toBe(10);
+		expect(at('110.0')).toBe(10);
 	});
 
 	it('has no end mark when a round number is less than 0.1 step below the end', () => {
@@ -28,7 +28,7 @@ describe('marksOf (owner item H, owner picks S1, P1 and A0, 2026-12-01: the ring
 		expect(marksOf(stepOf(100.05)).some((m) => m.end)).toBe(false);
 		expect(marksOf(stepOf(100)).some((m) => m.end)).toBe(false);
 		// A round number past the end cannot be reached, so the end keeps its mark.
-		expect(marksOf(stepOf(99.9)).at(-1)).toMatchObject({ label: '100', end: true, wide: false });
+		expect(marksOf(stepOf(99.9)).at(-1)).toMatchObject({ label: '99.9', end: true, wide: false });
 	});
 
 	it('stops for a ring end that is NaN, Infinity or below ×1 (the first layout: a NaN zoom broke the map before)', () => {
@@ -75,7 +75,7 @@ describe('nextMark (the + and − caps and the arrow keys)', () => {
 	});
 });
 
-describe('passedMarks and markBelow (P1: the plate shows the number of the last mark, with its click)', () => {
+describe('passedMarks (the ring clicks at each mark that the zoom passes)', () => {
 	it('gives the marks that a zoom in passes, in order: a mark counts when the zoom reaches it', () => {
 		expect(labels(passedMarks(marksOf(10), 0, stepOf(12)))).toEqual(['1.5', '2', '3', '5', '7', '10']);
 		expect(labels(passedMarks(marksOf(10), stepOf(4), stepOf(6)))).toEqual(['5']);
@@ -88,16 +88,8 @@ describe('passedMarks and markBelow (P1: the plate shows the number of the last 
 		expect(labels(passedMarks(marksOf(10), stepOf(12), stepOf(8)))).toEqual(['10']);
 	});
 
-	it('gives the mark at or below the zoom, for the plate after a quiet move: ×8 on the play map is "7", on a ×8 globe "8"', () => {
-		expect(markBelow(marksOf(10), stepOf(8)).label).toBe('7');
-		expect(markBelow(marksOf(X8), X8).label).toBe('8');
-		expect(markBelow(marksOf(10), stepOf(12)).label).toBe('10');
-		expect(markBelow(marksOf(10), -0.001).label).toBe('1');
-	});
-
-	it('uses the tolerance of passedMarks: a zoom a hair below a mark shows the mark before, so a move up counts that mark once (review 2026-12-01)', () => {
+	it('counts a mark a hair above the zoom once, when the zoom reaches it', () => {
 		const pos = stepOf(1.5) - 1e-7;
-		expect(markBelow(marksOf(10), pos).label).toBe('1');
 		expect(labels(passedMarks(marksOf(10), pos, stepOf(2)))).toEqual(['1.5', '2']);
 	});
 });
@@ -170,8 +162,46 @@ describe('stopMotion', () => {
 });
 
 describe('factorText', () => {
-	it('gives the zoom factor of a step, with one decimal below 10', () => {
-		expect([0, 1, 3, 5, 10].map(factorText)).toEqual(['1', '1.6', '4.1', '10', '110']);
+	it('gives the zoom factor of a step with one decimal, also from ×10 up (owner, 2026-12-01: "I also want decimals above 10")', () => {
+		expect([0, 1, 3, 5, 10].map(factorText)).toEqual(['1.0', '1.6', '4.1', '10.5', '110.0']);
+		expect([stepOf(1.5), stepOf(5), stepOf(9.96), stepOf(45.33)].map(factorText)).toEqual(['1.5', '5.0', '10.0', '45.3']);
+	});
+});
+
+describe('plateAt (owner, 2026-12-01: "I want the numbers to change very smoothly, not in large chunks")', () => {
+	const frames = stopMotion();
+	const n = frames.length;
+	const X10 = stepOf(10);
+
+	it('starts at the zoom before the move', () => {
+		expect(plateAt(2, 5, 0, n)).toBe(2);
+		// The first screen frame can have a time a little before the start of the move.
+		expect(plateAt(2, 5, -5, n)).toBe(2);
+	});
+
+	it('stops one tenth short of the target: the plate shows the target in the frame where the map gets there, with its click', () => {
+		expect(factorText(plateAt(0, stepOf(1.5), 10 * FRAME_MS, n))).toBe('1.4');
+		expect(factorText(plateAt(X10, stepOf(7), 10 * FRAME_MS, n))).toBe('7.1');
+		expect(factorText(plateAt(0, X10, (n - 1) * FRAME_MS, n))).toBe('9.9');
+		// With one held frame (reduced motion) too.
+		expect(factorText(plateAt(0, X10, 0, 1))).toBe('9.9');
+		// A move of less than one tenth does not go back past its start.
+		expect(plateAt(stepOf(7.95), stepOf(8), 10 * FRAME_MS, n)).toBeGreaterThanOrEqual(stepOf(7.95));
+		expect(plateAt(stepOf(8), stepOf(7.95), 10 * FRAME_MS, n)).toBeLessThanOrEqual(stepOf(8));
+	});
+
+	it('stays near the held frames of the map: within 8 % of the move at the time of each held frame after the first', () => {
+		frames.forEach((f, i) => i && expect(Math.abs(plateAt(0, X10, i * FRAME_MS, n) / X10 - f), String(i)).toBeLessThan(0.08));
+	});
+
+	it('counts on each screen frame (60 each second): no change is more than 12 % of the move', () => {
+		let last = 0;
+		for (let ms = 1000 / 60; ms <= n * FRAME_MS; ms += 1000 / 60) {
+			const now = plateAt(0, X10, ms, n) / X10;
+			expect(now - last).toBeLessThan(0.12);
+			expect(now).toBeGreaterThanOrEqual(last);
+			last = now;
+		}
 	});
 });
 

@@ -3,7 +3,7 @@
 // harder click that is a little higher. The code is copied from the page: the movement follower of frame(), ENGINES.H,
 // clickKit and CLICK_KINDS.E. The edge blur that the follower also drove is gone (owner, 2026-11-30: "For the blur, i only
 // want the focus blur"). All zoom values here are in steps.
-// Item H (owner picks S1, P1 and A0, 2026-12-01, on the page zoom-sound.html): the clicks are at the marks of the ring, the
+// Item H (owner picks S1 and A0, 2026-12-01, on the page zoom-sound.html): the clicks are at the marks of the ring, the
 // round numbers 1, 1.5, 2, 3, 5, 7, 10 … (marksOf), in place of each whole step. Every mark has the same click (A0).
 import { passedMarks, type Mark } from './dial';
 
