@@ -66,7 +66,7 @@
 	import { ZOOM_SLOW, lensRing, outside, ringOf, stopMotion } from '#lib/game/dial';
 	import { geoDistance } from 'd3-geo';
 	import { clipToCap, d3Winding, drawAmount, drawStep, fitFactor, globeEdge, globeZoom, horizonAngle, inkOf, isFacing, landFeatures, middle, middleFit, shapeLabel, tallFit, washOf, type Circle, type MapShape, type Wash } from '#lib/game/map';
-	import { MARK_GAP_PX, MARK_MIN, MARK_SIZES, MARK_SPACING, MARK_STEPS, RIPPLE_FACTORS } from '#lib/game/marks.js';
+	import { MARK_FILE_FROM, MARK_GAP_PX, MARK_MIN, MARK_SIZES, MARK_SPACING, MARK_STEPS, RIPPLE_FACTORS } from '#lib/game/marks.js';
 	import { ART_BOX, SEA_ART, drawSvg, rhumbLines, seaArt } from '#lib/game/sea.js';
 	import { PASSES, SETTLED, cover, hatchLines, ochreWindow, shadeAt, strength, sweepBox, type Box, type Shade } from '#lib/game/charcoal';
 	import { TURN_MS, revealAt } from '#lib/game/sound';
@@ -957,6 +957,8 @@
 							// The features load when the player first zooms near them, the 10m rivers and lakes with the 10m shapes (loadOnce).
 							features: { type: 'geojson', data: empty },
 							features10: { type: 'geojson', data: empty },
+							// The two finest levels of marks (item K, D2): they load only near the zoom where they show (showFeatures).
+							featuresFine: { type: 'geojson', data: empty },
 							// The faint mountain marks of the start zoom: a small file, so it loads with the globe.
 							start: { type: 'geojson', data: asset('map/start.json') },
 							// The sea art shows at the start zoom, so it loads with the globe too.
@@ -1302,6 +1304,14 @@
 	/** The rivers and lakes of map/features.json. The 10m rivers and lakes replace them from DETAIL_ZOOM, when they are loaded. */
 	const WATER = waterOf('features');
 
+	/**
+	 * The minzoom of the layers of a fine level of marks (features-fine.json): the floor of its screen gate (showFeatures) at 60°
+	 * latitude, where 1° is half as long as at the equator. Below it, MapLibre does not cut the many fine marks into its large
+	 * tiles: at 4× on a phone (CPU 4× slower) that gave frames of 300 to 500 ms. Above 60°, a fine level shows up to half a zoom
+	 * level later.
+	 */
+	const fineMinzoom = (spacing: number, gap: number) => Math.floor(Math.log2((gap * 360 * 0.5) / (512 * MARK_MIN * spacing)));
+
 	/** The map features, as symbols with no names. */
 	const FEATURES: Feature[] = [
 		// The highest and biggest ranges have faint, small mountain marks at the start zoom (owner request, 2026-11-29: the start
@@ -1317,12 +1327,15 @@
 					spacing: level ? spacing : undefined,
 					gap: MARK_GAP_PX[kind],
 					delay: step / MARK_STEPS,
-					layer: markOf(`${kind}-${level}-${step}`, kind === 'forest' ? ['get', 't'] : kind, [
-						'all',
-						['==', ['get', 'k'], kind],
-						['==', ['get', 'l'], level],
-						['==', ['get', 'b'], step]
-					], MARK_SIZES[step])
+					layer: {
+						...markOf(`${kind}-${level}-${step}`, kind === 'forest' ? ['get', 't'] : kind, [
+							'all',
+							['==', ['get', 'k'], kind],
+							['==', ['get', 'l'], level],
+							['==', ['get', 'b'], step]
+						], MARK_SIZES[step], level < MARK_FILE_FROM ? 'features' : 'featuresFine'),
+						...(level >= MARK_FILE_FROM ? { minzoom: fineMinzoom(spacing, MARK_GAP_PX[kind]) } : {})
+					}
 				}))
 			)
 		),
@@ -1400,8 +1413,10 @@
 		// On the globe, 1° is 512 · 2^zoom / (360 · cos(latitude of the centre)) pixels.
 		const apart = (spacing: number, gap: number) => Math.log2((gap * 360 * Math.cos((latitude * Math.PI) / 180)) / (512 * MARK_MIN * spacing));
 		for (const { z, until = Infinity, spacing, gap, delay = 0, opacity = 1, layer } of FEATURES) {
-			const on =
-				zoom >= Math.max(featureBase + Math.log2(z), spacing && gap ? apart(spacing, gap) : -Infinity) + delay && zoom < featureBase + Math.log2(until);
+			const from = Math.max(featureBase + Math.log2(z), spacing && gap ? apart(spacing, gap) : -Infinity) + delay;
+			// The fine marks load 0.3 MapLibre zoom before their first layer shows, as the features file does (FEATURE_LOAD).
+			if (layer.source === 'featuresFine' && zoom >= from - 0.3) loadOnce(globe, 'featuresFine');
+			const on = zoom >= from && zoom < featureBase + Math.log2(until);
 			if (on === shown.has(layer.id)) continue;
 			if (on) shown.add(layer.id);
 			else shown.delete(layer.id);
@@ -1475,8 +1490,8 @@
 	}
 
 	/** The file of each source that loads late: most players never zoom in that far. */
-	const LATE = { features: 'map/features.json', features10: 'map/features-10m.json' } as const;
-	const lateState: Record<keyof typeof LATE, 'none' | 'loading' | 'done'> = { features: 'none', features10: 'none' };
+	const LATE = { features: 'map/features.json', features10: 'map/features-10m.json', featuresFine: 'map/features-fine.json' } as const;
+	const lateState: Record<keyof typeof LATE, 'none' | 'loading' | 'done'> = { features: 'none', features10: 'none', featuresFine: 'none' };
 	/** Loads the file of a source once, then calls `ready`. After an error, the next zoom tries again. */
 	function loadOnce(globe: GlobeMap, id: keyof typeof LATE, ready?: () => void) {
 		if (lateState[id] !== 'none') return;

@@ -2,28 +2,38 @@ import { beforeAll, describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import { geoDistance } from 'd3-geo';
-import { MIN_GROUP, START_GAP, START_GROUP, fillMarks, formations, groupSpacing, landTester } from './features.js';
-import { MARK_FINE, MARK_JITTER, MARK_MIN, MARK_SPACING, MARK_STEPS, RIPPLE_FACTORS } from '../../src/lib/game/marks.js';
+import { MIN_GROUP, START_GAP, START_GROUP, fillMarks, groupSpacing, groupZoom, landTester, tierLevel, tiered } from './features.js';
+import { MARK_FILE_FROM, MARK_FINE, MARK_JITTER, MARK_MIN, MARK_SPACING, MARK_STEPS, MARK_THIN_FROM, RIPPLE_FACTORS } from '../../src/lib/game/marks.js';
 
 const FILE = 'static/map/features.json';
+const FINE = 'static/map/features-fine.json';
 const DETAIL = 'static/map/features-10m.json';
 const START = 'static/map/start.json';
 const text = readFileSync(FILE, 'utf8');
 /** @type {{ type: string, features: { type: string, properties: { k: string, z: number, l?: number }, geometry: any }[] }} */
 const data = JSON.parse(text);
+/** @type {typeof data} */
+const fine = JSON.parse(readFileSync(FINE, 'utf8'));
 const isOnLand = landTester(JSON.parse(readFileSync('static/map/world.json', 'utf8')));
 
-/** The zoom (a factor of the start zoom) from which each kind shows (owner rules). */
-const ZOOMS = { river: [2, 3], lake: [2, 3], peak: [2], forest: [3], dune: [3], city: [4] };
+/** The zoom (a factor of the start zoom) from which each kind shows (owner rules). A smaller group of marks shows from 4× or 16× (D2). */
+const ZOOMS = { river: [2, 3], lake: [2, 3], peak: [2, 4, 16], forest: [3, 4, 16], dune: [3, 4, 16], city: [4] };
 const POINTS = ['city', 'peak', 'forest', 'dune'];
 const GROUPS = /** @type {const} */ (['peak', 'forest', 'dune']);
 const degrees = (/** @type {number[]} */ a, /** @type {number[]} */ b) => (geoDistance(/** @type {[number, number]} */ (a), /** @type {[number, number]} */ (b)) * 180) / Math.PI;
 
-/** The marks of a kind, each with its level. */
-const marksOf = (/** @type {string} */ k) =>
-	data.features
+/** The marks of a kind in one file, each with its level and its zoom. */
+const marksIn = (/** @type {typeof data} */ file, /** @type {string} */ k) =>
+	file.features
 		.filter((f) => f.properties.k === k)
-		.flatMap((f) => (f.geometry.type === 'Point' ? [f.geometry.coordinates] : f.geometry.coordinates).map((p) => ({ p, l: f.properties.l ?? 0 })));
+		.flatMap((f) => (f.geometry.type === 'Point' ? [f.geometry.coordinates] : f.geometry.coordinates).map((p) => ({ p, l: f.properties.l ?? 0, z: f.properties.z })));
+/** The marks of a kind in features.json and features-fine.json. */
+const marksOf = (/** @type {string} */ k) => [...marksIn(data, k), ...marksIn(fine, k)];
+/**
+ * The marks of the formations in features.json: the marks that show below 4×, as in 0.7. The smaller groups show only from 4×
+ * and the finest levels only at deep zoom (item K, D2).
+ */
+const formationsOf = (/** @type {'peak' | 'forest' | 'dune'} */ k) => marksIn(data, k).filter((m) => m.z === ZOOMS[k][0]);
 
 /** The marks inside a box [west, south, east, north]. */
 const inBox = (/** @type {{ p: number[] }[]} */ marks, [w, s, e, n]) => marks.filter(({ p: [x, y] }) => x >= w && x <= e && y >= s && y <= n);
@@ -111,9 +121,15 @@ const lakeHairs = (/** @type {{ features: any[] }} */ file, /** @type {number} *
 		.map((r) => [r.z, r.line[0], Math.round(lengthOf(r.line) * 100) / 100]);
 };
 
-/** The least distance between the marks of a level and the levels before it: the grid minimum, less the random offset of two marks and the rounding. */
-const leastGap = (/** @type {number[]} */ spacing, /** @type {number} */ level) =>
-	MARK_MIN * spacing[level] - 2 * Math.SQRT2 * MARK_JITTER * spacing[spacing.length - 1] - 0.015;
+/**
+ * The least distance between two marks of one level: the grid minimum, less the random offset of two marks and the rounding.
+ * The levels before MARK_FILE_FROM move as in 0.7 (MARK_JITTER of their finest spacing), the others by MARK_JITTER of the finest
+ * spacing (D2 option B).
+ */
+const levelGap = (/** @type {number[]} */ spacing, /** @type {number} */ level) =>
+	MARK_MIN * spacing[level] - 2 * Math.SQRT2 * MARK_JITTER * spacing[level < MARK_FILE_FROM ? MARK_FILE_FROM - 1 : spacing.length - 1] - 0.015;
+/** The least distance between the marks of a level and the levels before it: the least levelGap of these levels. */
+const leastGap = (/** @type {number[]} */ spacing, /** @type {number} */ level) => Math.min(...spacing.slice(0, level + 1).map((_, l) => levelGap(spacing, l)));
 
 describe(FILE, () => {
 	it('is a GeoJSON collection with the six kinds', () => {
@@ -130,8 +146,25 @@ describe(FILE, () => {
 	});
 
 	it('shows each kind from its zoom', () => {
-		for (const { properties: p } of data.features)
+		for (const { properties: p } of [...data.features, ...fine.features])
 			expect(ZOOMS[/** @type {keyof ZOOMS} */ (p.k)]).toContain(p.z);
+	});
+
+	it('shows the smaller groups of marks only from 4× or 16×, on a level that starts to show there (owner picks D2, 2026-12-01)', () => {
+		for (const k of GROUPS) {
+			const marks = marksOf(k);
+			for (const zoom of [4, 16]) {
+				const tier = marks.filter((m) => m.z === zoom);
+				expect(tier.length, `${k} ${zoom}×`).toBeGreaterThan(0);
+				expect(tier.filter((m) => m.l < tierLevel(k, zoom, 0)), `${k} ${zoom}×`).toEqual([]);
+			}
+		}
+	});
+
+	it('puts the finest two levels in features-fine.json, which loads only after a zoom-in, and the others in features.json', () => {
+		expect(data.features.filter((f) => (f.properties.l ?? 0) >= MARK_FILE_FROM)).toEqual([]);
+		expect(fine.features.every((f) => /** @type {number} */ (f.properties.l) >= MARK_FILE_FROM)).toBe(true);
+		expect(new Set(fine.features.map((f) => f.properties.k))).toEqual(new Set(GROUPS));
 	});
 
 	it('has every point in longitude and latitude', () => {
@@ -146,13 +179,14 @@ describe(FILE, () => {
 		expect(points.every(([x, y]) => Math.abs(x) <= 180 && Math.abs(y) <= 90)).toBe(true);
 	});
 
+	// The fine levels have 16 times as many marks: the test takes approximately 20 s.
 	it('has every mountain, forest, dune and city on land', () => {
 		const off = POINTS.flatMap((k) => marksOf(k).filter(({ p }) => !isOnLand(/** @type {[number, number]} */ (p))).map(({ p }) => [k, p]));
 		expect(off).toEqual([]);
-	});
+	}, 120000);
 
 	it('fills each mountain range and each large forest with a group of marks, all over the world (owner requests, 2026-11-29)', () => {
-		const [peaks, forests] = [marksOf('peak'), marksOf('forest')];
+		const [peaks, forests] = [formationsOf('peak'), formationsOf('forest')];
 		// The terrain data, not a list of shapes, decides: Japan and Taiwan had no marks.
 		// 70 before the owner asked for marks only in the ranges (2026-11-29): the Japanese Alps and the high ranges stay.
 		expect(inBox(peaks, [129, 30, 146, 46]).length, 'mountains of Japan').toBeGreaterThanOrEqual(15);
@@ -167,14 +201,14 @@ describe(FILE, () => {
 	});
 
 	it('puts mountain marks only on mountain terrain, not on the plains (owner request, 2026-11-29)', () => {
-		const peaks = marksOf('peak');
+		const peaks = formationsOf('peak');
 		expect(inBox(peaks, [-90, 31, -86, 34]).length, 'plain of Alabama and Mississippi').toBeLessThanOrEqual(1);
 		// The plain itself: the hills around it (Zhangguangcai, Greater Khingan) have marks.
 		expect(inBox(peaks, [123.5, 45, 127.5, 48]).length, 'Songnen Plain').toBeLessThanOrEqual(3);
 	});
 
 	it('puts mountain marks only in the ranges, not on the scattered hills between them (owner request, 2026-11-29)', () => {
-		const peaks = marksOf('peak');
+		const peaks = formationsOf('peak');
 		// The numbers before the owner asked for marks only where the formation is.
 		expect(inBox(peaks, [-50, -25, -38, -12]).length, 'Brazilian Highlands (106 before)').toBeLessThanOrEqual(15);
 		expect(inBox(peaks, [90, 60, 115, 70]).length, 'Central Siberian Plateau (66 before)').toBeLessThanOrEqual(5);
@@ -182,7 +216,7 @@ describe(FILE, () => {
 	});
 
 	it('puts few marks on the high plateaus: the marks show the ranges (owner review, 2026-11-29)', () => {
-		const peaks = marksOf('peak');
+		const peaks = formationsOf('peak');
 		expect(inBox(peaks, [80, 30, 96, 36]).length, 'Tibetan Plateau (approximately 330 before)').toBeLessThanOrEqual(60);
 		expect(inBox(peaks, [-69.5, -21, -66, -15.5]).length, 'Altiplano (approximately 75 before)').toBeLessThanOrEqual(45);
 		// 80 of 102 before MARK_FINE kept a third of the finest level (owner request, 2026-11-29: lighter marks); 54 now.
@@ -190,7 +224,7 @@ describe(FILE, () => {
 	});
 
 	it('puts tree marks only on forest land, not on the farms (owner request, 2026-11-29)', () => {
-		const trees = marksOf('forest');
+		const trees = formationsOf('forest');
 		expect(inBox(trees, [-92, 38, -84, 43]).length, 'Corn Belt').toBeLessThanOrEqual(15);
 		expect(inBox(trees, [101, 14, 105, 17]).length, 'farms of the Khorat Plateau').toBeLessThanOrEqual(3);
 		expect(inBox(trees, [-45, -22, -39, -17]).length, 'farms of the Atlantic coast of Brazil').toBeLessThanOrEqual(6);
@@ -200,7 +234,7 @@ describe(FILE, () => {
 	});
 
 	it('fills the large deserts with dune marks (owner request, 2026-11-29)', () => {
-		const dunes = marksOf('dune');
+		const dunes = formationsOf('dune');
 		expect(inBox(dunes, [-10, 18, 30, 30]).length, 'Sahara').toBeGreaterThanOrEqual(150);
 		expect(inBox(dunes, [45, 17, 56, 23]).length, 'Rub al Khali').toBeGreaterThanOrEqual(20);
 		expect(inBox(dunes, [77, 37, 88, 40.5]).length, 'Taklamakan').toBeGreaterThanOrEqual(10);
@@ -210,14 +244,19 @@ describe(FILE, () => {
 		expect(inBox(dunes, [-75, -12, -50, 2]).length, 'Amazon').toBe(0);
 	});
 
-	it('keeps MARK_FINE of the marks of the finest level, so the map is lighter at deep zoom (owner request, 2026-11-29)', () => {
-		// On the full grid the finest level has three times as many points as the coarser levels together.
+	it('keeps MARK_FINE of the marks of the levels from MARK_THIN_FROM, so the map is lighter at deep zoom (owner request, 2026-11-29)', () => {
+		// On the full grid each level has three times as many points as the levels before it together: level 2 has 3 times the
+		// points of levels 0 and 1, level 3 has 12 times and level 4 has 48 times. The levels before MARK_THIN_FROM keep all their
+		// marks (as in 0.7, D2 option B). Only the formations count: the marks of the smaller groups move to finer levels (tierLevel).
 		for (const k of GROUPS) {
-			const marks = marksOf(k);
-			const finest = MARK_SPACING[k].length - 1;
-			const ratio = marks.filter((m) => m.l === finest).length / marks.filter((m) => m.l < finest).length;
-			expect(ratio, k).toBeGreaterThan(0.6 * 3 * MARK_FINE[k]);
-			expect(ratio, k).toBeLessThan(1.4 * 3 * MARK_FINE[k]);
+			const marks = marksOf(k).filter((m) => m.z === ZOOMS[k][0]);
+			const before = marks.filter((m) => m.l < MARK_THIN_FROM).length;
+			for (let l = MARK_THIN_FROM; l < MARK_SPACING[k].length; l++) {
+				const ratio = marks.filter((m) => m.l === l).length / before;
+				const full = 3 * 4 ** (l - MARK_THIN_FROM);
+				expect(ratio, `${k} level ${l}`).toBeGreaterThan(0.6 * full * MARK_FINE[k]);
+				expect(ratio, `${k} level ${l}`).toBeLessThan(1.4 * full * MARK_FINE[k]);
+			}
 		}
 	});
 
@@ -278,12 +317,12 @@ describe(FILE, () => {
 			.flatMap((f) => f.geometry.coordinates.map((/** @type {number[][][]} */ p) => p[0]));
 		const wet = GROUPS.flatMap((k) => marksOf(k)).filter(({ p }) => lakes.some((ring) => inRing(p, ring)));
 		expect(wet.map(({ p }) => p)).toEqual([]);
-	});
+	}, 120000);
 
 	it('shows each level of marks in MARK_STEPS steps of approximately the same size, so the density changes smoothly (owner request, 2026-11-29)', () => {
 		for (const k of GROUPS)
 			MARK_SPACING[k].forEach((_, level) => {
-				const features = data.features.filter((f) => f.properties.k === k && f.properties.l === level);
+				const features = [...data.features, ...fine.features].filter((f) => f.properties.k === k && f.properties.l === level);
 				const count = (/** @type {number} */ b) => features.filter((f) => /** @type {any} */ (f.properties).b === b).reduce((n, f) => n + f.geometry.coordinates.length, 0);
 				const total = features.reduce((n, f) => n + f.geometry.coordinates.length, 0);
 				expect(new Set(features.map((f) => /** @type {any} */ (f.properties).b)), `${k} level ${level}`).toEqual(new Set(Array.from({ length: MARK_STEPS }, (_, b) => b)));
@@ -304,7 +343,17 @@ describe(FILE, () => {
 		for (const [k, box] of /** @type {const} */ ([['forest', [12, -5, 30, 4]], ['forest', [-75, -12, -50, 2]], ['dune', [-5, 18, 25, 28]]])) {
 			const points = inBox(marksOf(k), [...box]).map((m) => m.p);
 			const ground = (/** @type {number[]} */ a, /** @type {number[]} */ b) => Math.hypot((a[0] - b[0]) * Math.cos((a[1] * Math.PI) / 180), a[1] - b[1]);
-			const nearest = points.map((a, i) => Math.min(...points.filter((_, j) => j !== i).map((b) => ground(a, b))));
+			// A grid of cells keeps the test fast. Level 1 keeps all its marks (1.125° apart), so each mark has a neighbour within 2 cells.
+			const cell = MARK_SPACING[k][MARK_THIN_FROM - 1];
+			/** @type {Map<string, number[][]>} */
+			const cells = new Map();
+			for (const p of points) {
+				const key = `${Math.floor(p[0] / cell)},${Math.floor(p[1] / cell)}`;
+				cells.set(key, [...(cells.get(key) ?? []), p]);
+			}
+			const near = (/** @type {number[]} */ a) =>
+				[-2, -1, 0, 1, 2].flatMap((dx) => [-2, -1, 0, 1, 2].flatMap((dy) => cells.get(`${Math.floor(a[0] / cell) + dx},${Math.floor(a[1] / cell) + dy}`) ?? []));
+			const nearest = points.map((a) => Math.min(...near(a).filter((b) => b !== a).map((b) => ground(a, b))));
 			const mean = nearest.reduce((n, d) => n + d, 0) / nearest.length;
 			const spread = Math.sqrt(nearest.reduce((n, d) => n + (d - mean) ** 2, 0) / nearest.length) / mean;
 			expect(spread, `${k} in ${box}`).toBeGreaterThan(0.15);
@@ -373,6 +422,44 @@ describe(FILE, () => {
 	});
 });
 
+describe('the levels of marks (item K, owner picks D2, 2026-12-01)', () => {
+	it('has five levels, each with half the spacing of the level before it', () => {
+		for (const k of GROUPS) expect(MARK_SPACING[k], k).toEqual([2.25, 1.125, 0.5625, 0.28125, 0.140625]);
+	});
+
+	it('thins the marks from level 2, as in 0.7 (the D2 check, option B, 2026-12-01), and puts levels 3 and 4 in features-fine.json', () => {
+		expect([MARK_THIN_FROM, MARK_FILE_FROM]).toEqual([2, 3]);
+		for (const k of GROUPS) expect(groupSpacing(k), k).toEqual(MARK_SPACING[k].map((d, l) => (l >= 2 ? d / Math.sqrt(MARK_FINE[k]) : d)));
+	});
+});
+
+describe('groupZoom', () => {
+	// The sizes count on the finest grid: 16 grid points for each mark at the density of the 0.5625° level.
+	it('shows a formation at every zoom, a group of 8 or more marks from 4×, a group of 3 or more from 16×, and no smaller group', () => {
+		expect(groupZoom(20 * 16, 20)).toBe(0);
+		expect(groupZoom(20 * 16 - 1, 20)).toBe(4);
+		expect(groupZoom(8 * 16, 20)).toBe(4);
+		expect(groupZoom(8 * 16 - 1, 20)).toBe(16);
+		expect(groupZoom(MIN_GROUP * 16, 20)).toBe(16);
+		expect(groupZoom(MIN_GROUP * 16 - 1, 20)).toBeNull();
+	});
+
+	it('shows a small group with a mark on high land at every zoom, as before (Taiwan)', () => {
+		expect(groupZoom(1, 20, true)).toBe(0);
+	});
+});
+
+describe('tierLevel', () => {
+	it('puts each mark of a smaller group on the first level that shows from the zoom of the group', () => {
+		expect(tierLevel('peak', 0, 1)).toBe(1);
+		expect(tierLevel('peak', 4, 0)).toBe(2);
+		expect(tierLevel('peak', 16, 1)).toBe(4);
+		expect(tierLevel('forest', 4, 3)).toBe(3);
+		expect(tierLevel('dune', 4, 0)).toBe(2);
+		expect(tierLevel('dune', 16, 0)).toBe(4);
+	});
+});
+
 describe('fillMarks', () => {
 	// A square of 4° by 4° on the equator.
 	const square = [[[10, -2], [14, -2], [14, 2], [10, 2], [10, -2]]];
@@ -412,6 +499,22 @@ describe('fillMarks', () => {
 		expect(Math.max(...shifts)).toBeLessThanOrEqual(Math.SQRT2 * MARK_JITTER * d + 0.015);
 	});
 
+	it('moves the levels before `coarse` by the jitter of their own finest spacing, and leaves out a finer mark that comes too near one of them (D2 option B)', () => {
+		const still = fillMarks([[[[9, -3], [15, -3], [15, 3], [9, 3], [9, -3]]]], SPACING, () => true);
+		const moved = fillMarks([square], SPACING, () => true, MARK_JITTER, 3);
+		const d = SPACING[SPACING.length - 1];
+		const coarse = moved.filter((m) => m.level < 3);
+		const shifts = coarse.map((m) => Math.min(...still.map((g) => degrees(m.point, g.point))));
+		expect(Math.max(...shifts)).toBeGreaterThan(Math.SQRT2 * MARK_JITTER * d + 0.015);
+		expect(Math.max(...shifts)).toBeLessThanOrEqual(Math.SQRT2 * MARK_JITTER * SPACING[2] + 0.015);
+		const finer = moved.filter((m) => m.level >= 3);
+		expect(finer.length).toBeGreaterThan(0.6 * still.filter((m) => m.level >= 3).length * (16 / 36));
+		for (const m of finer) {
+			const gap = Math.min(...coarse.map((c) => degrees(c.point, m.point)));
+			expect(gap, `${m.point}`).toBeGreaterThanOrEqual(MARK_MIN * SPACING[m.level] - 2 * Math.SQRT2 * MARK_JITTER * d - 0.015);
+		}
+	});
+
 	it('stops when the spacing does not match the grid', () => {
 		expect(() => fillMarks([square], [2, 1, 0.5], () => true)).toThrow(/spacing/);
 	});
@@ -423,23 +526,26 @@ describe('fillMarks', () => {
 	});
 });
 
-describe('formations', () => {
-	/** n marks in a row from [x, 0] to the east, `step` degrees apart. */
-	const row = (/** @type {number} */ x, /** @type {number} */ n, step = 0.5) => Array.from({ length: n }, (_, i) => ({ point: [x + i * step, 0], level: 0 }));
+describe('tiered', () => {
+	/** n marks in a row from [x, y] to the east, `step` degrees apart. The group sizes count on the finest grid (16 for each mark of level 2). */
+	const row = (/** @type {number} */ x, /** @type {number} */ n, step = 0.5, y = 0) => Array.from({ length: n }, (_, i) => ({ point: [x + i * step, y], level: 0 }));
+	const zooms = (/** @type {{ point: number[], zoom: number }[]} */ marks) => [...new Set(marks.map((m) => `${m.point[1]}:${m.zoom}`))];
 
-	it('keeps the groups with at least the least number of marks, and drops the smaller groups (owner request, 2026-11-29)', () => {
-		const [range, hills] = [row(10, 5), row(30, 2)];
-		expect(formations([...range, ...hills], 0.5, 3)).toEqual(range);
+	it('keeps the formations at every zoom, shows the smaller groups from 4× or 16×, and drops the smallest (owner requests, 2026-11-29 and D2)', () => {
+		const [range, patch, small, hills] = [row(10, 20 * 16), row(10, 8 * 16, 0.5, 10), row(10, MIN_GROUP * 16, 0.5, 20), row(10, MIN_GROUP * 16 - 1, 0.5, 30)];
+		const out = tiered([...range, ...patch, ...small, ...hills], 0.5, 20);
+		expect(zooms(out)).toEqual(['0:0', '10:4', '20:16']);
+		expect(out).toHaveLength(range.length + patch.length + small.length);
 	});
 
 	it('links two marks when they are nearer than 1.5 grid steps', () => {
-		expect(formations(row(10, 3, 0.7), 0.5, 3)).toHaveLength(3);
-		expect(formations(row(10, 3, 0.8), 0.5, 3)).toEqual([]);
+		expect(tiered(row(10, MIN_GROUP * 16, 0.7), 0.5, 20)).toHaveLength(MIN_GROUP * 16);
+		expect(tiered(row(10, MIN_GROUP * 16, 0.8), 0.5, 20)).toEqual([]);
 	});
 
 	it('keeps a small group when one of its marks passes the test, so a small high range stays (Taiwan)', () => {
 		const [range, island] = [row(10, 2), row(30, 2)];
-		expect(formations([...range, ...island], 0.5, 3, ([x]) => x === 30.5)).toEqual(island);
+		expect(tiered([...range, ...island], 0.5, 20, ([x]) => x === 30.5)).toEqual(island.map((m) => ({ ...m, zoom: 0 })));
 	});
 });
 
@@ -463,7 +569,7 @@ describe(START, () => {
 	});
 
 	it('puts each start mark on a mountain mark of features.json, at least START_GAP degrees from the others', () => {
-		const peaks = new Set(marksOf('peak').map((m) => m.p.join()));
+		const peaks = new Set(marksIn(data, 'peak').map((m) => m.p.join()));
 		expect(points.filter((p) => !peaks.has(p.join()))).toEqual([]);
 		expect(nearest(points, START_GAP)).toBeGreaterThanOrEqual(START_GAP - 0.01);
 	});

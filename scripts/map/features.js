@@ -25,7 +25,7 @@ import { gzipSync } from 'node:zlib';
 import { pathToFileURL } from 'node:url';
 import { feature } from 'topojson-client';
 import { geoBounds, geoContains, geoDistance } from 'd3-geo';
-import { MARK_FINE, MARK_JITTER, MARK_SPACING, MARK_STEPS, RIPPLE_FACTORS } from '../../src/lib/game/marks.js';
+import { MARK_FILE_FROM, MARK_FINE, MARK_GAP_PX, MARK_JITTER, MARK_MIN, MARK_SPACING, MARK_STEPS, MARK_THIN_FROM, RIPPLE_FACTORS } from '../../src/lib/game/marks.js';
 import { desertTester, highTester, mountainTester, parseAsciiGrid, parseLandCover, treeTester } from './terrain.js';
 
 /** On a phone, one degree is approximately this many pixels at the start zoom (zoom factor 1). */
@@ -56,10 +56,48 @@ export const START_GAP = 4;
 /** A group of start marks smaller than this does not show, so only the biggest ranges show. */
 export const START_GROUP = 6;
 /**
- * A group of marks is a formation when it has at least this many marks of all levels (formations). The smaller groups go
- * (owner request, 2026-11-29: marks only where the mountain range, the forest or the desert is).
+ * A group of marks is a formation when it has at least this many marks of all levels (tiered). It shows with its levels (owner
+ * request, 2026-11-29: marks only where the mountain range, the forest or the desert is). The smaller groups show only at deep
+ * zoom (TIERS).
  */
 export const FORMATION = { peak: 20, forest: 30, dune: 30 };
+/**
+ * FORMATION and the tiers count the marks at the density of the 0.5625° level. The groups count on the finest grid, which has
+ * 16 times as many points (two more levels, item K).
+ */
+const GROUP_SCALE = 4 ** (MARK_SPACING.peak.length - 3);
+/** The smaller groups (item K, owner picks D2, 2026-12-01): a group with at least `least` marks shows from the zoom factor `z`. */
+const TIERS = [
+	{ least: 8, z: 4 },
+	{ least: MIN_GROUP, z: 16 }
+];
+
+/**
+ * The zoom factor from which a group of marks shows: 0 for a formation (it shows with its levels, as before), 4 or 16 for a
+ * smaller group (TIERS), null for a group too small to show.
+ * @param {number} size the marks of the group on the finest grid
+ * @param {number} formation the least size of a formation of the kind (FORMATION)
+ * @param {boolean} [stays] the group has a mark on high land (FORMATION_TOP)
+ * @returns {number | null}
+ */
+export function groupZoom(size, formation, stays = false) {
+	if (stays || size >= formation * GROUP_SCALE) return 0;
+	return TIERS.find((t) => size >= t.least * GROUP_SCALE)?.z ?? null;
+}
+
+/**
+ * The level of a mark of a group that shows from the zoom factor `zoom` (groupZoom): its own level, or the first level that
+ * starts to show at that zoom on a phone (MARK_GAP_PX), so the map needs no layers of its own for the smaller groups.
+ * @param {'peak' | 'forest' | 'dune'} k
+ * @param {number} zoom
+ * @param {number} level the level of the mark on the grid
+ */
+export function tierLevel(k, zoom, level) {
+	const spacing = MARK_SPACING[k];
+	const from = spacing.findIndex((d) => MARK_GAP_PX[k] / (d * MARK_MIN * PHONE_PX) >= zoom);
+	return Math.max(level, from < 0 ? spacing.length - 1 : from);
+}
+
 /** A smaller group of mountain marks stays when land near one of its marks is at least this high, in metres (Japan, Taiwan). */
 const FORMATION_TOP = 2000;
 /** No mark goes south of this latitude: Antarctica is plain land (owner decision, 2026-11-29). */
@@ -93,7 +131,7 @@ export function landTester(world) {
  * @param {number} tolerance
  * @returns {number[][]}
  */
-function simplify(points, tolerance) {
+export function simplify(points, tolerance) {
 	if (points.length < 3) return points;
 	const [a, b] = [points[0], points[points.length - 1]];
 	const length = Math.hypot(b[0] - a[0], b[1] - a[1]);
@@ -142,12 +180,22 @@ function shrink(geometry, minSize, tolerance = TOLERANCE, digits = 2) {
 	});
 }
 
+/** The grids that icosahedronGrid made, by steps: the build and the tests use the same grid many times. */
+const GRIDS = new Map();
+
 /**
  * The points of a subdivided icosahedron on the globe, [longitude, latitude], with the step that made each one.
  * Each step keeps the old points and adds a point in the middle of each edge, so the spacing halves.
  * @param {number} steps
+ * @returns {{ point: [number, number], step: number }[]}
  */
 function icosahedronGrid(steps) {
+	if (!GRIDS.has(steps)) GRIDS.set(steps, makeGrid(steps));
+	return GRIDS.get(steps);
+}
+
+/** @param {number} steps */
+function makeGrid(steps) {
 	const t = (1 + Math.sqrt(5)) / 2;
 	const unit = (/** @type {number[]} */ p) => p.map((x) => x / Math.hypot(...p));
 	// prettier-ignore
@@ -156,10 +204,11 @@ function icosahedronGrid(steps) {
 	// prettier-ignore
 	let faces = [[0, 11, 5], [0, 5, 1], [0, 1, 7], [0, 7, 10], [0, 10, 11], [1, 5, 9], [5, 11, 4], [11, 10, 2], [10, 7, 6], [7, 1, 8], [3, 9, 4], [3, 4, 2], [3, 2, 6], [3, 6, 8], [3, 8, 9], [4, 9, 5], [2, 4, 11], [6, 2, 10], [8, 6, 7], [9, 8, 1]];
 	for (let step = 1; step <= steps; step++) {
-		/** @type {Map<string, number>} */
+		/** @type {Map<number, number>} */
 		const middles = new Map();
 		const middle = (/** @type {number} */ a, /** @type {number} */ b) => {
-			const key = a < b ? `${a},${b}` : `${b},${a}`;
+			// A number key: a grid of 9 steps has 2.6 million points, fewer than 2^22.
+			const key = a < b ? a * 2 ** 22 + b : b * 2 ** 22 + a;
 			if (!middles.has(key)) {
 				points.push(unit(points[a].map((x, i) => x + points[b][i])));
 				made.push(step);
@@ -210,16 +259,20 @@ function hash(/** @type {number} */ n) {
  * @param {(point: [number, number]) => boolean} keep a test for each point inside a shape
  * @param {number} jitter each point moves off the grid by up to this part of the finest spacing, north-south and east-west.
  *   The move of a grid point is the same in each call, so two calls still put their marks on the same points.
+ * @param {number} [coarse] the levels before this one move by up to `jitter` of spacing[coarse - 1] (D2 option B: as in 0.7,
+ *   where level 2 was the finest). A mark of a finer level that comes too near one of them goes away: nearer than two marks
+ *   of its own level can come.
  * @returns {{ point: [number, number], level: number, seed: number }[]} seed: a fixed random number from 0 to 1 for each grid point
  */
-export function fillMarks(shapes, spacing, keep, jitter = 0) {
+export function fillMarks(shapes, spacing, keep, jitter = 0, coarse = spacing.length) {
 	// The edges of the grid after s steps are 36 / 2^(s - 1) degrees long (median).
 	const steps = Math.round(1 + Math.log2(36 / spacing[spacing.length - 1]));
 	if (spacing.some((d, i) => Math.abs(d - 36 / 2 ** (steps - spacing.length + i)) > 1e-9))
 		throw new Error(`The spacing ${spacing.join(', ')} does not match the grid: use 36 / 2^n degrees, each half of the one before.`);
-	const shift = jitter * spacing[spacing.length - 1];
 	const boxes = shapes.map((rings) => ({ rings, box: boxOf(rings[0]) }));
-	return icosahedronGrid(steps).flatMap(({ point: [gx, gy], step }, i) => {
+	const marks = icosahedronGrid(steps).flatMap(({ point: [gx, gy], step }, i) => {
+		const level = Math.max(0, step - (steps - spacing.length + 1));
+		const shift = jitter * spacing[level < coarse ? coarse - 1 : spacing.length - 1];
 		// An east-west move of one degree is shorter near the poles, so it grows by 1 / cos(latitude).
 		const x = gx + (shift * (2 * hash(2 * i) - 1)) / Math.max(0.05, Math.cos((gy * Math.PI) / 180));
 		const y = gy + shift * (2 * hash(2 * i + 1) - 1);
@@ -230,17 +283,37 @@ export function fillMarks(shapes, spacing, keep, jitter = 0) {
 		);
 		const rounded = /** @type {[number, number]} */ ([round(x, 2), round(y, 2)]);
 		if (!inside || !keep(rounded)) return [];
-		return [{ point: rounded, level: Math.max(0, step - (steps - spacing.length + 1)), seed: hash(i + 1e6) }];
+		return [{ point: rounded, level, seed: hash(i + 1e6) }];
+	});
+	if (coarse >= spacing.length) return marks;
+	// The coarse marks in cells of their spacing, so each finer mark looks only at the cells round it.
+	const cell = spacing[coarse - 1];
+	/** @type {Map<string, [number, number][]>} */
+	const cells = new Map();
+	for (const { point, level } of marks) {
+		if (level >= coarse) continue;
+		const key = `${Math.floor(point[0] / cell)},${Math.floor(point[1] / cell)}`;
+		cells.set(key, [...(cells.get(key) ?? []), point]);
+	}
+	return marks.filter(({ point, level }) => {
+		if (level < coarse) return true;
+		const least = (((MARK_MIN * spacing[level] - 2 * Math.SQRT2 * jitter * spacing[spacing.length - 1]) * Math.PI) / 180);
+		const [cx, cy] = [Math.floor(point[0] / cell), Math.floor(point[1] / cell)];
+		// Near the poles, one cell of distance covers more cells of longitude.
+		const wide = Math.ceil(1 / Math.cos((Math.min(89, Math.abs(point[1]) + cell) * Math.PI) / 180));
+		for (let dx = -wide; dx <= wide; dx++)
+			for (let dy = -1; dy <= 1; dy++) for (const other of cells.get(`${cx + dx},${cy + dy}`) ?? []) if (geoDistance(point, other) < least) return false;
+		return true;
 	});
 }
 
 /**
- * The spacing of each level of a group for its groups (grouped). The finest level keeps only MARK_FINE of its marks, so its
- * marks are further apart: d / √MARK_FINE.
+ * The spacing of each level of a group for its groups (grouped). The levels from MARK_THIN_FROM keep only MARK_FINE of their
+ * marks, so their marks are further apart: d / √MARK_FINE.
  * @param {'peak' | 'forest' | 'dune'} k
  */
 export function groupSpacing(k) {
-	return MARK_SPACING[k].map((d, l, all) => (l === all.length - 1 ? d / Math.sqrt(MARK_FINE[k]) : d));
+	return MARK_SPACING[k].map((d, l) => (l >= MARK_THIN_FROM ? d / Math.sqrt(MARK_FINE[k]) : d));
 }
 
 /** The whole world as one shape for fillMarks. */
@@ -316,24 +389,27 @@ export function grouped(marks, spacing, least = MIN_GROUP) {
 }
 
 /**
- * Keeps only the formations: the groups of marks with at least `least` marks of all levels, and the groups with a mark that
- * passes `stays`. Two marks are in one group when they are nearer than 1.5 grid steps of the finest level. So the marks show
- * where the mountain range, the forest or the desert is, not on the scattered hills and woods (owner request, 2026-11-29).
+ * Gives each mark the zoom factor from which its group shows (groupZoom), and leaves out the groups that are too small. Two
+ * marks are in one group when they are nearer than 1.5 grid steps of the finest level. So the large groups show where the
+ * mountain range, the forest or the desert is (owner request, 2026-11-29), and the smaller groups show only at deep zoom (D2).
  * @template {{ point: number[] }} M
  * @param {M[]} marks
  * @param {number} spacing the finest spacing of the marks in degrees
- * @param {number} least
- * @param {(point: [number, number]) => boolean} [stays]
- * @returns {M[]}
+ * @param {number} formation see groupZoom
+ * @param {(point: [number, number]) => boolean} [stays] a group with a mark that passes this test is a formation
+ * @returns {(M & { zoom: number })[]}
  */
-export function formations(marks, spacing, least, stays = () => false) {
+export function tiered(marks, spacing, formation, stays = () => false) {
 	const group = linked(
 		marks.map((m) => m.point),
 		1.5 * spacing
 	);
 	const sizes = sizesOf(group);
-	const kept = new Set(group.filter((g, i) => /** @type {number} */ (sizes.get(g)) >= least || stays(/** @type {[number, number]} */ (marks[i].point))));
-	return marks.filter((_, i) => kept.has(group[i]));
+	const high = new Set(group.filter((_, i) => stays(/** @type {[number, number]} */ (marks[i].point))));
+	return marks.flatMap((m, i) => {
+		const zoom = groupZoom(/** @type {number} */ (sizes.get(group[i])), formation, high.has(group[i]));
+		return zoom === null ? [] : [{ ...m, zoom }];
+	});
 }
 
 /**
@@ -541,18 +617,25 @@ export function buildFeatures(folder, detail = buildDetail(folder)) {
 		point[1] > PLAIN_SOUTH &&
 		isOnLand(point) && !lakes.some(({ ring, box: [x0, y0, x1, y1] }) => point[0] >= x0 && point[0] <= x1 && point[1] >= y0 && point[1] <= y1 && inRing(point, ring));
 	/**
-	 * Keeps MARK_FINE of the marks of the finest level of a group, at random. The seed below the step (MARK_STEPS) of a mark is
-	 * a second random number. Then the groups that got too small go (grouped).
-	 * @template {{ point: number[], level: number, seed: number }} M
+	 * Keeps MARK_FINE of the marks of the grid levels from MARK_THIN_FROM of a group, at random. The seed below the step
+	 * (MARK_STEPS) of a mark is a second random number. Then the groups that got too small go (grouped).
+	 * @template {{ point: number[], level: number, grid: number, seed: number }} M
 	 */
 	const thinned = (/** @type {M[]} */ marks, /** @type {'peak' | 'forest' | 'dune'} */ k) =>
 		grouped(
-			marks.filter((m) => m.level < MARK_SPACING[k].length - 1 || (m.seed * MARK_STEPS) % 1 < MARK_FINE[k]),
+			marks.filter((m) => m.grid < MARK_THIN_FROM || (m.seed * MARK_STEPS) % 1 < MARK_FINE[k]),
 			groupSpacing(k)
 		);
-	/** The marks of a kind that are inside a formation (formations). */
+	/**
+	 * The marks of a kind that are in a group large enough to show, each with its zoom (tiered). A mark of a smaller group goes
+	 * on the level that shows from that zoom (tierLevel) before the groups of each level form (grouped). grid: its level on the grid.
+	 */
 	const formed = (/** @type {'peak' | 'forest' | 'dune'} */ k, /** @type {(point: [number, number]) => boolean} */ keep, stays = () => false) =>
-		formations(fillMarks([WORLD], MARK_SPACING[k], keep, MARK_JITTER), MARK_SPACING[k][MARK_SPACING[k].length - 1], FORMATION[k], stays);
+		tiered(fillMarks([WORLD], MARK_SPACING[k], keep, MARK_JITTER, MARK_FILE_FROM), MARK_SPACING[k][MARK_SPACING[k].length - 1], FORMATION[k], stays).map((m) => ({
+			...m,
+			grid: m.level,
+			level: tierLevel(k, m.zoom, m.level)
+		}));
 	const mountains = grouped(
 		formed('peak', (point) => isMountain(point) && isDry(point), highTester(elevation, FORMATION_TOP)),
 		MARK_SPACING.peak
@@ -561,20 +644,29 @@ export function buildFeatures(folder, detail = buildDetail(folder)) {
 	// between the mountain marks.
 	const taken = new Set(mountains.map(({ point }) => point.join()));
 	const peaks = thinned(mountains, 'peak');
-	/** One feature for each level and step of the marks. */
-	const addMarks = (/** @type {{ point: number[], level: number, seed: number }[]} */ marks, /** @type {{ k: 'peak' | 'forest' | 'dune', z: number, t?: string }} */ properties) =>
-		MARK_SPACING[properties.k].forEach((_, l) => {
-			for (let b = 0; b < MARK_STEPS; b++) {
-				const coordinates = marks.filter((m) => m.level === l && Math.floor(m.seed * MARK_STEPS) === b).map((m) => m.point);
-				out.push({ type: 'Feature', properties: { ...properties, l, b }, geometry: { type: 'MultiPoint', coordinates } });
-			}
-		});
+	/** The levels from MARK_FILE_FROM: they load only after a zoom-in (features-fine.json). */
+	/** @type {any[]} */
+	const fine = [];
+	/** One feature for each zoom, level and step of the marks. The feature of a smaller group has the zoom of the group as z. */
+	const addMarks = (/** @type {{ point: number[], level: number, seed: number, zoom: number }[]} */ marks, /** @type {{ k: 'peak' | 'forest' | 'dune', z: number, t?: string }} */ properties) =>
+		[0, ...TIERS.map((t) => t.z)].forEach((zoom) =>
+			MARK_SPACING[properties.k].forEach((_, l) => {
+				for (let b = 0; b < MARK_STEPS; b++) {
+					const coordinates = marks
+						.filter((m) => m.zoom === zoom && m.level === l && Math.floor(m.seed * MARK_STEPS) === b)
+						.map((m) => m.point);
+					if (!coordinates.length && zoom) continue;
+					(l < MARK_FILE_FROM ? out : fine).push({ type: 'Feature', properties: { ...properties, z: zoom || properties.z, l, b }, geometry: { type: 'MultiPoint', coordinates } });
+				}
+			})
+		);
 	addMarks(peaks, /** @type {const} */ ({ k: 'peak', z: 2 }));
 	// The start marks: the high mountain marks, the coarse levels first, each at least START_GAP from the marks before it.
 	const isHigh = highTester(elevation, START_TOP);
 	/** @type {typeof peaks} */
 	const picked = [];
-	for (const m of [...peaks].sort((a, b) => a.level - b.level || a.seed - b.seed))
+	// Only the marks of the formations in features.json, as before the fine levels (item K).
+	for (const m of peaks.filter((p) => !p.zoom && p.level < MARK_FILE_FROM).sort((a, b) => a.level - b.level || a.seed - b.seed))
 		if (isHigh(/** @type {[number, number]} */ (m.point)) && picked.every((p) => (geoDistance(/** @type {[number, number]} */ (p.point), /** @type {[number, number]} */ (m.point)) * 180) / Math.PI >= START_GAP))
 			picked.push(m);
 	const start = grouped(picked.map((m) => ({ ...m, level: 0 })), [START_GAP], START_GROUP).map((m) => m.point);
@@ -599,6 +691,7 @@ export function buildFeatures(folder, detail = buildDetail(folder)) {
 	addMarks(dunes, /** @type {const} */ ({ k: 'dune', z: 3 }));
 	return {
 		features: { type: 'FeatureCollection', features: out },
+		fine: { type: 'FeatureCollection', features: fine },
 		start: { type: 'FeatureCollection', features: [{ type: 'Feature', properties: { k: 'peak' }, geometry: { type: 'MultiPoint', coordinates: start } }] }
 	};
 }
@@ -608,9 +701,10 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
 	if (!folder) throw new Error('Give the folder of the Natural Earth files as the first argument.');
 	mkdirSync('static/map', { recursive: true });
 	const detail = buildDetail(folder);
-	const { features, start } = buildFeatures(folder, detail);
+	const { features, fine, start } = buildFeatures(folder, detail);
 	for (const [file, content] of [
 		['static/map/features.json', features],
+		['static/map/features-fine.json', fine],
 		['static/map/features-10m.json', detail],
 		['static/map/start.json', start]
 	]) {
